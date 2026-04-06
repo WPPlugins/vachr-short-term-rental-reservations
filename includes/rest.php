@@ -541,11 +541,15 @@ class VSTRB_REST {
 					$item['name'] = self::sanitize_scalar_text($translated_name_local);
 				} elseif ($translated_name_global !== null) {
 					$item['name'] = self::sanitize_scalar_text($translated_name_global);
+				} else {
+					$item['name'] = self::sanitize_scalar_text(__($row['name'], 'vachr-short-term-rental-reservations'));
 				}
 			if ($translated_desc_local !== null) {
 				$item['description'] = sanitize_textarea_field($translated_desc_local);
 			} elseif ($translated_desc_global !== null) {
 				$item['description'] = sanitize_textarea_field($translated_desc_global);
+			} elseif (!empty($row['description'])) {
+				$item['description'] = sanitize_textarea_field(__($row['description'], 'vachr-short-term-rental-reservations'));
 			}
 			$item['meta_data'] = $meta;
 			$items[] = $item;
@@ -894,7 +898,7 @@ class VSTRB_REST {
 		return [$sum, $nights, $total_discount, $total_surcharge];
 	}
 
-	private static function services_price($unit_id, $services_selected, $date_from, $date_to, $guests, $currency = 'EUR') {
+	private static function services_price($unit_id, $services_selected, $date_from, $date_to, $guests, $currency = 'EUR', $locale = '') {
 		global $wpdb;
 		$t = VSTRB_DB::tables();
 		if (!$services_selected) return [0, []];
@@ -979,9 +983,31 @@ class VSTRB_REST {
 			}
 			$item_total = $p * $qty;
 			$sum += $item_total;
+
+			$display_name = sanitize_text_field(__($r['name'], 'vachr-short-term-rental-reservations'));
+			if ($locale) {
+				$translated_local = null;
+				$translated_global = null;
+				foreach ($meta_rows as $mr) {
+					$mk = strtolower(trim((string) ($mr['meta_key'] ?? '')));
+					if (!in_array($mk, ['label', 'name'], true)) continue;
+					$ml = (string) ($mr['locale'] ?? '');
+					if (self::locale_matches($ml, $locale) && $translated_local === null) {
+						$translated_local = (string) $mr['meta_value'];
+					} elseif (self::normalize_locale_code($ml) === '' && $translated_global === null) {
+						$translated_global = (string) $mr['meta_value'];
+					}
+				}
+				if ($translated_local !== null) {
+					$display_name = sanitize_text_field($translated_local);
+				} elseif ($translated_global !== null) {
+					$display_name = sanitize_text_field($translated_global);
+				}
+			}
+
 			$line[] = [
 				'id' => (int)$r['id'],
-				'name' => sanitize_text_field($r['name']),
+				'name' => $display_name,
 				'unit_price' => $p,
 				'qty' => $qty,
 				'total' => $item_total
@@ -998,6 +1024,7 @@ class VSTRB_REST {
 		$guests = max(1, (int)($data['guests'] ?? 1));
 		$services = isset($data['services']) && is_array($data['services']) ? $data['services'] : [];
 		$currency = self::sanitize_currency_code($data['currency'] ?? 'EUR');
+		$locale = self::sanitize_scalar_text($data['locale'] ?? '');
 
 		if (!VSTRB_DB::unit_exists($unit_id)) return new WP_REST_Response(['error'=>'unit_not_found'], 404);
 		if (get_post_meta($unit_id, '_vstrb_is_paused', true)) return new WP_REST_Response(['error'=>'unit_paused'], 400);
@@ -1014,7 +1041,7 @@ class VSTRB_REST {
 		if ($min_stay > 0 && $nights < $min_stay) return new WP_REST_Response(['error'=>'min_stay_violation', 'limit'=>$min_stay], 400);
 		if ($max_stay > 0 && $nights > $max_stay) return new WP_REST_Response(['error'=>'max_stay_violation', 'limit'=>$max_stay], 400);
 
-		[$svc_sum, $svc_lines] = self::services_price($unit_id, $services, $date_from, $date_to, $guests, $currency);
+		[$svc_sum, $svc_lines] = self::services_price($unit_id, $services, $date_from, $date_to, $guests, $currency, $locale);
 
 		$total = $base + $svc_sum;
 

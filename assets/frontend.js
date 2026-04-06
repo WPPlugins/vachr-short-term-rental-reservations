@@ -204,10 +204,11 @@
     }
 
     try {
+      const locale = window.VSTRB?.locale || '';
       const res = await api({
         path: '/vstrb/v1/quote',
         method: 'POST',
-        data: { unit_id: parseInt(unitId, 10), date_from: df, date_to: dt, guests, services: checks, currency }
+        data: { unit_id: parseInt(unitId, 10), date_from: df, date_to: dt, guests, services: checks, currency, locale }
       });
       renderQuoteBreakdown(root, res);
     } catch (e) {

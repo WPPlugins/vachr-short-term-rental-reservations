@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.4.7
+Stable tag: 1.4.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,11 @@ Example URL:
 This is useful when sending a registration link directly from a booking confirmation email.
 
 == Changelog ==
+
+= 1.4.8 =
+* Extended API requests to include locale data for improved localization handling.
+* Enhanced backend logic to prioritize locale-specific service names and descriptions.
+* Updated service pricing function to process locale information for accurate translations.
 
 = 1.4.7 =
 * Added new youtube video tutorial
