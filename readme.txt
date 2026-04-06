@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.4.2
+Stable tag: 1.4.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,19 +12,40 @@ A professional short-term rental booking engine for WordPress with two-way iCal 
 
 == Description ==
 
-The **Vachr Short-Term Rental Reservations** is a professional-grade booking engine for WordPress designed for property owners and managers. It allows you to transform your WordPress site into a fully functional rental platform for apartments, vacation homes, or rooms. 
+The **Vachr Short-Term Rental Reservations** is the ultimate, all-in-one booking and management solution for WordPress, designed specifically for property owners and managers who need full control without complexity. It transforms your WordPress site into a professional rental platform for apartments, vacation homes, or rooms, offering everything you need for effortless property management in one place.
+
+[youtube https://www.youtube.com/watch?v=f38MZyG0TAE]
+*Watch this video to see how to manage and use the system.*
+
+This plugin is a complete powerhouse that handles everything from initial booking to guest registration. It features a highly flexible pricing engine for creating complex discounts and seasonal rates, fully customizable registration forms with custom fields, and the ability to offer additional services with their own pricing. The entire system is translatable and allows you to tailor the visual appearance of your forms to perfectly match your website's brand.
 
 This plugin is completely free to use. However, if you find it helpful and would like to support its further development, any small donation (even just a few Euros) is greatly appreciated. Your support will help me implement upcoming features like automated arrival reminders and many others. You can manage an unlimited number of apartments, everything is fully translatable, and it offers all the essential tools without limitations. I use it myself and can personally vouch for its reliability and effectiveness.
 
 = Key Advantages =
+* **Ultimate All-in-One Tool:** Manage everything from bookings and pricing to guest registration and custom services in one intuitive interface.
+* **Flexible Discounts & Pricing:** Create advanced seasonal pricing, weekend rates, and dynamic discounts based on stay duration or specific conditions.
+* **Custom Registration Forms:** Build your own registration forms with custom fields to collect exactly the guest data you need.
+* **Custom Services with Pricing:** Offer and manage additional services (like cleaning, breakfast, or bike rentals) with their own configurable prices.
+* **Total Visual Control:** Easily customize the look and feel of your booking calendars and forms to match your site's design.
 * **Two-Way iCal Integration:** Automatic synchronization with major travel agencies (Airbnb, Booking.com, VRBO) to eliminate the risk of overbooking.
-* **Guest Registration & Tourist Tax Form:** Easily collect all necessary guest data and manage tourist tax requirements with a dedicated, standalone form.
-* **Advanced Pricing Engine:** Highly flexible seasonal pricing, weekend rates, and dynamic discounts based on stay duration.
-* **Multi-Currency Support:** Set different prices for multiple currencies (EUR, USD, CZK, etc.) to cater to international guests.
-* **Professional Frontend:** Includes a clean, responsive availability calendar and a customizable booking form.
-* **Custom Contact Fields:** Tailor the booking form to collect exactly the information you need from your guests.
-* **Automated Notifications:** Sends professionally formatted email confirmations to both the admin and the guest.
+* **Fully Translatable:** Ready for international guests with multi-language support and easy translation management.
 * **Lightweight & Fast:** Optimized for performance to ensure your site remains quick for visitors.
+
+== Screenshots ==
+
+1. Frontend availability calendar.
+2. Booking form - guest contact information.
+3. Booking form - services and price overview.
+4. Admin - Unit management and settings.
+5. Admin - Rates and pricing engine configuration.
+6. Admin - Apartment-specific services configuration.
+7. Admin - Bookings overview from website and external channels (Booking.com, Airbnb, etc.).
+8. Admin - Customizing the visual appearance of the calendar and forms.
+9. Admin - Guest registration management for tourist tax records.
+10. Admin - Advanced discounts and seasonal pricing rules.
+11. Admin - Two-way iCal synchronization settings for external OTAs.
+12. Admin - Global services and amenities management.
+13. Public guest registration form for collecting tourist tax data.
 
 == Installation ==
 
@@ -65,12 +86,6 @@ Example URL:
 `https://bayernrelax.eu/en/accommodation-registration-tourist-tax/?date_from=2026-07-01&date_to=2026-07-07&first_name=John&last_name=Doe&source=booking_com&booking_ref=1234567890`
 
 This is useful when sending a registration link directly from a booking confirmation email.
-
-== Screenshots ==
-
-1. The booking dashboard and unit management.
-2. Responsive frontend availability calendar.
-3. Mobile-friendly booking form.
 
 == Changelog ==
 
