@@ -393,8 +393,12 @@
     document.querySelectorAll('.vstrb-calendar').forEach(async (root) => {
       const unitId = parseInt(root.dataset.unit, 10);
       const monthsCount = parseInt(root.dataset.months || '1', 10);
-      const gridCols = parseInt(root.dataset.grid || '1', 10);
+      const requestedGrid = parseInt(root.dataset.grid || '1', 10);
       const gridContainer = qs(root, '.vstrb-cal-grid-container');
+      const safeMonths = Number.isFinite(monthsCount) && monthsCount > 0 ? monthsCount : 1;
+
+      let gridCols = Number.isFinite(requestedGrid) && requestedGrid > 0 ? requestedGrid : safeMonths;
+      gridCols = Math.min(gridCols, safeMonths);
 
       if (gridContainer) {
         gridContainer.style.setProperty('--vstrb-grid', gridCols);

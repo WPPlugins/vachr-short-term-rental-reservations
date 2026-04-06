@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.4.5
+Stable tag: 1.4.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,11 @@ Example URL:
 This is useful when sending a registration link directly from a booking confirmation email.
 
 == Changelog ==
+
+= 1.4.6 =
+* Fixed multi-month calendar grid rendering in frontend booking form/calendar.
+* The `grid` shortcode attribute now consistently controls the number of month columns (e.g. `grid="1"` = one column).
+* Reworked calendar month container layout to CSS Grid for predictable month alignment across breakpoints.
 
 = 1.4.5 =
 * Added booking edit mode in **Bookings** admin list.

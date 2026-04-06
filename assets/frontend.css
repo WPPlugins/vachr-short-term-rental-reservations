@@ -250,16 +250,16 @@
 }
 
 .vstrb-cal-grid-container {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(var(--vstrb-grid, 1), minmax(280px, 1fr));
     gap: 32px;
-    justify-content: flex-start;
+    align-items: start;
+    overflow-x: auto;
 }
 
 .vstrb-month-block {
-    flex: 1 1 300px;
-    max-width: 100%;
-    min-width: 280px;
+    min-width: 0;
+    max-width: none;
 }
 
 .vstrb-month-title {
@@ -413,7 +413,9 @@
     }
 
     .vstrb-cal-grid-container {
+        grid-template-columns: 1fr;
         gap: 24px;
+        overflow-x: visible;
     }
 
     .vstrb-cal-day {
