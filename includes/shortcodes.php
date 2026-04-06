@@ -579,7 +579,7 @@ class VSTRB_Shortcodes {
 			<button class="vstrb-btn vstrb-btn-primary vstrb-submit"><?php echo esc_html($btn_label); ?></button>
 			<span class="vstrb-msg"></span>
 		  </div>
-		  <div style="text-align: right; font-size: 12px; color: #999999FF; margin-top: 20px; opacity: 0.8;">
+		  <div style="text-align: right; font-size: 10px; color: #999999a6; margin-top: 20px; opacity: 0.7;">
 			<?php esc_html_e('Vachr Short-Term Rental Reservations', 'vachr-short-term-rental-reservations'); ?>
 		  </div>
 		</div>

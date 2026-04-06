@@ -1,5 +1,5 @@
 === Vachr Short-Term Rental Reservations ===
-Contributors: vachr
+Contributors: chuckumi
 Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9

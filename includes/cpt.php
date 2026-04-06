@@ -122,10 +122,9 @@ class VSTRB_CPT {
 			</ul>
 			<strong><?php esc_html_e('Examples:', 'vachr-short-term-rental-reservations'); ?></strong><br>
 			<div style="background:#f0f0f1;padding:10px;margin-top:5px;border:1px solid #ddd">
-                <code>[vstrb_booking_form unit="123" months="3" grid="1" currency="USD" enable_card="1" enable_bank_transfer="1" enable_cash="1"]</code> <span style="color:#666"> - <?php esc_html_e('Shows the booking form with prices in USD and with payment methods like credit card, invice and cache allowed.', 'vachr-short-term-rental-reservations'); ?></span><br>
-                <code>[vstrb_booking_form unit="123" currency="USD"]</code> <span style="color:#666"> - <?php esc_html_e('Shows the booking form with prices in USD.', 'vachr-short-term-rental-reservations'); ?></span><br>
 				<code>[vstrb_availability_calendar unit="123" months="3" grid="3"]</code> <span style="color:#666"> - <?php esc_html_e('Shows a 3-month availability calendar in a single row.', 'vachr-short-term-rental-reservations'); ?></span><br>
 				<code>[vstrb_availability_calendar unit="123" months="12" grid="4"]</code> <span style="color:#666"> - <?php esc_html_e('Shows a full year calendar, 4 months per row.', 'vachr-short-term-rental-reservations'); ?></span><br>
+				<code>[vstrb_booking_form unit="123" currency="USD"]</code> <span style="color:#666"> - <?php esc_html_e('Shows the booking form with prices in USD.', 'vachr-short-term-rental-reservations'); ?></span><br>
 				<code>[vstrb_guest_registration unit="123" title="Apartment Blue House" language="en_US"]</code> <span style="color:#666"> - <?php esc_html_e('Guest registration form with a custom heading in English.', 'vachr-short-term-rental-reservations'); ?></span>
 			</div>
 		</div>
