@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.4.6
+Stable tag: 1.4.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ A professional short-term rental booking engine for WordPress with two-way iCal 
 
 The **Vachr Short-Term Rental Reservations** is the ultimate, all-in-one booking and management solution for WordPress, designed specifically for property owners and managers who need full control without complexity. It transforms your WordPress site into a professional rental platform for apartments, vacation homes, or rooms, offering everything you need for effortless property management in one place.
 
-[youtube https://www.youtube.com/watch?v=f38MZyG0TAE]
+[youtube https://www.youtube.com/watch?v=ss2JD-JexpM]
 *Watch this video to see how to manage and use the system.*
 
 This plugin is a complete powerhouse that handles everything from initial booking to guest registration. It features a highly flexible pricing engine for creating complex discounts and seasonal rates, fully customizable registration forms with custom fields, and the ability to offer additional services with their own pricing. The entire system is translatable and allows you to tailor the visual appearance of your forms to perfectly match your website's brand.
@@ -88,6 +88,9 @@ Example URL:
 This is useful when sending a registration link directly from a booking confirmation email.
 
 == Changelog ==
+
+= 1.4.7 =
+* Added new youtube video tutorial
 
 = 1.4.6 =
 * Fixed multi-month calendar grid rendering in frontend booking form/calendar.
