@@ -10,15 +10,6 @@ if (!defined('ABSPATH')) exit;
 class VSTRB_Admin {
 	// Custom plugin tables are queried directly throughout this admin class.
 	// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value, PluginCheck.Security.DirectDB.UnescapedDBParameter
-	private static function db_prepare($sql, $params = array()) {
-		global $wpdb;
-		if (empty($params)) {
-			return $sql;
-		}
-		array_unshift($params, $sql);
-		return call_user_func_array(array($wpdb, 'prepare'), $params);
-	}
-
 	private static function add_inline_admin_script($script) {
 		if (!is_string($script) || trim($script) === '') {
 			return;
@@ -93,6 +84,42 @@ class VSTRB_Admin {
 			return $default;
 		}
 		return (float) $val;
+	}
+
+	private static function is_valid_ymd($value) {
+		if (!is_string($value) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $value)) {
+			return false;
+		}
+		$dt = DateTime::createFromFormat('Y-m-d', $value);
+		return $dt && $dt->format('Y-m-d') === $value;
+	}
+
+	private static function date_range_days($date_from, $date_to) {
+		$days = [];
+		$from_ts = strtotime($date_from);
+		$to_ts = strtotime($date_to);
+		if (!$from_ts || !$to_ts || $to_ts <= $from_ts) {
+			return $days;
+		}
+
+		for ($ts = $from_ts; $ts < $to_ts; $ts += DAY_IN_SECONDS) {
+			$days[] = gmdate('Y-m-d', $ts);
+		}
+		return $days;
+	}
+
+	private static function bump_calendar_cache_version($unit_id) {
+		$unit_id = (int) $unit_id;
+		if ($unit_id <= 0) {
+			return;
+		}
+		$key = 'vstrb_v_' . $unit_id;
+		$v = wp_cache_get($key, 'vstrb_calendar');
+		if (false === $v) {
+			wp_cache_set($key, 2, 'vstrb_calendar', 3600);
+			return;
+		}
+		wp_cache_incr($key, 1, 'vstrb_calendar');
 	}
 
 	private static function get_available_currencies() {
@@ -270,6 +297,8 @@ class VSTRB_Admin {
 	public static function page_dashboard() {
 		global $wpdb;
 		$t = VSTRB_DB::tables();
+		$edit_booking = null;
+		$editing_booking_id = 0;
 
 		// Handle Actions
 		$action = self::get_param_text('action', '');
@@ -298,7 +327,193 @@ class VSTRB_Admin {
 			}
 		}
 
+		if (isset($_POST['vstrb_save_booking'])) {
+			check_admin_referer('vstrb_save_booking', 'vstrb_booking_nonce');
+			$save_id = isset($_POST['booking_id']) ? (int) sanitize_text_field(wp_unslash($_POST['booking_id'])) : 0;
+
+			if ($save_id <= 0) {
+				echo '<div class="notice notice-error"><p>' . esc_html__('Booking not found.', 'vachr-short-term-rental-reservations') . '</p></div>';
+			} else {
+				$current = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$t['bookings']} WHERE id=%d", $save_id), ARRAY_A); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				if (!$current) {
+					echo '<div class="notice notice-error"><p>' . esc_html__('Booking not found.', 'vachr-short-term-rental-reservations') . '</p></div>';
+				} else {
+					$editing_booking_id = $save_id;
+					$is_imported = strpos((string) $current['source'], 'ical_') === 0;
+					$note = sanitize_textarea_field(wp_unslash($_POST['note'] ?? ''));
+
+					if ($is_imported) {
+						$updated = $wpdb->update($t['bookings'], ['note' => $note], ['id' => $save_id], ['%s'], ['%d']); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+						if ($updated === false) {
+							echo '<div class="notice notice-error"><p>' . esc_html__('Unable to save changes.', 'vachr-short-term-rental-reservations') . '</p></div>';
+						} else {
+							echo '<div class="notice notice-success"><p>' . esc_html__('Note updated.', 'vachr-short-term-rental-reservations') . '</p></div>';
+						}
+					} else {
+						$unit_id = isset($_POST['unit_id']) ? (int) sanitize_text_field(wp_unslash($_POST['unit_id'])) : (int) $current['unit_id'];
+						$status = sanitize_text_field(wp_unslash($_POST['status'] ?? $current['status']));
+						$source = sanitize_text_field(wp_unslash($_POST['source'] ?? $current['source']));
+						$date_from = sanitize_text_field(wp_unslash($_POST['date_from'] ?? $current['date_from']));
+						$date_to = sanitize_text_field(wp_unslash($_POST['date_to'] ?? $current['date_to']));
+						$guests = max(1, (int) sanitize_text_field(wp_unslash($_POST['guests'] ?? $current['guests'])));
+						$customer_name = sanitize_text_field(wp_unslash($_POST['customer_name'] ?? ''));
+						$customer_lastname = sanitize_text_field(wp_unslash($_POST['customer_lastname'] ?? ''));
+						$customer_gender = sanitize_text_field(wp_unslash($_POST['customer_gender'] ?? ''));
+						$customer_email = sanitize_email(wp_unslash($_POST['customer_email'] ?? ''));
+						$customer_phone = sanitize_text_field(wp_unslash($_POST['customer_phone'] ?? ''));
+						$total_price = self::parse_decimal_input(sanitize_text_field(wp_unslash($_POST['total_price'] ?? '')), null);
+						$currency = strtoupper(sanitize_text_field(wp_unslash($_POST['currency'] ?? $current['currency'])));
+						$external_booking_id = sanitize_text_field(wp_unslash($_POST['external_booking_id'] ?? ''));
+
+						if (!in_array($status, ['pending', 'confirmed', 'cancelled', 'blocked'], true)) {
+							$status = 'pending';
+						}
+						if (!preg_match('/^[A-Z]{3}$/', $currency)) {
+							$currency = (string) $current['currency'];
+						}
+						if ($source === '') {
+							$source = (string) $current['source'];
+						}
+
+						$has_error = false;
+						if (!VSTRB_DB::unit_exists($unit_id)) {
+							$has_error = true;
+							echo '<div class="notice notice-error"><p>' . esc_html__('Invalid unit selected.', 'vachr-short-term-rental-reservations') . '</p></div>';
+						}
+						if (!self::is_valid_ymd($date_from) || !self::is_valid_ymd($date_to) || strtotime($date_to) <= strtotime($date_from)) {
+							$has_error = true;
+							echo '<div class="notice notice-error"><p>' . esc_html__('Invalid date range.', 'vachr-short-term-rental-reservations') . '</p></div>';
+						}
+
+						if (!$has_error) {
+							$old_unit_id = (int) $current['unit_id'];
+							$old_date_from = (string) $current['date_from'];
+							$old_date_to = (string) $current['date_to'];
+							$rebuild_days = ($old_unit_id !== $unit_id || $old_date_from !== $date_from || $old_date_to !== $date_to);
+
+							$update_data = [
+								'unit_id' => $unit_id,
+								'status' => $status,
+								'source' => $source,
+								'date_from' => $date_from,
+								'date_to' => $date_to,
+								'guests' => $guests,
+								'customer_name' => $customer_name,
+								'customer_lastname' => $customer_lastname,
+								'customer_gender' => $customer_gender,
+								'customer_email' => $customer_email,
+								'customer_phone' => $customer_phone,
+								'note' => $note,
+								'discount_type' => (string) ($current['discount_type'] ?? 'none'),
+								'discount_value' => (float) ($current['discount_value'] ?? 0),
+								'total_price' => $total_price,
+								'currency' => $currency,
+								'external_booking_id' => $external_booking_id,
+							];
+
+							$wpdb->query('START TRANSACTION'); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+							$failed = false;
+							if ($rebuild_days) {
+								$deleted = $wpdb->delete($t['booking_days'], ['booking_id' => $save_id], ['%d']); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+								if ($deleted === false) {
+									$failed = true;
+								} else {
+									$days = self::date_range_days($date_from, $date_to);
+									foreach ($days as $day) {
+										$ins = $wpdb->query($wpdb->prepare( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+											"INSERT INTO {$t['booking_days']} (unit_id, day, booking_id) VALUES (%d, %s, %d)",
+											$unit_id, $day, $save_id
+										));
+										if ($ins === false) {
+											$failed = true;
+											break;
+										}
+									}
+								}
+							}
+
+							if (!$failed) {
+								$updated = $wpdb->update($t['bookings'], $update_data, ['id' => $save_id]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+								if ($updated === false) {
+									$failed = true;
+								}
+							}
+
+							if ($failed) {
+								$wpdb->query('ROLLBACK'); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+								echo '<div class="notice notice-error"><p>' . esc_html__('Unable to save changes. The selected dates may conflict with another booking.', 'vachr-short-term-rental-reservations') . '</p></div>';
+							} else {
+								$wpdb->query('COMMIT'); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+								self::bump_calendar_cache_version($old_unit_id);
+								if ($old_unit_id !== $unit_id) {
+									self::bump_calendar_cache_version($unit_id);
+								}
+								echo '<div class="notice notice-success"><p>' . esc_html__('Booking updated.', 'vachr-short-term-rental-reservations') . '</p></div>';
+							}
+						}
+					}
+				}
+			}
+		}
+
+		if ($action === 'edit' && $id > 0) {
+			$editing_booking_id = $id;
+		}
+		if ($editing_booking_id > 0) {
+			$edit_booking = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$t['bookings']} WHERE id=%d", $editing_booking_id), ARRAY_A); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		}
+
 		echo '<div class="wrap"><h1>' . esc_html__('Bookings', 'vachr-short-term-rental-reservations') . '</h1>';
+		if ($editing_booking_id > 0 && !$edit_booking) {
+			echo '<div class="notice notice-error"><p>' . esc_html__('Booking not found.', 'vachr-short-term-rental-reservations') . '</p></div>';
+		}
+		if ($edit_booking) {
+			$is_imported_edit = strpos((string) $edit_booking['source'], 'ical_') === 0;
+			$edit_action_url = add_query_arg(
+				['page' => 'vstrb', 'action' => 'edit', 'id' => (int) $edit_booking['id']],
+				admin_url('admin.php')
+			);
+			$cancel_url = admin_url('admin.php?page=vstrb');
+			$all_units = get_posts(['post_type'=>'vstrb_unit','numberposts'=>-1,'post_status'=>['publish','draft']]);
+
+			echo '<form method="post" action="' . esc_url($edit_action_url) . '" style="background:#fff;padding:15px;margin:15px 0;border:1px solid #ccd0d4">';
+			wp_nonce_field('vstrb_save_booking', 'vstrb_booking_nonce');
+			echo '<input type="hidden" name="booking_id" value="' . (int) $edit_booking['id'] . '">';
+			echo '<h3 style="margin-top:0;margin-bottom:10px">' . esc_html($is_imported_edit ? __('Edit imported booking note', 'vachr-short-term-rental-reservations') : __('Edit booking', 'vachr-short-term-rental-reservations')) . '</h3>';
+
+			if ($is_imported_edit) {
+				echo '<p style="margin-top:0;color:#666">' . esc_html__('Imported reservations can only edit note.', 'vachr-short-term-rental-reservations') . '</p>';
+				echo '<p><label>' . esc_html__('Note', 'vachr-short-term-rental-reservations') . '<br><textarea name="note" rows="5" style="width:100%">' . esc_textarea((string) ($edit_booking['note'] ?? '')) . '</textarea></label></p>';
+			} else {
+				echo '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">';
+				echo '<div><label>' . esc_html__('Unit', 'vachr-short-term-rental-reservations') . '<br><select name="unit_id" style="width:100%">';
+				foreach ($all_units as $u) {
+					printf('<option value="%1$d" %2$s>%3$s</option>', (int) $u->ID, selected((int) $edit_booking['unit_id'], (int) $u->ID, false), esc_html($u->post_title));
+				}
+				echo '</select></label></div>';
+				echo '<div><label>' . esc_html__('Status', 'vachr-short-term-rental-reservations') . '<br><select name="status" style="width:100%">';
+				foreach (['pending', 'confirmed', 'cancelled', 'blocked'] as $st) {
+					printf('<option value="%1$s" %2$s>%3$s</option>', esc_attr($st), selected((string) $edit_booking['status'], $st, false), esc_html($st));
+				}
+				echo '</select></label></div>';
+				echo '<div><label>' . esc_html__('Source', 'vachr-short-term-rental-reservations') . '<br><input type="text" name="source" value="' . esc_attr((string) ($edit_booking['source'] ?? '')) . '" style="width:100%"></label></div>';
+				echo '<div><label>' . esc_html__('Guests', 'vachr-short-term-rental-reservations') . '<br><input type="number" min="1" name="guests" value="' . (int) ($edit_booking['guests'] ?? 1) . '" style="width:100%"></label></div>';
+				echo '<div><label>' . esc_html__('Date From', 'vachr-short-term-rental-reservations') . '<br><input type="date" name="date_from" value="' . esc_attr((string) ($edit_booking['date_from'] ?? '')) . '" style="width:100%"></label></div>';
+				echo '<div><label>' . esc_html__('Date To', 'vachr-short-term-rental-reservations') . '<br><input type="date" name="date_to" value="' . esc_attr((string) ($edit_booking['date_to'] ?? '')) . '" style="width:100%"></label></div>';
+				echo '<div><label>' . esc_html__('First Name', 'vachr-short-term-rental-reservations') . '<br><input type="text" name="customer_name" value="' . esc_attr((string) ($edit_booking['customer_name'] ?? '')) . '" style="width:100%"></label></div>';
+				echo '<div><label>' . esc_html__('Last Name', 'vachr-short-term-rental-reservations') . '<br><input type="text" name="customer_lastname" value="' . esc_attr((string) ($edit_booking['customer_lastname'] ?? '')) . '" style="width:100%"></label></div>';
+				echo '<div><label>' . esc_html__('Gender', 'vachr-short-term-rental-reservations') . '<br><input type="text" name="customer_gender" value="' . esc_attr((string) ($edit_booking['customer_gender'] ?? '')) . '" style="width:100%"></label></div>';
+				echo '<div><label>' . esc_html__('Email', 'vachr-short-term-rental-reservations') . '<br><input type="email" name="customer_email" value="' . esc_attr((string) ($edit_booking['customer_email'] ?? '')) . '" style="width:100%"></label></div>';
+				echo '<div><label>' . esc_html__('Phone', 'vachr-short-term-rental-reservations') . '<br><input type="text" name="customer_phone" value="' . esc_attr((string) ($edit_booking['customer_phone'] ?? '')) . '" style="width:100%"></label></div>';
+				echo '<div><label>' . esc_html__('Reservation #', 'vachr-short-term-rental-reservations') . '<br><input type="text" name="external_booking_id" value="' . esc_attr((string) ($edit_booking['external_booking_id'] ?? '')) . '" style="width:100%"></label></div>';
+				echo '<div><label>' . esc_html__('Total', 'vachr-short-term-rental-reservations') . '<br><input type="text" name="total_price" value="' . esc_attr((string) ($edit_booking['total_price'] ?? '')) . '" style="width:100%"></label></div>';
+				echo '<div><label>' . esc_html__('Currency', 'vachr-short-term-rental-reservations') . '<br><input type="text" maxlength="3" name="currency" value="' . esc_attr((string) ($edit_booking['currency'] ?? 'EUR')) . '" style="width:100%"></label></div>';
+				echo '</div>';
+				echo '<p><label>' . esc_html__('Note', 'vachr-short-term-rental-reservations') . '<br><textarea name="note" rows="4" style="width:100%">' . esc_textarea((string) ($edit_booking['note'] ?? '')) . '</textarea></label></p>';
+			}
+			echo '<p style="margin-bottom:0"><button type="submit" name="vstrb_save_booking" class="button button-primary">' . esc_html__('Save Changes', 'vachr-short-term-rental-reservations') . '</button> <a class="button" href="' . esc_url($cancel_url) . '">' . esc_html__('Cancel', 'vachr-short-term-rental-reservations') . '</a></p>';
+			echo '</form>';
+		}
 
 		// Get filter parameters
 		$filter_unit = self::get_param_int('filter_unit', 0);
@@ -440,7 +655,7 @@ class VSTRB_Admin {
 					 LEFT JOIN {$wpdb->posts} p ON p.ID = b.unit_id 
 					 WHERE $where_clause";
 		if ($where_values) {
-			$count_sql = self::db_prepare($count_sql, $where_values); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			$count_sql = $wpdb->prepare($count_sql, ...$where_values); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		}
 		$total_items = (int)$wpdb->get_var($count_sql); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Custom table query.
 		$total_pages = ceil($total_items / $per_page);
@@ -454,7 +669,7 @@ class VSTRB_Admin {
 				LIMIT %d OFFSET %d";
 		
 		$query_values = array_merge($where_values, [$per_page, $offset]);
-		$rows = $wpdb->get_results(self::db_prepare($sql, $query_values), ARRAY_A); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Custom table query.
+		$rows = $wpdb->get_results($wpdb->prepare($sql, ...$query_values), ARRAY_A); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Custom table query.
 		$meta_count_map = [];
 		$meta_rows_map = [];
 		$service_count_map = [];
@@ -469,12 +684,12 @@ class VSTRB_Admin {
 				$booking_id_placeholders = implode(', ', array_fill(0, count($booking_ids), '%d'));
 
 				$meta_counts = $wpdb->get_results(
-					self::db_prepare(
+					$wpdb->prepare(
 						"SELECT booking_id, COUNT(*) AS cnt
 						 FROM {$t['booking_meta']}
 						 WHERE booking_id IN ({$booking_id_placeholders})
-						 GROUP BY booking_id",
-						$booking_ids
+						 GROUP BY booking_id", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+						...$booking_ids
 					),
 					ARRAY_A
 				);
@@ -483,13 +698,13 @@ class VSTRB_Admin {
 				}
 
 				$service_rows = $wpdb->get_results(
-					self::db_prepare(
+					$wpdb->prepare(
 						"SELECT bs.booking_id, bs.service_id, bs.qty, bs.price, s.name AS service_name
 						 FROM {$t['booking_services']} bs
 						 LEFT JOIN {$t['services']} s ON s.id = bs.service_id
 						 WHERE bs.booking_id IN ({$booking_id_placeholders})
-						 ORDER BY bs.booking_id ASC, bs.service_id ASC",
-						$booking_ids
+						 ORDER BY bs.booking_id ASC, bs.service_id ASC", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+						...$booking_ids
 					),
 					ARRAY_A
 				);
@@ -511,12 +726,12 @@ class VSTRB_Admin {
 				}
 
 				$all_meta_rows = $wpdb->get_results(
-					self::db_prepare(
+					$wpdb->prepare(
 						"SELECT booking_id, meta_key, meta_value
 						 FROM {$t['booking_meta']}
 						 WHERE booking_id IN ({$booking_id_placeholders})
-						 ORDER BY id ASC",
-						$booking_ids
+						 ORDER BY id ASC", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+						...$booking_ids
 					),
 					ARRAY_A
 				);
@@ -537,11 +752,11 @@ class VSTRB_Admin {
 				if (!empty($field_keys)) {
 					$field_key_placeholders = implode(', ', array_fill(0, count($field_keys), '%s'));
 					$field_rows = $wpdb->get_results(
-						self::db_prepare(
+						$wpdb->prepare(
 							"SELECT id, field_key
 							 FROM {$t['contact_fields']}
-							 WHERE field_key IN ({$field_key_placeholders})",
-							$field_keys
+							 WHERE field_key IN ({$field_key_placeholders})", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+							...$field_keys
 						),
 						ARRAY_A
 					);
@@ -559,11 +774,11 @@ class VSTRB_Admin {
 						$user_lang = substr(get_user_locale(), 0, 2);
 
 						$label_locale_rows = $wpdb->get_results(
-							self::db_prepare(
+							$wpdb->prepare(
 								"SELECT field_id, meta_value
 								 FROM {$t['contact_field_meta']}
-								 WHERE meta_key='label' AND locale=%s AND field_id IN ({$field_id_placeholders})",
-								array_merge(array($user_lang), $field_ids)
+								 WHERE meta_key='label' AND locale=%s AND field_id IN ({$field_id_placeholders})", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+								...array_merge(array($user_lang), $field_ids)
 							),
 							ARRAY_A
 						);
@@ -572,11 +787,11 @@ class VSTRB_Admin {
 						}
 
 						$label_global_rows = $wpdb->get_results(
-							self::db_prepare(
+							$wpdb->prepare(
 								"SELECT field_id, meta_value
 								 FROM {$t['contact_field_meta']}
-								 WHERE meta_key='label' AND (locale IS NULL OR locale='') AND field_id IN ({$field_id_placeholders})",
-								$field_ids
+								 WHERE meta_key='label' AND (locale IS NULL OR locale='') AND field_id IN ({$field_id_placeholders})", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+								...$field_ids
 							),
 							ARRAY_A
 						);
@@ -632,6 +847,8 @@ class VSTRB_Admin {
 			$confirmUrl = wp_nonce_url(admin_url('admin.php?page=vstrb&action=confirm&id=' . $r['id']), 'vstrb_booking_action_' . $r['id']);
 			$unconfirmUrl = wp_nonce_url(admin_url('admin.php?page=vstrb&action=unconfirm&id=' . $r['id']), 'vstrb_booking_action_' . $r['id']);
 			$deleteUrl = wp_nonce_url(admin_url('admin.php?page=vstrb&action=delete&id=' . $r['id']), 'vstrb_booking_action_' . $r['id']);
+			$editUrl = admin_url('admin.php?page=vstrb&action=edit&id=' . $r['id']);
+			$is_imported_row = strpos((string) $r['source'], 'ical_') === 0;
 			
 			// Source badge
 			$source_display = '';
@@ -718,6 +935,7 @@ class VSTRB_Admin {
 			if ($r['status'] === 'confirmed') {
 				echo '<a href="' . esc_url($unconfirmUrl) . '" class="button button-small">' . esc_html__('Set to Pending', 'vachr-short-term-rental-reservations') . '</a> ';
 			}
+			echo '<a href="' . esc_url($editUrl) . '" class="button button-small">' . esc_html($is_imported_row ? __('Edit note', 'vachr-short-term-rental-reservations') : __('Edit', 'vachr-short-term-rental-reservations')) . '</a> ';
 			echo '<a href="' . esc_url($deleteUrl) . '" onclick="return confirm(\''.esc_js(__('Delete this booking?', 'vachr-short-term-rental-reservations')).'\')" class="button button-small button-link-delete" style="color:#a00">' . esc_html__('Delete', 'vachr-short-term-rental-reservations') . '</a>';
 			echo '</td>';
 			echo '</tr>';
@@ -2436,12 +2654,12 @@ class VSTRB_Admin {
 			if (!empty($field_ids)) {
 				$field_id_placeholders = implode(', ', array_fill(0, count($field_ids), '%d'));
 				$all_labels = $wpdb->get_results(
-					self::db_prepare(
+					$wpdb->prepare(
 						"SELECT field_id, locale, meta_value
 						 FROM {$t['contact_field_meta']}
 						 WHERE meta_key='label' AND field_id IN ({$field_id_placeholders})
-						 ORDER BY field_id ASC, locale DESC",
-						$field_ids
+						 ORDER BY field_id ASC, locale DESC", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+						...$field_ids
 					),
 					ARRAY_A
 				);
@@ -2484,6 +2702,76 @@ class VSTRB_Admin {
 		if (!$fields) echo '<tr><td colspan="6">'.esc_html__('No custom fields defined.', 'vachr-short-term-rental-reservations').'</td></tr>';
 		echo '</tbody></table></div>';
 		self::render_donation_box();
+	}
+
+	private static function guest_registration_group_conditions($rep) {
+		$unit_id = (int) ($rep->unit_id ?? 0);
+		$booking_reference = (string) ($rep->booking_reference ?? '');
+		$date_from = (string) ($rep->date_from ?? '');
+		$date_to = (string) ($rep->date_to ?? '');
+		$email = (string) ($rep->email ?? '');
+
+		if ($booking_reference !== '') {
+			return [
+				'sql' => 'unit_id = %d AND booking_reference = %s',
+				'params' => [$unit_id, $booking_reference],
+			];
+		}
+
+		return [
+			'sql' => "unit_id = %d AND date_from = %s AND date_to = %s AND email = %s AND (booking_reference = '' OR booking_reference IS NULL)",
+			'params' => [$unit_id, $date_from, $date_to, $email],
+		];
+	}
+
+	private static function guest_source_to_booking_source($source) {
+		$src = strtolower(trim((string) $source));
+		$map = [
+			'booking_com' => 'ical_booking',
+			'airbnb' => 'ical_airbnb',
+			'vrbo' => 'ical_vrbo',
+			'expedia' => 'ical_expedia',
+			'direct' => 'direct',
+		];
+		return $map[$src] ?? '';
+	}
+
+	private static function booking_candidates_for_registration_group($rep, $limit = 30) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+
+		$unit_id = (int) ($rep->unit_id ?? 0);
+		$date_from = (string) ($rep->date_from ?? '');
+		$date_to = (string) ($rep->date_to ?? '');
+		$source_filter = self::guest_source_to_booking_source((string) ($rep->source ?? ''));
+		$limit = max(1, min(100, (int) $limit));
+
+		if ($unit_id <= 0 || $date_from === '' || $date_to === '') {
+			return [];
+		}
+
+		$sql = "SELECT id, source, status, date_from, date_to, external_booking_id, customer_name, customer_lastname, customer_email
+				FROM {$t['bookings']}
+				WHERE unit_id = %d
+				  AND NOT (date_to <= %s OR date_from >= %s)";
+		$params = [$unit_id, $date_from, $date_to];
+		if ($source_filter !== '') {
+			$sql .= " AND source = %s";
+			$params[] = $source_filter;
+		}
+		$sql .= " ORDER BY
+					(date_from = %s AND date_to = %s) DESC,
+					ABS(DATEDIFF(date_from, %s)) ASC,
+					ABS(DATEDIFF(date_to, %s)) ASC,
+					id DESC
+				  LIMIT %d";
+		$params[] = $date_from;
+		$params[] = $date_to;
+		$params[] = $date_from;
+		$params[] = $date_to;
+		$params[] = $limit;
+
+		return $wpdb->get_results($wpdb->prepare($sql, ...$params)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
 	}
 
 	public static function page_guest_registrations() {
@@ -2531,6 +2819,64 @@ class VSTRB_Admin {
 			}
 		}
 
+		if (isset($_POST['vstrb_pair_booking_group'])) {
+			check_admin_referer('vstrb_pair_booking_group', 'vstrb_pair_booking_group_nonce');
+			$rep_id = isset($_POST['rep_id']) ? (int) sanitize_text_field(wp_unslash($_POST['rep_id'])) : 0;
+			$pair_booking_id = isset($_POST['pair_booking_id']) ? (int) sanitize_text_field(wp_unslash($_POST['pair_booking_id'])) : 0;
+
+			if ($rep_id <= 0) {
+				echo '<div class="notice notice-error"><p>' . esc_html__('Registration group not found.', 'vachr-short-term-rental-reservations') . '</p></div>';
+			} else {
+				$rep = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$gr_table} WHERE id = %d", $rep_id)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				if (!$rep) {
+					echo '<div class="notice notice-error"><p>' . esc_html__('Registration group not found.', 'vachr-short-term-rental-reservations') . '</p></div>';
+				} else {
+					$new_booking_id = null;
+					if ($pair_booking_id > 0) {
+						$booking = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+							$wpdb->prepare(
+								"SELECT id FROM {$t['bookings']}
+								 WHERE id = %d
+								   AND unit_id = %d
+								   AND NOT (date_to <= %s OR date_from >= %s)",
+								$pair_booking_id,
+								(int) $rep->unit_id,
+								(string) $rep->date_from,
+								(string) $rep->date_to
+							)
+						);
+						if (!$booking) {
+							echo '<div class="notice notice-error"><p>' . esc_html__('Selected booking is not compatible with this registration group.', 'vachr-short-term-rental-reservations') . '</p></div>';
+							$pair_booking_id = 0;
+						} else {
+							$new_booking_id = (int) $booking->id;
+						}
+					}
+
+					if ($pair_booking_id === 0 || $new_booking_id !== null) {
+						$group_where = self::guest_registration_group_conditions($rep);
+						if ($new_booking_id !== null) {
+							$sql = "UPDATE {$gr_table} SET booking_id = %d WHERE " . $group_where['sql'];
+							$params = array_merge([$new_booking_id], $group_where['params']);
+						} else {
+							$sql = "UPDATE {$gr_table} SET booking_id = NULL WHERE " . $group_where['sql'];
+							$params = $group_where['params'];
+						}
+						$updated = $wpdb->query($wpdb->prepare($sql, ...$params)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+						if ($updated === false) {
+							echo '<div class="notice notice-error"><p>' . esc_html__('Unable to update pairing.', 'vachr-short-term-rental-reservations') . '</p></div>';
+						} else {
+							if ($new_booking_id !== null) {
+								echo '<div class="notice notice-success"><p>' . esc_html__('Registration group paired with booking.', 'vachr-short-term-rental-reservations') . '</p></div>';
+							} else {
+								echo '<div class="notice notice-success"><p>' . esc_html__('Pairing removed.', 'vachr-short-term-rental-reservations') . '</p></div>';
+							}
+						}
+					}
+				}
+			}
+		}
+
 		// Filter by unit
 		$filter_unit = self::get_param_int('unit_id', 0);
 
@@ -2548,6 +2894,32 @@ class VSTRB_Admin {
 				$gkey = 'nref:' . $row->unit_id . ':' . $row->date_from . ':' . $row->date_to . ':' . $row->email;
 			}
 			$groups[$gkey][] = $row;
+		}
+
+		$linked_booking_ids = [];
+		foreach ($groups as $group_rows) {
+			$booking_ids_in_group = array_values(array_unique(array_filter(array_map(static function($item) {
+				return (int) ($item->booking_id ?? 0);
+			}, $group_rows))));
+			if (count($booking_ids_in_group) === 1) {
+				$linked_booking_ids[] = (int) $booking_ids_in_group[0];
+			}
+		}
+		$linked_booking_ids = array_values(array_unique($linked_booking_ids));
+		$linked_bookings_map = [];
+		if (!empty($linked_booking_ids)) {
+			$ids_placeholders = implode(', ', array_fill(0, count($linked_booking_ids), '%d'));
+			$linked_rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				$wpdb->prepare(
+					"SELECT id, date_from, date_to, source, status, external_booking_id, customer_name, customer_lastname
+					 FROM {$t['bookings']}
+					 WHERE id IN ({$ids_placeholders})", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+					...$linked_booking_ids
+				)
+			);
+			foreach ($linked_rows as $lb) {
+				$linked_bookings_map[(int) $lb->id] = $lb;
+			}
 		}
 
 		// Get all units for filter dropdown
@@ -2583,6 +2955,7 @@ class VSTRB_Admin {
 						<th><?php esc_html_e('Email', 'vachr-short-term-rental-reservations'); ?></th>
 						<th style="width:80px"><?php esc_html_e('Guests', 'vachr-short-term-rental-reservations'); ?></th>
 						<th><?php esc_html_e('Submitted', 'vachr-short-term-rental-reservations'); ?></th>
+						<th><?php esc_html_e('Linked Booking', 'vachr-short-term-rental-reservations'); ?></th>
 						<th><?php esc_html_e('Actions', 'vachr-short-term-rental-reservations'); ?></th>
 					</tr>
 				</thead>
@@ -2599,6 +2972,12 @@ class VSTRB_Admin {
 							admin_url('admin.php?page=vstrb-guests&action=delete_group&id=' . $rep_id),
 							'vstrb_guest_delete_group_' . $rep_id
 						);
+						$group_booking_ids = array_values(array_unique(array_filter(array_map(static function($item) {
+							return (int) ($item->booking_id ?? 0);
+						}, $group))));
+						$group_booking_id = (count($group_booking_ids) === 1) ? (int) $group_booking_ids[0] : 0;
+						$link_booking = ($group_booking_id > 0) ? ($linked_bookings_map[$group_booking_id] ?? null) : null;
+						$candidates = self::booking_candidates_for_registration_group($rep, 30);
 						$g_index++;
 					?>
 					<tr class="vstrb-gr-summary-row" style="<?php echo esc_attr($row_bg); ?>">
@@ -2617,6 +2996,53 @@ class VSTRB_Admin {
 						</td>
 						<td><?php echo esc_html(substr($rep->created_at, 0, 16)); ?></td>
 						<td>
+							<?php if ($group_booking_id > 0 && $link_booking): ?>
+								<?php
+									$booking_admin_url = admin_url('admin.php?page=vstrb&filter_booking_id=' . (int) $group_booking_id);
+									$label_parts = ['#' . (int) $group_booking_id];
+									if (!empty($link_booking->external_booking_id)) {
+										$label_parts[] = (string) $link_booking->external_booking_id;
+									}
+								?>
+								<a href="<?php echo esc_url($booking_admin_url); ?>">
+									<?php echo esc_html(implode(' / ', $label_parts)); ?>
+								</a>
+								<br><small><?php echo esc_html(($link_booking->date_from ?? '') . ' - ' . ($link_booking->date_to ?? '')); ?></small>
+							<?php elseif ($group_booking_id > 0): ?>
+								<?php echo esc_html('#' . $group_booking_id); ?>
+							<?php elseif (count($group_booking_ids) > 1): ?>
+								<?php esc_html_e('Mixed group (different links)', 'vachr-short-term-rental-reservations'); ?>
+							<?php else: ?>
+								<?php esc_html_e('Not linked', 'vachr-short-term-rental-reservations'); ?>
+							<?php endif; ?>
+						</td>
+						<td>
+							<form method="post" style="margin:0 0 6px 0">
+								<?php wp_nonce_field('vstrb_pair_booking_group', 'vstrb_pair_booking_group_nonce'); ?>
+								<input type="hidden" name="rep_id" value="<?php echo (int) $rep_id; ?>">
+								<select name="pair_booking_id" style="max-width:280px">
+									<option value="0"><?php esc_html_e('- Unpair / no booking -', 'vachr-short-term-rental-reservations'); ?></option>
+									<?php foreach ($candidates as $cand): ?>
+										<?php
+											$cand_id = (int) ($cand->id ?? 0);
+											$cand_external = trim((string) ($cand->external_booking_id ?? ''));
+											$cand_guest = trim((string) ($cand->customer_name ?? '') . ' ' . (string) ($cand->customer_lastname ?? ''));
+											$cand_label = '#' . $cand_id;
+											if ($cand_external !== '') {
+												$cand_label .= ' / ' . $cand_external;
+											}
+											$cand_label .= ' / ' . (string) ($cand->date_from ?? '') . ' - ' . (string) ($cand->date_to ?? '');
+											if ($cand_guest !== '') {
+												$cand_label .= ' / ' . $cand_guest;
+											}
+										?>
+										<option value="<?php echo esc_attr($cand_id); ?>" <?php selected($group_booking_id, $cand_id); ?>>
+											<?php echo esc_html($cand_label); ?>
+										</option>
+									<?php endforeach; ?>
+								</select>
+								<button type="submit" name="vstrb_pair_booking_group" value="1" class="button button-small"><?php esc_html_e('Pair', 'vachr-short-term-rental-reservations'); ?></button>
+							</form>
 							<a href="<?php echo esc_url($del_group_url); ?>"
 							   onclick="return confirm('<?php esc_attr_e('Delete entire group?', 'vachr-short-term-rental-reservations'); ?>')"
 							   class="button button-small button-link-delete"
@@ -2624,7 +3050,7 @@ class VSTRB_Admin {
 						</td>
 					</tr>
 					<tr class="vstrb-gr-detail-row" id="<?php echo esc_attr($toggle_id); ?>" style="display:none">
-						<td colspan="8" style="background:#f9f9f9;padding:12px 16px">
+						<td colspan="9" style="background:#f9f9f9;padding:12px 16px">
 							<table class="widefat" style="background:#fff">
 								<thead>
 									<tr>

@@ -220,6 +220,7 @@ class VSTRB_DB {
 		$sql[] = "CREATE TABLE {$t['guest_registrations']} (
 			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
 			unit_id BIGINT UNSIGNED NOT NULL,
+			booking_id BIGINT UNSIGNED NULL,
 			first_name VARCHAR(190) NOT NULL,
 			last_name VARCHAR(190) NOT NULL,
 			date_of_birth DATE NOT NULL,
@@ -237,6 +238,7 @@ class VSTRB_DB {
 			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			PRIMARY KEY (id),
 			KEY unit_id (unit_id),
+			KEY booking_id (booking_id),
 			KEY date_range (date_from, date_to)
 		) $charset;";
 
@@ -247,10 +249,15 @@ class VSTRB_DB {
 		// Add source/booking_reference to guest_registrations if missing (migration for existing installs)
 		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS source VARCHAR(100) NOT NULL DEFAULT ''");
 		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS booking_reference VARCHAR(100) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS booking_id BIGINT UNSIGNED NULL");
 		// Add street/city/state columns (migration from single address field)
 		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS street VARCHAR(190) NOT NULL DEFAULT ''");
 		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS city VARCHAR(100) NOT NULL DEFAULT ''");
 		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS state VARCHAR(100) NOT NULL DEFAULT ''");
+		$booking_id_idx = $wpdb->get_results("SHOW INDEX FROM {$t['guest_registrations']} WHERE Key_name = 'booking_id'");
+		if (empty($booking_id_idx)) {
+			$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD INDEX booking_id (booking_id)");
+		}
 
 		// Ensure provider/source columns are VARCHAR(50)
 		$wpdb->query("ALTER TABLE {$t['ical_feeds']} MODIFY provider VARCHAR(50) NOT NULL DEFAULT 'other'");

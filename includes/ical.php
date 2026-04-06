@@ -10,15 +10,6 @@ if (!defined('ABSPATH')) exit;
 class VSTRB_iCal {
 	// iCal sync relies on custom table queries and transactions by design.
 	// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
-	private static function db_prepare($sql, $params = array()) {
-		global $wpdb;
-		if (empty($params)) {
-			return $sql;
-		}
-		array_unshift($params, $sql);
-		return call_user_func_array(array($wpdb, 'prepare'), $params);
-	}
-
 	public static function detect_provider($url) {
 		$url = strtolower($url);
 		// Airbnb - supports multiple country domains
@@ -199,9 +190,9 @@ class VSTRB_iCal {
 		$wpdb->query('START TRANSACTION'); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table transaction.
 
 		$deleted_days = $wpdb->query(
-			self::db_prepare(
-				"DELETE FROM {$t['booking_days']} WHERE booking_id IN ({$id_placeholders})",
-				$ids
+			$wpdb->prepare(
+				"DELETE FROM {$t['booking_days']} WHERE booking_id IN ({$id_placeholders})", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+				...$ids
 			)
 		); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
 		if ($deleted_days === false) {
@@ -210,9 +201,9 @@ class VSTRB_iCal {
 		}
 
 		$deleted_bookings = $wpdb->query(
-			self::db_prepare(
-				"DELETE FROM {$t['bookings']} WHERE unit_id=%d AND id IN ({$id_placeholders})",
-				array_merge([(int) $unit_id], $ids)
+			$wpdb->prepare(
+				"DELETE FROM {$t['bookings']} WHERE unit_id=%d AND id IN ({$id_placeholders})", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+				...array_merge([(int) $unit_id], $ids)
 			)
 		); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
 		if ($deleted_bookings === false) {
@@ -256,14 +247,14 @@ class VSTRB_iCal {
 
 		if (!empty($keep_ids)) {
 			$keep_placeholders = implode(', ', array_fill(0, count($keep_ids), '%d'));
-			$sql .= " AND id NOT IN ({$keep_placeholders})";
+			$sql .= " AND id NOT IN ({$keep_placeholders})"; // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 			$params = array_merge($params, $keep_ids);
 		}
 
 		$cache_key = 'vstrb_cleanup_ids_' . md5(wp_json_encode(array($unit_id, $source, $today, $keep_ids)));
 		$ids_to_delete = wp_cache_get($cache_key, 'vstrb_ical');
 		if (false === $ids_to_delete) {
-			$ids_to_delete = $wpdb->get_col(self::db_prepare($sql, $params)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+			$ids_to_delete = $wpdb->get_col($wpdb->prepare($sql, ...$params)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
 			if (!is_array($ids_to_delete)) {
 				$ids_to_delete = array();
 			}
@@ -465,11 +456,11 @@ class VSTRB_iCal {
 			$uid_placeholders = implode(', ', array_fill(0, count($all_uids), '%s'));
 			$source_placeholders = implode(', ', array_fill(0, count($source_aliases), '%s'));
 			$existing_uid_rows = $wpdb->get_results(
-				self::db_prepare(
+				$wpdb->prepare(
 					"SELECT id, ical_uid, date_from, date_to
 					 FROM {$t['bookings']}
-					 WHERE unit_id=%d AND source IN ({$source_placeholders}) AND status='blocked' AND ical_uid IN ({$uid_placeholders})",
-					array_merge(array((int) $unit_id), $source_aliases, $all_uids)
+					 WHERE unit_id=%d AND source IN ({$source_placeholders}) AND status='blocked' AND ical_uid IN ({$uid_placeholders})", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+					...array_merge(array((int) $unit_id), $source_aliases, $all_uids)
 				),
 				ARRAY_A
 			);
@@ -484,11 +475,11 @@ class VSTRB_iCal {
 		}
 
 		$existing_block_rows = $wpdb->get_results(
-			self::db_prepare(
-				"SELECT id, date_from, date_to
+			$wpdb->prepare(
+				 "SELECT id, date_from, date_to
 				 FROM {$t['bookings']}
-				 WHERE unit_id=%d AND source IN (" . implode(', ', array_fill(0, count($source_aliases), '%s')) . ") AND status='blocked'",
-				array_merge([(int) $unit_id], $source_aliases)
+				 WHERE unit_id=%d AND source IN (" . implode(', ', array_fill(0, count($source_aliases), '%s')) . ") AND status='blocked'", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+				...array_merge([(int) $unit_id], $source_aliases)
 			),
 			ARRAY_A
 		);

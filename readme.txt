@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.4.3
+Stable tag: 1.4.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -88,6 +88,21 @@ Example URL:
 This is useful when sending a registration link directly from a booking confirmation email.
 
 == Changelog ==
+
+= 1.4.5 =
+* Added booking edit mode in **Bookings** admin list.
+* Internal bookings can now be edited fully (dates, guest/contact details, status, pricing fields, note, etc.).
+* Imported iCal bookings are now protected and allow editing only of the internal note.
+* Updating internal booking dates now safely rebuilds occupied-day locks and refreshes calendar cache.
+* Added registration-to-booking linking for guest document registrations.
+* Automatic booking pairing now runs on guest registration submit only when an exact 100% match is found.
+* Added manual pairing/unpairing UI for registration groups in **Guest Registrations**.
+
+= 1.4.4 =
+* Minor changes
+
+= 1.4.3 =
+* Minor changes
 
 = 1.4.2 =
 * Reworked JavaScript output to follow WordPress enqueue best practices: removed inline `<script>` tags from PHP templates and moved logic to `wp_add_inline_script()` attached to enqueued plugin handles.

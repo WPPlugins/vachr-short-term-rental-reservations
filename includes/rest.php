@@ -11,15 +11,6 @@ if (!defined('ABSPATH')) exit;
 class VSTRB_REST {
 	// This class uses custom plugin tables and explicit SQL for pricing/performance logic.
 	// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value, PluginCheck.Security.DirectDB.UnescapedDBParameter
-	private static function db_prepare($sql, $params = array()) {
-		global $wpdb;
-		if (empty($params)) {
-			return $sql;
-		}
-		array_unshift($params, $sql);
-		return call_user_func_array(array($wpdb, 'prepare'), $params);
-	}
-
 	private static function normalize_locale_code($locale) {
 		$locale = strtolower(trim((string) $locale));
 		return str_replace('-', '_', $locale);
@@ -425,13 +416,12 @@ class VSTRB_REST {
 				$service_price_map = $bulk_cache['prices'];
 				$service_meta_map = $bulk_cache['meta'];
 			} else {
-
 				$price_rows = $wpdb->get_results(
-					self::db_prepare(
+					$wpdb->prepare(
 						"SELECT service_id, meta_value
 						 FROM {$t['service_meta']}
-						 WHERE meta_key=%s AND service_id IN ({$ids_placeholders})",
-						array_merge(array('price_' . $currency), $service_ids)
+						 WHERE meta_key=%s AND service_id IN ({$ids_placeholders})", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+						...array_merge(array('price_' . $currency), $service_ids)
 					),
 					ARRAY_A
 				);
@@ -441,22 +431,22 @@ class VSTRB_REST {
 
 				if ($req_locale) {
 					$meta_rows_all = $wpdb->get_results(
-						self::db_prepare(
+						$wpdb->prepare(
 							"SELECT service_id, meta_key, meta_value, locale
 							 FROM {$t['service_meta']}
 							 WHERE service_id IN ({$ids_placeholders})
-							   AND (locale IS NULL OR locale = %s OR locale = '')",
-							array_merge($service_ids, array($req_locale))
+							   AND (locale IS NULL OR locale = %s OR locale = '')", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+							...array_merge($service_ids, array($req_locale))
 						),
 						ARRAY_A
 					);
 				} else {
 					$meta_rows_all = $wpdb->get_results(
-						self::db_prepare(
+						$wpdb->prepare(
 							"SELECT service_id, meta_key, meta_value, locale
 							 FROM {$t['service_meta']}
-							 WHERE service_id IN ({$ids_placeholders})",
-							$service_ids
+							 WHERE service_id IN ({$ids_placeholders})", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+							...$service_ids
 						),
 						ARRAY_A
 					);
@@ -606,11 +596,11 @@ class VSTRB_REST {
 			} else {
 				if ($locale !== '') {
 					$label_locale_rows = $wpdb->get_results(
-						self::db_prepare(
+						$wpdb->prepare(
 							"SELECT field_id, meta_value
 							 FROM {$t['contact_field_meta']}
-							 WHERE meta_key='label' AND locale=%s AND field_id IN ({$field_ids_placeholders})",
-							array_merge(array($locale), $field_ids)
+							 WHERE meta_key='label' AND locale=%s AND field_id IN ({$field_ids_placeholders})", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+							...array_merge(array($locale), $field_ids)
 						),
 						ARRAY_A
 					);
@@ -620,11 +610,11 @@ class VSTRB_REST {
 				}
 
 				$label_global_rows = $wpdb->get_results(
-					self::db_prepare(
+					$wpdb->prepare(
 						"SELECT field_id, meta_value
 						 FROM {$t['contact_field_meta']}
-						 WHERE meta_key='label' AND (locale IS NULL OR locale = '') AND field_id IN ({$field_ids_placeholders})",
-						$field_ids
+						 WHERE meta_key='label' AND (locale IS NULL OR locale = '') AND field_id IN ({$field_ids_placeholders})", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+						...$field_ids
 					),
 					ARRAY_A
 				);
@@ -928,12 +918,10 @@ class VSTRB_REST {
 		);
 
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared
-		$rows = $wpdb->get_results(self::db_prepare(
-			$sql,
-			array_merge(array($unit_id), array_values($service_ids), array($currency))
+		$rows = $wpdb->get_results($wpdb->prepare(
+			$sql, // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+			...array_merge(array($unit_id), array_values($service_ids), array($currency))
 		), ARRAY_A);
-		// phpcs:enable WordPress.DB.PreparedSQL.NotPrepared
 
 		$service_meta_map = [];
 		if (!empty($rows)) {
@@ -1141,15 +1129,13 @@ class VSTRB_REST {
 
 		// Insert booking_days locks
 		$days = self::date_range_days($date_from, $date_to);
-		$sql_ins = sprintf("INSERT INTO %s (unit_id, day, booking_id) VALUES (%%d, %%s, %%d)", $t['booking_days']);
+		$sql_ins = "INSERT INTO {$t['booking_days']} (unit_id, day, booking_id) VALUES (%d, %s, %d)";
 		foreach ($days as $day) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-			// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared
 			$ins = $wpdb->query($wpdb->prepare(
 				$sql_ins,
 				(int)$unit_id, $day, (int)$booking_id
 			));
-			// phpcs:enable WordPress.DB.PreparedSQL.NotPrepared
 			if ($ins === false) {
 				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 				$wpdb->query('ROLLBACK');
@@ -1225,6 +1211,77 @@ class VSTRB_REST {
 			'currency' => $currency,
 		], 201);
 	}
+
+	private static function map_guest_source_to_booking_source($guest_source) {
+		$source = strtolower(trim((string) $guest_source));
+		$map = [
+			'booking_com' => 'ical_booking',
+			'airbnb' => 'ical_airbnb',
+			'vrbo' => 'ical_vrbo',
+			'expedia' => 'ical_expedia',
+			'direct' => 'direct',
+		];
+		return $map[$source] ?? '';
+	}
+
+	private static function find_exact_booking_match_for_guest_registration($unit_id, $date_from, $date_to, $email, $source, $booking_reference) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+
+		$unit_id = (int) $unit_id;
+		if ($unit_id <= 0 || !self::is_valid_ymd($date_from) || !self::is_valid_ymd($date_to)) {
+			return 0;
+		}
+
+		$source_filter = self::map_guest_source_to_booking_source($source);
+		$normalized_ref = trim((string) $booking_reference);
+		$email = trim((string) $email);
+		$is_internal_auto_ref = (strpos($normalized_ref, 'VSTRB-') === 0);
+
+		$candidate_statuses_sql = "('pending','confirmed','blocked')";
+		$base_sql = "SELECT id FROM {$t['bookings']} WHERE unit_id = %d AND date_from = %s AND date_to = %s AND status IN {$candidate_statuses_sql}";
+		$base_params = [$unit_id, $date_from, $date_to];
+		if ($source_filter !== '') {
+			$base_sql .= " AND source = %s";
+			$base_params[] = $source_filter;
+		}
+
+		if ($normalized_ref !== '' && !$is_internal_auto_ref) {
+			if (preg_match('/^\d+$/', $normalized_ref)) {
+				$sql = $base_sql . " AND id = %d";
+				$params = array_merge($base_params, [(int) $normalized_ref]);
+				$rows = $wpdb->get_col($wpdb->prepare($sql, ...$params)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				if (count($rows) === 1) {
+					return (int) $rows[0];
+				}
+				if (count($rows) > 1) {
+					return 0;
+				}
+			}
+
+			$sql = $base_sql . " AND external_booking_id = %s";
+			$params = array_merge($base_params, [$normalized_ref]);
+			$rows = $wpdb->get_col($wpdb->prepare($sql, ...$params)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			if (count($rows) === 1) {
+				return (int) $rows[0];
+			}
+			if (count($rows) > 1) {
+				return 0;
+			}
+		}
+
+		if ($email !== '') {
+			$sql = $base_sql . " AND customer_email = %s";
+			$params = array_merge($base_params, [$email]);
+			$rows = $wpdb->get_col($wpdb->prepare($sql, ...$params)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			if (count($rows) === 1) {
+				return (int) $rows[0];
+			}
+		}
+
+		return 0;
+	}
+
 	public static function guest_register($req) {
 		global $wpdb;
 		$t = VSTRB_DB::tables();
@@ -1309,11 +1366,20 @@ class VSTRB_REST {
 
 		// Insert all guests
 		$gr_table = $t['guest_registrations'];
+		$matched_booking_id = self::find_exact_booking_match_for_guest_registration(
+			$unit_id,
+			$date_from,
+			$date_to,
+			$email,
+			$source,
+			$booking_reference
+		);
 		$ids = [];
 		foreach ($clean_guests as $g) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$ok = $wpdb->insert($gr_table, array_merge($g, [
 				'unit_id'          => $unit_id,
+				'booking_id'       => ($matched_booking_id > 0 ? $matched_booking_id : null),
 				'date_from'        => $date_from,
 				'date_to'          => $date_to,
 				'email'            => $email,
@@ -1329,7 +1395,13 @@ class VSTRB_REST {
 		VSTRB_Emails::notify_admin_guest_registration_group($unit_id, $ids, $date_from, $date_to, $email);
 		VSTRB_Emails::notify_guest_registration_group_received($unit_id, $ids, $date_from, $date_to, $email);
 
-		return new WP_REST_Response(['ok' => true, 'ids' => $ids, 'count' => count($ids)], 201);
+		return new WP_REST_Response([
+			'ok' => true,
+			'ids' => $ids,
+			'count' => count($ids),
+			'booking_id' => ($matched_booking_id > 0 ? $matched_booking_id : null),
+			'booking_linked_automatically' => ($matched_booking_id > 0),
+		], 201);
 	}
 	// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value, PluginCheck.Security.DirectDB.UnescapedDBParameter
 }
