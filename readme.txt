@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,6 +15,7 @@ A professional short-term rental booking engine for WordPress with two-way iCal 
 The **Vachr Short-Term Rental Reservations** is the ultimate, all-in-one booking and management solution for WordPress, designed specifically for property owners and managers who need full control without complexity. It transforms your WordPress site into a professional rental platform for apartments, vacation homes, or rooms, offering everything you need for effortless property management in one place.
 
 [youtube https://www.youtube.com/watch?v=ss2JD-JexpM]
+Video tutorial: https://www.youtube.com/watch?v=ss2JD-JexpM
 *Watch this video to see how to manage and use the system.*
 
 This plugin is a complete powerhouse that handles everything from initial booking to guest registration. It features a highly flexible pricing engine for creating complex discounts and seasonal rates, fully customizable registration forms with custom fields, and the ability to offer additional services with their own pricing. The entire system is translatable and allows you to tailor the visual appearance of your forms to perfectly match your website's brand.
@@ -50,6 +51,7 @@ This plugin is completely free to use. However, if you find it helpful and would
 == Installation ==
 
 [youtube https://www.youtube.com/watch?v=ss2JD-JexpM]
+Video tutorial: https://www.youtube.com/watch?v=ss2JD-JexpM
 *Watch this video to see how to manage and use the system.*
 
 1. Upload the plugin files to the `/wp-content/plugins/vachr-short-term-rental-reservations` directory, or install the plugin through the WordPress plugins screen directly.
@@ -100,6 +102,16 @@ Example URL:
 This is useful when sending a registration link directly from a booking confirmation email.
 
 == Changelog ==
+
+= 1.5.2 =
+* fixed ical
+* Fixed calendar nightly price preview to correctly use seasonal `replace` rates (for example `off_season`) instead of always falling back to apartment base price.
+* Fixed calendar price preview for seasonal rates with `Min Nights > 1` so the expected seasonal nightly price is still shown in day cells.
+* Improved rate calculation chaining: `replace` rate is now applied first and then matching discount/surcharge rate is applied on top (for example `1000` with `-10%` now shows `900`).
+* Moved calendar discount highlighting from a global setting to per-rate control (`Highlight in calendar`) in **Rates & Discounts**.
+* Added rates cache version invalidation on rate save/delete to ensure calendar reflects updated rate values immediately.
+* Fixed rule precedence for overlapping `replace` rates: explicit finite date-window overrides (e.g. September/Autumn) now correctly take precedence over broad seasonal windows like `off_season`.
+* Fixed calendar preview sorting when `Min Nights` is ignored: `min_nights` no longer incorrectly dominates rule ordering in day-cell price calculation.
 
 = 1.5.1 =
 * feat: Enhance iCal export functionality and improve price label localization

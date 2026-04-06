@@ -249,7 +249,7 @@ class VSTRB_REST {
 			return $served;
 		}
 
-		$server->set_status($result->get_status());
+		status_header((int) $result->get_status());
 		foreach ($headers as $name => $value) {
 			$server->send_header($name, $value);
 		}
@@ -417,13 +417,16 @@ class VSTRB_REST {
 				while ($dt_iter < $dt_end_iter) {
 					$day_str = $dt_iter->format('Y-m-d');
 					if (!isset($occupied[$day_str])) {
-						$info = self::day_price($unit_id, $day_str, $guests_for_price, $cal_currency);
+						// For calendar price preview, ignore min_nights so seasonal override prices are visible per-day.
+						$info = self::day_price($unit_id, $day_str, $guests_for_price, $cal_currency, false, true);
 						$info_cal = self::day_price($unit_id, $day_str, $guests_for_price, $cal_currency, true);
 						$diff = round($info_cal['surcharge'] - $info_cal['discount'], 2);
-						if ($diff < 0) {
-							$day_price_kinds[$day_str] = 'disc';
-						} elseif ($diff > 0) {
-							$day_price_kinds[$day_str] = 'surch';
+						if (!empty($info['applied_highlight'])) {
+							if ($diff < 0) {
+								$day_price_kinds[$day_str] = 'disc';
+							} elseif ($diff > 0) {
+								$day_price_kinds[$day_str] = 'surch';
+							}
 						}
 						if ($cal_price_mode === 'price' && $info['price'] > 0) {
 							$day_prices[$day_str] = round($info['price'], 2);
@@ -795,7 +798,44 @@ class VSTRB_REST {
 		return $days;
 	}
 
-	private static function base_price($unit_id, $date_from, $date_to, $guests, $currency = 'EUR', $cal_only = false) {
+	private static function rate_rule_specificity_weight($rate) {
+		$rule = (string) ($rate['rule'] ?? '');
+		$date_from = (string) ($rate['date_from'] ?? '');
+		$date_to = (string) ($rate['date_to'] ?? '');
+		// Explicit finite date-window overrides (e.g. "Autumn Sep 1-30") should beat broad seasonal windows.
+		$has_finite_window = ($date_from !== '' && $date_to !== '' && $date_to !== '9999-12-31');
+		if ($has_finite_window && in_array($rule, ['per_unit_night', 'per_person_night', 'fixed'], true)) {
+			return 15;
+		}
+		switch ($rule) {
+			case 'christmas':
+			case 'new_year':
+			case 'single_night':
+				return 10;
+			case 'weekend':
+			case 'workday':
+			case 'winter':
+			case 'summer':
+			case 'off_season':
+				return 20;
+			case 'fixed':
+			case 'per_person_night':
+			case 'per_unit_night':
+			default:
+				return 90;
+		}
+	}
+
+	private static function rates_cache_version() {
+		$v = wp_cache_get('vstrb_v_rates', 'vstrb_rates');
+		if (false === $v) {
+			$v = 1;
+			wp_cache_set('vstrb_v_rates', $v, 'vstrb_rates', 3600);
+		}
+		return (int) $v;
+	}
+
+	private static function base_price($unit_id, $date_from, $date_to, $guests, $currency = 'EUR', $cal_only = false, $ignore_min_nights = false) {
 		// MVP pricing:
 		// - base mode from post meta
 		// - optional seasonal override via vstrb_rates
@@ -844,9 +884,10 @@ class VSTRB_REST {
 		$t = VSTRB_DB::tables();
 
 		$days = self::date_range_days($date_from, $date_to);
-		if (!$days) return [$base, $nights, 0, 0];
+		if (!$days) return [$base, $nights, 0, 0, ['highlight' => false]];
 
-		$cache_key = 'vstrb_rates_' . md5($unit_id . $currency . $date_from . $date_to);
+		$cache_v = self::rates_cache_version();
+		$cache_key = 'vstrb_rates_' . $cache_v . '_' . md5($unit_id . $currency . $date_from . $date_to);
 		$rates = wp_cache_get($cache_key, 'vstrb_rates');
 
 		if (false === $rates) {
@@ -860,13 +901,13 @@ class VSTRB_REST {
 			wp_cache_set($cache_key, $rates, 'vstrb_rates', 3600);
 		}
 
-		if (!$rates) return [$base, $nights, 0, 0];
+		if (!$rates) return [$base, $nights, 0, 0, ['highlight' => false]];
 
 		$cal_ops = ['discount_percent', 'discount_amount', 'surcharge_percent', 'surcharge_amount'];
 		$eligible_rates = [];
 		foreach ($rates as $r) {
 			$rate_min_nights = isset($r['min_nights']) ? (int)$r['min_nights'] : 0;
-			if ($rate_min_nights > 0 && $nights < $rate_min_nights) {
+			if (!$ignore_min_nights && $rate_min_nights > 0 && $nights < $rate_min_nights) {
 				continue;
 			}
 			if ($cal_only) {
@@ -876,11 +917,17 @@ class VSTRB_REST {
 			$eligible_rates[] = $r;
 		}
 
-		if (!$eligible_rates) return [$base, $nights, 0, 0];
-		usort($eligible_rates, static function ($a, $b) {
-			$amin = isset($a['min_nights']) ? (int)$a['min_nights'] : 0;
-			$bmin = isset($b['min_nights']) ? (int)$b['min_nights'] : 0;
-			if ($amin !== $bmin) return $bmin <=> $amin;
+		if (!$eligible_rates) return [$base, $nights, 0, 0, ['highlight' => false]];
+		usort($eligible_rates, static function ($a, $b) use ($ignore_min_nights) {
+			if (!$ignore_min_nights) {
+				$amin = isset($a['min_nights']) ? (int)$a['min_nights'] : 0;
+				$bmin = isset($b['min_nights']) ? (int)$b['min_nights'] : 0;
+				if ($amin !== $bmin) return $bmin <=> $amin;
+			}
+
+			$aw = self::rate_rule_specificity_weight($a);
+			$bw = self::rate_rule_specificity_weight($b);
+			if ($aw !== $bw) return $aw <=> $bw;
 
 			$aprio = isset($a['priority']) ? (int)$a['priority'] : 100;
 			$bprio = isset($b['priority']) ? (int)$b['priority'] : 100;
@@ -894,23 +941,34 @@ class VSTRB_REST {
 		$sum = 0.0;
 		$total_discount = 0.0;
 		$total_surcharge = 0.0;
+		$first_day_applied_meta = ['highlight' => false];
+		$adjustment_ops = ['discount_percent', 'discount_amount', 'surcharge_percent', 'surcharge_amount'];
 
 		foreach ($days as $day) {
-			$applied = false;
+			$day_base = 0.0;
+			switch ($mode) {
+				case 'per_person_night':
+					$day_base = $pppn * $guests;
+					break;
+				case 'per_unit_night':
+					$day_base = $pun;
+					break;
+				case 'per_night':
+					$day_base = $per_night;
+					break;
+				case 'per_stay':
+				case 'per_person':
+					$day_base = 0;
+					break;
+				default:
+					$day_base = $pun;
+			}
+
+			$matched_replace = null;
+			$matched_adjust = null;
+
 			foreach ($eligible_rates as $r) {
 				if ($day < $r['date_from'] || $day > $r['date_to']) continue;
-				
-				$r_price = (float)$r['price'];
-				$r_op = $r['operation'] ?? 'replace'; // Default for older DB entries
-				
-				// Calculate "Base Price" for this specific day/guest config (for discount calculation)
-				$day_base = 0;
-				switch ($mode) {
-					case 'per_person_night': $day_base = $pppn * $guests; break;
-					case 'per_unit_night':   $day_base = $pun; break;
-					case 'per_night':        $day_base = $per_night; break;
-					default: $day_base = $pun;
-				}
 
 				$dt_obj = new DateTime($day);
 				$dow = (int)$dt_obj->format('N');
@@ -951,72 +1009,71 @@ class VSTRB_REST {
 				}
 
 				if (!$matches_rule) continue;
-
-				if ($r_op === 'replace') {
-					// behaviors based on RULE (legacy)
-					switch ($r['rule']) {
-						case 'per_person_night': $sum += $r_price * $guests; $applied = true; break;
-						case 'per_unit_night': 
-						case 'weekend':
-						case 'workday':
-						case 'christmas':
-						case 'new_year':
-						case 'winter':
-						case 'summer':
-						case 'off_season':
-						case 'single_night':
-							$sum += $r_price; $applied = true; 
-							break;
-						case 'fixed':
-							$sum += $r_price; $applied = true;
-							break;
-					}
-				} elseif ($r_op === 'discount_percent') {
-					 // Discount % from the Base Price of that day
-					 $discount_amount = $day_base * ($r_price / 100);
-					 $final = max(0, $day_base - $discount_amount);
-					 $sum += $final;
-					 $total_discount += $discount_amount;
-					 $applied = true;
-					 
-				} elseif ($r_op === 'discount_amount') {
-					 // Discount fixed amount from the Base Price
-					 $final = max(0, $day_base - $r_price);
-					 $sum += $final;
-					 $total_discount += ($day_base - $final);
-					 $applied = true;
-				} elseif ($r_op === 'surcharge_percent') {
-					 $surcharge_amount = $day_base * ($r_price / 100);
-					 $sum += $day_base + $surcharge_amount;
-					 $total_surcharge += $surcharge_amount;
-					 $applied = true;
-				} elseif ($r_op === 'surcharge_amount') {
-					 $sum += $day_base + $r_price;
-					 $total_surcharge += $r_price;
-					 $applied = true;
+				$r_op = (string) ($r['operation'] ?? 'replace');
+				if ($r_op === 'replace' && $matched_replace === null) {
+					$matched_replace = $r;
+				} elseif (in_array($r_op, $adjustment_ops, true) && $matched_adjust === null) {
+					$matched_adjust = $r;
 				}
-
-				if ($applied) break;
+				if ($matched_replace !== null && $matched_adjust !== null) {
+					break;
+				}
 			}
-			if (!$applied) {
-				// fallback to base per-night calculation
-				switch ($mode) {
+
+			$day_total = $day_base;
+			if ($matched_replace !== null) {
+				$r_price = (float) ($matched_replace['price'] ?? 0);
+				switch ((string) ($matched_replace['rule'] ?? '')) {
 					case 'per_person_night':
-						$sum += ($pppn * $guests);
+						$day_total = $r_price * $guests;
 						break;
 					case 'per_unit_night':
-						$sum += $pun;
-						break;
-					case 'per_night':
-						$sum += $per_night;
-						break;
-					case 'per_stay':
-					case 'per_person':
-						// For per_stay and per_person, we don't add per-day, already counted in base
-						break;
+					case 'weekend':
+					case 'workday':
+					case 'christmas':
+					case 'new_year':
+					case 'winter':
+					case 'summer':
+					case 'off_season':
+					case 'single_night':
+					case 'fixed':
 					default:
-						$sum += $pun;
+						$day_total = $r_price;
+						break;
 				}
+			}
+
+			$meta_rate = $matched_replace;
+			if ($matched_adjust !== null) {
+				$meta_rate = $matched_adjust;
+				$r_price = (float) ($matched_adjust['price'] ?? 0);
+				$r_op = (string) ($matched_adjust['operation'] ?? '');
+				$base_for_adj = $day_total;
+
+				if ($r_op === 'discount_percent') {
+					$discount_amount = $base_for_adj * ($r_price / 100);
+					$day_total = max(0, $base_for_adj - $discount_amount);
+					$total_discount += $discount_amount;
+				} elseif ($r_op === 'discount_amount') {
+					$day_total = max(0, $base_for_adj - $r_price);
+					$total_discount += ($base_for_adj - $day_total);
+				} elseif ($r_op === 'surcharge_percent') {
+					$surcharge_amount = $base_for_adj * ($r_price / 100);
+					$day_total = $base_for_adj + $surcharge_amount;
+					$total_surcharge += $surcharge_amount;
+				} elseif ($r_op === 'surcharge_amount') {
+					$day_total = $base_for_adj + $r_price;
+					$total_surcharge += $r_price;
+				}
+			}
+
+			$sum += $day_total;
+			if (!isset($first_day_applied_meta['operation']) && $meta_rate !== null) {
+				$first_day_applied_meta = [
+					'operation' => (string) ($meta_rate['operation'] ?? 'replace'),
+					'rule' => (string) ($meta_rate['rule'] ?? ''),
+					'highlight' => !empty($meta_rate['highlight_in_calendar']),
+				];
 			}
 		}
 
@@ -1026,7 +1083,7 @@ class VSTRB_REST {
 		// If a discount was applied to the "Base Daily Price", we implicitly converted the booking to daily calculation.
 		// Ideally, if any rate is applied, we trust $sum.
 		
-		return [$sum, $nights, $total_discount, $total_surcharge];
+		return [$sum, $nights, $total_discount, $total_surcharge, $first_day_applied_meta];
 	}
 
 	private static function get_calendar_price_mode($unit_id) {
@@ -1034,14 +1091,20 @@ class VSTRB_REST {
 		if ($unit_val && in_array($unit_val, ['off', 'price', 'diff'], true)) {
 			return $unit_val;
 		}
-		$global = (string) get_option('vstrb_cal_price_mode', 'off');
-		return in_array($global, ['off', 'price', 'diff'], true) ? $global : 'off';
+		$global = (string) get_option('vstrb_cal_price_mode', 'price');
+		return in_array($global, ['off', 'price', 'diff'], true) ? $global : 'price';
 	}
 
-	private static function day_price($unit_id, $day, $guests, $currency, $cal_only = false) {
+	private static function day_price($unit_id, $day, $guests, $currency, $cal_only = false, $ignore_min_nights = false) {
 		$date_to = (new DateTime($day))->modify('+1 day')->format('Y-m-d');
-		[$sum, , $disc, $surch] = self::base_price($unit_id, $day, $date_to, $guests, $currency, $cal_only);
-		return ['price' => $sum, 'base' => $sum + $disc - $surch, 'discount' => $disc, 'surcharge' => $surch];
+		[$sum, , $disc, $surch, $meta] = self::base_price($unit_id, $day, $date_to, $guests, $currency, $cal_only, $ignore_min_nights);
+		return [
+			'price' => $sum,
+			'base' => $sum + $disc - $surch,
+			'discount' => $disc,
+			'surcharge' => $surch,
+			'applied_highlight' => !empty($meta['highlight']),
+		];
 	}
 
 	private static function services_price($unit_id, $services_selected, $date_from, $date_to, $guests, $currency = 'EUR', $locale = '') {

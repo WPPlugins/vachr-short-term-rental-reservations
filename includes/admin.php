@@ -211,6 +211,15 @@ class VSTRB_Admin {
 		wp_cache_set('vstrb_v_services', $v, 'vstrb_services', 3600);
 	}
 
+	private static function bump_rates_cache_version() {
+		$v = wp_cache_get('vstrb_v_rates', 'vstrb_rates');
+		if (false === $v) {
+			$v = 1;
+		}
+		$v = ((int) $v) + 1;
+		wp_cache_set('vstrb_v_rates', $v, 'vstrb_rates', 3600);
+	}
+
 	private static function normalize_language_code($locale) {
 		$locale = strtolower(trim((string) $locale));
 		if ($locale === '') {
@@ -1186,9 +1195,9 @@ class VSTRB_Admin {
 			}
 			update_option('vstrb_available_languages', implode(',', $clean_languages));
 
-			$cal_price_mode_input = sanitize_text_field(wp_unslash($_POST['vstrb_cal_price_mode'] ?? 'off'));
+			$cal_price_mode_input = sanitize_text_field(wp_unslash($_POST['vstrb_cal_price_mode'] ?? 'price'));
 			if (!in_array($cal_price_mode_input, ['off', 'price', 'diff'], true)) {
-				$cal_price_mode_input = 'off';
+				$cal_price_mode_input = 'price';
 			}
 			update_option('vstrb_cal_price_mode', $cal_price_mode_input);
 
@@ -1241,10 +1250,10 @@ class VSTRB_Admin {
 				<tr>
 					<th scope="row"><?php esc_html_e('Calendar Price Display', 'vachr-short-term-rental-reservations'); ?></th>
 					<td>
-						<?php $cal_price_mode_current = (string) get_option('vstrb_cal_price_mode', 'off'); ?>
+						<?php $cal_price_mode_current = (string) get_option('vstrb_cal_price_mode', 'price'); ?>
 						<select name="vstrb_cal_price_mode">
-							<option value="off" <?php selected($cal_price_mode_current, 'off'); ?>><?php esc_html_e('Hidden (default)', 'vachr-short-term-rental-reservations'); ?></option>
-							<option value="price" <?php selected($cal_price_mode_current, 'price'); ?>><?php esc_html_e('Show nightly price', 'vachr-short-term-rental-reservations'); ?></option>
+							<option value="off" <?php selected($cal_price_mode_current, 'off'); ?>><?php esc_html_e('Hidden', 'vachr-short-term-rental-reservations'); ?></option>
+							<option value="price" <?php selected($cal_price_mode_current, 'price'); ?>><?php esc_html_e('Show nightly price (default)', 'vachr-short-term-rental-reservations'); ?></option>
 							<option value="diff" <?php selected($cal_price_mode_current, 'diff'); ?>><?php esc_html_e('Show discount / surcharge only', 'vachr-short-term-rental-reservations'); ?></option>
 						</select>
 						<p class="description"><?php esc_html_e('Controls what is shown in each calendar day cell. Per-apartment override is available in the apartment editor.', 'vachr-short-term-rental-reservations'); ?></p>
@@ -1730,7 +1739,7 @@ class VSTRB_Admin {
 		if ($wpdb->get_var("SHOW TABLES LIKE '{$t['rates']}'") != $t['rates']) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table direct check.
 			VSTRB_DB::migrate();
 		} else {
-			$required_rate_columns = ['operation', 'min_nights'];
+			$required_rate_columns = ['operation', 'min_nights', 'highlight_in_calendar'];
 			foreach ($required_rate_columns as $required_col) {
 				$col = $wpdb->get_results($wpdb->prepare("SHOW COLUMNS FROM {$t['rates']} LIKE %s", $required_col)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table direct check.
 				if (empty($col)) {
@@ -1752,10 +1761,12 @@ class VSTRB_Admin {
 			if ($row) {
 				$row_min_nights = isset($row->min_nights) ? (int)$row->min_nights : 0;
 				// Delete the rate and its "siblings" (same definition, different currency).
+				$row_hl = isset($row->highlight_in_calendar) ? (int) $row->highlight_in_calendar : 0;
 				$wpdb->query($wpdb->prepare(
-					"DELETE FROM {$t['rates']} WHERE unit_id=%d AND name=%s AND date_from=%s AND date_to=%s AND rule=%s AND operation=%s AND priority=%d AND COALESCE(min_nights,0)=%d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-					$row->unit_id, $row->name, $row->date_from, $row->date_to, $row->rule, $row->operation, (int)$row->priority, $row_min_nights
+					"DELETE FROM {$t['rates']} WHERE unit_id=%d AND name=%s AND date_from=%s AND date_to=%s AND rule=%s AND operation=%s AND priority=%d AND COALESCE(min_nights,0)=%d AND COALESCE(highlight_in_calendar,0)=%d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					$row->unit_id, $row->name, $row->date_from, $row->date_to, $row->rule, $row->operation, (int)$row->priority, $row_min_nights, $row_hl
 				)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table query.
+				self::bump_rates_cache_version();
 				echo '<div class="notice notice-success"><p>' . esc_html__('Rate group deleted.', 'vachr-short-term-rental-reservations') . '</p></div>';
 			}
 		}
@@ -1772,10 +1783,11 @@ class VSTRB_Admin {
 			if ($edit_data) {
 				$edit_min_nights = isset($edit_data->min_nights) ? (int)$edit_data->min_nights : 0;
 				// Find siblings (same unit, name, dates, rule, operation, priority, min_nights) to populate other currencies.
+				$edit_hl = isset($edit_data->highlight_in_calendar) ? (int) $edit_data->highlight_in_calendar : 0;
 				$siblings = $wpdb->get_results($wpdb->prepare(
 					"SELECT id, currency, price FROM {$t['rates']} 
-					 WHERE unit_id=%d AND name=%s AND date_from=%s AND date_to=%s AND rule=%s AND operation=%s AND priority=%d AND COALESCE(min_nights,0)=%d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-					$edit_data->unit_id, $edit_data->name, $edit_data->date_from, $edit_data->date_to, $edit_data->rule, $edit_data->operation, (int)$edit_data->priority, $edit_min_nights
+					 WHERE unit_id=%d AND name=%s AND date_from=%s AND date_to=%s AND rule=%s AND operation=%s AND priority=%d AND COALESCE(min_nights,0)=%d AND COALESCE(highlight_in_calendar,0)=%d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					$edit_data->unit_id, $edit_data->name, $edit_data->date_from, $edit_data->date_to, $edit_data->rule, $edit_data->operation, (int)$edit_data->priority, $edit_min_nights, $edit_hl
 				)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
 				if ($siblings && is_array($siblings)) {
 					foreach ($siblings as $sib) {
@@ -1801,6 +1813,7 @@ class VSTRB_Admin {
 				'operation' => sanitize_text_field(wp_unslash($_POST['operation'] ?? 'replace')),
 				'min_nights' => $min_nights_input > 0 ? $min_nights_input : null,
 				'priority' => isset($_POST['priority']) ? (int) sanitize_text_field(wp_unslash($_POST['priority'])) : 100,
+				'highlight_in_calendar' => self::post_checkbox_enabled('highlight_in_calendar'),
 			];
 
 			// 1. If edit_id is set, determine target group via original data
@@ -1809,10 +1822,11 @@ class VSTRB_Admin {
 				$orig = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$t['rates']} WHERE id=%d", $edit_id)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table query.
 				if ($orig) {
 					$orig_min_nights = isset($orig->min_nights) ? (int)$orig->min_nights : 0;
+					$orig_hl = isset($orig->highlight_in_calendar) ? (int) $orig->highlight_in_calendar : 0;
 					 $sibs = $wpdb->get_results($wpdb->prepare(
 						"SELECT id, currency FROM {$t['rates']} 
-						 WHERE unit_id=%d AND name=%s AND date_from=%s AND date_to=%s AND rule=%s AND operation=%s AND priority=%d AND COALESCE(min_nights,0)=%d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-						$orig->unit_id, $orig->name, $orig->date_from, $orig->date_to, $orig->rule, $orig->operation, (int)$orig->priority, $orig_min_nights
+						 WHERE unit_id=%d AND name=%s AND date_from=%s AND date_to=%s AND rule=%s AND operation=%s AND priority=%d AND COALESCE(min_nights,0)=%d AND COALESCE(highlight_in_calendar,0)=%d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+						$orig->unit_id, $orig->name, $orig->date_from, $orig->date_to, $orig->rule, $orig->operation, (int)$orig->priority, $orig_min_nights, $orig_hl
 					)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table query.
 					if ($sibs && is_array($sibs)) {
 						foreach ($sibs as $s) $targets[$s->currency] = $s->id;
@@ -1835,6 +1849,7 @@ class VSTRB_Admin {
 					$wpdb->insert($t['rates'], $row_data); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
 				}
 			}
+			self::bump_rates_cache_version();
 			
 			echo '<div class="notice notice-success"><p>' . esc_html__('Saved.', 'vachr-short-term-rental-reservations') . '</p></div>';
 			
@@ -1855,6 +1870,9 @@ class VSTRB_Admin {
 		$val_op   = $edit_data ? ($edit_data->operation ?? 'replace') : 'replace';
 		$val_min_nights = ($edit_data && !empty($edit_data->min_nights)) ? (int)$edit_data->min_nights : '';
 		$val_prio = $edit_data ? $edit_data->priority : 100;
+		$val_hl = $edit_data
+			? !empty($edit_data->highlight_in_calendar)
+			: in_array($val_op, ['discount_percent', 'discount_amount', 'surcharge_percent', 'surcharge_amount'], true);
 
 		$lbl = $edit_id ? esc_html__('Edit Rate', 'vachr-short-term-rental-reservations') : esc_html__('Add Rate/Discount', 'vachr-short-term-rental-reservations');
 		$btn = $edit_id ? esc_html__('Update All Currencies', 'vachr-short-term-rental-reservations') : esc_html__('Add', 'vachr-short-term-rental-reservations');
@@ -1882,13 +1900,14 @@ class VSTRB_Admin {
 		echo '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px">';
 		
 		echo '<div><label>' . esc_html__('Operation', 'vachr-short-term-rental-reservations') . '<br>';
-		echo '<select name="operation">';
+		echo '<select id="vstrb-rate-operation" name="operation">';
 		echo '<option value="replace" '.selected($val_op,'replace',false).'>'.esc_html__('Price Override (Standard)', 'vachr-short-term-rental-reservations').'</option>';
 		echo '<option value="discount_percent" '.selected($val_op,'discount_percent',false).'>'.esc_html__('Discount (%)', 'vachr-short-term-rental-reservations').'</option>';
 		echo '<option value="discount_amount" '.selected($val_op,'discount_amount',false).'>'.esc_html__('Discount (Fixed Amount)', 'vachr-short-term-rental-reservations').'</option>';
 		echo '<option value="surcharge_percent" '.selected($val_op,'surcharge_percent',false).'>'.esc_html__('Surcharge (%)', 'vachr-short-term-rental-reservations').'</option>';
 		echo '<option value="surcharge_amount" '.selected($val_op,'surcharge_amount',false).'>'.esc_html__('Surcharge (Fixed Amount)', 'vachr-short-term-rental-reservations').'</option>';
 		echo '</select></label></div>';
+		echo '<div><label><input type="checkbox" id="vstrb-rate-highlight" name="highlight_in_calendar" value="1" '.checked($val_hl, true, false).'> '.esc_html__('Highlight in calendar', 'vachr-short-term-rental-reservations').'</label></div>';
 		echo '</div>'; // end op row
 
 		echo '<div style="background:#f9f9f9;padding:10px;border:1px solid #eee;margin-bottom:15px">';
@@ -1946,7 +1965,7 @@ class VSTRB_Admin {
 		$groups = [];
 		if ($rates && is_array($rates)) {
 			foreach ($rates as $r) {
-				$key = implode('|', [$r['unit_id'], $r['name'], $r['date_from'], $r['date_to'], $r['rule'], ($r['operation'] ?? 'replace'), $r['priority'], ($r['min_nights'] ?? 0)]);
+				$key = implode('|', [$r['unit_id'], $r['name'], $r['date_from'], $r['date_to'], $r['rule'], ($r['operation'] ?? 'replace'), $r['priority'], ($r['min_nights'] ?? 0), (int)($r['highlight_in_calendar'] ?? 0)]);
 				if (!isset($groups[$key])) {
 					$groups[$key] = $r; // keep main info
 					$groups[$key]['price_html'] = [];
@@ -1967,6 +1986,7 @@ class VSTRB_Admin {
 				<th>' . esc_html__('Name', 'vachr-short-term-rental-reservations') . '</th>
 				<th>' . esc_html__('Dates', 'vachr-short-term-rental-reservations') . '</th>
 				<th>' . esc_html__('Type', 'vachr-short-term-rental-reservations') . '</th>
+				<th>' . esc_html__('Highlight', 'vachr-short-term-rental-reservations') . '</th>
 				<th>' . esc_html__('Values', 'vachr-short-term-rental-reservations') . '</th>
 				<th>' . esc_html__('Rule', 'vachr-short-term-rental-reservations') . '</th>
 				<th>' . esc_html__('Min Nights', 'vachr-short-term-rental-reservations') . '</th>
@@ -1991,6 +2011,7 @@ class VSTRB_Admin {
 				<td><strong>'.esc_html($g['name']).'</strong></td>
 				<td>'.esc_html($g['date_from']) . ' &rarr; ' . esc_html($to_display) .'</td>
 				<td>'.esc_html($op_label).'</td>
+				<td>'.(!empty($g['highlight_in_calendar']) ? esc_html__('yes', 'vachr-short-term-rental-reservations') : esc_html__('no', 'vachr-short-term-rental-reservations')).'</td>
 				<td>'.implode('<br>', array_map('esc_html', $g['price_html'])).'</td>
 				<td>'.esc_html($g['rule']).'</td>
 				<td>'.((!empty($g['min_nights']) && (int)$g['min_nights'] > 0) ? esc_html((int)$g['min_nights']) : '&mdash;').'</td>
@@ -2007,8 +2028,9 @@ class VSTRB_Admin {
 				var noEndEl = document.getElementById('vstrb-rate-no-end');
 				var dateToEl = document.getElementById('vstrb-rate-date-to');
 				var dateToWrapEl = document.getElementById('vstrb-rate-date-to-wrap');
+				var operationEl = document.getElementById('vstrb-rate-operation');
+				var highlightEl = document.getElementById('vstrb-rate-highlight');
 				if (!noEndEl || !dateToEl || !dateToWrapEl) return;
-
 				var lastDateToValue = dateToEl.value || '';
 
 				function syncNoEndDate() {
@@ -2026,6 +2048,16 @@ class VSTRB_Admin {
 
 				noEndEl.addEventListener('change', syncNoEndDate);
 				syncNoEndDate();
+
+				if (operationEl && highlightEl) {
+					var highlightDirty = false;
+					var discountOps = ['discount_percent', 'discount_amount', 'surcharge_percent', 'surcharge_amount'];
+					highlightEl.addEventListener('change', function () { highlightDirty = true; });
+					operationEl.addEventListener('change', function () {
+						if (highlightDirty) return;
+						highlightEl.checked = discountOps.indexOf(operationEl.value) !== -1;
+					});
+				}
 			})();
 		");
 		echo '</div>';

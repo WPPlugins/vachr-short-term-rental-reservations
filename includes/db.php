@@ -143,6 +143,7 @@ class VSTRB_DB {
 			currency CHAR(3) NOT NULL DEFAULT 'EUR',
 			min_nights INT NULL,
 			priority INT NOT NULL DEFAULT 100,
+			highlight_in_calendar TINYINT(1) NOT NULL DEFAULT 0,
 			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
 			PRIMARY KEY  (id),
@@ -264,6 +265,7 @@ class VSTRB_DB {
 		$wpdb->query("ALTER TABLE {$t['bookings']} MODIFY source VARCHAR(50) NOT NULL DEFAULT 'direct'");
 		$wpdb->query("ALTER TABLE {$t['rates']} MODIFY rule ENUM('per_person_night','per_unit_night','weekend','workday','christmas','new_year','winter','summer','off_season','fixed','single_night') NOT NULL DEFAULT 'per_unit_night'");
 		$wpdb->query("ALTER TABLE {$t['rates']} MODIFY operation ENUM('replace','discount_percent','discount_amount','surcharge_percent','surcharge_amount') NOT NULL DEFAULT 'replace'");
+		$wpdb->query("ALTER TABLE {$t['rates']} ADD COLUMN IF NOT EXISTS highlight_in_calendar TINYINT(1) NOT NULL DEFAULT 0");
 
 		// Seed a couple of common services if empty
 		$count = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$t['services']}");
