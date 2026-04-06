@@ -447,8 +447,9 @@ msgstr "Telefon"
 msgid "Note"
 msgstr "Poznámka"
 
-msgid "Are you a human? What is 2 + 3?"
-msgstr "Jste člověk? Kolik je 2 + 3?"
+#. translators: 1: first number, 2: operator (+ or -), 3: second number
+msgid "Security check: %1$d %2$s %3$d = ?"
+msgstr "Bezpečnostní kontrola: %1$d %2$s %3$d = ?"
 
 msgid "Send Booking"
 msgstr "Odeslat rezervaci"

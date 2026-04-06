@@ -11,6 +11,16 @@ if (!defined('ABSPATH')) exit;
 class VSTRB_REST {
 	// This class uses custom plugin tables and explicit SQL for pricing/performance logic.
 	// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value, PluginCheck.Security.DirectDB.UnescapedDBParameter
+	private static function resolve_locale($slug) {
+		if (function_exists('PLL') && PLL()->model) {
+			$lang = PLL()->model->get_language($slug);
+			if ($lang && !empty($lang->locale)) {
+				return $lang->locale;
+			}
+		}
+		return $slug;
+	}
+
 	private static function normalize_locale_code($locale) {
 		$locale = strtolower(trim((string) $locale));
 		return str_replace('-', '_', $locale);
@@ -395,6 +405,11 @@ class VSTRB_REST {
 			wp_cache_set($cache_key, $raw_items, 'vstrb_services', 3600);
 		}
 		$req_locale = self::sanitize_scalar_text($req->get_param('locale') ?? '');
+		$svc_switched = false;
+		if ($req_locale && $req_locale !== substr(get_locale(), 0, 2)) {
+			switch_to_locale(self::resolve_locale($req_locale));
+			$svc_switched = true;
+		}
 		$items = [];
 		$seen = [];
 		$service_ids = [];
@@ -542,19 +557,24 @@ class VSTRB_REST {
 				} elseif ($translated_name_global !== null) {
 					$item['name'] = self::sanitize_scalar_text($translated_name_global);
 				} else {
-					$item['name'] = self::sanitize_scalar_text(__($row['name'], 'vachr-short-term-rental-reservations'));
+					// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- service name is user-defined data stored in DB, not a static string literal
+				$item['name'] = self::sanitize_scalar_text(__($row['name'], 'vachr-short-term-rental-reservations'));
 				}
 			if ($translated_desc_local !== null) {
 				$item['description'] = sanitize_textarea_field($translated_desc_local);
 			} elseif ($translated_desc_global !== null) {
 				$item['description'] = sanitize_textarea_field($translated_desc_global);
 			} elseif (!empty($row['description'])) {
+					// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- service description is user-defined data stored in DB, not a static string literal
 				$item['description'] = sanitize_textarea_field(__($row['description'], 'vachr-short-term-rental-reservations'));
 			}
 			$item['meta_data'] = $meta;
 			$items[] = $item;
 		}
 
+		if ($svc_switched) {
+			restore_current_locale();
+		}
 		return new WP_REST_Response(['services' => $items], 200);
 	}
 
@@ -959,6 +979,12 @@ class VSTRB_REST {
 
 		$nights = max(0, (new DateTime($date_to))->diff(new DateTime($date_from))->days);
 
+		$switched = false;
+		if ($locale && $locale !== substr(get_locale(), 0, 2)) {
+			switch_to_locale(self::resolve_locale($locale));
+			$switched = true;
+		}
+
 		$sum = 0.0;
 		$line = [];
 		$seen = [];
@@ -984,6 +1010,7 @@ class VSTRB_REST {
 			$item_total = $p * $qty;
 			$sum += $item_total;
 
+			// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- service name is user-defined data stored in DB, not a static string literal
 			$display_name = sanitize_text_field(__($r['name'], 'vachr-short-term-rental-reservations'));
 			if ($locale) {
 				$translated_local = null;
@@ -1012,6 +1039,9 @@ class VSTRB_REST {
 				'qty' => $qty,
 				'total' => $item_total
 			];
+		}
+		if ($switched) {
+			restore_current_locale();
 		}
 		return [$sum, $line];
 	}
@@ -1074,9 +1104,10 @@ class VSTRB_REST {
 		$email = self::sanitize_scalar_email($data['email'] ?? '');
 		$phone = self::sanitize_scalar_text($data['phone'] ?? '');
 		$note = sanitize_textarea_field($data['note'] ?? '');
-		$hp = self::sanitize_scalar_text($data['hp'] ?? '');
-		$captcha = trim(self::sanitize_scalar_text($data['captcha'] ?? ''));
-		$custom_fields = isset($data['custom_fields']) && is_array($data['custom_fields']) ? $data['custom_fields'] : [];
+		$hp             = self::sanitize_scalar_text($data['hp'] ?? '');
+		$captcha        = trim(self::sanitize_scalar_text($data['captcha'] ?? ''));
+		$captcha_token  = trim(self::sanitize_scalar_text($data['captcha_token'] ?? ''));
+		$custom_fields  = isset($data['custom_fields']) && is_array($data['custom_fields']) ? $data['custom_fields'] : [];
 
 		if (!VSTRB_DB::unit_exists($unit_id)) {
 			return new WP_REST_Response(['error'=>'unit_not_found'], 404);
@@ -1086,7 +1117,7 @@ class VSTRB_REST {
 		if (!empty($hp)) {
 			return new WP_REST_Response(['error'=>'robot_detected'], 400);
 		}
-		if ($captcha !== '5') {
+		if (!VSTRB_Shortcodes::verify_captcha($captcha_token, $captcha)) {
 			return new WP_REST_Response(['error'=>'captcha_invalid'], 400);
 		}
 		if (get_post_meta($unit_id, '_vstrb_is_paused', true)) {
@@ -1318,9 +1349,10 @@ class VSTRB_REST {
 		$date_from = self::sanitize_scalar_text($data['date_from'] ?? '');
 		$date_to   = self::sanitize_scalar_text($data['date_to'] ?? '');
 		$email     = self::sanitize_scalar_email($data['email'] ?? '');
-		$hp        = self::sanitize_scalar_text($data['hp'] ?? '');
-		$captcha   = trim(self::sanitize_scalar_text($data['captcha'] ?? ''));
-		$guests    = isset($data['guests']) && is_array($data['guests']) ? $data['guests'] : [];
+		$hp             = self::sanitize_scalar_text($data['hp'] ?? '');
+		$captcha        = trim(self::sanitize_scalar_text($data['captcha'] ?? ''));
+		$captcha_token  = trim(self::sanitize_scalar_text($data['captcha_token'] ?? ''));
+		$guests         = isset($data['guests']) && is_array($data['guests']) ? $data['guests'] : [];
 		$allowed_sources = ['booking_com', 'airbnb', 'vrbo', 'expedia', 'direct', 'other'];
 		$source_raw       = self::sanitize_scalar_text($data['source'] ?? '');
 		$source           = in_array($source_raw, $allowed_sources, true) ? $source_raw : '';
@@ -1333,7 +1365,7 @@ class VSTRB_REST {
 		if (!empty($hp)) {
 			return new WP_REST_Response(['error' => 'robot_detected'], 400);
 		}
-		if ($captcha !== '5') {
+		if (!VSTRB_Shortcodes::verify_captcha($captcha_token, $captcha)) {
 			return new WP_REST_Response(['error' => 'captcha_invalid'], 400);
 		}
 

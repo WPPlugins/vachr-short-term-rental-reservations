@@ -444,8 +444,9 @@ msgstr "Telefon"
 msgid "Note"
 msgstr "Hinweis"
 
-msgid "Are you a human? What is 2 + 3?"
-msgstr "Sind Sie ein Mensch? Was ist 2 + 3?"
+#. translators: 1: first number, 2: operator (+ or -), 3: second number
+msgid "Security check: %1$d %2$s %3$d = ?"
+msgstr "Sicherheitscheck: %1$d %2$s %3$d = ?"
 
 msgid "Send Booking"
 msgstr "Buchung absenden"

@@ -433,7 +433,7 @@ class VSTRB_Shortcodes {
 	}
 
 	public static function booking_form($atts) {
-		$atts = shortcode_atts(['unit'=>'0', 'months'=>'1', 'grid'=>NULL, 'currency'=>'EUR'], $atts, 'vstrb_booking_form');
+		$atts = shortcode_atts(['unit'=>'0', 'months'=>'1', 'grid'=>'1', 'currency'=>'EUR', 'language'=>''], $atts, 'vstrb_booking_form');
 		$unit_id = (int)$atts['unit'];
 		if (!$unit_id) return '<div class="vstrb-error">' . esc_html__('Unit missing.', 'vachr-short-term-rental-reservations') . '</div>';
 
@@ -444,14 +444,15 @@ class VSTRB_Shortcodes {
 		self::enqueue_frontend();
 
 		$currency = $atts['currency'];
-		
+		$language = sanitize_text_field($atts['language']);
+
 		ob_start();
 		$vis = get_option('vstrb_visual_settings', []);
 		if (!empty($vis['frm_h_text_en']) && !empty($vis['frm_h_text'])) {
 			echo '<h3 class="vstrb-frm-h">' . esc_html($vis['frm_h_text']) . '</h3>';
 		}
 		?>
-		<div class="vstrb vstrb-booking" data-unit="<?php echo esc_attr($unit_id); ?>" data-currency="<?php echo esc_attr($currency); ?>">
+		<div class="vstrb vstrb-booking" data-unit="<?php echo esc_attr($unit_id); ?>" data-currency="<?php echo esc_attr($currency); ?>" data-language="<?php echo esc_attr($language); ?>">
 		  <div class="vstrb-selection-row">
 			<?php if (!empty($vis['cal_h_text_en'])): ?>
 			<label class="vstrb-label-block"><?php echo esc_html(!empty($vis['cal_h_text']) ? $vis['cal_h_text'] : esc_html__('Availability Calendar', 'vachr-short-term-rental-reservations')); ?></label>
@@ -564,9 +565,10 @@ class VSTRB_Shortcodes {
 			<input type="text" class="vstrb-honeypot" tabindex="-1" autocomplete="off" />
 		  </div>
 
-		  <div class="vstrb-row vstrb-captcha-row">
-			<label><?php esc_html_e('Are you a human? What is 2 + 3?', 'vachr-short-term-rental-reservations'); ?> *</label>
-			<input type="text" class="vstrb-captcha" placeholder="?" required />
+		  <?php $captcha = self::generate_captcha(); ?>
+		  <div class="vstrb-row vstrb-captcha-row" data-captcha-token="<?php echo esc_attr($captcha['token']); ?>">
+			<label><?php echo esc_html($captcha['question']); ?> *</label>
+			<input type="text" class="vstrb-captcha" placeholder="?" autocomplete="off" required />
 		  </div>
 
 		  <div class="vstrb-row">
@@ -817,8 +819,9 @@ class VSTRB_Shortcodes {
 				<!-- Honeypot -->
 				<div style="display:none"><input type="text" name="hp" value="" tabindex="-1" autocomplete="off"></div>
 
-				<div class="vstrb-row vstrb-captcha-row">
-					<label><?php esc_html_e('Are you a human? What is 2 + 3?', 'vachr-short-term-rental-reservations'); ?> *</label>
+				<?php $captcha = self::generate_captcha(); ?>
+				<div class="vstrb-row vstrb-captcha-row" data-captcha-token="<?php echo esc_attr($captcha['token']); ?>">
+					<label><?php echo esc_html($captcha['question']); ?> *</label>
 					<input type="text" name="captcha" autocomplete="off" placeholder="?" required>
 				</div>
 
@@ -902,6 +905,7 @@ class VSTRB_Shortcodes {
 				btn.disabled = true;
 				notice.style.display = 'none';
 
+				var captchaRow = form.querySelector('.vstrb-captcha-row');
 				var payload = {
 					unit_id:           parseInt(form.querySelector('[name="unit_id"]').value, 10),
 					date_from:         form.querySelector('[name="date_from"]').value,
@@ -909,6 +913,7 @@ class VSTRB_Shortcodes {
 					email:             form.querySelector('[name="email"]').value.trim(),
 					hp:                form.querySelector('[name="hp"]').value,
 					captcha:           form.querySelector('[name="captcha"]').value.trim(),
+					captcha_token:     captchaRow ? (captchaRow.dataset.captchaToken || '') : '',
 					source:            form.querySelector('[name="source"]').value,
 					booking_reference: form.querySelector('[name="booking_reference"]').value.trim(),
 					guests:            collectGuests(),
@@ -960,6 +965,34 @@ class VSTRB_Shortcodes {
 			restore_current_locale();
 		}
 		return $output;
+	}
+	public static function generate_captcha() {
+		$op = wp_rand(0, 1) ? '+' : '-';
+		if ($op === '+') {
+			$a = wp_rand(1, 9);
+			$b = wp_rand(1, 9);
+			$result = $a + $b;
+		} else {
+			$a = wp_rand(3, 9);
+			$b = wp_rand(1, $a - 1);
+			$result = $a - $b;
+		}
+		$expires = time() + 1800; // 30 min
+		$payload = $result . '|' . $expires;
+		$token   = $payload . '|' . hash_hmac('sha256', $payload, wp_salt('auth'));
+		/* translators: 1: first number, 2: operator (+ or -), 3: second number */
+		$question = sprintf(__('Security check: %1$d %2$s %3$d = ?', 'vachr-short-term-rental-reservations'), $a, $op, $b);
+		return ['question' => $question, 'token' => $token];
+	}
+
+	public static function verify_captcha($token, $answer) {
+		$parts = explode('|', (string) $token);
+		if (count($parts) !== 3) return false;
+		[$result, $expires, $sig] = $parts;
+		$payload = $result . '|' . $expires;
+		if (!hash_equals(hash_hmac('sha256', $payload, wp_salt('auth')), $sig)) return false;
+		if (time() > (int) $expires) return false;
+		return (int) trim((string) $answer) === (int) $result;
 	}
 }
 

@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.4.8
+Stable tag: 1.4.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,6 +59,15 @@ This plugin is completely free to use. However, if you find it helpful and would
 = How do I display the booking form? =
 Use the shortcode `[vstrb_booking_form unit="YOUR_ID"]`.
 
+Optional parameters:
+
+* `months="N"` — number of calendar months to display (default: `1`).
+* `grid="N"` — number of month columns in the calendar grid (default: `1`).
+* `currency="CODE"` — currency code used in the price breakdown (default: `EUR`).
+* `language="CODE"` — two-letter language code (e.g. `cs`, `de`, `en`) used for services, contact field labels, and the price quote. If omitted, the language of the current page (reflected in the `<html lang>` attribute, set automatically by multilingual plugins) is used; the visitor's browser language serves as a last resort fallback.
+
+Example: `[vstrb_booking_form unit="YOUR_ID" language="de"]`
+
 = How do I display the availability calendar? =
 Use the shortcode `[vstrb_availability_calendar unit="YOUR_ID" months="3"]`.
 
@@ -89,10 +98,13 @@ This is useful when sending a registration link directly from a booking confirma
 
 == Changelog ==
 
+= 1.4.9 =
+* Fixed service names displaying in wrong language when using a multilingual plugin (e.g. Polylang): REST endpoints now correctly switch locale using the full locale code resolved via the active multilingual plugin.
+* Replaced static CAPTCHA (`2 + 3`) with a server-signed dynamic math challenge (random addition or subtraction of small numbers). The correct answer is HMAC-signed with a 30-minute expiry — impossible to bypass by hardcoding the answer.
+
 = 1.4.8 =
-* Extended API requests to include locale data for improved localization handling.
-* Enhanced backend logic to prioritize locale-specific service names and descriptions.
-* Updated service pricing function to process locale information for accurate translations.
+* Added `language` attribute to `[vstrb_booking_form]` shortcode — sets the locale for services, contact field labels, and price quote. Priority: shortcode attribute → page language (`<html lang>`) → visitor's browser language.
+* Extended API requests to include locale data for services, contact fields, and price quote.
 
 = 1.4.7 =
 * Added new youtube video tutorial

@@ -444,8 +444,9 @@ msgstr "电话"
 msgid "Note"
 msgstr "备注"
 
-msgid "Are you a human? What is 2 + 3?"
-msgstr "你是人类吗？2 + 3 等于多少？"
+#. translators: 1: first number, 2: operator (+ or -), 3: second number
+msgid "Security check: %1$d %2$s %3$d = ?"
+msgstr "安全验证：%1$d %2$s %3$d = ?"
 
 msgid "Send Booking"
 msgstr "发送预订"

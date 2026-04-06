@@ -11,15 +11,24 @@
 
   function qs(el, sel) { return el.querySelector(sel); }
   function qsa(el, sel) { return Array.from(el.querySelectorAll(sel)); }
-  function fmtMonthTitle(ym) {
+  function getLocale(root) {
+    const bookingRoot = root?.closest?.('.vstrb-booking') || root;
+    const lang = bookingRoot?.dataset?.language;
+    if (lang) return lang;
+    const htmlLang = document.documentElement.lang;
+    if (htmlLang) return htmlLang.slice(0, 2);
+    const nav = navigator.language || navigator.userLanguage;
+    return nav ? nav.slice(0, 2) : '';
+  }
+  function fmtMonthTitle(ym, locale) {
     const [y, m] = ym.split('-').map(x => parseInt(x, 10));
     const d = new Date(y, m - 1, 1);
-    return d.toLocaleString(window.VSTRB?.locale || undefined, { month: 'long', year: 'numeric' });
+    return d.toLocaleString(locale || window.VSTRB?.locale || undefined, { month: 'long', year: 'numeric' });
   }
 
-  async function loadServices(box, unitId) {
+  async function loadServices(box, unitId, root) {
     try {
-      const locale = window.VSTRB?.locale || '';
+      const locale = getLocale(root);
       const currency = box.closest('.vstrb-booking')?.dataset.currency || 'EUR';
       const res = await api({ path: `/vstrb/v1/services?unit_id=${unitId}&locale=${locale}&currency=${currency}` });
       const services = res.services || [];
@@ -55,9 +64,9 @@
     }
   }
 
-  async function loadContactFields(box, unitId) {
+  async function loadContactFields(box, unitId, root) {
     try {
-      const locale = window.VSTRB?.locale || '';
+      const locale = getLocale(root);
       const res = await api({ path: `/vstrb/v1/contact-fields?unit_id=${unitId}&locale=${locale}` });
       const fields = res.fields || [];
       if (!fields.length) return;
@@ -204,7 +213,7 @@
     }
 
     try {
-      const locale = window.VSTRB?.locale || '';
+      const locale = getLocale(root);
       const res = await api({
         path: '/vstrb/v1/quote',
         method: 'POST',
@@ -234,7 +243,9 @@
     const phone = phonePrefix + phoneNum;
     const note = qs(root, '.vstrb-note')?.value || '';
     const hp = qs(root, '.vstrb-honeypot')?.value || '';
+    const captchaRow = qs(root, '.vstrb-captcha-row');
     const captcha = qs(root, '.vstrb-captcha')?.value || '';
+    const captchaToken = captchaRow?.dataset?.captchaToken || '';
 
     const customFields = {};
     qsa(root, '.vstrb-custom-input').forEach(input => {
@@ -264,7 +275,7 @@
       const res = await api({
         path: '/vstrb/v1/book',
         method: 'POST',
-        data: { unit_id: unitId, date_from: df, date_to: dt, guests, services, name, lastname, gender, email, phone, note, confirm_now: confirmNow, hp, captcha, custom_fields: customFields, currency }
+        data: { unit_id: unitId, date_from: df, date_to: dt, guests, services, name, lastname, gender, email, phone, note, confirm_now: confirmNow, hp, captcha, captcha_token: captchaToken, custom_fields: customFields, currency }
       });
 
       // Success: Hide form and show thanks message
@@ -308,10 +319,10 @@
 
       const unitId = parseInt(root.dataset.unit, 10);
       const box = qs(root, '.vstrb-services-box');
-      if (box) await loadServices(box, unitId);
+      if (box) await loadServices(box, unitId, root);
 
       const customBox = qs(root, '.vstrb-custom-fields');
-      if (customBox) await loadContactFields(customBox, unitId);
+      if (customBox) await loadContactFields(customBox, unitId, root);
 
       ['change', 'input'].forEach(ev => {
         root.addEventListener(ev, (e) => {
@@ -437,7 +448,7 @@
         if (monthsCount > 1) {
           mainTitle.style.display = 'none';
         } else {
-          mainTitle.textContent = fmtMonthTitle(startMonth);
+          mainTitle.textContent = fmtMonthTitle(startMonth, getLocale(root));
           mainTitle.style.display = '';
         }
 
