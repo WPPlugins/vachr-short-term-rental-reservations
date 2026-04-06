@@ -78,6 +78,7 @@ class VSTRB_iCal {
 		$lines[] = "VERSION:2.0";
 		$lines[] = "PRODID:-//ApartmentsBooking//EN";
 		$lines[] = "CALSCALE:GREGORIAN";
+		$lines[] = "METHOD:PUBLISH";
 
 		foreach ($rows as $r) {
 			$uid = 'vstrb-' . $unit_id . '-' . $r['id'] . '@' . wp_parse_url(home_url(), PHP_URL_HOST);

@@ -228,6 +228,36 @@ class VSTRB_REST {
 		return (int) $v;
 	}
 
+	public static function serve_raw_ical_export($served, $result, $request, $server) {
+		if (!($result instanceof WP_REST_Response) || !($request instanceof WP_REST_Request)) {
+			return $served;
+		}
+
+		$route = (string) $request->get_route();
+		if (strpos($route, '/vstrb/v1/ical/export') !== 0) {
+			return $served;
+		}
+
+		$headers = $result->get_headers();
+		$content_type = isset($headers['Content-Type']) ? strtolower((string) $headers['Content-Type']) : '';
+		if (strpos($content_type, 'text/calendar') === false) {
+			return $served;
+		}
+
+		$data = $result->get_data();
+		if (!is_string($data)) {
+			return $served;
+		}
+
+		$server->set_status($result->get_status());
+		foreach ($headers as $name => $value) {
+			$server->send_header($name, $value);
+		}
+
+		echo $data; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Raw ICS payload required.
+		return true;
+	}
+
 	public static function register() {
 		register_rest_route('vstrb/v1', '/calendar', [
 			'methods' => 'GET',
@@ -388,7 +418,8 @@ class VSTRB_REST {
 					$day_str = $dt_iter->format('Y-m-d');
 					if (!isset($occupied[$day_str])) {
 						$info = self::day_price($unit_id, $day_str, $guests_for_price, $cal_currency);
-						$diff = round($info['surcharge'] - $info['discount'], 2);
+						$info_cal = self::day_price($unit_id, $day_str, $guests_for_price, $cal_currency, true);
+						$diff = round($info_cal['surcharge'] - $info_cal['discount'], 2);
 						if ($diff < 0) {
 							$day_price_kinds[$day_str] = 'disc';
 						} elseif ($diff > 0) {
@@ -398,7 +429,7 @@ class VSTRB_REST {
 							$day_prices[$day_str] = round($info['price'], 2);
 						} elseif ($cal_price_mode === 'diff') {
 							if ($diff != 0) {
-								$base_for_pct = (float) ($info['base'] ?? 0);
+								$base_for_pct = (float) ($info_cal['base'] ?? 0);
 								if ($base_for_pct > 0) {
 									$day_prices[$day_str] = round(($diff / $base_for_pct) * 100, 1);
 								} else {
@@ -764,7 +795,7 @@ class VSTRB_REST {
 		return $days;
 	}
 
-	private static function base_price($unit_id, $date_from, $date_to, $guests, $currency = 'EUR') {
+	private static function base_price($unit_id, $date_from, $date_to, $guests, $currency = 'EUR', $cal_only = false) {
 		// MVP pricing:
 		// - base mode from post meta
 		// - optional seasonal override via vstrb_rates
@@ -831,11 +862,16 @@ class VSTRB_REST {
 
 		if (!$rates) return [$base, $nights, 0, 0];
 
+		$cal_ops = ['discount_percent', 'discount_amount', 'surcharge_percent', 'surcharge_amount'];
 		$eligible_rates = [];
 		foreach ($rates as $r) {
 			$rate_min_nights = isset($r['min_nights']) ? (int)$r['min_nights'] : 0;
 			if ($rate_min_nights > 0 && $nights < $rate_min_nights) {
 				continue;
+			}
+			if ($cal_only) {
+				if (!in_array($r['operation'] ?? '', $cal_ops, true)) continue;
+				if ($rate_min_nights > 0) continue;
 			}
 			$eligible_rates[] = $r;
 		}
@@ -1002,9 +1038,9 @@ class VSTRB_REST {
 		return in_array($global, ['off', 'price', 'diff'], true) ? $global : 'off';
 	}
 
-	private static function day_price($unit_id, $day, $guests, $currency) {
+	private static function day_price($unit_id, $day, $guests, $currency, $cal_only = false) {
 		$date_to = (new DateTime($day))->modify('+1 day')->format('Y-m-d');
-		[$sum, , $disc, $surch] = self::base_price($unit_id, $day, $date_to, $guests, $currency);
+		[$sum, , $disc, $surch] = self::base_price($unit_id, $day, $date_to, $guests, $currency, $cal_only);
 		return ['price' => $sum, 'base' => $sum + $disc - $surch, 'discount' => $disc, 'surcharge' => $surch];
 	}
 
@@ -1556,3 +1592,4 @@ class VSTRB_REST {
 }
 
 add_action('rest_api_init', ['VSTRB_REST', 'register']);
+add_filter('rest_pre_serve_request', ['VSTRB_REST', 'serve_raw_ical_export'], 10, 4);

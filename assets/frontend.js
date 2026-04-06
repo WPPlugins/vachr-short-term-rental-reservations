@@ -407,8 +407,7 @@
 
       cells.push(`
         <div class="${cls}" data-day="${day}">
-          <div class="d">${d}</div>
-          <div class="tag">${tag}</div>
+          <div class="top-row"><span class="d">${d}</span><span class="tag">${tag}</span></div>
           ${priceHtml}
         </div>
       `);

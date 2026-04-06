@@ -618,8 +618,8 @@ class VSTRB_Shortcodes {
 			<button class="vstrb-btn vstrb-btn-primary vstrb-submit"><?php echo esc_html($btn_label); ?></button>
 			<span class="vstrb-msg"></span>
 		  </div>
-		  <div style="text-align: right; font-size: 10px; color: #999999a6; margin-top: 20px; opacity: 0.7;">
-			<?php esc_html_e('Vachr Short-Term Rental Reservations', 'vachr-short-term-rental-reservations'); ?>
+		  <div style="text-align: right; font-size: 12px; color: #999999FF; margin-top: 20px; opacity: 0.8;">
+			<a href="https://wordpress.org/plugins/vachr-short-term-rental-reservations/" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;"><?php esc_html_e('Vachr Short-Term Rental Reservations', 'vachr-short-term-rental-reservations'); ?></a>
 		  </div>
 		</div>
 		<div class="vstrb-thanks" style="display:none; text-align:center; padding: 40px 20px;">
@@ -642,7 +642,11 @@ class VSTRB_Shortcodes {
 
 		self::enqueue_frontend();
 
-		return self::render_calendar($unit_id, false, $atts['months'], $atts['grid']);
+		$html  = self::render_calendar($unit_id, false, $atts['months'], $atts['grid']);
+		$html .= '<div style="text-align: right; font-size: 12px; color: #999999FF; margin-top: 8px; opacity: 0.8;">';
+		$html .= '<a href="https://wordpress.org/plugins/vachr-short-term-rental-reservations/" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">' . esc_html__('Vachr Short-Term Rental Reservations', 'vachr-short-term-rental-reservations') . '</a>';
+		$html .= '</div>';
+		return $html;
 	}
 
 	public static function get_localization_data() {
@@ -691,10 +695,15 @@ class VSTRB_Shortcodes {
 					'per_person'       => esc_html__('per person', 'vachr-short-term-rental-reservations'),
 				],
 				'priceFrom' => [
+					/* translators: %s: formatted price amount. */
 					'per_unit_night'   => esc_html__('from %s / night', 'vachr-short-term-rental-reservations'),
+					/* translators: %s: formatted price amount. */
 					'per_person_night' => esc_html__('from %s / night', 'vachr-short-term-rental-reservations'),
+					/* translators: %s: formatted price amount. */
 					'per_stay'         => esc_html__('from %s / stay', 'vachr-short-term-rental-reservations'),
+					/* translators: %s: formatted price amount. */
 					'per_night'        => esc_html__('from %s / night', 'vachr-short-term-rental-reservations'),
+					/* translators: %s: formatted price amount. */
 					'per_person'       => esc_html__('from %s / person', 'vachr-short-term-rental-reservations'),
 				],
 			],
@@ -886,6 +895,9 @@ class VSTRB_Shortcodes {
 			<h3 style="color: #2c3e50;"><?php esc_html_e('Thank You!', 'vachr-short-term-rental-reservations'); ?></h3>
 			<p style="font-size: 1.1em; color: #7f8c8d;"><?php esc_html_e('Your registration has been submitted successfully. We look forward to your stay!', 'vachr-short-term-rental-reservations'); ?></p>
             <div style="font-size: 3em; margin-top: 20px;">&#10003;</div>
+		</div>
+		<div style="text-align: right; font-size: 12px; color: #999999FF; margin-top: 20px; opacity: 0.8;">
+			<a href="https://wordpress.org/plugins/vachr-short-term-rental-reservations/" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;"><?php esc_html_e('Vachr Short-Term Rental Reservations', 'vachr-short-term-rental-reservations'); ?></a>
 		</div>
 		</div>
 		<?php
