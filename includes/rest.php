@@ -363,12 +363,87 @@ class VSTRB_REST {
 			wp_cache_set($cache_key_ranges, $ranges, 'vstrb_calendar', 3600);
 		}
 
+		$cal_price_mode = self::get_calendar_price_mode($unit_id);
+
+		// Modes where per-day prices in calendar cells make no sense (total depends on stay length)
+		$price_mode = $cal_price_mode !== 'off'
+			? (get_post_meta($unit_id, '_vstrb_price_mode', true) ?: 'per_unit_night')
+			: '';
+		$per_day_modes = ['per_unit_night', 'per_person_night'];
+		$show_day_prices = $cal_price_mode !== 'off' && in_array($price_mode, $per_day_modes, true);
+
+		$day_prices = [];
+		$day_price_kinds = [];
+		$min_price = null;
+		$cal_currency = 'EUR';
+		if ($cal_price_mode !== 'off') {
+			$cal_currency = self::sanitize_currency_code($req->get_param('currency') ?? 'EUR');
+			$guests_for_price = 1;
+
+			if ($show_day_prices) {
+				// Per-day modes: iterate free days to build cell prices and find minimum
+				$dt_iter = new DateTime($from);
+				$dt_end_iter = new DateTime($to);
+				while ($dt_iter < $dt_end_iter) {
+					$day_str = $dt_iter->format('Y-m-d');
+					if (!isset($occupied[$day_str])) {
+						$info = self::day_price($unit_id, $day_str, $guests_for_price, $cal_currency);
+						$diff = round($info['surcharge'] - $info['discount'], 2);
+						if ($diff < 0) {
+							$day_price_kinds[$day_str] = 'disc';
+						} elseif ($diff > 0) {
+							$day_price_kinds[$day_str] = 'surch';
+						}
+						if ($cal_price_mode === 'price' && $info['price'] > 0) {
+							$day_prices[$day_str] = round($info['price'], 2);
+						} elseif ($cal_price_mode === 'diff') {
+							if ($diff != 0) {
+								$base_for_pct = (float) ($info['base'] ?? 0);
+								if ($base_for_pct > 0) {
+									$day_prices[$day_str] = round(($diff / $base_for_pct) * 100, 1);
+								} else {
+									$day_prices[$day_str] = $diff;
+								}
+							}
+						}
+						if ($info['price'] > 0 && ($min_price === null || $info['price'] < $min_price)) {
+							$min_price = $info['price'];
+						}
+					}
+					$dt_iter->modify('+1 day');
+				}
+			} else {
+				// Non-per-day modes (per_stay, per_night, per_person): read base price directly
+				$get_meta = function($key) use ($unit_id, $cal_currency) {
+					$val = get_post_meta($unit_id, $key . '_' . $cal_currency, true);
+					if ($val === '' && $cal_currency !== 'EUR') $val = get_post_meta($unit_id, $key . '_EUR', true);
+					if ($val === '') $val = get_post_meta($unit_id, $key, true);
+					return (float)$val;
+				};
+				switch ($price_mode) {
+					case 'per_stay':   $raw = $get_meta('_vstrb_price_per_stay');   break;
+					case 'per_night':  $raw = $get_meta('_vstrb_price_per_night');  break;
+					case 'per_person': $raw = $get_meta('_vstrb_price_per_person'); break;
+					default:           $raw = 0;
+				}
+				if ($raw > 0) {
+					$min_price = $raw;
+				}
+			}
+		}
+
 		return new WP_REST_Response([
 			'month' => $month,
 			'from' => $from,
 			'to' => $to,
 			'occupiedDays' => array_keys($occupied),
 			'ranges' => $ranges,
+			'calPriceMode' => $cal_price_mode,
+			'dayPrices' => $day_prices,
+			'dayPriceKinds' => $day_price_kinds,
+			'currency' => $cal_currency,
+			'priceMode' => $price_mode,
+			'minPrice' => $min_price !== null ? round($min_price, 2) : null,
 		], 200);
 	}
 
@@ -916,6 +991,21 @@ class VSTRB_REST {
 		// Ideally, if any rate is applied, we trust $sum.
 		
 		return [$sum, $nights, $total_discount, $total_surcharge];
+	}
+
+	private static function get_calendar_price_mode($unit_id) {
+		$unit_val = get_post_meta($unit_id, '_vstrb_cal_price_mode', true);
+		if ($unit_val && in_array($unit_val, ['off', 'price', 'diff'], true)) {
+			return $unit_val;
+		}
+		$global = (string) get_option('vstrb_cal_price_mode', 'off');
+		return in_array($global, ['off', 'price', 'diff'], true) ? $global : 'off';
+	}
+
+	private static function day_price($unit_id, $day, $guests, $currency) {
+		$date_to = (new DateTime($day))->modify('+1 day')->format('Y-m-d');
+		[$sum, , $disc, $surch] = self::base_price($unit_id, $day, $date_to, $guests, $currency);
+		return ['price' => $sum, 'base' => $sum + $disc - $surch, 'discount' => $disc, 'surcharge' => $surch];
 	}
 
 	private static function services_price($unit_id, $services_selected, $date_from, $date_to, $guests, $currency = 'EUR', $locale = '') {

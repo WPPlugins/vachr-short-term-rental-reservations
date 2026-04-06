@@ -1398,3 +1398,67 @@ msgstr "グループ全体を削除しますか？"
 msgid "Group deleted."
 msgstr "グループを削除しました。"
 
+
+
+msgid "from %s / night"
+msgstr "%s から / 泊"
+
+msgid "from %s / stay"
+msgstr "%s から / 滞在"
+
+msgid "from %s / person"
+msgstr "%s から / 人"
+
+msgid "per unit / night"
+msgstr "1部屋 / 泊"
+
+msgid "per person / night"
+msgstr "1人 / 泊"
+
+msgid "Calendar Price Display"
+msgstr "カレンダーの価格表示"
+
+msgid "Hidden (default)"
+msgstr "非表示（デフォルト）"
+
+msgid "Show nightly price"
+msgstr "1泊の価格を表示"
+
+msgid "Show discount / surcharge only"
+msgstr "割引/追加料金のみ表示"
+
+msgid "Controls what is shown in each calendar day cell. Per-apartment override is available in the apartment editor."
+msgstr "各カレンダーセルに表示される内容を制御します。アパートごとの上書きはアパート編集画面で設定できます。"
+
+msgid "Calendar Price Badge"
+msgstr "カレンダー価格バッジ"
+
+msgid "Badge Background Color"
+msgstr "バッジ背景色"
+
+msgid "Badge Text Color"
+msgstr "バッジテキスト色"
+
+msgid "Badge Font Size (px)"
+msgstr "バッジフォントサイズ（px）"
+
+msgid "Discount Strip Color"
+msgstr "割引ストライプ色"
+
+msgid "Surcharge Strip Color"
+msgstr "追加料金ストライプ色"
+
+msgid "Price Mode Label Color"
+msgstr "価格モードラベル色"
+
+msgid "Price Mode Label Size (px)"
+msgstr "価格モードラベルサイズ（px）"
+
+msgid "Price Mode Label Style"
+msgstr "価格モードラベルスタイル"
+
+msgid "Italic"
+msgstr "イタリック"
+
+msgid "Global default"
+msgstr "グローバルデフォルト"

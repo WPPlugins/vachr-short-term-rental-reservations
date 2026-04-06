@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.4.9
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -97,6 +97,16 @@ Example URL:
 This is useful when sending a registration link directly from a booking confirmation email.
 
 == Changelog ==
+
+= 1.5.0 =
+* Added optional per-night price display directly in calendar day cells. Configure in **General Settings → Calendar Price Display** (global default) or override per apartment in the apartment editor (Details metabox). Three modes: hidden (default), show nightly price, or show discount/surcharge delta only. For per-person pricing modes, the nightly price is calculated using the apartment's configured capacity. Rates with a minimum stay requirement higher than 1 night are excluded from the calendar display.
+* Added minimum price support for calendars and new "from price" labels to clarify displayed pricing context.
+* Added configurable styling options for calendar price badges, including badge background/text colors, badge size, discount strip color, surcharge strip color, and price-mode label color/size/style.
+* Added bold and italic styling options for the calendar price-mode label.
+* Added support for distinguishing discount and surcharge badges in calendar rendering.
+* Improved diff price display in calendar and enhanced badge visibility/readability.
+* Added localization strings for calendar price display settings.
+* Added localization strings for pricing labels across all bundled language files.
 
 = 1.4.9 =
 * Fixed service names displaying in wrong language when using a multilingual plugin (e.g. Polylang): REST endpoints now correctly switch locale using the full locale code resolved via the active multilingual plugin.

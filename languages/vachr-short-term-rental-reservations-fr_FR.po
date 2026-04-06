@@ -1429,3 +1429,67 @@ msgstr "Supprimer tout le groupe ?"
 msgid "Group deleted."
 msgstr "Groupe supprimé."
 
+
+
+msgid "from %s / night"
+msgstr "à partir de %s / nuit"
+
+msgid "from %s / stay"
+msgstr "à partir de %s / séjour"
+
+msgid "from %s / person"
+msgstr "à partir de %s / personne"
+
+msgid "per unit / night"
+msgstr "par unité / nuit"
+
+msgid "per person / night"
+msgstr "par personne / nuit"
+
+msgid "Calendar Price Display"
+msgstr "Affichage du prix dans le calendrier"
+
+msgid "Hidden (default)"
+msgstr "Masqué (par défaut)"
+
+msgid "Show nightly price"
+msgstr "Afficher le prix par nuit"
+
+msgid "Show discount / surcharge only"
+msgstr "Afficher uniquement remise / supplément"
+
+msgid "Controls what is shown in each calendar day cell. Per-apartment override is available in the apartment editor."
+msgstr "Contrôle ce qui est affiché dans chaque cellule du calendrier. Un remplacement par appartement est disponible dans l'éditeur d'appartement."
+
+msgid "Calendar Price Badge"
+msgstr "Badge de prix du calendrier"
+
+msgid "Badge Background Color"
+msgstr "Couleur de fond du badge"
+
+msgid "Badge Text Color"
+msgstr "Couleur du texte du badge"
+
+msgid "Badge Font Size (px)"
+msgstr "Taille de police du badge (px)"
+
+msgid "Discount Strip Color"
+msgstr "Couleur de la bande de remise"
+
+msgid "Surcharge Strip Color"
+msgstr "Couleur de la bande de supplément"
+
+msgid "Price Mode Label Color"
+msgstr "Couleur du libellé du mode de prix"
+
+msgid "Price Mode Label Size (px)"
+msgstr "Taille du libellé du mode de prix (px)"
+
+msgid "Price Mode Label Style"
+msgstr "Style du libellé du mode de prix"
+
+msgid "Italic"
+msgstr "Italique"
+
+msgid "Global default"
+msgstr "Valeur par défaut globale"

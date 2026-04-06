@@ -335,7 +335,7 @@
     });
   }
 
-  function buildMonthGrid(container, month, occupiedSet, ranges = []) {
+  function buildMonthGrid(container, month, occupiedSet, ranges = [], dayPrices = {}, calPriceMode = 'off', calCurrency = '', dayPriceKinds = {}) {
     const [y, m] = month.split('-').map(n => parseInt(n, 10));
     const first = new Date(y, m - 1, 1);
     const startDow = (first.getDay() + 6) % 7; // 0=Mon
@@ -390,10 +390,26 @@
       if (isCheckout && !occ && !isPast) tag = window.VSTRB?.i18n?.checkout || 'checkout';
       if (isCheckin && isCheckout) tag = window.VSTRB?.i18n?.transition || 'transition';
 
+      let priceHtml = '';
+      if (calPriceMode !== 'off' && !occ && !isPast && dayPrices[day] !== undefined) {
+        const val = dayPrices[day];
+        if (calPriceMode === 'price') {
+          const kindCls = dayPriceKinds[day] === 'disc' ? ' has-disc' : (dayPriceKinds[day] === 'surch' ? ' has-surch' : '');
+          priceHtml = `<div class="price${kindCls}">${Number(val).toFixed(0)}\u00a0${escapeHtml(calCurrency)}</div>`;
+        } else if (calPriceMode === 'diff') {
+          const valNum = Number(val);
+          const sign = valNum > 0 ? '+' : '';
+          const decimals = Math.abs(valNum % 1) < 0.0001 ? 0 : 1;
+          const diffCls = val < 0 ? 'disc' : 'surch';
+          priceHtml = `<div class="price ${diffCls}">${sign}${valNum.toFixed(decimals)}%</div>`;
+        }
+      }
+
       cells.push(`
         <div class="${cls}" data-day="${day}">
           <div class="d">${d}</div>
           <div class="tag">${tag}</div>
+          ${priceHtml}
         </div>
       `);
     }
@@ -429,18 +445,28 @@
       let selFrom = null;
       let selTo = null;
 
+      const calCurrency = root.dataset.currency || bookingRoot?.dataset?.currency || '';
+
       async function load() {
         const startMonth = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, '0')}`;
 
-        const res = await api({ path: `/vstrb/v1/calendar?unit_id=${unitId}&month=${startMonth}&months=${monthsCount}` });
+        const currencyParam = calCurrency ? `&currency=${encodeURIComponent(calCurrency)}` : '';
+        const res = await api({ path: `/vstrb/v1/calendar?unit_id=${unitId}&month=${startMonth}&months=${monthsCount}${currencyParam}` });
         const occupied = new Set(res.occupiedDays || []);
         const ranges = res.ranges || [];
+        const dayPrices = res.dayPrices || {};
+        const dayPriceKinds = res.dayPriceKinds || {};
+        const calPriceMode = res.calPriceMode || 'off';
+        const resCurrency = res.currency || calCurrency || 'EUR';
+        const minPrice = res.minPrice ?? null;
+        const priceModeFull = res.priceMode || '';
+
 
         gridContainer.innerHTML = '';
         for (let i = 0; i < monthsCount; i++) {
           const mDate = new Date(cur.getFullYear(), cur.getMonth() + i, 1);
           const monthStr = `${mDate.getFullYear()}-${String(mDate.getMonth() + 1).padStart(2, '0')}`;
-          buildMonthGrid(gridContainer, monthStr, occupied, ranges);
+          buildMonthGrid(gridContainer, monthStr, occupied, ranges, dayPrices, calPriceMode, resCurrency, dayPriceKinds);
         }
 
         // Hide main header title if multi-month
@@ -479,6 +505,28 @@
 
         const legend = qs(root, '.vstrb-cal-legend');
         const selected = qs(root, '.vstrb-cal-selected');
+
+        if (legend) {
+          const existingPriceModeLabel = qs(legend, '.vstrb-price-mode-label');
+          if (existingPriceModeLabel) existingPriceModeLabel.remove();
+          if (calPriceMode !== 'off') {
+            let labelText = '';
+            if (minPrice !== null) {
+              const priceStr = `${Number(minPrice).toFixed(0)}\u00a0${escapeHtml(resCurrency)}`;
+              const tpl = window.VSTRB?.i18n?.priceFrom?.[priceModeFull] || `from %s`;
+              labelText = tpl.replace('%s', priceStr);
+            } else {
+              labelText = window.VSTRB?.i18n?.priceModes?.[priceModeFull] || '';
+            }
+            if (labelText) {
+              const span = document.createElement('span');
+              span.className = 'vstrb-price-mode-label';
+              span.textContent = labelText;
+              legend.appendChild(span);
+            }
+          }
+        }
+
         if (!bookingRoot) {
           if (legend) legend.style.display = 'none';
           if (selected) selected.style.display = 'none';

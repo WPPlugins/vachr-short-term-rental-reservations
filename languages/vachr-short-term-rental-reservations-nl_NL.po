@@ -1429,3 +1429,67 @@ msgstr "Volledige groep verwijderen?"
 msgid "Group deleted."
 msgstr "Groep verwijderd."
 
+
+
+msgid "from %s / night"
+msgstr "vanaf %s / nacht"
+
+msgid "from %s / stay"
+msgstr "vanaf %s / verblijf"
+
+msgid "from %s / person"
+msgstr "vanaf %s / persoon"
+
+msgid "per unit / night"
+msgstr "per eenheid / nacht"
+
+msgid "per person / night"
+msgstr "per persoon / nacht"
+
+msgid "Calendar Price Display"
+msgstr "Prijsweergave in kalender"
+
+msgid "Hidden (default)"
+msgstr "Verborgen (standaard)"
+
+msgid "Show nightly price"
+msgstr "Nachtprijs tonen"
+
+msgid "Show discount / surcharge only"
+msgstr "Alleen korting / toeslag tonen"
+
+msgid "Controls what is shown in each calendar day cell. Per-apartment override is available in the apartment editor."
+msgstr "Bepaalt wat in elke kalendercel wordt getoond. Een overschrijving per appartement is beschikbaar in de appartamenteditor."
+
+msgid "Calendar Price Badge"
+msgstr "Kalenderprijsbadge"
+
+msgid "Badge Background Color"
+msgstr "Achtergrondkleur badge"
+
+msgid "Badge Text Color"
+msgstr "Tekstkleur badge"
+
+msgid "Badge Font Size (px)"
+msgstr "Lettergrootte badge (px)"
+
+msgid "Discount Strip Color"
+msgstr "Kleur kortingsbalk"
+
+msgid "Surcharge Strip Color"
+msgstr "Kleur toeslagbalk"
+
+msgid "Price Mode Label Color"
+msgstr "Kleur prijsmoduslabel"
+
+msgid "Price Mode Label Size (px)"
+msgstr "Grootte prijsmoduslabel (px)"
+
+msgid "Price Mode Label Style"
+msgstr "Stijl prijsmoduslabel"
+
+msgid "Italic"
+msgstr "Cursief"
+
+msgid "Global default"
+msgstr "Globale standaard"

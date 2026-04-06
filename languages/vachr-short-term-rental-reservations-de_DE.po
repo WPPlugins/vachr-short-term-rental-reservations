@@ -1428,3 +1428,67 @@ msgstr "Gesamte Gruppe löschen?"
 msgid "Group deleted."
 msgstr "Gruppe gelöscht."
 
+
+
+msgid "from %s / night"
+msgstr "ab %s / Nacht"
+
+msgid "from %s / stay"
+msgstr "ab %s / Aufenthalt"
+
+msgid "from %s / person"
+msgstr "ab %s / Person"
+
+msgid "per unit / night"
+msgstr "pro Einheit / Nacht"
+
+msgid "per person / night"
+msgstr "pro Person / Nacht"
+
+msgid "Calendar Price Display"
+msgstr "Preisanzeige im Kalender"
+
+msgid "Hidden (default)"
+msgstr "Ausgeblendet (Standard)"
+
+msgid "Show nightly price"
+msgstr "Nachtpreis anzeigen"
+
+msgid "Show discount / surcharge only"
+msgstr "Nur Rabatt / Aufschlag anzeigen"
+
+msgid "Controls what is shown in each calendar day cell. Per-apartment override is available in the apartment editor."
+msgstr "Legt fest, was in jeder Kalenderzelle angezeigt wird. Eine Überschreibung pro Apartment ist im Apartment-Editor verfügbar."
+
+msgid "Calendar Price Badge"
+msgstr "Kalender-Preisabzeichen"
+
+msgid "Badge Background Color"
+msgstr "Hintergrundfarbe des Abzeichens"
+
+msgid "Badge Text Color"
+msgstr "Textfarbe des Abzeichens"
+
+msgid "Badge Font Size (px)"
+msgstr "Schriftgröße des Abzeichens (px)"
+
+msgid "Discount Strip Color"
+msgstr "Farbe des Rabattstreifens"
+
+msgid "Surcharge Strip Color"
+msgstr "Farbe des Aufpreisstreifens"
+
+msgid "Price Mode Label Color"
+msgstr "Farbe der Preismodusbeschriftung"
+
+msgid "Price Mode Label Size (px)"
+msgstr "Größe der Preismodusbeschriftung (px)"
+
+msgid "Price Mode Label Style"
+msgstr "Stil der Preismodusbeschriftung"
+
+msgid "Italic"
+msgstr "Kursiv"
+
+msgid "Global default"
+msgstr "Globaler Standard"

@@ -1398,3 +1398,67 @@ msgstr "删除整个组？"
 msgid "Group deleted."
 msgstr "组已删除。"
 
+
+
+msgid "from %s / night"
+msgstr "从 %s / 晚"
+
+msgid "from %s / stay"
+msgstr "从 %s / 次入住"
+
+msgid "from %s / person"
+msgstr "从 %s / 人"
+
+msgid "per unit / night"
+msgstr "每间 / 晚"
+
+msgid "per person / night"
+msgstr "每人 / 晚"
+
+msgid "Calendar Price Display"
+msgstr "日历价格显示"
+
+msgid "Hidden (default)"
+msgstr "隐藏（默认）"
+
+msgid "Show nightly price"
+msgstr "显示每晚价格"
+
+msgid "Show discount / surcharge only"
+msgstr "仅显示折扣/附加费"
+
+msgid "Controls what is shown in each calendar day cell. Per-apartment override is available in the apartment editor."
+msgstr "控制每个日历单元格中显示的内容。每个公寓的覆盖设置可在公寓编辑器中使用。"
+
+msgid "Calendar Price Badge"
+msgstr "日历价格徽章"
+
+msgid "Badge Background Color"
+msgstr "徽章背景颜色"
+
+msgid "Badge Text Color"
+msgstr "徽章文字颜色"
+
+msgid "Badge Font Size (px)"
+msgstr "徽章字体大小（px）"
+
+msgid "Discount Strip Color"
+msgstr "折扣条颜色"
+
+msgid "Surcharge Strip Color"
+msgstr "附加费条颜色"
+
+msgid "Price Mode Label Color"
+msgstr "价格模式标签颜色"
+
+msgid "Price Mode Label Size (px)"
+msgstr "价格模式标签大小（px）"
+
+msgid "Price Mode Label Style"
+msgstr "价格模式标签样式"
+
+msgid "Italic"
+msgstr "斜体"
+
+msgid "Global default"
+msgstr "全局默认"

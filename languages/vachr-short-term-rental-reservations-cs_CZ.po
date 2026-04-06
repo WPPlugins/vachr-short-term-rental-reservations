@@ -1424,3 +1424,67 @@ msgstr "Smazat celou skupinu?"
 msgid "Group deleted."
 msgstr "Skupina smazána."
 
+
+
+msgid "from %s / night"
+msgstr "od %s / noc"
+
+msgid "from %s / stay"
+msgstr "od %s / pobyt"
+
+msgid "from %s / person"
+msgstr "od %s / osobu"
+
+msgid "per unit / night"
+msgstr "za jednotku / noc"
+
+msgid "per person / night"
+msgstr "za osobu / noc"
+
+msgid "Calendar Price Display"
+msgstr "Zobrazení ceny v kalendáři"
+
+msgid "Hidden (default)"
+msgstr "Skryto (výchozí)"
+
+msgid "Show nightly price"
+msgstr "Zobrazit cenu za noc"
+
+msgid "Show discount / surcharge only"
+msgstr "Zobrazit pouze slevu / příplatek"
+
+msgid "Controls what is shown in each calendar day cell. Per-apartment override is available in the apartment editor."
+msgstr "Určuje, co se zobrazí v každém dni kalendáře. Přepsání pro konkrétní apartmán je k dispozici v editoru apartmánu."
+
+msgid "Calendar Price Badge"
+msgstr "Cenový štítek kalendáře"
+
+msgid "Badge Background Color"
+msgstr "Barva pozadí štítku"
+
+msgid "Badge Text Color"
+msgstr "Barva textu štítku"
+
+msgid "Badge Font Size (px)"
+msgstr "Velikost písma štítku (px)"
+
+msgid "Discount Strip Color"
+msgstr "Barva pruhu slevy"
+
+msgid "Surcharge Strip Color"
+msgstr "Barva pruhu příplatku"
+
+msgid "Price Mode Label Color"
+msgstr "Barva popisku cenového módu"
+
+msgid "Price Mode Label Size (px)"
+msgstr "Velikost popisku cenového módu (px)"
+
+msgid "Price Mode Label Style"
+msgstr "Styl popisku cenového módu"
+
+msgid "Italic"
+msgstr "Kurzíva"
+
+msgid "Global default"
+msgstr "Globální výchozí"

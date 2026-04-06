@@ -391,7 +391,44 @@ class VSTRB_Shortcodes {
 			}
 		}
 
-			// Apply collected inline CSS (from Global + Visual mode if active)
+			// Calendar price badge styling
+		if ($is_en('cal_price_bg') && !empty($visual['cal_price_bg'])) {
+			$bg = sanitize_hex_color($visual['cal_price_bg']);
+			$css .= ".vstrb-cal-day .price:not(.disc):not(.surch):not(.has-disc):not(.has-surch) { background: {$bg} !important; } ";
+		}
+		if ($is_en('cal_price_color') && !empty($visual['cal_price_color'])) {
+			$col = sanitize_hex_color($visual['cal_price_color']);
+			$css .= ".vstrb-cal-day .price:not(.disc):not(.surch) { color: {$col} !important; } ";
+		}
+		if ($is_en('cal_price_size') && !empty($visual['cal_price_size'])) {
+			$sz = (int)$visual['cal_price_size'];
+			$css .= ".vstrb-cal-day .price:not(.disc):not(.surch) { font-size: {$sz}px !important; } ";
+		}
+		if ($is_en('cal_disc_color') && !empty($visual['cal_disc_color'])) {
+			$dc = sanitize_hex_color($visual['cal_disc_color']);
+			$css .= ".vstrb-cal-day .price.disc { background: {$dc} !important; } ";
+			$css .= ".vstrb-cal-day .price.has-disc { background: {$dc} !important; } ";
+		}
+		if ($is_en('cal_surch_color') && !empty($visual['cal_surch_color'])) {
+			$sc = sanitize_hex_color($visual['cal_surch_color']);
+			$css .= ".vstrb-cal-day .price.surch { background: {$sc} !important; } ";
+			$css .= ".vstrb-cal-day .price.has-surch { background: {$sc} !important; } ";
+		}
+		if ($is_en('cal_price_lbl_color') && !empty($visual['cal_price_lbl_color'])) {
+			$lc = sanitize_hex_color($visual['cal_price_lbl_color']);
+			$css .= ".vstrb-price-mode-label { color: {$lc} !important; } ";
+		}
+		if ($is_en('cal_price_lbl_size') && !empty($visual['cal_price_lbl_size'])) {
+			$ls = (int)$visual['cal_price_lbl_size'];
+			$css .= ".vstrb-price-mode-label { font-size: {$ls}px !important; } ";
+		}
+		if ($is_en('cal_price_lbl_weight')) {
+			$css .= ".vstrb-price-mode-label { font-weight: bold !important; } ";
+		}
+		if ($is_en('cal_price_lbl_italic')) {
+			$css .= ".vstrb-price-mode-label { font-style: italic !important; } ";
+		}
+		// Apply collected inline CSS (from Global + Visual mode if active)
 			if ($css) {
 				wp_add_inline_style('vstrb-frontend', self::sanitize_inline_css($css));
 			}
@@ -646,6 +683,20 @@ class VSTRB_Shortcodes {
 				'sun' => esc_html__('Su', 'vachr-short-term-rental-reservations'),
 				'discount' => esc_html__('Discount', 'vachr-short-term-rental-reservations'),
 				'surcharge' => esc_html__('Surcharge', 'vachr-short-term-rental-reservations'),
+				'priceModes' => [
+					'per_unit_night'   => esc_html__('per unit / night', 'vachr-short-term-rental-reservations'),
+					'per_person_night' => esc_html__('per person / night', 'vachr-short-term-rental-reservations'),
+					'per_stay'         => esc_html__('per stay', 'vachr-short-term-rental-reservations'),
+					'per_night'        => esc_html__('per night', 'vachr-short-term-rental-reservations'),
+					'per_person'       => esc_html__('per person', 'vachr-short-term-rental-reservations'),
+				],
+				'priceFrom' => [
+					'per_unit_night'   => esc_html__('from %s / night', 'vachr-short-term-rental-reservations'),
+					'per_person_night' => esc_html__('from %s / night', 'vachr-short-term-rental-reservations'),
+					'per_stay'         => esc_html__('from %s / stay', 'vachr-short-term-rental-reservations'),
+					'per_night'        => esc_html__('from %s / night', 'vachr-short-term-rental-reservations'),
+					'per_person'       => esc_html__('from %s / person', 'vachr-short-term-rental-reservations'),
+				],
 			],
 		];
 	}

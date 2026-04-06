@@ -1186,6 +1186,12 @@ class VSTRB_Admin {
 			}
 			update_option('vstrb_available_languages', implode(',', $clean_languages));
 
+			$cal_price_mode_input = sanitize_text_field(wp_unslash($_POST['vstrb_cal_price_mode'] ?? 'off'));
+			if (!in_array($cal_price_mode_input, ['off', 'price', 'diff'], true)) {
+				$cal_price_mode_input = 'off';
+			}
+			update_option('vstrb_cal_price_mode', $cal_price_mode_input);
+
 			self::bump_services_cache_version();
 			echo '<div class="notice notice-success"><p>' . esc_html__('Settings saved.', 'vachr-short-term-rental-reservations') . '</p></div>';
 		}
@@ -1231,7 +1237,20 @@ class VSTRB_Admin {
 						<p class="description"><?php esc_html_e('Format: EUR=1,USD=1.08,CZK=24.50. Values are relative to base currency.', 'vachr-short-term-rental-reservations'); ?></p>
 					</td>
 				</tr>
-			</table>
+			
+				<tr>
+					<th scope="row"><?php esc_html_e('Calendar Price Display', 'vachr-short-term-rental-reservations'); ?></th>
+					<td>
+						<?php $cal_price_mode_current = (string) get_option('vstrb_cal_price_mode', 'off'); ?>
+						<select name="vstrb_cal_price_mode">
+							<option value="off" <?php selected($cal_price_mode_current, 'off'); ?>><?php esc_html_e('Hidden (default)', 'vachr-short-term-rental-reservations'); ?></option>
+							<option value="price" <?php selected($cal_price_mode_current, 'price'); ?>><?php esc_html_e('Show nightly price', 'vachr-short-term-rental-reservations'); ?></option>
+							<option value="diff" <?php selected($cal_price_mode_current, 'diff'); ?>><?php esc_html_e('Show discount / surcharge only', 'vachr-short-term-rental-reservations'); ?></option>
+						</select>
+						<p class="description"><?php esc_html_e('Controls what is shown in each calendar day cell. Per-apartment override is available in the apartment editor.', 'vachr-short-term-rental-reservations'); ?></p>
+					</td>
+				</tr>
+		</table>
 			<p class="submit">
 				<button type="submit" name="vstrb_save_general" class="button button-primary"><?php esc_html_e('Save Changes', 'vachr-short-term-rental-reservations'); ?></button>
 			</p>
@@ -2031,14 +2050,15 @@ class VSTRB_Admin {
 				'bs_color', 'bs_blur', 'bs_spread', 'bs_x', 'bs_y',
 				'cal_date_size', 'cal_date_color', 'cal_date_weight',
 				'cal_lbl_size', 'cal_lbl_color', 'cal_lbl_weight',
-				'btn_text', 'btn_bg', 'btn_color', 'btn_size', 'btn_radius', 'btn_font', 'btn_weight'
+				'btn_text', 'btn_bg', 'btn_color', 'btn_size', 'btn_radius', 'btn_font', 'btn_weight',
+				'cal_price_bg', 'cal_price_color', 'cal_price_size', 'cal_disc_color', 'cal_surch_color', 'cal_price_lbl_color', 'cal_price_lbl_size', 'cal_price_lbl_weight', 'cal_price_lbl_italic'
 			];
 			$visual = [];
 			foreach ($fields as $f) {
 				$val = sanitize_text_field(wp_unslash($_POST['vis_' . $f] ?? ''));
-				if (in_array($f, ['cal_bg', 'cal_text', 'cal_active', 'cal_occupied', 'form_bg', 'cal_h_color', 'frm_h_color', 'cal_occ_text', 'cal_sel_text', 'cal_outline', 'bs_color', 'cal_date_color', 'cal_lbl_color', 'btn_bg', 'btn_color'], true)) {
+				if (in_array($f, ['cal_bg', 'cal_text', 'cal_active', 'cal_occupied', 'form_bg', 'cal_h_color', 'frm_h_color', 'cal_occ_text', 'cal_sel_text', 'cal_outline', 'bs_color', 'cal_date_color', 'cal_lbl_color', 'btn_bg', 'btn_color', 'cal_price_bg', 'cal_price_color', 'cal_disc_color', 'cal_surch_color', 'cal_price_lbl_color'], true)) {
 					$visual[$f] = sanitize_hex_color($val);
-				} elseif (in_array($f, ['max_width', 'font_size', 'cal_h_size', 'frm_h_size', 'cal_outline_size', 'bs_blur', 'bs_spread', 'bs_x', 'bs_y', 'cal_date_size', 'cal_lbl_size', 'btn_size', 'btn_radius'], true)) {
+				} elseif (in_array($f, ['max_width', 'font_size', 'cal_h_size', 'frm_h_size', 'cal_outline_size', 'bs_blur', 'bs_spread', 'bs_x', 'bs_y', 'cal_date_size', 'cal_lbl_size', 'btn_size', 'btn_radius', 'cal_price_size', 'cal_price_lbl_size'], true)) {
 					$visual[$f] = (int)$val;
 				} else {
 					$visual[$f] = sanitize_text_field($val);
@@ -2341,6 +2361,64 @@ class VSTRB_Admin {
 					</td>
 				</tr>
 			</table>
+
+		<h3><?php esc_html_e('Calendar Price Badge', 'vachr-short-term-rental-reservations'); ?></h3>
+		<table class="form-table vstrb-styling-table">
+			<tr>
+				<th scope="row">
+					<label><input type="checkbox" name="vis_cal_price_bg_en" class="vstrb-style-en" <?php echo esc_attr($en('cal_price_bg')); ?>> <?php esc_html_e('Badge Background Color', 'vachr-short-term-rental-reservations'); ?></label>
+				</th>
+				<td><input type="color" name="vis_cal_price_bg" value="<?php echo esc_attr($visual['cal_price_bg'] ?? '#111111'); ?>"></td>
+			</tr>
+			<tr>
+				<th scope="row">
+					<label><input type="checkbox" name="vis_cal_price_color_en" class="vstrb-style-en" <?php echo esc_attr($en('cal_price_color')); ?>> <?php esc_html_e('Badge Text Color', 'vachr-short-term-rental-reservations'); ?></label>
+				</th>
+				<td><input type="color" name="vis_cal_price_color" value="<?php echo esc_attr($visual['cal_price_color'] ?? '#ffffff'); ?>"></td>
+			</tr>
+			<tr>
+				<th scope="row">
+					<label><input type="checkbox" name="vis_cal_price_size_en" class="vstrb-style-en" <?php echo esc_attr($en('cal_price_size')); ?>> <?php esc_html_e('Badge Font Size (px)', 'vachr-short-term-rental-reservations'); ?></label>
+				</th>
+				<td><input type="number" name="vis_cal_price_size" value="<?php echo (int)($visual['cal_price_size'] ?? 8); ?>" class="small-text" min="6" max="24"> px</td>
+			</tr>
+			<tr>
+				<th scope="row">
+					<label><input type="checkbox" name="vis_cal_disc_color_en" class="vstrb-style-en" <?php echo esc_attr($en('cal_disc_color')); ?>> <?php esc_html_e('Discount Strip Color', 'vachr-short-term-rental-reservations'); ?></label>
+				</th>
+				<td><input type="color" name="vis_cal_disc_color" value="<?php echo esc_attr($visual['cal_disc_color'] ?? '#16a34a'); ?>"></td>
+			</tr>
+			<tr>
+				<th scope="row">
+					<label><input type="checkbox" name="vis_cal_surch_color_en" class="vstrb-style-en" <?php echo esc_attr($en('cal_surch_color')); ?>> <?php esc_html_e('Surcharge Strip Color', 'vachr-short-term-rental-reservations'); ?></label>
+				</th>
+				<td><input type="color" name="vis_cal_surch_color" value="<?php echo esc_attr($visual['cal_surch_color'] ?? '#dc2626'); ?>"></td>
+			</tr>
+			<tr>
+				<th scope="row">
+					<label><input type="checkbox" name="vis_cal_price_lbl_color_en" class="vstrb-style-en" <?php echo esc_attr($en('cal_price_lbl_color')); ?>> <?php esc_html_e('Price Mode Label Color', 'vachr-short-term-rental-reservations'); ?></label>
+				</th>
+				<td><input type="color" name="vis_cal_price_lbl_color" value="<?php echo esc_attr($visual['cal_price_lbl_color'] ?? '#555555'); ?>"></td>
+			</tr>
+			<tr>
+				<th scope="row">
+					<label><input type="checkbox" name="vis_cal_price_lbl_size_en" class="vstrb-style-en" <?php echo esc_attr($en('cal_price_lbl_size')); ?>> <?php esc_html_e('Price Mode Label Size (px)', 'vachr-short-term-rental-reservations'); ?></label>
+				</th>
+				<td><input type="number" name="vis_cal_price_lbl_size" value="<?php echo (int)($visual['cal_price_lbl_size'] ?? 11); ?>" class="small-text" min="6" max="24"> px</td>
+			</tr>
+			<tr>
+				<th scope="row">
+					<?php esc_html_e('Price Mode Label Style', 'vachr-short-term-rental-reservations'); ?>
+				</th>
+				<td>
+					<label><input type="checkbox" name="vis_cal_price_lbl_weight_en" class="vstrb-style-en" <?php echo esc_attr($en('cal_price_lbl_weight')); ?>> <?php esc_html_e('Bold', 'vachr-short-term-rental-reservations'); ?></label>
+					<input type="hidden" name="vis_cal_price_lbl_weight" value="bold">
+					&nbsp;&nbsp;
+					<label><input type="checkbox" name="vis_cal_price_lbl_italic_en" class="vstrb-style-en" <?php echo esc_attr($en('cal_price_lbl_italic')); ?>> <?php esc_html_e('Italic', 'vachr-short-term-rental-reservations'); ?></label>
+					<input type="hidden" name="vis_cal_price_lbl_italic" value="italic">
+				</td>
+			</tr>
+		</table>
 
 			<p class="submit">
 				<button type="submit" name="vstrb_save_styling" class="button button-primary"><?php esc_html_e('Save Changes', 'vachr-short-term-rental-reservations'); ?></button>

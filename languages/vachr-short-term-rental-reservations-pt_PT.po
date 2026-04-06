@@ -1428,3 +1428,67 @@ msgstr "Eliminar todo o grupo?"
 msgid "Group deleted."
 msgstr "Grupo eliminado."
 
+
+
+msgid "from %s / night"
+msgstr "a partir de %s / noite"
+
+msgid "from %s / stay"
+msgstr "a partir de %s / estadia"
+
+msgid "from %s / person"
+msgstr "a partir de %s / pessoa"
+
+msgid "per unit / night"
+msgstr "por unidade / noite"
+
+msgid "per person / night"
+msgstr "por pessoa / noite"
+
+msgid "Calendar Price Display"
+msgstr "Exibição de preço no calendário"
+
+msgid "Hidden (default)"
+msgstr "Oculto (padrão)"
+
+msgid "Show nightly price"
+msgstr "Mostrar preço por noite"
+
+msgid "Show discount / surcharge only"
+msgstr "Mostrar apenas desconto / sobretaxa"
+
+msgid "Controls what is shown in each calendar day cell. Per-apartment override is available in the apartment editor."
+msgstr "Controla o que é exibido em cada célula do calendário. A substituição por apartamento está disponível no editor de apartamento."
+
+msgid "Calendar Price Badge"
+msgstr "Emblema de preço do calendário"
+
+msgid "Badge Background Color"
+msgstr "Cor de fundo do emblema"
+
+msgid "Badge Text Color"
+msgstr "Cor do texto do emblema"
+
+msgid "Badge Font Size (px)"
+msgstr "Tamanho da fonte do emblema (px)"
+
+msgid "Discount Strip Color"
+msgstr "Cor da faixa de desconto"
+
+msgid "Surcharge Strip Color"
+msgstr "Cor da faixa de sobretaxa"
+
+msgid "Price Mode Label Color"
+msgstr "Cor do rótulo do modo de preço"
+
+msgid "Price Mode Label Size (px)"
+msgstr "Tamanho do rótulo do modo de preço (px)"
+
+msgid "Price Mode Label Style"
+msgstr "Estilo do rótulo do modo de preço"
+
+msgid "Italic"
+msgstr "Itálico"
+
+msgid "Global default"
+msgstr "Padrão global"

@@ -1425,3 +1425,67 @@ msgstr "Удалить всю группу?"
 msgid "Group deleted."
 msgstr "Группа удалена."
 
+
+
+msgid "from %s / night"
+msgstr "от %s / ночь"
+
+msgid "from %s / stay"
+msgstr "от %s / проживание"
+
+msgid "from %s / person"
+msgstr "от %s / человек"
+
+msgid "per unit / night"
+msgstr "за номер / ночь"
+
+msgid "per person / night"
+msgstr "за человека / ночь"
+
+msgid "Calendar Price Display"
+msgstr "Отображение цены в календаре"
+
+msgid "Hidden (default)"
+msgstr "Скрыто (по умолчанию)"
+
+msgid "Show nightly price"
+msgstr "Показать цену за ночь"
+
+msgid "Show discount / surcharge only"
+msgstr "Показать только скидку / надбавку"
+
+msgid "Controls what is shown in each calendar day cell. Per-apartment override is available in the apartment editor."
+msgstr "Управляет отображением в каждой ячейке календаря. Переопределение для конкретной квартиры доступно в редакторе квартиры."
+
+msgid "Calendar Price Badge"
+msgstr "Ценовой бейдж календаря"
+
+msgid "Badge Background Color"
+msgstr "Цвет фона бейджа"
+
+msgid "Badge Text Color"
+msgstr "Цвет текста бейджа"
+
+msgid "Badge Font Size (px)"
+msgstr "Размер шрифта бейджа (px)"
+
+msgid "Discount Strip Color"
+msgstr "Цвет полосы скидки"
+
+msgid "Surcharge Strip Color"
+msgstr "Цвет полосы надбавки"
+
+msgid "Price Mode Label Color"
+msgstr "Цвет метки режима цены"
+
+msgid "Price Mode Label Size (px)"
+msgstr "Размер метки режима цены (px)"
+
+msgid "Price Mode Label Style"
+msgstr "Стиль метки режима цены"
+
+msgid "Italic"
+msgstr "Курсив"
+
+msgid "Global default"
+msgstr "Глобальное значение по умолчанию"

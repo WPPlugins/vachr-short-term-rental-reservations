@@ -192,6 +192,15 @@ class VSTRB_CPT {
 			 wp_kses(self::field('_vstrb_min_stay', $min_stay, 'number', 'e.g. 2'), self::allowed_input_html()).'</p>';
 		echo '<p><label><strong>'.esc_html__('Maximum stay (days)', 'vachr-short-term-rental-reservations').'</strong></label><br/>'.
 			 wp_kses(self::field('_vstrb_max_stay', $max_stay, 'number', 'e.g. 30'), self::allowed_input_html()).'</p>';
+		$cal_mode_unit = get_post_meta($post->ID, '_vstrb_cal_price_mode', true);
+		echo '<p><label><strong>'.esc_html__('Calendar Price Display', 'vachr-short-term-rental-reservations').'</strong></label><br/>';
+		echo '<select name="_vstrb_cal_price_mode">';
+		echo '<option value="">' . esc_html__('Global default', 'vachr-short-term-rental-reservations') . '</option>';
+		echo '<option value="off"' . selected($cal_mode_unit, 'off', false) . '>' . esc_html__('Hidden', 'vachr-short-term-rental-reservations') . '</option>';
+		echo '<option value="price"' . selected($cal_mode_unit, 'price', false) . '>' . esc_html__('Show nightly price', 'vachr-short-term-rental-reservations') . '</option>';
+		echo '<option value="diff"' . selected($cal_mode_unit, 'diff', false) . '>' . esc_html__('Show discount / surcharge only', 'vachr-short-term-rental-reservations') . '</option>';
+		echo '</select></p>';
+
 		echo '<p><label><strong>'.esc_html__('Booking Instructions', 'vachr-short-term-rental-reservations').'</strong></label><br/>'.
 			 '<textarea style="width:100%;min-height:120px" name="_vstrb_instructions">'.esc_textarea($instructions).'</textarea></p>';
 		echo '<p style="color:#666">'.esc_html__('Set amenities in the "Amenities" box on the right (tags).', 'vachr-short-term-rental-reservations').'</p>';
@@ -425,7 +434,7 @@ class VSTRB_CPT {
 			'_vstrb_checkin','_vstrb_checkout','_vstrb_instructions','_vstrb_capacity',
 			'_vstrb_price_mode',
 
-			'_vstrb_min_stay', '_vstrb_max_stay'
+			'_vstrb_min_stay', '_vstrb_max_stay', '_vstrb_cal_price_mode'
 		];
 		$currencies = array_map('trim', explode(',', get_option('vstrb_available_currencies', 'EUR')));
 		foreach ($currencies as $c) {

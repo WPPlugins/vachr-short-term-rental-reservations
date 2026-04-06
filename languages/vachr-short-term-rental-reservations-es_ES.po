@@ -1433,3 +1433,67 @@ msgstr "¿Eliminar todo el grupo?"
 msgid "Group deleted."
 msgstr "Grupo eliminado."
 
+
+
+msgid "from %s / night"
+msgstr "desde %s / noche"
+
+msgid "from %s / stay"
+msgstr "desde %s / estancia"
+
+msgid "from %s / person"
+msgstr "desde %s / persona"
+
+msgid "per unit / night"
+msgstr "por unidad / noche"
+
+msgid "per person / night"
+msgstr "por persona / noche"
+
+msgid "Calendar Price Display"
+msgstr "Visualización de precio en calendario"
+
+msgid "Hidden (default)"
+msgstr "Oculto (predeterminado)"
+
+msgid "Show nightly price"
+msgstr "Mostrar precio por noche"
+
+msgid "Show discount / surcharge only"
+msgstr "Mostrar solo descuento / recargo"
+
+msgid "Controls what is shown in each calendar day cell. Per-apartment override is available in the apartment editor."
+msgstr "Controla lo que se muestra en cada celda del calendario. La anulación por apartamento está disponible en el editor de apartamento."
+
+msgid "Calendar Price Badge"
+msgstr "Distintivo de precio del calendario"
+
+msgid "Badge Background Color"
+msgstr "Color de fondo del distintivo"
+
+msgid "Badge Text Color"
+msgstr "Color de texto del distintivo"
+
+msgid "Badge Font Size (px)"
+msgstr "Tamaño de fuente del distintivo (px)"
+
+msgid "Discount Strip Color"
+msgstr "Color de franja de descuento"
+
+msgid "Surcharge Strip Color"
+msgstr "Color de franja de recargo"
+
+msgid "Price Mode Label Color"
+msgstr "Color de etiqueta de modo de precio"
+
+msgid "Price Mode Label Size (px)"
+msgstr "Tamaño de etiqueta de modo de precio (px)"
+
+msgid "Price Mode Label Style"
+msgstr "Estilo de etiqueta de modo de precio"
+
+msgid "Italic"
+msgstr "Cursiva"
+
+msgid "Global default"
+msgstr "Predeterminado global"

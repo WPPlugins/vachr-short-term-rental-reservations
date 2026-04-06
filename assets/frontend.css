@@ -357,6 +357,42 @@
     line-height: 1.1;
 }
 
+.vstrb-cal-day .price {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    font-size: 8px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    padding: 2px 4px;
+    border-radius: 4px;
+    background: var(--vstrb-current-primary, #111);
+    color: #fff;
+    opacity: 0.82;
+    pointer-events: none;
+}
+
+.vstrb-cal-day .price.disc {
+    background: #16a34a;
+    color: #fff;
+    opacity: 0.9;
+}
+
+.vstrb-cal-day .price.surch {
+    background: #dc2626;
+    color: #fff;
+    opacity: 0.9;
+}
+
+.vstrb-cal-day .price.has-disc {
+    background: #16a34a;
+}
+
+.vstrb-cal-day .price.has-surch {
+    background: #dc2626;
+}
+
 .vstrb-cal-day.sel {
     outline: 2px solid var(--vstrb-current-primary, #111);
     outline-offset: -2px;
@@ -384,6 +420,15 @@
     font-weight: 500;
     background: var(--vstrb-current-bg, #fff);
     color: var(--vstrb-current-text, #374151);
+}
+
+.vstrb-price-mode-label {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--vstrb-current-text, #6b7280);
+    opacity: 0.7;
+    align-self: center;
+    font-style: italic;
 }
 
 .vstrb-pill-sel {
@@ -424,6 +469,10 @@
     }
 
     .vstrb-cal-day .tag {
+        display: none;
+    }
+
+    .vstrb-cal-day .price:not(.disc):not(.surch) {
         display: none;
     }
 }
