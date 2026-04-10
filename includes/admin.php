@@ -283,6 +283,7 @@ class VSTRB_Admin {
 	}
 
 	public static function register() {
+		add_action('admin_init', [__CLASS__, 'handle_export']);
 		add_menu_page(
 			__('Bookings', 'vachr-short-term-rental-reservations'),
 			__('Bookings', 'vachr-short-term-rental-reservations'),
@@ -945,6 +946,8 @@ class VSTRB_Admin {
 				echo '<a href="' . esc_url($unconfirmUrl) . '" class="button button-small">' . esc_html__('Set to Pending', 'vachr-short-term-rental-reservations') . '</a> ';
 			}
 			echo '<a href="' . esc_url($editUrl) . '" class="button button-small">' . esc_html($is_imported_row ? __('Edit note', 'vachr-short-term-rental-reservations') : __('Edit', 'vachr-short-term-rental-reservations')) . '</a> ';
+			$registrations_url = admin_url('admin.php?page=vstrb-guests&unit_id=' . (int) $r['unit_id'] . '&booking_id=' . (int) $r['id']);
+			echo '<a href="' . esc_url($registrations_url) . '" class="button button-small" title="' . esc_attr__('View guest registrations', 'vachr-short-term-rental-reservations') . '">' . esc_html_x('R', 'Abbreviation for Registrations button', 'vachr-short-term-rental-reservations') . '</a> ';
 			echo '<a href="' . esc_url($deleteUrl) . '" onclick="return confirm(\''.esc_js(__('Delete this booking?', 'vachr-short-term-rental-reservations')).'\')" class="button button-small button-link-delete" style="color:#a00">' . esc_html__('Delete', 'vachr-short-term-rental-reservations') . '</a>';
 			echo '</td>';
 			echo '</tr>';
@@ -2989,8 +2992,21 @@ class VSTRB_Admin {
 
 		// Filter by unit
 		$filter_unit = self::get_param_int('unit_id', 0);
+		$filter_booking_id = self::get_param_int('booking_id', 0);
 
-		$where = $filter_unit > 0 ? $wpdb->prepare('WHERE unit_id = %d', $filter_unit) : '';
+		$where_clauses = [];
+		if ($filter_unit > 0) {
+			$where_clauses[] = $wpdb->prepare('unit_id = %d', $filter_unit);
+		}
+		if ($filter_booking_id > 0) {
+			$where_clauses[] = $wpdb->prepare('booking_id = %d', $filter_booking_id);
+		}
+
+		$where = '';
+		if (!empty($where_clauses)) {
+			$where = 'WHERE ' . implode(' AND ', $where_clauses);
+		}
+
 		$rows  = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			"SELECT * FROM {$gr_table} {$where} ORDER BY id DESC"
 		);
@@ -3039,7 +3055,7 @@ class VSTRB_Admin {
 		<div class="wrap">
 			<h1><?php esc_html_e('Guest Registrations', 'vachr-short-term-rental-reservations'); ?></h1>
 
-			<form method="get" style="margin-bottom:16px;">
+			<form method="get" style="margin-bottom:16px; display: flex; align-items: center; gap: 10px;">
 				<input type="hidden" name="page" value="vstrb-guests">
 				<select name="unit_id">
                     <option value="0"><?php esc_html_e('- All Apartments -', 'vachr-short-term-rental-reservations'); ?></option>
@@ -3050,7 +3066,23 @@ class VSTRB_Admin {
 					<?php endforeach; ?>
 				</select>
 				<button type="submit" class="button"><?php esc_html_e('Filter', 'vachr-short-term-rental-reservations'); ?></button>
+				<?php if ($filter_unit > 0 || $filter_booking_id > 0): ?>
+					<a href="<?php echo esc_url(admin_url('admin.php?page=vstrb-guests')); ?>" class="button"><?php esc_html_e('Clear Filters', 'vachr-short-term-rental-reservations'); ?></a>
+				<?php endif; ?>
+				<a href="<?php echo esc_url(add_query_arg(['action' => 'export_csv', 'vstrb_export_nonce' => wp_create_nonce('vstrb_export_csv')], isset($_SERVER['REQUEST_URI']) ? sanitize_url(wp_unslash($_SERVER['REQUEST_URI'])) : '')); ?>" class="button button-secondary">
+					<?php esc_html_e('Export to CSV', 'vachr-short-term-rental-reservations'); ?>
+				</a>
 			</form>
+
+			<?php if ($filter_booking_id > 0): ?>
+				<div class="notice notice-info is-dismissible">
+					<?php
+				// translators: %d is the booking ID number.
+				$notice_text = sprintf(__('Showing guest registrations for booking #%d', 'vachr-short-term-rental-reservations'), $filter_booking_id);
+				?>
+				<p><?php echo esc_html($notice_text); ?></p>
+				</div>
+			<?php endif; ?>
 
 			<?php if (empty($rows)): ?>
 				<p><?php esc_html_e('No registrations found.', 'vachr-short-term-rental-reservations'); ?></p>
@@ -3227,6 +3259,91 @@ class VSTRB_Admin {
 			});
 		");
 		self::render_donation_box();
+	}
+
+	public static function handle_export() {
+		if (isset($_GET['page']) && $_GET['page'] === 'vstrb-guests' && isset($_GET['action']) && $_GET['action'] === 'export_csv') { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			if (!isset($_GET['vstrb_export_nonce']) || !wp_verify_nonce(sanitize_key($_GET['vstrb_export_nonce']), 'vstrb_export_csv')) {
+				wp_die(esc_html__('Security check failed.', 'vachr-short-term-rental-reservations'));
+			}
+			self::export_guest_registrations_csv();
+		}
+	}
+
+	private static function export_guest_registrations_csv() {
+		if (!current_user_can('manage_options')) {
+			wp_die(esc_html__('You do not have sufficient permissions to access this page.', 'vachr-short-term-rental-reservations'));
+		}
+
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+		$gr_table = $t['guest_registrations'];
+		$filter_unit = self::get_param_int('unit_id', 0);
+		$where = $filter_unit > 0 ? $wpdb->prepare('WHERE unit_id = %d', $filter_unit) : '';
+
+		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			"SELECT * FROM {$gr_table} {$where} ORDER BY id DESC"
+		);
+
+		$filename = 'guest-registrations-' . gmdate('Y-m-d') . '.csv';
+
+		header('Content-Type: text/csv; charset=utf-8');
+		header('Content-Disposition: attachment; filename=' . $filename);
+
+		// Build CSV in memory then echo — avoids direct filesystem calls on php://output.
+		ob_start();
+		$csv_handle = fopen('php://temp', 'w'); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
+		// BOM for Excel
+		fwrite($csv_handle, "\xEF\xBB\xBF"); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
+
+		fputcsv($csv_handle, [ // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fputcsv
+			__('Apartment', 'vachr-short-term-rental-reservations'),
+			__('First Name', 'vachr-short-term-rental-reservations'),
+			__('Last Name', 'vachr-short-term-rental-reservations'),
+			__('Date of Birth', 'vachr-short-term-rental-reservations'),
+			__('Street', 'vachr-short-term-rental-reservations'),
+			__('City', 'vachr-short-term-rental-reservations'),
+			__('State', 'vachr-short-term-rental-reservations'),
+			__('Document Type', 'vachr-short-term-rental-reservations'),
+			__('Document Number', 'vachr-short-term-rental-reservations'),
+			__('Nationality', 'vachr-short-term-rental-reservations'),
+			__('Stay From', 'vachr-short-term-rental-reservations'),
+			__('Stay To', 'vachr-short-term-rental-reservations'),
+			__('Email', 'vachr-short-term-rental-reservations'),
+			__('Source', 'vachr-short-term-rental-reservations'),
+			__('Booking Reference', 'vachr-short-term-rental-reservations'),
+			__('Submitted', 'vachr-short-term-rental-reservations'),
+		]);
+
+		foreach ($rows as $row) {
+			fputcsv($csv_handle, [ // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fputcsv
+				get_the_title($row->unit_id),
+				$row->first_name,
+				$row->last_name,
+				$row->date_of_birth,
+				$row->street,
+				$row->city,
+				$row->state,
+				$row->document_type,
+				$row->document_number,
+				$row->nationality,
+				$row->date_from,
+				$row->date_to,
+				$row->email,
+				$row->source,
+				$row->booking_reference,
+				$row->created_at,
+			]);
+		}
+
+		rewind($csv_handle); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_rewind
+		$csv_content = stream_get_contents($csv_handle);
+		fclose($csv_handle); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+		ob_end_clean();
+
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo $csv_content;
+		exit;
 	}
 
 	private static function render_donation_box() {

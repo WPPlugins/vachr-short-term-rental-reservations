@@ -1245,6 +1245,13 @@ msgstr "附加元数据（高级）"
 msgid "Guest Registrations"
 msgstr "住客登记"
 
+msgid "View guest registrations"
+msgstr "查看住客登记"
+
+msgctxt "Abbreviation for Registrations button"
+msgid "R"
+msgstr "登"
+
 msgid "Registration deleted."
 msgstr "登记已删除。"
 
@@ -1380,7 +1387,9 @@ msgstr "国家："
 msgid "Thank You!"
 msgstr "谢谢！"
 
-msgid "Your registration has been submitted successfully. We look forward to your stay!"
+msgid ""
+"Your registration has been submitted successfully. We look forward to your "
+"stay!"
 msgstr "您的注册已成功提交。期待您的入住！"
 
 msgid "Show guests"
@@ -1397,8 +1406,6 @@ msgstr "删除整个组？"
 
 msgid "Group deleted."
 msgstr "组已删除。"
-
-
 
 msgid "from %s / night"
 msgstr "从 %s / 晚"
@@ -1427,7 +1434,9 @@ msgstr "显示每晚价格"
 msgid "Show discount / surcharge only"
 msgstr "仅显示折扣/附加费"
 
-msgid "Controls what is shown in each calendar day cell. Per-apartment override is available in the apartment editor."
+msgid ""
+"Controls what is shown in each calendar day cell. Per-apartment override is "
+"available in the apartment editor."
 msgstr "控制每个日历单元格中显示的内容。每个公寓的覆盖设置可在公寓编辑器中使用。"
 
 msgid "Calendar Price Badge"
@@ -1462,3 +1471,297 @@ msgstr "斜体"
 
 msgid "Global default"
 msgstr "全局默认"
+
+#: includes/admin.php:1989
+msgid "Highlight"
+msgstr "强调"
+
+#: includes/admin.php:1910
+msgid "Highlight in calendar"
+msgstr "在日历中突出显示"
+
+#: includes/admin.php:1256
+msgid "Show nightly price (default)"
+msgstr "显示每晚价格（默认）"
+
+#: includes/admin.php:1255 includes/cpt.php:199
+msgid "Hidden"
+msgstr "隐"
+
+#: includes/admin.php:3154
+msgid "Pair"
+msgstr "一对"
+
+#: includes/admin.php:3134
+msgid "- Unpair / no booking -"
+msgstr "- 取消配对/不预订 -"
+
+#: includes/admin.php:3126
+msgid "Not linked"
+msgstr "未链接"
+
+#: includes/admin.php:3124
+msgid "Mixed group (different links)"
+msgstr "混合组（不同链接）"
+
+#: includes/admin.php:3068
+msgid "Linked Booking"
+msgstr "关联预订"
+
+#: includes/admin.php:2982
+msgid "Pairing removed."
+msgstr "配对已删除。"
+
+#: includes/admin.php:2980
+msgid "Registration group paired with booking."
+msgstr "报名团体与预订配对。"
+
+#: includes/admin.php:2977
+msgid "Unable to update pairing."
+msgstr "无法更新配对。"
+
+#: includes/admin.php:2959
+msgid "Selected booking is not compatible with this registration group."
+msgstr "所选预订与此注册组不兼容。"
+
+#: includes/admin.php:2938 includes/admin.php:2942
+msgid "Registration group not found."
+msgstr "未找到注册组。"
+
+#: includes/admin.php:947
+msgid "Edit note"
+msgstr "编辑备注"
+
+#: includes/admin.php:494
+msgid "Imported reservations can only edit note."
+msgstr "导入的预订只能编辑备注。"
+
+#: includes/admin.php:491
+msgid "Edit booking"
+msgstr "编辑预订"
+
+#: includes/admin.php:491
+msgid "Edit imported booking note"
+msgstr "编辑导入的预订单"
+
+#: includes/admin.php:460
+msgid "Booking updated."
+msgstr "预订已更新。"
+
+#: includes/admin.php:453
+msgid ""
+"Unable to save changes. The selected dates may conflict with another "
+"booking."
+msgstr "无法保存更改。所选日期可能与其他预订冲突。"
+
+#: includes/admin.php:394
+msgid "Invalid date range."
+msgstr "日期范围无效。"
+
+#: includes/admin.php:390
+msgid "Invalid unit selected."
+msgstr "选择的单位无效。"
+
+#: includes/admin.php:359
+msgid "Note updated."
+msgstr "注释已更新。"
+
+#: includes/admin.php:357
+msgid "Unable to save changes."
+msgstr "无法保存更改。"
+
+#: includes/admin.php:344 includes/admin.php:348 includes/admin.php:477
+msgid "Booking not found."
+msgstr "未找到预订。"
+
+#: includes/shortcodes.php:821
+msgid "Direct booking"
+msgstr "直接预订"
+
+#: includes/shortcodes.php:764 includes/shortcodes.php:854
+msgid "- select -"
+msgstr "- 选择 -"
+
+#. translators: %d: number of nights
+#: includes/shortcodes.php:678
+msgid "Maximum stay is %1$d nights."
+msgstr "最多入住 %1$d 晚。"
+
+#. translators: %d: number of nights
+#: includes/shortcodes.php:676
+msgid "Minimum stay is %1$d nights."
+msgstr "最短入住时间为 %1$d 晚。"
+
+#: includes/shortcodes.php:659
+msgid "Loading..."
+msgstr "加载中..."
+
+#. translators: %d: number of imported or updated blocks
+#: includes/ical.php:173
+msgid "Done. Imported/updated blocks: %d"
+msgstr "完毕。导入/更新的块：%d"
+
+#: includes/emails.php:348
+msgid "Address:"
+msgstr "地址："
+
+#: includes/emails.php:346
+msgid "Name:"
+msgstr "姓名："
+
+#: includes/emails.php:276
+msgid "Booking Reference:"
+msgstr "预订参考："
+
+#: includes/emails.php:273
+msgid "Booking Source:"
+msgstr "预订来源："
+
+#. translators: 1: count, 2: apartment title
+#: includes/emails.php:269
+msgid "New guest registration received for %2$s (%1$d guest)"
+msgid_plural "New guest registration received for %2$s (%1$d guests)"
+msgstr[0] "收到 %2$s（%1$d 客人）的新客人登记"
+msgstr[1] "收到 %2$s 位新客人登记（%1$d 位客人）"
+
+#: includes/cpt.php:260
+msgid ""
+"Seasonal prices (Christmas, New Year, weekend...) can be set in the "
+"\"Apartments -> Rates\" menu."
+msgstr "季节性价格（圣诞节、新年、周末...）可以在“公寓 -> 价格”菜单中设置。"
+
+#: includes/cpt.php:128
+msgid "Guest registration form with a custom heading in English."
+msgstr "带有自定义英文标题的宾客登记表。"
+
+#: includes/cpt.php:121
+msgid ""
+"Locale code for the form language (e.g. cs_CZ, de_DE, en_US). If omitted, "
+"the site language is used."
+msgstr "表单语言的区域设置代码（例如 cs_CZ、de_DE、en_US）。如果省略，则使用站点语言。"
+
+#: includes/cpt.php:120
+msgid ""
+"Custom heading shown above the form. If omitted, the apartment name is used."
+msgstr "自定义标题显示在表单上方。如果省略，则使用公寓名称。"
+
+#: includes/cpt.php:118
+msgid "vstrb_guest_registration"
+msgstr "vstrb_guest_registration"
+
+#: includes/cpt.php:112
+msgid "vstrb_booking_form / vstrb_availability_calendar"
+msgstr "vstrb_booking_form / vstrb_availability_calendar"
+
+#: includes/admin.php:3171
+msgid "Document"
+msgstr "文档"
+
+#: includes/admin.php:3167
+msgid "ID"
+msgstr "ID"
+
+#: includes/admin.php:3067
+msgid "Submitted"
+msgstr "已提交"
+
+#: includes/admin.php:3062
+msgid "Stay"
+msgstr "停留"
+
+#: includes/admin.php:3052
+msgid "Filter"
+msgstr "筛选"
+
+#: includes/admin.php:3045
+msgid "- All Apartments -"
+msgstr "- 所有公寓 -"
+
+#: includes/admin.php:2621
+msgid "Security check failed."
+msgstr "安全检查失败。"
+
+#: includes/admin.php:2561 includes/admin.php:2586
+msgid "URL"
+msgstr "网址"
+
+#: includes/admin.php:2537
+msgid "iCal feed not found."
+msgstr "未找到 iCal 源。"
+
+#. translators: %d: number of removed future iCal blocks
+#: includes/admin.php:2530
+msgid "iCal feed deleted. Removed future imported blocks: %d"
+msgstr "iCal 源已删除。删除了未来导入的块：%d"
+
+#: includes/admin.php:2254
+msgid "Spread"
+msgstr "传播"
+
+#: includes/admin.php:1929
+msgid "weekend"
+msgstr "周末"
+
+#. translators: 1: per unit/night rule, 2: weekend rule
+#: includes/admin.php:1927
+msgid "Most discounts should use %1$s or %2$s"
+msgstr "大多数折扣应使用 %1$s 或 %2$s"
+
+#: includes/admin.php:1891
+msgid "(e.g. Summer Season, Long Stay Discount)"
+msgstr "（例如夏季、长期住宿折扣）"
+
+#: includes/admin.php:1228
+msgid "Comma separated 2-letter language codes, e.g. cs,en,de,pl."
+msgstr "逗号分隔的 2 字母语言代码，例如cs,en,de,pl。"
+
+#: includes/admin.php:1225
+msgid "Available Languages"
+msgstr "可用语言"
+
+#: includes/admin.php:979 includes/emails.php:134
+msgid "Selected Services:"
+msgstr "精选服务："
+
+#: includes/admin.php:945
+msgid "Set to Pending"
+msgstr "设置为待处理"
+
+#. translators: %d: number of selected services
+#: includes/admin.php:927
+msgid "%d selected services"
+msgstr "%d 选定的服务"
+
+#. translators: 1: start index, 2: end index, 3: total count
+#: includes/admin.php:830
+msgid "Showing %1$d-%2$d of %3$d bookings"
+msgstr "显示 %1$d-%2$d 个预订（共 %3$d 个）"
+
+#: includes/admin.php:325
+msgid "Booking set to pending."
+msgstr "预订设置为待处理。"
+
+#. Author URI of the plugin
+#: vachr-short-term-rental-reservations.php
+msgid "https://vachr.cz"
+msgstr "https://vahr.cz"
+
+#. Author of the plugin
+#: vachr-short-term-rental-reservations.php
+msgid "Radomir Vachr"
+msgstr "拉多米尔·瓦赫尔"
+
+#. Description of the plugin
+#: vachr-short-term-rental-reservations.php
+msgid ""
+"A professional short-term rental booking engine for WordPress. Includes "
+"advanced seasonal pricing (Summer, Winter, Holidays), dynamic discounts, and"
+" multi-currency support. Sync effortlessly with Airbnb, Booking.com, and "
+"more via two-way iCal integration. Features a responsive frontend calendar, "
+"customizable contact fields, additional services (cleaning, parking, etc.), "
+"and automated email notifications. Lightweight, collision-protected, and "
+"fully translatable."
+msgstr ""
+"适用于 WordPress 的专业短期租赁预订引擎。包括高级季节性定价（夏季、冬季、节假日）、动态折扣和多货币支持。通过双向 iCal 集成，轻松与 "
+"Airbnb、Booking.com "
+"等同步。具有响应式前端日历、可自定义的联系字段、附加服务（清洁、停车等）和自动电子邮件通知。重量轻、防碰撞且完全可翻译。"

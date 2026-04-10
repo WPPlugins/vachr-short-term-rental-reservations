@@ -1276,6 +1276,13 @@ msgstr "Métadonnées supplémentaires (avancé)"
 msgid "Guest Registrations"
 msgstr "Inscriptions des clients"
 
+msgid "View guest registrations"
+msgstr "Voir les inscriptions des clients"
+
+msgctxt "Abbreviation for Registrations button"
+msgid "R"
+msgstr "R"
+
 msgid "Registration deleted."
 msgstr "Inscription supprimée."
 
@@ -1411,8 +1418,12 @@ msgstr "Pays :"
 msgid "Thank You!"
 msgstr "Merci !"
 
-msgid "Your registration has been submitted successfully. We look forward to your stay!"
-msgstr "Votre inscription a été soumise avec succès. Nous nous réjouissons de votre séjour !"
+msgid ""
+"Your registration has been submitted successfully. We look forward to your "
+"stay!"
+msgstr ""
+"Votre inscription a été soumise avec succès. Nous nous réjouissons de votre "
+"séjour !"
 
 msgid "Show guests"
 msgstr "Afficher les hôtes"
@@ -1428,8 +1439,6 @@ msgstr "Supprimer tout le groupe ?"
 
 msgid "Group deleted."
 msgstr "Groupe supprimé."
-
-
 
 msgid "from %s / night"
 msgstr "à partir de %s / nuit"
@@ -1458,8 +1467,12 @@ msgstr "Afficher le prix par nuit"
 msgid "Show discount / surcharge only"
 msgstr "Afficher uniquement remise / supplément"
 
-msgid "Controls what is shown in each calendar day cell. Per-apartment override is available in the apartment editor."
-msgstr "Contrôle ce qui est affiché dans chaque cellule du calendrier. Un remplacement par appartement est disponible dans l'éditeur d'appartement."
+msgid ""
+"Controls what is shown in each calendar day cell. Per-apartment override is "
+"available in the apartment editor."
+msgstr ""
+"Contrôle ce qui est affiché dans chaque cellule du calendrier. Un "
+"remplacement par appartement est disponible dans l'éditeur d'appartement."
 
 msgid "Calendar Price Badge"
 msgstr "Badge de prix du calendrier"
@@ -1493,3 +1506,315 @@ msgstr "Italique"
 
 msgid "Global default"
 msgstr "Valeur par défaut globale"
+
+#: includes/admin.php:1989
+msgid "Highlight"
+msgstr "Souligner"
+
+#: includes/admin.php:1910
+msgid "Highlight in calendar"
+msgstr "Surligner dans le calendrier"
+
+#: includes/admin.php:1256
+msgid "Show nightly price (default)"
+msgstr "Afficher le prix par nuit (par défaut)"
+
+#: includes/admin.php:1255 includes/cpt.php:199
+msgid "Hidden"
+msgstr "Caché"
+
+#: includes/admin.php:3154
+msgid "Pair"
+msgstr "Paire"
+
+#: includes/admin.php:3134
+msgid "- Unpair / no booking -"
+msgstr "- Dissocier / pas de réservation -"
+
+#: includes/admin.php:3126
+msgid "Not linked"
+msgstr "Non lié"
+
+#: includes/admin.php:3124
+msgid "Mixed group (different links)"
+msgstr "Groupe mixte (différents liens)"
+
+#: includes/admin.php:3068
+msgid "Linked Booking"
+msgstr "Réservation liée"
+
+#: includes/admin.php:2982
+msgid "Pairing removed."
+msgstr "Couplage supprimé."
+
+#: includes/admin.php:2980
+msgid "Registration group paired with booking."
+msgstr "Inscription de groupe couplée à la réservation."
+
+#: includes/admin.php:2977
+msgid "Unable to update pairing."
+msgstr "Impossible de mettre à jour le couplage."
+
+#: includes/admin.php:2959
+msgid "Selected booking is not compatible with this registration group."
+msgstr ""
+"La réservation sélectionnée n'est pas compatible avec ce groupe "
+"d'inscription."
+
+#: includes/admin.php:2938 includes/admin.php:2942
+msgid "Registration group not found."
+msgstr "Groupe d'inscription introuvable."
+
+#: includes/admin.php:947
+msgid "Edit note"
+msgstr "Modifier la note"
+
+#: includes/admin.php:494
+msgid "Imported reservations can only edit note."
+msgstr "Les réservations importées ne peuvent modifier que la note."
+
+#: includes/admin.php:491
+msgid "Edit booking"
+msgstr "Modifier la réservation"
+
+#: includes/admin.php:491
+msgid "Edit imported booking note"
+msgstr "Modifier la note de réservation importée"
+
+#: includes/admin.php:460
+msgid "Booking updated."
+msgstr "Réservation mise à jour."
+
+#: includes/admin.php:453
+msgid ""
+"Unable to save changes. The selected dates may conflict with another "
+"booking."
+msgstr ""
+"Impossible d'enregistrer les modifications. Les dates sélectionnées peuvent "
+"entrer en conflit avec une autre réservation."
+
+#: includes/admin.php:394
+msgid "Invalid date range."
+msgstr "Plage de dates non valide."
+
+#: includes/admin.php:390
+msgid "Invalid unit selected."
+msgstr "Unité sélectionnée non valide."
+
+#: includes/admin.php:359
+msgid "Note updated."
+msgstr "Remarque mise à jour."
+
+#: includes/admin.php:357
+msgid "Unable to save changes."
+msgstr "Impossible d'enregistrer les modifications."
+
+#: includes/admin.php:344 includes/admin.php:348 includes/admin.php:477
+msgid "Booking not found."
+msgstr "Réservation introuvable."
+
+#: includes/shortcodes.php:821
+msgid "Direct booking"
+msgstr "Réservation directe"
+
+#: includes/shortcodes.php:764 includes/shortcodes.php:854
+msgid "- select -"
+msgstr "- sélectionner -"
+
+#. translators: %d: number of nights
+#: includes/shortcodes.php:678
+msgid "Maximum stay is %1$d nights."
+msgstr "Le séjour maximum est de %1$d nuits."
+
+#. translators: %d: number of nights
+#: includes/shortcodes.php:676
+msgid "Minimum stay is %1$d nights."
+msgstr "Le séjour minimum est de %1$d nuits."
+
+#: includes/shortcodes.php:659
+msgid "Loading..."
+msgstr "Chargement..."
+
+#. translators: %d: number of imported or updated blocks
+#: includes/ical.php:173
+msgid "Done. Imported/updated blocks: %d"
+msgstr "Fait. Blocs importés/mis à jour : %d"
+
+#: includes/emails.php:348
+msgid "Address:"
+msgstr "Adresse:"
+
+#: includes/emails.php:346
+msgid "Name:"
+msgstr "Nom:"
+
+#: includes/emails.php:276
+msgid "Booking Reference:"
+msgstr "Référence de réservation :"
+
+#: includes/emails.php:273
+msgid "Booking Source:"
+msgstr "Source de réservation :"
+
+#. translators: 1: count, 2: apartment title
+#: includes/emails.php:269
+msgid "New guest registration received for %2$s (%1$d guest)"
+msgid_plural "New guest registration received for %2$s (%1$d guests)"
+msgstr[0] "Nouvelle inscription d'invité reçue pour %2$s (invité %1$d)"
+msgstr[1] "Nouvelle inscription d'invité reçue pour %2$s (%1$d invités)"
+
+#: includes/cpt.php:260
+msgid ""
+"Seasonal prices (Christmas, New Year, weekend...) can be set in the "
+"\"Apartments -> Rates\" menu."
+msgstr ""
+"Les tarifs saisonniers (Noël, Nouvel An, week-end...) peuvent être fixés "
+"dans le menu \"Appartements -> Tarifs\"."
+
+#: includes/cpt.php:128
+msgid "Guest registration form with a custom heading in English."
+msgstr ""
+"Formulaire d'inscription des invités avec un en-tête personnalisé en "
+"anglais."
+
+#: includes/cpt.php:121
+msgid ""
+"Locale code for the form language (e.g. cs_CZ, de_DE, en_US). If omitted, "
+"the site language is used."
+msgstr ""
+"Code régional pour la langue du formulaire (par exemple, cs_CZ, de_DE, "
+"en_US). En cas d'omission, la langue du site est utilisée."
+
+#: includes/cpt.php:120
+msgid ""
+"Custom heading shown above the form. If omitted, the apartment name is used."
+msgstr ""
+"En-tête personnalisé affiché au-dessus du formulaire. S'il est omis, le nom "
+"de l'appartement est utilisé."
+
+#: includes/cpt.php:118
+msgid "vstrb_guest_registration"
+msgstr "vstrb_guest_registration"
+
+#: includes/cpt.php:112
+msgid "vstrb_booking_form / vstrb_availability_calendar"
+msgstr "vstrb_booking_form / vstrb_availability_calendar"
+
+#: includes/admin.php:3171
+msgid "Document"
+msgstr "Document"
+
+#: includes/admin.php:3167
+msgid "ID"
+msgstr "IDENTIFIANT"
+
+#: includes/admin.php:3067
+msgid "Submitted"
+msgstr "Soumis"
+
+#: includes/admin.php:3062
+msgid "Stay"
+msgstr "Rester"
+
+#: includes/admin.php:3052
+msgid "Filter"
+msgstr "Filtre"
+
+#: includes/admin.php:3045
+msgid "- All Apartments -"
+msgstr "- Tous les appartements -"
+
+#: includes/admin.php:2621
+msgid "Security check failed."
+msgstr "Le contrôle de sécurité a échoué."
+
+#: includes/admin.php:2561 includes/admin.php:2586
+msgid "URL"
+msgstr "URL"
+
+#: includes/admin.php:2537
+msgid "iCal feed not found."
+msgstr "Flux iCal introuvable."
+
+#. translators: %d: number of removed future iCal blocks
+#: includes/admin.php:2530
+msgid "iCal feed deleted. Removed future imported blocks: %d"
+msgstr "Flux iCal supprimé. Suppression des futurs blocs importés : %d"
+
+#: includes/admin.php:2254
+msgid "Spread"
+msgstr "Propagé"
+
+#: includes/admin.php:1929
+msgid "weekend"
+msgstr "fin de semaine"
+
+#. translators: 1: per unit/night rule, 2: weekend rule
+#: includes/admin.php:1927
+msgid "Most discounts should use %1$s or %2$s"
+msgstr "La plupart des remises doivent utiliser %1$s ou %2$s"
+
+#: includes/admin.php:1891
+msgid "(e.g. Summer Season, Long Stay Discount)"
+msgstr "(par exemple saison estivale, réduction long séjour)"
+
+#: includes/admin.php:1228
+msgid "Comma separated 2-letter language codes, e.g. cs,en,de,pl."
+msgstr ""
+"Codes de langue à 2 lettres séparés par des virgules, par ex. cs,en,de,pl."
+
+#: includes/admin.php:1225
+msgid "Available Languages"
+msgstr "Langues disponibles"
+
+#: includes/admin.php:979 includes/emails.php:134
+msgid "Selected Services:"
+msgstr "Prestations sélectionnées :"
+
+#: includes/admin.php:945
+msgid "Set to Pending"
+msgstr "Définir sur En attente"
+
+#. translators: %d: number of selected services
+#: includes/admin.php:927
+msgid "%d selected services"
+msgstr "%d services sélectionnés"
+
+#. translators: 1: start index, 2: end index, 3: total count
+#: includes/admin.php:830
+msgid "Showing %1$d-%2$d of %3$d bookings"
+msgstr "Affichage de %1$d-%2$d sur %3$d réservations"
+
+#: includes/admin.php:325
+msgid "Booking set to pending."
+msgstr "Réservation en attente."
+
+#. Author URI of the plugin
+#: vachr-short-term-rental-reservations.php
+msgid "https://vachr.cz"
+msgstr "https://vachr.cz"
+
+#. Author of the plugin
+#: vachr-short-term-rental-reservations.php
+msgid "Radomir Vachr"
+msgstr "Radomir Vachr"
+
+#. Description of the plugin
+#: vachr-short-term-rental-reservations.php
+msgid ""
+"A professional short-term rental booking engine for WordPress. Includes "
+"advanced seasonal pricing (Summer, Winter, Holidays), dynamic discounts, and"
+" multi-currency support. Sync effortlessly with Airbnb, Booking.com, and "
+"more via two-way iCal integration. Features a responsive frontend calendar, "
+"customizable contact fields, additional services (cleaning, parking, etc.), "
+"and automated email notifications. Lightweight, collision-protected, and "
+"fully translatable."
+msgstr ""
+"Un moteur professionnel de réservation de location à court terme pour "
+"WordPress. Comprend une tarification saisonnière avancée (été, hiver, "
+"vacances), des remises dynamiques et une prise en charge multidevises. "
+"Synchronisez sans effort avec Airbnb, Booking.com et bien plus encore via "
+"l'intégration iCal bidirectionnelle. Comprend un calendrier frontal réactif,"
+" des champs de contact personnalisables, des services supplémentaires "
+"(nettoyage, parking, etc.) et des notifications automatisées par e-mail. "
+"Léger, protégé contre les collisions et entièrement traduisible."

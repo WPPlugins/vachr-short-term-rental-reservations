@@ -1245,6 +1245,13 @@ msgstr "追加メタデータ（詳細）"
 msgid "Guest Registrations"
 msgstr "ゲスト登録"
 
+msgid "View guest registrations"
+msgstr "ゲスト登録を表示"
+
+msgctxt "Abbreviation for Registrations button"
+msgid "R"
+msgstr "登"
+
 msgid "Registration deleted."
 msgstr "登録が削除されました。"
 
@@ -1380,7 +1387,9 @@ msgstr "国："
 msgid "Thank You!"
 msgstr "ありがとうございます！"
 
-msgid "Your registration has been submitted successfully. We look forward to your stay!"
+msgid ""
+"Your registration has been submitted successfully. We look forward to your "
+"stay!"
 msgstr "登録が正常に送信されました。ご滞在を楽しみにしております！"
 
 msgid "Show guests"
@@ -1397,8 +1406,6 @@ msgstr "グループ全体を削除しますか？"
 
 msgid "Group deleted."
 msgstr "グループを削除しました。"
-
-
 
 msgid "from %s / night"
 msgstr "%s から / 泊"
@@ -1427,7 +1434,9 @@ msgstr "1泊の価格を表示"
 msgid "Show discount / surcharge only"
 msgstr "割引/追加料金のみ表示"
 
-msgid "Controls what is shown in each calendar day cell. Per-apartment override is available in the apartment editor."
+msgid ""
+"Controls what is shown in each calendar day cell. Per-apartment override is "
+"available in the apartment editor."
 msgstr "各カレンダーセルに表示される内容を制御します。アパートごとの上書きはアパート編集画面で設定できます。"
 
 msgid "Calendar Price Badge"
@@ -1462,3 +1471,298 @@ msgstr "イタリック"
 
 msgid "Global default"
 msgstr "グローバルデフォルト"
+
+#: includes/admin.php:1989
+msgid "Highlight"
+msgstr "ハイライト"
+
+#: includes/admin.php:1910
+msgid "Highlight in calendar"
+msgstr "カレンダーのハイライト"
+
+#: includes/admin.php:1256
+msgid "Show nightly price (default)"
+msgstr "1 泊あたりの料金を表示 (デフォルト)"
+
+#: includes/admin.php:1255 includes/cpt.php:199
+msgid "Hidden"
+msgstr "隠れた"
+
+#: includes/admin.php:3154
+msgid "Pair"
+msgstr "ペア"
+
+#: includes/admin.php:3134
+msgid "- Unpair / no booking -"
+msgstr "- ペアリング解除 / 予約なし -"
+
+#: includes/admin.php:3126
+msgid "Not linked"
+msgstr "リンクされていません"
+
+#: includes/admin.php:3124
+msgid "Mixed group (different links)"
+msgstr "混合グループ (異なるリンク)"
+
+#: includes/admin.php:3068
+msgid "Linked Booking"
+msgstr "リンクされた予約"
+
+#: includes/admin.php:2982
+msgid "Pairing removed."
+msgstr "ペアリングが解除されました。"
+
+#: includes/admin.php:2980
+msgid "Registration group paired with booking."
+msgstr "予約とペアになった登録グループ。"
+
+#: includes/admin.php:2977
+msgid "Unable to update pairing."
+msgstr "ペアリングを更新できません。"
+
+#: includes/admin.php:2959
+msgid "Selected booking is not compatible with this registration group."
+msgstr "選択した予約はこの登録グループと互換性がありません。"
+
+#: includes/admin.php:2938 includes/admin.php:2942
+msgid "Registration group not found."
+msgstr "登録グループが見つかりません。"
+
+#: includes/admin.php:947
+msgid "Edit note"
+msgstr "メモを編集する"
+
+#: includes/admin.php:494
+msgid "Imported reservations can only edit note."
+msgstr "インポートされた予約はメモのみを編集できます。"
+
+#: includes/admin.php:491
+msgid "Edit booking"
+msgstr "予約を編集する"
+
+#: includes/admin.php:491
+msgid "Edit imported booking note"
+msgstr "インポートされた予約メモを編集する"
+
+#: includes/admin.php:460
+msgid "Booking updated."
+msgstr "予約を更新しました。"
+
+#: includes/admin.php:453
+msgid ""
+"Unable to save changes. The selected dates may conflict with another "
+"booking."
+msgstr "変更を保存できません。選択した日付は別の予約と競合する可能性があります。"
+
+#: includes/admin.php:394
+msgid "Invalid date range."
+msgstr "日付範囲が無効です。"
+
+#: includes/admin.php:390
+msgid "Invalid unit selected."
+msgstr "無効なユニットが選択されました。"
+
+#: includes/admin.php:359
+msgid "Note updated."
+msgstr "ノートが更新されました。"
+
+#: includes/admin.php:357
+msgid "Unable to save changes."
+msgstr "変更を保存できません。"
+
+#: includes/admin.php:344 includes/admin.php:348 includes/admin.php:477
+msgid "Booking not found."
+msgstr "予約が見つかりませんでした。"
+
+#: includes/shortcodes.php:821
+msgid "Direct booking"
+msgstr "直接予約"
+
+#: includes/shortcodes.php:764 includes/shortcodes.php:854
+msgid "- select -"
+msgstr "- 選択 -"
+
+#. translators: %d: number of nights
+#: includes/shortcodes.php:678
+msgid "Maximum stay is %1$d nights."
+msgstr "最大宿泊日数は%1$d泊です。"
+
+#. translators: %d: number of nights
+#: includes/shortcodes.php:676
+msgid "Minimum stay is %1$d nights."
+msgstr "最低宿泊日数は%1$d泊です。"
+
+#: includes/shortcodes.php:659
+msgid "Loading..."
+msgstr "読み込み中..."
+
+#. translators: %d: number of imported or updated blocks
+#: includes/ical.php:173
+msgid "Done. Imported/updated blocks: %d"
+msgstr "終わり。インポート/更新されたブロック: %d"
+
+#: includes/emails.php:348
+msgid "Address:"
+msgstr "住所："
+
+#: includes/emails.php:346
+msgid "Name:"
+msgstr "名前："
+
+#: includes/emails.php:276
+msgid "Booking Reference:"
+msgstr "予約番号:"
+
+#: includes/emails.php:273
+msgid "Booking Source:"
+msgstr "予約元:"
+
+#. translators: 1: count, 2: apartment title
+#: includes/emails.php:269
+msgid "New guest registration received for %2$s (%1$d guest)"
+msgid_plural "New guest registration received for %2$s (%1$d guests)"
+msgstr[0] "%2$s (%1$d ゲスト) の新規ゲスト登録を受け取りました"
+msgstr[1] "%2$s 件の新規ゲスト登録を受け取りました (%1$d 件のゲスト)"
+
+#: includes/cpt.php:260
+msgid ""
+"Seasonal prices (Christmas, New Year, weekend...) can be set in the "
+"\"Apartments -> Rates\" menu."
+msgstr "季節料金（クリスマス、新年、週末など）は、「アパートメント -> 料金」メニューで設定できます。"
+
+#: includes/cpt.php:128
+msgid "Guest registration form with a custom heading in English."
+msgstr "英語のカスタム見出しが付いたゲスト登録フォーム。"
+
+#: includes/cpt.php:121
+msgid ""
+"Locale code for the form language (e.g. cs_CZ, de_DE, en_US). If omitted, "
+"the site language is used."
+msgstr "フォーム言語のロケール コード (例: cs_CZ、de_DE、en_US)。省略した場合は、サイトの言語が使用されます。"
+
+#: includes/cpt.php:120
+msgid ""
+"Custom heading shown above the form. If omitted, the apartment name is used."
+msgstr "フォームの上に表示されるカスタム見出し。省略した場合はアパートメント名が使用されます。"
+
+#: includes/cpt.php:118
+msgid "vstrb_guest_registration"
+msgstr "vstrb_guest_registration"
+
+#: includes/cpt.php:112
+msgid "vstrb_booking_form / vstrb_availability_calendar"
+msgstr "vstrb_booking_form / vstrb_availability_calendar"
+
+#: includes/admin.php:3171
+msgid "Document"
+msgstr "書類"
+
+#: includes/admin.php:3167
+msgid "ID"
+msgstr "ID"
+
+#: includes/admin.php:3067
+msgid "Submitted"
+msgstr "提出済み"
+
+#: includes/admin.php:3062
+msgid "Stay"
+msgstr "滞在する"
+
+#: includes/admin.php:3052
+msgid "Filter"
+msgstr "フィルター"
+
+#: includes/admin.php:3045
+msgid "- All Apartments -"
+msgstr "- すべてのアパートメント -"
+
+#: includes/admin.php:2621
+msgid "Security check failed."
+msgstr "セキュリティチェックに失敗しました。"
+
+#: includes/admin.php:2561 includes/admin.php:2586
+msgid "URL"
+msgstr "URL"
+
+#: includes/admin.php:2537
+msgid "iCal feed not found."
+msgstr "iCal フィードが見つかりません。"
+
+#. translators: %d: number of removed future iCal blocks
+#: includes/admin.php:2530
+msgid "iCal feed deleted. Removed future imported blocks: %d"
+msgstr "iCal フィードが削除されました。今後インポートされるブロックを削除しました: %d"
+
+#: includes/admin.php:2254
+msgid "Spread"
+msgstr "広める"
+
+#: includes/admin.php:1929
+msgid "weekend"
+msgstr "週末"
+
+#. translators: 1: per unit/night rule, 2: weekend rule
+#: includes/admin.php:1927
+msgid "Most discounts should use %1$s or %2$s"
+msgstr "ほとんどの割引では %1$s または %2$s を使用する必要があります。"
+
+#: includes/admin.php:1891
+msgid "(e.g. Summer Season, Long Stay Discount)"
+msgstr "（例：サマーシーズン、長期滞在割引）"
+
+#: includes/admin.php:1228
+msgid "Comma separated 2-letter language codes, e.g. cs,en,de,pl."
+msgstr "カンマ区切りの 2 文字の言語コード。例: cs、en、de、pl。"
+
+#: includes/admin.php:1225
+msgid "Available Languages"
+msgstr "利用可能な言語"
+
+#: includes/admin.php:979 includes/emails.php:134
+msgid "Selected Services:"
+msgstr "選択されたサービス:"
+
+#: includes/admin.php:945
+msgid "Set to Pending"
+msgstr "保留に設定"
+
+#. translators: %d: number of selected services
+#: includes/admin.php:927
+msgid "%d selected services"
+msgstr "%d の選択されたサービス"
+
+#. translators: 1: start index, 2: end index, 3: total count
+#: includes/admin.php:830
+msgid "Showing %1$d-%2$d of %3$d bookings"
+msgstr "%3$d件中%1$d-%2$d件の予約を表示しています"
+
+#: includes/admin.php:325
+msgid "Booking set to pending."
+msgstr "予約は保留に設定されています。"
+
+#. Author URI of the plugin
+#: vachr-short-term-rental-reservations.php
+msgid "https://vachr.cz"
+msgstr "https://vachr.cz"
+
+#. Author of the plugin
+#: vachr-short-term-rental-reservations.php
+msgid "Radomir Vachr"
+msgstr "ラドミール・ヴァクル"
+
+#. Description of the plugin
+#: vachr-short-term-rental-reservations.php
+msgid ""
+"A professional short-term rental booking engine for WordPress. Includes "
+"advanced seasonal pricing (Summer, Winter, Holidays), dynamic discounts, and"
+" multi-currency support. Sync effortlessly with Airbnb, Booking.com, and "
+"more via two-way iCal integration. Features a responsive frontend calendar, "
+"customizable contact fields, additional services (cleaning, parking, etc.), "
+"and automated email notifications. Lightweight, collision-protected, and "
+"fully translatable."
+msgstr ""
+"WordPress 用のプロフェッショナルな短期レンタル予約エンジン。高度な季節料金 "
+"(夏期、冬期、祝日)、動的割引、および複数通貨のサポートが含まれます。双方向の iCal 統合により、Airbnb、Booking.com "
+"などと簡単に同期できます。応答性の高いフロントエンド カレンダー、カスタマイズ可能な連絡先フィールド、追加サービス "
+"(清掃、駐車場など)、および自動電子メール通知が特徴です。軽量で、衝突から保護され、完全に移動可能です。"
