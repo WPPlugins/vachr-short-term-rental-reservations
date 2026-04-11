@@ -1237,6 +1237,7 @@ class VSTRB_REST {
 
 	public static function quote($req) {
 		$data = self::request_json_array($req);
+		$is_admin_user = current_user_can('manage_options');
 		$unit_id = (int)($data['unit_id'] ?? 0);
 		$date_from = self::sanitize_scalar_text($data['date_from'] ?? '');
 		$date_to = self::sanitize_scalar_text($data['date_to'] ?? '');
@@ -1257,7 +1258,7 @@ class VSTRB_REST {
 		// Validation: Min/Max stay
 		$min_stay = (int)get_post_meta($unit_id, '_vstrb_min_stay', true);
 		$max_stay = (int)get_post_meta($unit_id, '_vstrb_max_stay', true);
-		if ($min_stay > 0 && $nights < $min_stay) return new WP_REST_Response(['error'=>'min_stay_violation', 'limit'=>$min_stay], 400);
+		if (!$is_admin_user && $min_stay > 0 && $nights < $min_stay) return new WP_REST_Response(['error'=>'min_stay_violation', 'limit'=>$min_stay], 400);
 		if ($max_stay > 0 && $nights > $max_stay) return new WP_REST_Response(['error'=>'max_stay_violation', 'limit'=>$max_stay], 400);
 
 		[$svc_sum, $svc_lines] = self::services_price($unit_id, $services, $date_from, $date_to, $guests, $currency, $locale);
@@ -1281,6 +1282,7 @@ class VSTRB_REST {
 		$t = VSTRB_DB::tables();
 
 		$data = self::request_json_array($req);
+		$is_admin_user = current_user_can('manage_options');
 		$unit_id = (int)($data['unit_id'] ?? 0);
 		$date_from = self::sanitize_scalar_text($data['date_from'] ?? '');
 		$date_to = self::sanitize_scalar_text($data['date_to'] ?? '');
@@ -1306,7 +1308,7 @@ class VSTRB_REST {
 		if (!empty($hp)) {
 			return new WP_REST_Response(['error'=>'robot_detected'], 400);
 		}
-		if (!VSTRB_Shortcodes::verify_captcha($captcha_token, $captcha)) {
+		if (!$is_admin_user && !VSTRB_Shortcodes::verify_captcha($captcha_token, $captcha)) {
 			return new WP_REST_Response(['error'=>'captcha_invalid'], 400);
 		}
 		if (get_post_meta($unit_id, '_vstrb_is_paused', true)) {
@@ -1328,7 +1330,7 @@ class VSTRB_REST {
 		// Validation: Min/Max stay
 		$min_stay = (int)get_post_meta($unit_id, '_vstrb_min_stay', true);
 		$max_stay = (int)get_post_meta($unit_id, '_vstrb_max_stay', true);
-		if ($min_stay > 0 && $nights < $min_stay) {
+		if (!$is_admin_user && $min_stay > 0 && $nights < $min_stay) {
 			return new WP_REST_Response(['error'=>'min_stay_violation', 'limit'=>$min_stay], 400);
 		}
 		if ($max_stay > 0 && $nights > $max_stay) {

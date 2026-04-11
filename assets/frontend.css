@@ -13,6 +13,11 @@
     flex-wrap: wrap;
 }
 
+/* Honeypot must stay hidden even if inline styles are altered by filters. */
+.vstrb .vstrb-hp {
+    display: none !important;
+}
+
 .vstrb .vstrb-row-half {
     align-items: flex-start;
 }

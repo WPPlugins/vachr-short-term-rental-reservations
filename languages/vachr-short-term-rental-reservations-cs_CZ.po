@@ -1159,6 +1159,9 @@ msgstr ""
 "Pokud se vám tento plugin líbí a je pro vás užitečný, zvažte prosím malý "
 "příspěvek na podporu dalšího vývoje a údržby. Pomozte mi jej udržet zdarma!"
 
+msgid "Need help with setup? I offer one-time WordPress setup for short-term rentals, including connection to Booking.com, Airbnb, and more for 100 EUR, plus optional yearly light support for 20 EUR."
+msgstr "Potřebujete pomoct s nastavením? Nabízím jednorázové nastavení WordPressu pro krátkodobé pronájmy včetně propojení s Booking.com, Airbnb a dalšími za 100 EUR, plus volitelnou drobnou roční podporu za 20 EUR."
+
 msgid "Buy me a coffee"
 msgstr "Kupte mi kávu"
 

@@ -1298,7 +1298,10 @@ class VSTRB_Admin {
 		$data['isAdmin'] = true;
 		wp_localize_script('vstrb-frontend', 'VSTRB', $data);
 
-		echo wp_kses($html, VSTRB_Shortcodes::get_allowed_markup());
+		// Render plugin-generated markup without KSES stripping so admin booking form
+		// keeps required inline styles and data-* attributes.
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo $html;
 		echo '</div>';
 		self::render_donation_box();
 	}
@@ -3355,6 +3358,7 @@ class VSTRB_Admin {
 			<div style="flex-grow: 1;">
 				<h3 style="margin-top: 0; margin-bottom: 5px;"><?php esc_html_e('Support Developer', 'vachr-short-term-rental-reservations'); ?></h3>
 				<p style="margin: 0; color: #666;"><?php esc_html_e('If you like this plugin and find it useful, please consider a small donation to support further development and maintenance. Help me keep it free!', 'vachr-short-term-rental-reservations'); ?></p>
+				<p style="margin: 8px 0 0; color: #666;"><?php esc_html_e('Need help with setup? I offer one-time WordPress setup for short-term rentals, including connection to Booking.com, Airbnb, and more for 100 EUR, plus optional yearly light support for 20 EUR.', 'vachr-short-term-rental-reservations'); ?></p>
 			</div>
 			<div>
 				<a href="https://buymeacoffee.com/vachr" target="_blank" class="button button-primary button-hero" style="background: #FFDD00; border-color: #FFDD00; color: #000000; display: flex; align-items: center; gap: 8px; font-weight: bold;">

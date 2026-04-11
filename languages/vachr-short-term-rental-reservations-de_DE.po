@@ -1163,6 +1163,9 @@ msgstr ""
 "eine kleine Spende zur Unterstützung der weiteren Entwicklung und Wartung. "
 "Helfen Sie mir, es kostenlos zu halten!"
 
+msgid "Need help with setup? I offer one-time WordPress setup for short-term rentals, including connection to Booking.com, Airbnb, and more for 100 EUR, plus optional yearly light support for 20 EUR."
+msgstr "Brauchen Sie Hilfe bei der Einrichtung? Ich biete eine einmalige WordPress-Einrichtung für Kurzzeitvermietungen an, inklusive Anbindung an Booking.com, Airbnb und weitere Kanäle für 100 EUR, plus optionalen kleinen jährlichen Support für 20 EUR."
+
 msgid "Buy me a coffee"
 msgstr "Kauf mir einen Kaffee"
 

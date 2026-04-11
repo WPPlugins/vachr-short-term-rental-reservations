@@ -22,6 +22,8 @@ This plugin is a complete powerhouse that handles everything from initial bookin
 
 This plugin is completely free to use. However, if you find it helpful and would like to support its further development, any small donation (even just a few Euros) is greatly appreciated. Your support will help me implement upcoming features like automated arrival reminders and many others. You can manage an unlimited number of apartments, everything is fully translatable, and it offers all the essential tools without limitations. I use it myself and can personally vouch for its reliability and effectiveness.
 
+Need help with setup? I offer one-time WordPress setup for short-term rentals, including connection to Booking.com, Airbnb, and more for 100 EUR, plus optional yearly light support for 20 EUR.
+
 = Key Advantages =
 * **Ultimate All-in-One Tool:** Manage everything from bookings and pricing to guest registration and custom services in one intuitive interface.
 * **Flexible Discounts & Pricing:** Create advanced seasonal pricing, weekend rates, and dynamic discounts based on stay duration or specific conditions.
@@ -102,6 +104,11 @@ Example URL:
 This is useful when sending a registration link directly from a booking confirmation email.
 
 == Changelog ==
+
+= 1.5.4 =
+* Add offering details for WordPress setup
+* Admin calendar booking form: CAPTCHA validation is now bypassed for users with `manage_options` to prevent `captcha_invalid` when creating bookings from wp-admin.
+* Admin calendar booking form: minimum stay restriction is no longer enforced for users with `manage_options`, so admins can create manual short stays (e.g. 1 night) even if the apartment has a higher minimum.
 
 = 1.5.3 =
 * added missing translations

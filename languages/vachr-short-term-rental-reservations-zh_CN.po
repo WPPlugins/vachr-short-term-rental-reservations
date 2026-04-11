@@ -1138,6 +1138,9 @@ msgid ""
 " to support further development and maintenance. Help me keep it free!"
 msgstr "如果您喜欢这个插件并觉得有用，请考虑小额捐赠以支持进一步的开发和维护。帮助我保持它免费！"
 
+msgid "Need help with setup? I offer one-time WordPress setup for short-term rentals, including connection to Booking.com, Airbnb, and more for 100 EUR, plus optional yearly light support for 20 EUR."
+msgstr "需要设置方面的帮助吗？我提供一次性 WordPress 短租配置服务，包含对接 Booking.com、Airbnb 等渠道，价格为 100 EUR；另可选每年 20 EUR 的轻量支持。"
+
 msgid "Buy me a coffee"
 msgstr "请我喝杯咖啡"
 
