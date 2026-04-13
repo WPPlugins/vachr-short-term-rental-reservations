@@ -1163,8 +1163,15 @@ msgstr ""
 "apoiar o desenvolvimento e manutenção contínuos. Ajude-me a mantê-lo "
 "gratuito!"
 
-msgid "Need help with setup? I offer one-time WordPress setup for short-term rentals, including connection to Booking.com, Airbnb, and more for 100 EUR, plus optional yearly light support for 20 EUR."
-msgstr "Precisa de ajuda com a configuração? Ofereço uma configuração única do WordPress para alugueres de curta duração, incluindo ligação ao Booking.com, Airbnb e outros canais por 100 EUR, mais um pequeno suporte anual opcional por 20 EUR."
+msgid ""
+"Need help with setup? I offer one-time WordPress setup for short-term "
+"rentals, including connection to Booking.com, Airbnb, and more for 100 EUR, "
+"plus optional yearly light support for 20 EUR."
+msgstr ""
+"Precisa de ajuda com a configuração? Ofereço uma configuração única do "
+"WordPress para alugueres de curta duração, incluindo ligação ao Booking.com,"
+" Airbnb e outros canais por 100 EUR, mais um pequeno suporte anual opcional "
+"por 20 EUR."
 
 msgid "Buy me a coffee"
 msgstr "Pague-me um café"
@@ -1816,3 +1823,406 @@ msgstr ""
 "personalizáveis, serviços adicionais (limpeza, estacionamento, etc.) e "
 "notificações automatizadas por e-mail. Leve, protegido contra colisões e "
 "totalmente traduzível."
+
+msgid "Add Billing Details"
+msgstr "Add Billing Details"
+
+msgid "Remove Billing Details"
+msgstr "Remove Billing Details"
+
+msgid "Billing Name"
+msgstr "Billing Name"
+
+msgid "Company ID"
+msgstr "Company ID"
+
+msgid "VAT ID"
+msgstr "VAT ID"
+
+msgid "Billing Street"
+msgstr "Billing Street"
+
+msgid "Billing City"
+msgstr "Billing City"
+
+msgid "ZIP Code"
+msgstr "ZIP Code"
+
+msgid "Billing Country"
+msgstr "Billing Country"
+
+msgid "Billing enabled"
+msgstr "Billing enabled"
+
+msgid "Billing Enabled"
+msgstr "Billing Enabled"
+
+msgid "Billing ZIP"
+msgstr "Billing ZIP"
+
+msgid "Print Invoice"
+msgstr "Print Invoice"
+
+msgid "Print invoice"
+msgstr "Print invoice"
+
+msgid "Invoice"
+msgstr "Invoice"
+
+msgid "Supplier"
+msgstr "Supplier"
+
+msgid "Customer"
+msgstr "Customer"
+
+msgid "Issue Date"
+msgstr "Issue Date"
+
+msgid "Quantity"
+msgstr "Quantity"
+
+msgid "Unit Price"
+msgstr "Unit Price"
+
+msgid "Close"
+msgstr "Close"
+
+msgid ""
+"Price not available. Link this registration group to a booking with total "
+"price to print a complete invoice."
+msgstr ""
+"Price not available. Link this registration group to a booking with total "
+"price to print a complete invoice."
+
+msgid "Please provide a valid email and stay dates."
+msgstr "Please provide a valid email and stay dates."
+
+msgid "Unable to update contact details."
+msgstr "Unable to update contact details."
+
+msgid "Contact details updated."
+msgstr "Contact details updated."
+
+msgid "Edit contact"
+msgstr "Edit contact"
+
+msgid "Save Contact"
+msgstr "Save Contact"
+
+msgid "Registration not found."
+msgstr "Registration not found."
+
+msgid "Please fill in all required guest fields."
+msgstr "Please fill in all required guest fields."
+
+msgid "Unable to update guest details."
+msgstr "Unable to update guest details."
+
+msgid "Guest details updated."
+msgstr "Guest details updated."
+
+msgid "Edit guest"
+msgstr "Edit guest"
+
+msgid "Save guest"
+msgstr "Save guest"
+
+msgid "Actions"
+msgstr "Ações"
+
+msgid "All methods"
+msgstr "Todos os métodos"
+
+msgid "All statuses"
+msgstr "Todos os status"
+
+msgid "Apply Filters"
+msgstr "Aplicar filtros"
+
+msgid "Auto-confirm Booking After Payment"
+msgstr "Confirmar automaticamente a reserva após o pagamento"
+
+msgid "Automatically set booking status to confirmed when payment is matched."
+msgstr ""
+"Defina automaticamente o status da reserva como confirmado quando o "
+"pagamento for combinado."
+
+msgid "Bank Notify URL"
+msgstr "URL de notificação do banco"
+
+msgid "Bank transfer"
+msgstr "Transferência bancária"
+
+msgid "Bank Transfer"
+msgstr "Transferência Bancária"
+
+msgid "Bank Transfer Instructions"
+msgstr "Instruções para transferência bancária"
+
+msgid "Bank Webhook Token"
+msgstr "Token de webhook do banco"
+
+msgid "Billing City"
+msgstr "Cidade de cobrança"
+
+msgid "Billing Country"
+msgstr "País de cobrança"
+
+msgid "Billing Details"
+msgstr "Detalhes de cobrança"
+
+msgid "Billing enabled"
+msgstr "Faturamento ativado"
+
+msgid "Billing Name"
+msgstr "Nome de cobrança"
+
+msgid "Billing Street"
+msgstr "Rua de cobrança"
+
+msgid "Booking"
+msgstr "Reserva"
+
+msgid "Booking Behavior"
+msgstr "Comportamento de reserva"
+
+msgid "Booking Form Payment Shortcode"
+msgstr "Código curto de pagamento do formulário de reserva"
+
+msgid "Booking ID"
+msgstr "ID da reserva"
+
+msgid "Calendar"
+msgstr "Calendário"
+
+msgid "Cash"
+msgstr "Dinheiro"
+
+msgid "Clear Filters"
+msgstr "Limpar filtros"
+
+msgid "Company ID"
+msgstr "ID da empresa"
+
+msgid ""
+"Copy Signing secret (whsec_...) from Stripe webhook details and paste it "
+"below."
+msgstr ""
+"Copie o segredo de assinatura (whsec_...) dos detalhes do webhook do Stripe "
+"e cole-o abaixo."
+
+msgid "Currency"
+msgstr "Moeda"
+
+msgid "Customer"
+msgstr "Cliente"
+
+msgid "Edit Invoice"
+msgstr "Editar fatura"
+
+msgid "Endpoint URL:"
+msgstr "URL do terminal:"
+
+msgid "Fill in billing details for selected payment method."
+msgstr "Preencha os detalhes de cobrança da forma de pagamento selecionada."
+
+msgid "Filters"
+msgstr "Filtros"
+
+msgid "Guest Registrations"
+msgstr "Registros de convidados"
+
+msgid "iCal Imports"
+msgstr "Importações iCal"
+
+msgid "Invoice"
+msgstr "Fatura"
+
+msgid "Invoice not found."
+msgstr "Fatura não encontrada."
+
+msgid "Invoice Number"
+msgstr "Número da fatura"
+
+msgid "Invoice Status"
+msgstr "Status da fatura"
+
+msgid "Invoice Total"
+msgstr "Total da fatura"
+
+msgid "Invoice updated."
+msgstr "Fatura atualizada."
+
+msgid "Invoice/payment tables are not available."
+msgstr "As tabelas de fatura/pagamento não estão disponíveis."
+
+msgid "Invoices & Transactions"
+msgstr "Faturas e transações"
+
+msgid "Invoicing"
+msgstr "Faturamento"
+
+msgid "Localization & Currency"
+msgstr "Localização e moeda"
+
+msgid "Mark Paid"
+msgstr "Marcar como pago"
+
+msgid "No bookings found."
+msgstr "Nenhuma reserva encontrada."
+
+msgid "No invoices or payments found."
+msgstr "Nenhuma fatura ou pagamento encontrado."
+
+msgid ""
+"Open Stripe Dashboard -> Developers -> API keys and copy Publishable key "
+"(pk_...) and Secret key (sk_...)."
+msgstr ""
+"Abra Stripe Dashboard -> Desenvolvedores -> Chaves de API e copie a chave "
+"publicável (pk_...) e a chave secreta (sk_...)."
+
+msgid "Open Stripe Dashboard -> Developers -> Webhooks -> Add endpoint."
+msgstr ""
+"Abra Stripe Dashboard -> Desenvolvedores -> Webhooks -> Adicionar endpoint."
+
+msgid "Optional. Leave empty to use current booking page URL."
+msgstr "Opcional. Deixe em branco para usar o URL da página de reserva atual."
+
+msgid "Paid At"
+msgstr "Pago em"
+
+msgid "Paste keys below and save this page."
+msgstr "Cole as chaves abaixo e salve esta página."
+
+msgid "Payment"
+msgstr "Pagamento"
+
+msgid "Payment card (Stripe)"
+msgstr "Cartão de pagamento (faixa)"
+
+msgid "Payment has been successfully completed. Thank you!"
+msgstr "O pagamento foi concluído com sucesso. Obrigado!"
+
+msgid "Payment marked as paid and invoice matched."
+msgstr "Pagamento marcado como pago e fatura conciliada."
+
+msgid "Payment Method"
+msgstr "Método de pagamento"
+
+msgid "Payment Status"
+msgstr "Status de pagamento"
+
+msgid "Payments & Invoices"
+msgstr "Pagamentos e faturas"
+
+msgid "Public key from Stripe (pk_...)."
+msgstr "Chave pública do Stripe (pk_...)."
+
+msgid "Redirecting to payment gateway..."
+msgstr "Redirecionando para gateway de pagamento..."
+
+msgid "Save Invoice"
+msgstr "Salvar fatura"
+
+msgid "Secret key from Stripe (sk_...)."
+msgstr "Chave secreta do Stripe (sk_...)."
+
+msgid "Select event: checkout.session.completed"
+msgstr "Selecione o evento: checkout.session.completed"
+
+msgid "Services"
+msgstr "Serviços"
+
+msgid "Settings"
+msgstr "Configurações"
+
+msgid "Shared secret token for bank callback endpoint."
+msgstr ""
+"Token secreto compartilhado para endpoint de retorno de chamada bancária."
+
+msgid ""
+"Shown after bank transfer booking submission (IBAN, variable symbol, due "
+"date, etc.)."
+msgstr ""
+"Apresentado após o envio da reserva por transferência bancária (IBAN, "
+"símbolo variável, data de vencimento, etc.)."
+
+msgid "Signing secret from Stripe webhook endpoint (whsec_...)."
+msgstr "Assinando segredo do endpoint do stripe webhook (whsec_...)."
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "Stripe Cancel URL"
+msgstr "URL de cancelamento de faixa"
+
+msgid "Stripe Gateway"
+msgstr "Gateway de listras"
+
+msgid "Stripe Publishable Key"
+msgstr "Chave publicável Stripe"
+
+msgid "Stripe Secret Key"
+msgstr "Chave secreta de listra"
+
+msgid "Stripe Setup Guide"
+msgstr "Guia de configuração do Stripe"
+
+msgid "Stripe Success URL"
+msgstr "URL de sucesso de distribuição"
+
+msgid "Stripe Webhook Secret"
+msgstr "Segredo do Stripe Webhook"
+
+msgid "Styling"
+msgstr "Estilo"
+
+msgid ""
+"There was a problem with payment confirmation. Please try again or contact "
+"us."
+msgstr ""
+"Houve um problema com a confirmação do pagamento. Por favor, tente novamente"
+" ou entre em contato conosco."
+
+msgid "Total Amount"
+msgstr "Montante total"
+
+msgid "Unable to mark payment as paid."
+msgstr "Não foi possível marcar o pagamento como pago."
+
+msgid "Unable to save invoice."
+msgstr "Não foi possível salvar a fatura."
+
+msgid "Unit"
+msgstr "Unidade"
+
+msgid "Use shortcode attributes to enable/disable payment methods per form."
+msgstr ""
+"Use atributos de shortcode para ativar/desativar métodos de pagamento por "
+"formulário."
+
+msgid "VAT ID"
+msgstr "ID de IVA"
+
+msgid "Webhook URL"
+msgstr "URL do webhook"
+
+msgid "ZIP Code"
+msgstr "CEP"
+
+msgid "Enable credit card payments via Stripe."
+msgstr "Habilite pagamentos com cartão de crédito via Stripe."
+
+msgid "Enable bank transfer payments."
+msgstr "Habilite pagamentos por transferência bancária."
+
+msgid "Enable cash payments."
+msgstr "Habilite pagamentos em dinheiro."
+
+msgid ""
+"Shows the booking form in USD with credit card (Stripe), bank transfer, and "
+"cash payments enabled, displayed as a one-column grid for 3 months."
+msgstr ""
+"Mostra o formulário de reserva em dólares americanos com cartão de crédito "
+"(Stripe), transferência bancária e pagamentos em dinheiro habilitados, "
+"exibido como uma grade de uma coluna por 3 meses."

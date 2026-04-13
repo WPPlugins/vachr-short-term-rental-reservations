@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.5.3
+Stable tag: 1.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,6 +27,7 @@ Need help with setup? I offer one-time WordPress setup for short-term rentals, i
 = Key Advantages =
 * **Ultimate All-in-One Tool:** Manage everything from bookings and pricing to guest registration and custom services in one intuitive interface.
 * **Flexible Discounts & Pricing:** Create advanced seasonal pricing, weekend rates, and dynamic discounts based on stay duration or specific conditions.
+* **Stripe Payments & Flexible Checkout:** Accept online card payments via Stripe, and optionally enable bank transfer or cash payment methods.
 * **Custom Registration Forms:** Build your own registration forms with custom fields to collect exactly the guest data you need.
 * **Custom Services with Pricing:** Offer and manage additional services (like cleaning, breakfast, or bike rentals) with their own configurable prices.
 * **Total Visual Control:** Easily customize the look and feel of your booking calendars and forms to match your site's design.
@@ -49,6 +50,10 @@ Need help with setup? I offer one-time WordPress setup for short-term rentals, i
 11. Admin - Two-way iCal synchronization settings for external OTAs.
 12. Admin - Global services and amenities management.
 13. Public guest registration form for collecting tourist tax data.
+14. Admin - Payment methods configuration.
+15. Admin - Invoice management.
+16. Booking form - payment form.
+17. Payment page via Stripe.
 
 == Installation ==
 
@@ -104,6 +109,27 @@ Example URL:
 This is useful when sending a registration link directly from a booking confirmation email.
 
 == Changelog ==
+
+= 1.6.0 =
+* Added online payments support with Stripe integration, including configurable Stripe keys, webhook secret, and optional success/cancel URLs.
+* Added configurable payment methods in booking form shortcode: card (Stripe), bank transfer, and cash.
+* Added payment return-state handling for successful/failed payment confirmations in the frontend booking flow.
+* Added new **Invoices & Transactions** admin page for managing invoice and payment records.
+* Added invoice editing tools in admin (status, number, amount, currency, paid timestamp, and billing fields).
+* Added payment/invoice filtering in admin by status, method, and booking ID.
+* Added one-click **Mark Paid** workflow with invoice matching and admin notices.
+* Added optional auto-confirm booking behavior after successful payment matching.
+* Extended settings with **Payments & Invoices** section, Stripe setup guide, bank transfer instructions, and callback token support.
+* Added and updated localization strings for payment and invoice features across bundled language files.
+
+= 1.5.5 =
+* Extended guest registration form with optional billing details section (`Add Billing Details` button).
+* Added billing fields storage for guest registration groups (`billing_name`, `company_id`, `vat_id`, billing address).
+* Added `Edit contact` action in **Bookings → Guest Registrations** to update shared contact and billing data for a whole registration group.
+* Added `Edit guest` action in registration detail rows to update individual guest identity/document/address fields.
+* Added `Print invoice` action for registration groups with a one-click printable invoice page.
+* Extended Guest Registrations CSV export with billing columns.
+* Added translation keys for all newly introduced billing/invoice/edit labels across all bundled language files and recompiled `.mo` files.
 
 = 1.5.4 =
 * Add offering details for WordPress setup

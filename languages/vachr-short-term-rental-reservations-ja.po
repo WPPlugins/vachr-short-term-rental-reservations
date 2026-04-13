@@ -1138,8 +1138,13 @@ msgid ""
 " to support further development and maintenance. Help me keep it free!"
 msgstr "このプラグインを気に入っていただけたら、さらなる開発とメンテナンスのために少額の寄付をご検討ください。無料で維持するのにご協力ください！"
 
-msgid "Need help with setup? I offer one-time WordPress setup for short-term rentals, including connection to Booking.com, Airbnb, and more for 100 EUR, plus optional yearly light support for 20 EUR."
-msgstr "設定でお困りですか？ Booking.com、Airbnb などとの連携を含む短期賃貸向け WordPress の初期設定を 100 EUR で承ります。さらに、年間の軽微なサポートを 20 EUR で任意でご提供します。"
+msgid ""
+"Need help with setup? I offer one-time WordPress setup for short-term "
+"rentals, including connection to Booking.com, Airbnb, and more for 100 EUR, "
+"plus optional yearly light support for 20 EUR."
+msgstr ""
+"設定でお困りですか？ Booking.com、Airbnb などとの連携を含む短期賃貸向け WordPress の初期設定を 100 EUR "
+"で承ります。さらに、年間の軽微なサポートを 20 EUR で任意でご提供します。"
 
 msgid "Buy me a coffee"
 msgstr "コーヒーをおごる"
@@ -1769,3 +1774,392 @@ msgstr ""
 "(夏期、冬期、祝日)、動的割引、および複数通貨のサポートが含まれます。双方向の iCal 統合により、Airbnb、Booking.com "
 "などと簡単に同期できます。応答性の高いフロントエンド カレンダー、カスタマイズ可能な連絡先フィールド、追加サービス "
 "(清掃、駐車場など)、および自動電子メール通知が特徴です。軽量で、衝突から保護され、完全に移動可能です。"
+
+msgid "Add Billing Details"
+msgstr "Add Billing Details"
+
+msgid "Remove Billing Details"
+msgstr "Remove Billing Details"
+
+msgid "Billing Name"
+msgstr "Billing Name"
+
+msgid "Company ID"
+msgstr "Company ID"
+
+msgid "VAT ID"
+msgstr "VAT ID"
+
+msgid "Billing Street"
+msgstr "Billing Street"
+
+msgid "Billing City"
+msgstr "Billing City"
+
+msgid "ZIP Code"
+msgstr "ZIP Code"
+
+msgid "Billing Country"
+msgstr "Billing Country"
+
+msgid "Billing enabled"
+msgstr "Billing enabled"
+
+msgid "Billing Enabled"
+msgstr "Billing Enabled"
+
+msgid "Billing ZIP"
+msgstr "Billing ZIP"
+
+msgid "Print Invoice"
+msgstr "Print Invoice"
+
+msgid "Print invoice"
+msgstr "Print invoice"
+
+msgid "Invoice"
+msgstr "Invoice"
+
+msgid "Supplier"
+msgstr "Supplier"
+
+msgid "Customer"
+msgstr "Customer"
+
+msgid "Issue Date"
+msgstr "Issue Date"
+
+msgid "Quantity"
+msgstr "Quantity"
+
+msgid "Unit Price"
+msgstr "Unit Price"
+
+msgid "Close"
+msgstr "Close"
+
+msgid ""
+"Price not available. Link this registration group to a booking with total "
+"price to print a complete invoice."
+msgstr ""
+"Price not available. Link this registration group to a booking with total "
+"price to print a complete invoice."
+
+msgid "Please provide a valid email and stay dates."
+msgstr "Please provide a valid email and stay dates."
+
+msgid "Unable to update contact details."
+msgstr "Unable to update contact details."
+
+msgid "Contact details updated."
+msgstr "Contact details updated."
+
+msgid "Edit contact"
+msgstr "Edit contact"
+
+msgid "Save Contact"
+msgstr "Save Contact"
+
+msgid "Registration not found."
+msgstr "Registration not found."
+
+msgid "Please fill in all required guest fields."
+msgstr "Please fill in all required guest fields."
+
+msgid "Unable to update guest details."
+msgstr "Unable to update guest details."
+
+msgid "Guest details updated."
+msgstr "Guest details updated."
+
+msgid "Edit guest"
+msgstr "Edit guest"
+
+msgid "Save guest"
+msgstr "Save guest"
+
+msgid "Actions"
+msgstr "アクション"
+
+msgid "All methods"
+msgstr "すべてのメソッド"
+
+msgid "All statuses"
+msgstr "すべてのステータス"
+
+msgid "Apply Filters"
+msgstr "フィルターを適用する"
+
+msgid "Auto-confirm Booking After Payment"
+msgstr "支払い後の予約の自動確認"
+
+msgid "Automatically set booking status to confirmed when payment is matched."
+msgstr "支払いが一致すると、予約ステータスが自動的に確認済みに設定されます。"
+
+msgid "Bank Notify URL"
+msgstr "銀行通知 URL"
+
+msgid "Bank transfer"
+msgstr "銀行振込"
+
+msgid "Bank Transfer"
+msgstr "銀行振込"
+
+msgid "Bank Transfer Instructions"
+msgstr "銀行振込のご案内"
+
+msgid "Bank Webhook Token"
+msgstr "銀行 Webhook トークン"
+
+msgid "Billing City"
+msgstr "請求市"
+
+msgid "Billing Country"
+msgstr "請求先の国"
+
+msgid "Billing Details"
+msgstr "請求の詳細"
+
+msgid "Billing enabled"
+msgstr "課金が有効になっています"
+
+msgid "Billing Name"
+msgstr "請求先名"
+
+msgid "Billing Street"
+msgstr "ビリングストリート"
+
+msgid "Booking"
+msgstr "予約"
+
+msgid "Booking Behavior"
+msgstr "予約行動"
+
+msgid "Booking Form Payment Shortcode"
+msgstr "予約フォーム支払いショートコード"
+
+msgid "Booking ID"
+msgstr "予約ID"
+
+msgid "Calendar"
+msgstr "カレンダー"
+
+msgid "Cash"
+msgstr "現金"
+
+msgid "Clear Filters"
+msgstr "フィルターをクリアする"
+
+msgid "Company ID"
+msgstr "会社ID"
+
+msgid ""
+"Copy Signing secret (whsec_...) from Stripe webhook details and paste it "
+"below."
+msgstr "Stripe Webhook の詳細から署名シークレット (whsec_...) をコピーし、下に貼り付けます。"
+
+msgid "Currency"
+msgstr "通貨"
+
+msgid "Customer"
+msgstr "お客様"
+
+msgid "Edit Invoice"
+msgstr "請求書の編集"
+
+msgid "Endpoint URL:"
+msgstr "エンドポイント URL:"
+
+msgid "Fill in billing details for selected payment method."
+msgstr "選択した支払い方法の請求詳細を入力します。"
+
+msgid "Filters"
+msgstr "フィルター"
+
+msgid "Guest Registrations"
+msgstr "ゲスト登録"
+
+msgid "iCal Imports"
+msgstr "iCal インポート"
+
+msgid "Invoice"
+msgstr "請求書"
+
+msgid "Invoice not found."
+msgstr "請求書が見つかりません。"
+
+msgid "Invoice Number"
+msgstr "請求書番号"
+
+msgid "Invoice Status"
+msgstr "請求書のステータス"
+
+msgid "Invoice Total"
+msgstr "請求書の合計"
+
+msgid "Invoice updated."
+msgstr "請求書が更新されました。"
+
+msgid "Invoice/payment tables are not available."
+msgstr "請求書/支払表は利用できません。"
+
+msgid "Invoices & Transactions"
+msgstr "請求書と取引"
+
+msgid "Invoicing"
+msgstr "請求書発行"
+
+msgid "Localization & Currency"
+msgstr "ローカリゼーションと通貨"
+
+msgid "Mark Paid"
+msgstr "支払い済みとしてマークする"
+
+msgid "No bookings found."
+msgstr "予約が見つかりませんでした。"
+
+msgid "No invoices or payments found."
+msgstr "請求書または支払いが見つかりません。"
+
+msgid ""
+"Open Stripe Dashboard -> Developers -> API keys and copy Publishable key "
+"(pk_...) and Secret key (sk_...)."
+msgstr ""
+"Stripe ダッシュボード -> 開発者 -> API キーを開き、公開可能キー (pk_...) と秘密キー (sk_...) をコピーします。"
+
+msgid "Open Stripe Dashboard -> Developers -> Webhooks -> Add endpoint."
+msgstr "Stripe ダッシュボード -> 開発者 -> Webhook -> エンドポイントの追加を開きます。"
+
+msgid "Optional. Leave empty to use current booking page URL."
+msgstr "オプション。現在の予約ページの URL を使用するには、空白のままにします。"
+
+msgid "Paid At"
+msgstr "支払い先"
+
+msgid "Paste keys below and save this page."
+msgstr "以下のキーを貼り付けて、このページを保存します。"
+
+msgid "Payment"
+msgstr "支払い"
+
+msgid "Payment card (Stripe)"
+msgstr "決済カード（ストライプ）"
+
+msgid "Payment has been successfully completed. Thank you!"
+msgstr "支払いは正常に完了しました。ありがとう！"
+
+msgid "Payment marked as paid and invoice matched."
+msgstr "支払いは支払い済みとしてマークされ、請求書は一致しました。"
+
+msgid "Payment Method"
+msgstr "支払方法"
+
+msgid "Payment Status"
+msgstr "支払い状況"
+
+msgid "Payments & Invoices"
+msgstr "支払いと請求書"
+
+msgid "Public key from Stripe (pk_...)."
+msgstr "Stripe からの公開キー (pk_...)。"
+
+msgid "Redirecting to payment gateway..."
+msgstr "支払いゲートウェイにリダイレクトしています..."
+
+msgid "Save Invoice"
+msgstr "請求書の保存"
+
+msgid "Secret key from Stripe (sk_...)."
+msgstr "Stripe からの秘密キー (sk_...)。"
+
+msgid "Select event: checkout.session.completed"
+msgstr "イベントを選択: checkout.session.completed"
+
+msgid "Services"
+msgstr "サービス"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Shared secret token for bank callback endpoint."
+msgstr "銀行コールバック エンドポイントの共有秘密トークン。"
+
+msgid ""
+"Shown after bank transfer booking submission (IBAN, variable symbol, due "
+"date, etc.)."
+msgstr "銀行振込予約の送信後に表示されます（IBAN、可変記号、期限など）。"
+
+msgid "Signing secret from Stripe webhook endpoint (whsec_...)."
+msgstr "Stripe Webhook エンドポイント (whsec_...) からの署名シークレット。"
+
+msgid "Status"
+msgstr "状態"
+
+msgid "Stripe Cancel URL"
+msgstr "ストライプキャンセルURL"
+
+msgid "Stripe Gateway"
+msgstr "ストライプゲートウェイ"
+
+msgid "Stripe Publishable Key"
+msgstr "ストライプ公開可能キー"
+
+msgid "Stripe Secret Key"
+msgstr "ストライプ秘密鍵"
+
+msgid "Stripe Setup Guide"
+msgstr "ストライプセットアップガイド"
+
+msgid "Stripe Success URL"
+msgstr "ストライプの成功 URL"
+
+msgid "Stripe Webhook Secret"
+msgstr "Stripe Webhook シークレット"
+
+msgid "Styling"
+msgstr "スタイリング"
+
+msgid ""
+"There was a problem with payment confirmation. Please try again or contact "
+"us."
+msgstr "支払い確認に問題が発生しました。もう一度お試しいただくか、お問い合わせください。"
+
+msgid "Total Amount"
+msgstr "合計金額"
+
+msgid "Unable to mark payment as paid."
+msgstr "支払いを支払い済みとしてマークできません。"
+
+msgid "Unable to save invoice."
+msgstr "請求書を保存できません。"
+
+msgid "Unit"
+msgstr "ユニット"
+
+msgid "Use shortcode attributes to enable/disable payment methods per form."
+msgstr "ショートコード属性を使用して、フォームごとに支払い方法を有効/無効にします。"
+
+msgid "VAT ID"
+msgstr "VAT番号"
+
+msgid "Webhook URL"
+msgstr "WebhookのURL"
+
+msgid "ZIP Code"
+msgstr "郵便番号"
+
+msgid "Enable credit card payments via Stripe."
+msgstr "Stripe 経由でのクレジット カード支払いを有効にします。"
+
+msgid "Enable bank transfer payments."
+msgstr "銀行振込による支払いを有効にします。"
+
+msgid "Enable cash payments."
+msgstr "現金支払いを有効にします。"
+
+msgid ""
+"Shows the booking form in USD with credit card (Stripe), bank transfer, and "
+"cash payments enabled, displayed as a one-column grid for 3 months."
+msgstr ""
+"クレジット カード (Stripe)、銀行振込、現金支払いが有効になっている予約フォームを USD で表示し、3 か月間 1 "
+"列のグリッドとして表示します。"

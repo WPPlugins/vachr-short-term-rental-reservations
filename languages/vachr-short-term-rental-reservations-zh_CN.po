@@ -1138,8 +1138,13 @@ msgid ""
 " to support further development and maintenance. Help me keep it free!"
 msgstr "如果您喜欢这个插件并觉得有用，请考虑小额捐赠以支持进一步的开发和维护。帮助我保持它免费！"
 
-msgid "Need help with setup? I offer one-time WordPress setup for short-term rentals, including connection to Booking.com, Airbnb, and more for 100 EUR, plus optional yearly light support for 20 EUR."
-msgstr "需要设置方面的帮助吗？我提供一次性 WordPress 短租配置服务，包含对接 Booking.com、Airbnb 等渠道，价格为 100 EUR；另可选每年 20 EUR 的轻量支持。"
+msgid ""
+"Need help with setup? I offer one-time WordPress setup for short-term "
+"rentals, including connection to Booking.com, Airbnb, and more for 100 EUR, "
+"plus optional yearly light support for 20 EUR."
+msgstr ""
+"需要设置方面的帮助吗？我提供一次性 WordPress 短租配置服务，包含对接 Booking.com、Airbnb 等渠道，价格为 100 "
+"EUR；另可选每年 20 EUR 的轻量支持。"
 
 msgid "Buy me a coffee"
 msgstr "请我喝杯咖啡"
@@ -1768,3 +1773,390 @@ msgstr ""
 "适用于 WordPress 的专业短期租赁预订引擎。包括高级季节性定价（夏季、冬季、节假日）、动态折扣和多货币支持。通过双向 iCal 集成，轻松与 "
 "Airbnb、Booking.com "
 "等同步。具有响应式前端日历、可自定义的联系字段、附加服务（清洁、停车等）和自动电子邮件通知。重量轻、防碰撞且完全可翻译。"
+
+msgid "Add Billing Details"
+msgstr "Add Billing Details"
+
+msgid "Remove Billing Details"
+msgstr "Remove Billing Details"
+
+msgid "Billing Name"
+msgstr "Billing Name"
+
+msgid "Company ID"
+msgstr "Company ID"
+
+msgid "VAT ID"
+msgstr "VAT ID"
+
+msgid "Billing Street"
+msgstr "Billing Street"
+
+msgid "Billing City"
+msgstr "Billing City"
+
+msgid "ZIP Code"
+msgstr "ZIP Code"
+
+msgid "Billing Country"
+msgstr "Billing Country"
+
+msgid "Billing enabled"
+msgstr "Billing enabled"
+
+msgid "Billing Enabled"
+msgstr "Billing Enabled"
+
+msgid "Billing ZIP"
+msgstr "Billing ZIP"
+
+msgid "Print Invoice"
+msgstr "Print Invoice"
+
+msgid "Print invoice"
+msgstr "Print invoice"
+
+msgid "Invoice"
+msgstr "Invoice"
+
+msgid "Supplier"
+msgstr "Supplier"
+
+msgid "Customer"
+msgstr "Customer"
+
+msgid "Issue Date"
+msgstr "Issue Date"
+
+msgid "Quantity"
+msgstr "Quantity"
+
+msgid "Unit Price"
+msgstr "Unit Price"
+
+msgid "Close"
+msgstr "Close"
+
+msgid ""
+"Price not available. Link this registration group to a booking with total "
+"price to print a complete invoice."
+msgstr ""
+"Price not available. Link this registration group to a booking with total "
+"price to print a complete invoice."
+
+msgid "Please provide a valid email and stay dates."
+msgstr "Please provide a valid email and stay dates."
+
+msgid "Unable to update contact details."
+msgstr "Unable to update contact details."
+
+msgid "Contact details updated."
+msgstr "Contact details updated."
+
+msgid "Edit contact"
+msgstr "Edit contact"
+
+msgid "Save Contact"
+msgstr "Save Contact"
+
+msgid "Registration not found."
+msgstr "Registration not found."
+
+msgid "Please fill in all required guest fields."
+msgstr "Please fill in all required guest fields."
+
+msgid "Unable to update guest details."
+msgstr "Unable to update guest details."
+
+msgid "Guest details updated."
+msgstr "Guest details updated."
+
+msgid "Edit guest"
+msgstr "Edit guest"
+
+msgid "Save guest"
+msgstr "Save guest"
+
+msgid "Actions"
+msgstr "行动"
+
+msgid "All methods"
+msgstr "所有方法"
+
+msgid "All statuses"
+msgstr "所有状态"
+
+msgid "Apply Filters"
+msgstr "应用过滤器"
+
+msgid "Auto-confirm Booking After Payment"
+msgstr "付款后自动确认预订"
+
+msgid "Automatically set booking status to confirmed when payment is matched."
+msgstr "当付款匹配时，自动将预订状态设置为已确认。"
+
+msgid "Bank Notify URL"
+msgstr "银行通知网址"
+
+msgid "Bank transfer"
+msgstr "银行转账"
+
+msgid "Bank Transfer"
+msgstr "银行转账"
+
+msgid "Bank Transfer Instructions"
+msgstr "银行转账指令"
+
+msgid "Bank Webhook Token"
+msgstr "银行 Webhook 令牌"
+
+msgid "Billing City"
+msgstr "比利城"
+
+msgid "Billing Country"
+msgstr "帐单国家/地区"
+
+msgid "Billing Details"
+msgstr "账单详情"
+
+msgid "Billing enabled"
+msgstr "已启用计费"
+
+msgid "Billing Name"
+msgstr "帐单名称"
+
+msgid "Billing Street"
+msgstr "比林街"
+
+msgid "Booking"
+msgstr "预订"
+
+msgid "Booking Behavior"
+msgstr "预订行为"
+
+msgid "Booking Form Payment Shortcode"
+msgstr "预订表格付款简码"
+
+msgid "Booking ID"
+msgstr "预订ID"
+
+msgid "Calendar"
+msgstr "日历"
+
+msgid "Cash"
+msgstr "现金"
+
+msgid "Clear Filters"
+msgstr "清除过滤器"
+
+msgid "Company ID"
+msgstr "公司编号"
+
+msgid ""
+"Copy Signing secret (whsec_...) from Stripe webhook details and paste it "
+"below."
+msgstr "从 Stripe webhook 详细信息中复制签名密钥 (whsec_...) 并将其粘贴到下面。"
+
+msgid "Currency"
+msgstr "货币"
+
+msgid "Customer"
+msgstr "顾客"
+
+msgid "Edit Invoice"
+msgstr "编辑发票"
+
+msgid "Endpoint URL:"
+msgstr "端点网址："
+
+msgid "Fill in billing details for selected payment method."
+msgstr "填写所选付款方式的账单详细信息。"
+
+msgid "Filters"
+msgstr "过滤器"
+
+msgid "Guest Registrations"
+msgstr "宾客登记"
+
+msgid "iCal Imports"
+msgstr "iCal 进口"
+
+msgid "Invoice"
+msgstr "发票"
+
+msgid "Invoice not found."
+msgstr "未找到发票。"
+
+msgid "Invoice Number"
+msgstr "发票号码"
+
+msgid "Invoice Status"
+msgstr "发票状态"
+
+msgid "Invoice Total"
+msgstr "发票总计"
+
+msgid "Invoice updated."
+msgstr "发票已更新。"
+
+msgid "Invoice/payment tables are not available."
+msgstr "发票/付款表不可用。"
+
+msgid "Invoices & Transactions"
+msgstr "发票和交易"
+
+msgid "Invoicing"
+msgstr "开具发票"
+
+msgid "Localization & Currency"
+msgstr "本地化和货币"
+
+msgid "Mark Paid"
+msgstr "马克·佩德"
+
+msgid "No bookings found."
+msgstr "没有找到预订。"
+
+msgid "No invoices or payments found."
+msgstr "未找到发票或付款。"
+
+msgid ""
+"Open Stripe Dashboard -> Developers -> API keys and copy Publishable key "
+"(pk_...) and Secret key (sk_...)."
+msgstr ""
+"打开 Stripe Dashboard -> Developers -> API 密钥并复制可发布密钥 (pk_...) 和秘密密钥 (sk_...)。"
+
+msgid "Open Stripe Dashboard -> Developers -> Webhooks -> Add endpoint."
+msgstr "打开 Stripe 仪表板 -> 开发人员 -> Webhooks -> 添加端点。"
+
+msgid "Optional. Leave empty to use current booking page URL."
+msgstr "选修的。留空以使用当前预订页面 URL。"
+
+msgid "Paid At"
+msgstr "付款地点"
+
+msgid "Paste keys below and save this page."
+msgstr "粘贴下面的密钥并保存此页面。"
+
+msgid "Payment"
+msgstr "支付"
+
+msgid "Payment card (Stripe)"
+msgstr "支付卡（条纹）"
+
+msgid "Payment has been successfully completed. Thank you!"
+msgstr "付款已成功完成。谢谢你！"
+
+msgid "Payment marked as paid and invoice matched."
+msgstr "付款标记为已付款且发票匹配。"
+
+msgid "Payment Method"
+msgstr "付款方式"
+
+msgid "Payment Status"
+msgstr "付款状态"
+
+msgid "Payments & Invoices"
+msgstr "付款和发票"
+
+msgid "Public key from Stripe (pk_...)."
+msgstr "来自 Stripe 的公钥 (pk_...)。"
+
+msgid "Redirecting to payment gateway..."
+msgstr "正在重定向至支付网关..."
+
+msgid "Save Invoice"
+msgstr "保存发票"
+
+msgid "Secret key from Stripe (sk_...)."
+msgstr "来自 Stripe 的密钥 (sk_...)。"
+
+msgid "Select event: checkout.session.completed"
+msgstr "选择事件：checkout.session.completed"
+
+msgid "Services"
+msgstr "服务"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Shared secret token for bank callback endpoint."
+msgstr "银行回调端点的共享秘密令牌。"
+
+msgid ""
+"Shown after bank transfer booking submission (IBAN, variable symbol, due "
+"date, etc.)."
+msgstr "提交银行转账预订后显示（IBAN、变量符号、截止日期等）。"
+
+msgid "Signing secret from Stripe webhook endpoint (whsec_...)."
+msgstr "从 Stripe webhook 端点签署密钥 (whsec_...)。"
+
+msgid "Status"
+msgstr "地位"
+
+msgid "Stripe Cancel URL"
+msgstr "条纹取消 URL"
+
+msgid "Stripe Gateway"
+msgstr "条纹网关"
+
+msgid "Stripe Publishable Key"
+msgstr "Stripe 可发布密钥"
+
+msgid "Stripe Secret Key"
+msgstr "条纹秘钥"
+
+msgid "Stripe Setup Guide"
+msgstr "条纹设置指南"
+
+msgid "Stripe Success URL"
+msgstr "条纹成功 URL"
+
+msgid "Stripe Webhook Secret"
+msgstr "Stripe Webhook 秘密"
+
+msgid "Styling"
+msgstr "造型"
+
+msgid ""
+"There was a problem with payment confirmation. Please try again or contact "
+"us."
+msgstr "付款确认时出现问题。请重试或联系我们。"
+
+msgid "Total Amount"
+msgstr "总金额"
+
+msgid "Unable to mark payment as paid."
+msgstr "无法将付款标记为已付款。"
+
+msgid "Unable to save invoice."
+msgstr "无法保存发票。"
+
+msgid "Unit"
+msgstr "单元"
+
+msgid "Use shortcode attributes to enable/disable payment methods per form."
+msgstr "使用短代码属性来启用/禁用每个表单的付款方式。"
+
+msgid "VAT ID"
+msgstr "增值税号"
+
+msgid "Webhook URL"
+msgstr "网络钩子 URL"
+
+msgid "ZIP Code"
+msgstr "邮政编码"
+
+msgid "Enable credit card payments via Stripe."
+msgstr "通过 Stripe 启用信用卡付款。"
+
+msgid "Enable bank transfer payments."
+msgstr "启用银行转账付款。"
+
+msgid "Enable cash payments."
+msgstr "启用现金支付。"
+
+msgid ""
+"Shows the booking form in USD with credit card (Stripe), bank transfer, and "
+"cash payments enabled, displayed as a one-column grid for 3 months."
+msgstr "显示启用信用卡 (Stripe)、银行转帐和现金付款的美元预订表格，以一列网格形式显示 3 个月。"

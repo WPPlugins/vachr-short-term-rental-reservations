@@ -27,6 +27,8 @@ class VSTRB_DB {
 			'unit_contact_fields' => $p . 'vstrb_unit_contact_fields',
 			'booking_meta' => $p . 'vstrb_booking_meta',
 			'guest_registrations' => $p . 'vstrb_guest_registrations',
+			'invoices' => $p . 'vstrb_invoices',
+			'payments' => $p . 'vstrb_payments',
 		];
 	}
 
@@ -236,11 +238,66 @@ class VSTRB_DB {
 			email VARCHAR(190) NOT NULL,
 			source VARCHAR(100) NOT NULL DEFAULT '',
 			booking_reference VARCHAR(100) NOT NULL DEFAULT '',
+			billing_enabled TINYINT(1) NOT NULL DEFAULT 0,
+			billing_name VARCHAR(190) NOT NULL DEFAULT '',
+			billing_company_id VARCHAR(64) NOT NULL DEFAULT '',
+			billing_vat_id VARCHAR(64) NOT NULL DEFAULT '',
+			billing_street VARCHAR(190) NOT NULL DEFAULT '',
+			billing_city VARCHAR(100) NOT NULL DEFAULT '',
+			billing_zip VARCHAR(32) NOT NULL DEFAULT '',
+			billing_country VARCHAR(100) NOT NULL DEFAULT '',
 			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			PRIMARY KEY (id),
 			KEY unit_id (unit_id),
 			KEY booking_id (booking_id),
 			KEY date_range (date_from, date_to)
+		) $charset;";
+
+		$sql[] = "CREATE TABLE {$t['invoices']} (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			booking_id BIGINT UNSIGNED NOT NULL,
+			invoice_number VARCHAR(120) NOT NULL,
+			status ENUM('issued','paid','cancelled') NOT NULL DEFAULT 'issued',
+			total_amount DECIMAL(10,2) NOT NULL DEFAULT 0,
+			currency CHAR(3) NOT NULL DEFAULT 'EUR',
+			billing_enabled TINYINT(1) NOT NULL DEFAULT 0,
+			billing_name VARCHAR(190) NOT NULL DEFAULT '',
+			billing_company_id VARCHAR(64) NOT NULL DEFAULT '',
+			billing_vat_id VARCHAR(64) NOT NULL DEFAULT '',
+			billing_street VARCHAR(190) NOT NULL DEFAULT '',
+			billing_city VARCHAR(100) NOT NULL DEFAULT '',
+			billing_zip VARCHAR(32) NOT NULL DEFAULT '',
+			billing_country VARCHAR(100) NOT NULL DEFAULT '',
+			issued_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+			paid_at DATETIME NULL,
+			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+			updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+			PRIMARY KEY (id),
+			UNIQUE KEY invoice_number (invoice_number),
+			KEY booking_id (booking_id),
+			KEY status (status)
+		) $charset;";
+
+		$sql[] = "CREATE TABLE {$t['payments']} (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			booking_id BIGINT UNSIGNED NOT NULL,
+			invoice_id BIGINT UNSIGNED NULL,
+			method ENUM('card','bank_transfer','cash','manual') NOT NULL DEFAULT 'manual',
+			provider VARCHAR(64) NOT NULL DEFAULT '',
+			status ENUM('pending','paid','failed','refunded','cancelled') NOT NULL DEFAULT 'pending',
+			amount DECIMAL(10,2) NULL,
+			currency CHAR(3) NOT NULL DEFAULT 'EUR',
+			provider_reference VARCHAR(190) NOT NULL DEFAULT '',
+			gateway_session_id VARCHAR(190) NOT NULL DEFAULT '',
+			paid_at DATETIME NULL,
+			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+			updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+			PRIMARY KEY (id),
+			KEY booking_id (booking_id),
+			KEY invoice_id (invoice_id),
+			KEY status (status),
+			KEY provider_reference (provider_reference),
+			KEY gateway_session_id (gateway_session_id)
 		) $charset;";
 
 		foreach ($sql as $q) {
@@ -255,9 +312,77 @@ class VSTRB_DB {
 		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS street VARCHAR(190) NOT NULL DEFAULT ''");
 		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS city VARCHAR(100) NOT NULL DEFAULT ''");
 		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS state VARCHAR(100) NOT NULL DEFAULT ''");
+		// Add billing columns (optional invoice data)
+		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS billing_enabled TINYINT(1) NOT NULL DEFAULT 0");
+		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS billing_name VARCHAR(190) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS billing_company_id VARCHAR(64) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS billing_vat_id VARCHAR(64) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS billing_street VARCHAR(190) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS billing_city VARCHAR(100) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS billing_zip VARCHAR(32) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS billing_country VARCHAR(100) NOT NULL DEFAULT ''");
 		$booking_id_idx = $wpdb->get_results("SHOW INDEX FROM {$t['guest_registrations']} WHERE Key_name = 'booking_id'");
 		if (empty($booking_id_idx)) {
 			$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD INDEX booking_id (booking_id)");
+		}
+
+		$wpdb->query("ALTER TABLE {$t['invoices']} ADD COLUMN IF NOT EXISTS booking_id BIGINT UNSIGNED NOT NULL");
+		$wpdb->query("ALTER TABLE {$t['invoices']} ADD COLUMN IF NOT EXISTS invoice_number VARCHAR(120) NOT NULL");
+		$wpdb->query("ALTER TABLE {$t['invoices']} ADD COLUMN IF NOT EXISTS status ENUM('issued','paid','cancelled') NOT NULL DEFAULT 'issued'");
+		$wpdb->query("ALTER TABLE {$t['invoices']} ADD COLUMN IF NOT EXISTS total_amount DECIMAL(10,2) NOT NULL DEFAULT 0");
+		$wpdb->query("ALTER TABLE {$t['invoices']} ADD COLUMN IF NOT EXISTS currency CHAR(3) NOT NULL DEFAULT 'EUR'");
+		$wpdb->query("ALTER TABLE {$t['invoices']} ADD COLUMN IF NOT EXISTS billing_enabled TINYINT(1) NOT NULL DEFAULT 0");
+		$wpdb->query("ALTER TABLE {$t['invoices']} ADD COLUMN IF NOT EXISTS billing_name VARCHAR(190) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['invoices']} ADD COLUMN IF NOT EXISTS billing_company_id VARCHAR(64) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['invoices']} ADD COLUMN IF NOT EXISTS billing_vat_id VARCHAR(64) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['invoices']} ADD COLUMN IF NOT EXISTS billing_street VARCHAR(190) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['invoices']} ADD COLUMN IF NOT EXISTS billing_city VARCHAR(100) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['invoices']} ADD COLUMN IF NOT EXISTS billing_zip VARCHAR(32) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['invoices']} ADD COLUMN IF NOT EXISTS billing_country VARCHAR(100) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['invoices']} ADD COLUMN IF NOT EXISTS issued_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP");
+		$wpdb->query("ALTER TABLE {$t['invoices']} ADD COLUMN IF NOT EXISTS paid_at DATETIME NULL");
+		$invoice_booking_idx = $wpdb->get_results("SHOW INDEX FROM {$t['invoices']} WHERE Key_name = 'booking_id'");
+		if (empty($invoice_booking_idx)) {
+			$wpdb->query("ALTER TABLE {$t['invoices']} ADD INDEX booking_id (booking_id)");
+		}
+		$invoice_status_idx = $wpdb->get_results("SHOW INDEX FROM {$t['invoices']} WHERE Key_name = 'status'");
+		if (empty($invoice_status_idx)) {
+			$wpdb->query("ALTER TABLE {$t['invoices']} ADD INDEX status (status)");
+		}
+		$invoice_number_idx = $wpdb->get_results("SHOW INDEX FROM {$t['invoices']} WHERE Key_name = 'invoice_number'");
+		if (empty($invoice_number_idx)) {
+			$wpdb->query("ALTER TABLE {$t['invoices']} ADD UNIQUE KEY invoice_number (invoice_number)");
+		}
+
+		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS booking_id BIGINT UNSIGNED NOT NULL");
+		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS invoice_id BIGINT UNSIGNED NULL");
+		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS method ENUM('card','bank_transfer','cash','manual') NOT NULL DEFAULT 'manual'");
+		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS provider VARCHAR(64) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS status ENUM('pending','paid','failed','refunded','cancelled') NOT NULL DEFAULT 'pending'");
+		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS amount DECIMAL(10,2) NULL");
+		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS currency CHAR(3) NOT NULL DEFAULT 'EUR'");
+		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS provider_reference VARCHAR(190) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS gateway_session_id VARCHAR(190) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS paid_at DATETIME NULL");
+		$payment_booking_idx = $wpdb->get_results("SHOW INDEX FROM {$t['payments']} WHERE Key_name = 'booking_id'");
+		if (empty($payment_booking_idx)) {
+			$wpdb->query("ALTER TABLE {$t['payments']} ADD INDEX booking_id (booking_id)");
+		}
+		$payment_invoice_idx = $wpdb->get_results("SHOW INDEX FROM {$t['payments']} WHERE Key_name = 'invoice_id'");
+		if (empty($payment_invoice_idx)) {
+			$wpdb->query("ALTER TABLE {$t['payments']} ADD INDEX invoice_id (invoice_id)");
+		}
+		$payment_status_idx = $wpdb->get_results("SHOW INDEX FROM {$t['payments']} WHERE Key_name = 'status'");
+		if (empty($payment_status_idx)) {
+			$wpdb->query("ALTER TABLE {$t['payments']} ADD INDEX status (status)");
+		}
+		$payment_provider_ref_idx = $wpdb->get_results("SHOW INDEX FROM {$t['payments']} WHERE Key_name = 'provider_reference'");
+		if (empty($payment_provider_ref_idx)) {
+			$wpdb->query("ALTER TABLE {$t['payments']} ADD INDEX provider_reference (provider_reference)");
+		}
+		$payment_gateway_idx = $wpdb->get_results("SHOW INDEX FROM {$t['payments']} WHERE Key_name = 'gateway_session_id'");
+		if (empty($payment_gateway_idx)) {
+			$wpdb->query("ALTER TABLE {$t['payments']} ADD INDEX gateway_session_id (gateway_session_id)");
 		}
 
 		// Ensure provider/source columns are VARCHAR(50)

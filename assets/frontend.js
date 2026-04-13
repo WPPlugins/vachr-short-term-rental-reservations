@@ -96,6 +96,78 @@
     return num.toFixed(2).replace(/\.?0+$/, '');
   }
 
+  function selectedPaymentMethod(root) {
+    return qs(root, '.vstrb-payment-method:checked')?.value || '';
+  }
+
+  function paymentNeedsBilling(method) {
+    return method === 'card' || method === 'bank_transfer';
+  }
+
+  function toggleBookingBillingBox(root) {
+    const box = qs(root, '.vstrb-booking-billing-box');
+    if (!box) return;
+    const method = selectedPaymentMethod(root);
+    box.style.display = paymentNeedsBilling(method) ? 'block' : 'none';
+  }
+
+  function getPaymentReturnState() {
+    try {
+      const params = new URLSearchParams(window.location.search || '');
+      const status = (params.get('vstrb_payment') || '').trim().toLowerCase();
+      if (!status) return null;
+      return {
+        status,
+        bookingId: (params.get('booking_id') || '').trim()
+      };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function cleanupPaymentReturnParams() {
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('vstrb_payment');
+      url.searchParams.delete('booking_id');
+      window.history.replaceState({}, document.title, url.toString());
+    } catch (e) {
+      // no-op
+    }
+  }
+
+  function applyPaymentReturnState(root, state) {
+    if (!state || !state.status) return false;
+    const msg = qs(root, '.vstrb-msg');
+    const thanks = root.parentNode?.querySelector?.('.vstrb-thanks');
+    const bookingSuffix = state.bookingId ? ` #${state.bookingId}` : '';
+
+    if (state.status === 'success') {
+      root.style.display = 'none';
+      if (thanks) {
+        const p = thanks.querySelector('p');
+        if (p && window.VSTRB?.i18n?.paymentSuccessReturn) {
+          p.textContent = `${window.VSTRB.i18n.paymentSuccessReturn}${bookingSuffix}`;
+        }
+        thanks.style.display = 'block';
+        thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else if (msg) {
+        msg.textContent = `${window.VSTRB?.i18n?.paymentSuccessReturn || 'Payment successful. Thank you!'}${bookingSuffix}`;
+      }
+      return true;
+    }
+
+    if (msg) {
+      msg.textContent = window.VSTRB?.i18n?.paymentFailedReturn || 'There was a problem processing the payment. Please try again or contact us.';
+    }
+    if (thanks) {
+      thanks.style.display = 'none';
+    }
+    root.style.display = '';
+    root.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    return true;
+  }
+
   function resetQuote(root, message = '') {
     const out = qs(root, '.vstrb-total');
     const breakdown = qs(root, '.vstrb-price-breakdown');
@@ -246,6 +318,19 @@
     const captchaRow = qs(root, '.vstrb-captcha-row');
     const captcha = qs(root, '.vstrb-captcha')?.value || '';
     const captchaToken = captchaRow?.dataset?.captchaToken || '';
+    const paymentMethod = selectedPaymentMethod(root) || 'cash';
+    const hasPaymentMethods = root.dataset.hasPaymentMethods === '1';
+    const billingEnabled = hasPaymentMethods && paymentNeedsBilling(paymentMethod);
+    const billing = {
+      enabled: billingEnabled,
+      name: qs(root, '.vstrb-book-billing-name')?.value?.trim?.() || '',
+      company_id: qs(root, '.vstrb-book-billing-company-id')?.value?.trim?.() || '',
+      vat_id: qs(root, '.vstrb-book-billing-vat-id')?.value?.trim?.() || '',
+      street: qs(root, '.vstrb-book-billing-street')?.value?.trim?.() || '',
+      city: qs(root, '.vstrb-book-billing-city')?.value?.trim?.() || '',
+      zip: qs(root, '.vstrb-book-billing-zip')?.value?.trim?.() || '',
+      country: qs(root, '.vstrb-book-billing-country')?.value?.trim?.() || ''
+    };
 
     const customFields = {};
     qsa(root, '.vstrb-custom-input').forEach(input => {
@@ -270,13 +355,27 @@
       msg.textContent = window.VSTRB?.i18n?.missingContact || 'Fill in all required fields.';
       return;
     }
+    if (billingEnabled && (!billing.name || !billing.street || !billing.city || !billing.zip || !billing.country)) {
+      msg.textContent = window.VSTRB?.i18n?.missingBilling || 'Fill in billing details for selected payment method.';
+      return;
+    }
 
     try {
       const res = await api({
         path: '/vstrb/v1/book',
         method: 'POST',
-        data: { unit_id: unitId, date_from: df, date_to: dt, guests, services, name, lastname, gender, email, phone, note, confirm_now: confirmNow, hp, captcha, captcha_token: captchaToken, custom_fields: customFields, currency }
+        data: { unit_id: unitId, date_from: df, date_to: dt, guests, services, name, lastname, gender, email, phone, note, confirm_now: confirmNow, hp, captcha, captcha_token: captchaToken, custom_fields: customFields, currency, payment_method: paymentMethod, billing }
       });
+
+      if (res?.payment_redirect_url) {
+        msg.textContent = window.VSTRB?.i18n?.paymentRedirecting || 'Redirecting to payment gateway...';
+        window.location.href = res.payment_redirect_url;
+        return;
+      }
+      if (res?.payment_instructions) {
+        msg.textContent = `${window.VSTRB?.i18n?.success || 'Done.'} #${res.booking_id}. ${res.payment_instructions}`;
+        return;
+      }
 
       // Success: Hide form and show thanks message
       root.style.display = 'none';
@@ -293,17 +392,24 @@
       else if (e?.data?.error === 'min_stay_violation') msg.textContent = (window.VSTRB?.i18n?.minStay || 'Minimum stay is %d nights.').replace('%d', e.data.limit);
       else if (e?.data?.error === 'max_stay_violation') msg.textContent = (window.VSTRB?.i18n?.maxStay || 'Maximum stay is %d nights.').replace('%d', e.data.limit);
       else if (e?.data?.error === 'captcha_invalid') msg.textContent = window.VSTRB?.i18n?.captchaError || 'Captcha failed.';
+      else if (e?.data?.error === 'missing_billing') msg.textContent = window.VSTRB?.i18n?.missingBilling || 'Fill in billing details for selected payment method.';
       else if (e?.data?.error === 'robot_detected') msg.textContent = window.VSTRB?.i18n?.robotError || 'Robot detected.';
       else msg.textContent = window.VSTRB?.i18n?.error || 'Error sending.';
 
       // Append detailed error if available and not one of the above known ones for better UX/Debugging
-      if (e?.data?.error && !['date_conflict', 'missing_contact', 'min_stay_violation', 'max_stay_violation', 'captcha_invalid', 'robot_detected'].includes(e.data.error)) {
+      if (e?.data?.error && !['date_conflict', 'missing_contact', 'missing_billing', 'min_stay_violation', 'max_stay_violation', 'captcha_invalid', 'robot_detected'].includes(e.data.error)) {
         msg.textContent += ' (' + e.data.error + ')';
       }
     }
   }
 
   function initBooking() {
+    const paymentReturnState = getPaymentReturnState();
+    if (paymentReturnState) {
+      cleanupPaymentReturnParams();
+    }
+    let paymentReturnHandled = false;
+
     document.querySelectorAll('.vstrb-booking').forEach(async (root) => {
       // Admin: Inject Confirm Checkbox
       if (window.VSTRB?.isAdmin) {
@@ -323,15 +429,23 @@
 
       const customBox = qs(root, '.vstrb-custom-fields');
       if (customBox) await loadContactFields(customBox, unitId, root);
+      toggleBookingBillingBox(root);
 
       ['change', 'input'].forEach(ev => {
         root.addEventListener(ev, (e) => {
           if (e.target.matches('.vstrb-date-from,.vstrb-date-to,.vstrb-guests,.vstrb-svc-check')) quote(root);
         });
       });
+      root.addEventListener('change', (e) => {
+        if (e.target.matches('.vstrb-payment-method')) toggleBookingBillingBox(root);
+      });
 
       const btn = qs(root, '.vstrb-submit');
       if (btn) btn.addEventListener('click', (e) => { e.preventDefault(); book(root); });
+
+      if (!paymentReturnHandled && paymentReturnState) {
+        paymentReturnHandled = applyPaymentReturnState(root, paymentReturnState);
+      }
     });
   }
 

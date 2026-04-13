@@ -114,6 +114,9 @@ class VSTRB_CPT {
 				<li><code>months="NUMBER"</code> - <?php esc_html_e('Number of months to display (e.g. 1, 3, 6, 12). Default is 1.', 'vachr-short-term-rental-reservations'); ?></li>
 				<li><code>grid="NUMBER"</code> - <?php esc_html_e('How many months to show per row (grid layout). Useful for multi-month views.', 'vachr-short-term-rental-reservations'); ?></li>
 				<li><code>currency="CODE"</code> - <?php esc_html_e('Currency to use for prices (e.g. EUR, USD, CZK). Must be one of the defined active currencies.', 'vachr-short-term-rental-reservations'); ?></li>
+                <li><code>enable_card="1"</code> - <?php esc_html_e('Enable credit card payments via Stripe.', 'vachr-short-term-rental-reservations'); ?></li>
+                <li><code>enable_bank_transfer="1"</code> - <?php esc_html_e('Enable bank transfer payments.', 'vachr-short-term-rental-reservations'); ?></li>
+                <li><code>enable_cash="1"</code> - <?php esc_html_e('Enable cash payments.', 'vachr-short-term-rental-reservations'); ?></li>
 			</ul>
 			<p style="margin:0 0 3px 0"><strong><?php esc_html_e('vstrb_guest_registration', 'vachr-short-term-rental-reservations'); ?></strong></p>
 			<ul style="list-style:disc;margin-left:20px;margin-bottom:15px">
@@ -122,9 +125,9 @@ class VSTRB_CPT {
 			</ul>
 			<strong><?php esc_html_e('Examples:', 'vachr-short-term-rental-reservations'); ?></strong><br>
 			<div style="background:#f0f0f1;padding:10px;margin-top:5px;border:1px solid #ddd">
+                <code>[vstrb_booking_form unit="123" currency="USD" months="3" grid="1" enable_card="1" enable_bank_transfer="1" enable_cash="1"]</code> <span style="color:#666"> - <?php esc_html_e('Shows the booking form in USD with credit card (Stripe), bank transfer, and cash payments enabled, displayed as a one-column grid for 3 months.', 'vachr-short-term-rental-reservations'); ?></span><br>
 				<code>[vstrb_availability_calendar unit="123" months="3" grid="3"]</code> <span style="color:#666"> - <?php esc_html_e('Shows a 3-month availability calendar in a single row.', 'vachr-short-term-rental-reservations'); ?></span><br>
 				<code>[vstrb_availability_calendar unit="123" months="12" grid="4"]</code> <span style="color:#666"> - <?php esc_html_e('Shows a full year calendar, 4 months per row.', 'vachr-short-term-rental-reservations'); ?></span><br>
-				<code>[vstrb_booking_form unit="123" currency="USD"]</code> <span style="color:#666"> - <?php esc_html_e('Shows the booking form with prices in USD.', 'vachr-short-term-rental-reservations'); ?></span><br>
 				<code>[vstrb_guest_registration unit="123" title="Apartment Blue House" language="en_US"]</code> <span style="color:#666"> - <?php esc_html_e('Guest registration form with a custom heading in English.', 'vachr-short-term-rental-reservations'); ?></span>
 			</div>
 		</div>

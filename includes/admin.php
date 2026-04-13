@@ -86,6 +86,191 @@ class VSTRB_Admin {
 		return (float) $val;
 	}
 
+	private static function sanitize_invoice_prefix($prefix) {
+		$prefix = sanitize_text_field((string) $prefix);
+		$prefix = preg_replace('/[^A-Za-z0-9_\-\/\.]/', '', $prefix);
+		$prefix = trim((string) $prefix);
+		if ($prefix === '') {
+			return 'INV-';
+		}
+		return substr($prefix, 0, 32);
+	}
+
+	private static function sanitize_invoice_number_format($format) {
+		$format = sanitize_text_field((string) $format);
+		$format = preg_replace('/[^A-Za-z0-9_\-\/\.\{\}]/', '', $format);
+		$format = trim((string) $format);
+		if ($format === '') {
+			return '{prefix}{yyyy}{mm}{dd}-{id}';
+		}
+		return substr($format, 0, 120);
+	}
+
+	private static function build_guest_invoice_number($rep) {
+		$prefix = self::sanitize_invoice_prefix((string) get_option('vstrb_invoice_prefix', 'INV-'));
+		$format = self::sanitize_invoice_number_format((string) get_option('vstrb_invoice_number_format', '{prefix}{yyyy}{mm}{dd}-{id}'));
+		$ts = current_time('timestamp');
+
+		$invoice_no = strtr($format, [
+			'{prefix}'    => $prefix,
+			'{id}'        => (string) (int) ($rep->id ?? 0),
+			'{group_id}'  => (string) (int) ($rep->id ?? 0),
+			'{yyyy}'      => wp_date('Y', $ts),
+			'{yy}'        => wp_date('y', $ts),
+			'{mm}'        => wp_date('m', $ts),
+			'{dd}'        => wp_date('d', $ts),
+			'{date}'      => wp_date('Ymd', $ts),
+			'{date_dash}' => wp_date('Y-m-d', $ts),
+		]);
+		$invoice_no = trim((string) $invoice_no);
+
+		if ($invoice_no === '') {
+			$invoice_no = 'INV-' . gmdate('Ymd') . '-' . (int) ($rep->id ?? 0);
+		}
+		return $invoice_no;
+	}
+
+	private static function booking_mark_paid($booking_id, $provider = 'manual') {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+		$booking_id = (int) $booking_id;
+		if ($booking_id <= 0) {
+			return false;
+		}
+		$provider = sanitize_text_field((string) $provider);
+		if ($provider === '') {
+			$provider = 'manual';
+		}
+
+		$booking = $wpdb->get_row($wpdb->prepare("SELECT id, total_price, currency FROM {$t['bookings']} WHERE id=%d", $booking_id), ARRAY_A); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		if (!$booking) {
+			return false;
+		}
+		$amount = isset($booking['total_price']) ? (float) $booking['total_price'] : 0.0;
+		$currency = strtoupper((string) ($booking['currency'] ?? 'EUR'));
+		if (!preg_match('/^[A-Z]{3}$/', $currency)) {
+			$currency = 'EUR';
+		}
+		$paid_at = current_time('mysql');
+
+		if (!empty($t['invoices'])) {
+			$wpdb->query($wpdb->prepare( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+				"UPDATE {$t['invoices']} SET status='paid', paid_at=%s WHERE booking_id=%d",
+				$paid_at,
+				$booking_id
+			));
+		}
+
+		if (!empty($t['payments'])) {
+			$payment_exists = (int) $wpdb->get_var($wpdb->prepare( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				"SELECT id FROM {$t['payments']} WHERE booking_id=%d ORDER BY id DESC LIMIT 1",
+				$booking_id
+			));
+			if ($payment_exists > 0) {
+				$wpdb->query($wpdb->prepare( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+					"UPDATE {$t['payments']}
+					 SET status='paid', provider=%s, amount=%s, currency=%s, paid_at=%s
+					 WHERE id=%d",
+					$provider,
+					number_format($amount, 2, '.', ''),
+					$currency,
+					$paid_at,
+					$payment_exists
+				));
+			} else {
+				$wpdb->insert($t['payments'], [ // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+					'booking_id' => $booking_id,
+					'invoice_id' => null,
+					'method' => 'manual',
+					'provider' => $provider,
+					'status' => 'paid',
+					'amount' => number_format($amount, 2, '.', ''),
+					'currency' => $currency,
+					'provider_reference' => '',
+					'gateway_session_id' => '',
+					'paid_at' => $paid_at,
+				]);
+			}
+		}
+
+		$autoconfirm = (int) get_option('vstrb_payment_autoconfirm_on_paid', 1);
+		if ($autoconfirm === 1) {
+			$wpdb->update($t['bookings'], ['status' => 'confirmed'], ['id' => $booking_id], ['%s'], ['%d']); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+		}
+
+		$meta_rows = [
+			'payment_status' => 'paid',
+			'payment_paid_at' => $paid_at,
+			'payment_provider' => $provider,
+			'payment_amount' => number_format($amount, 2, '.', ''),
+			'payment_currency' => $currency,
+			'invoice_status' => 'paid',
+			'invoice_paid_at' => $paid_at,
+		];
+		foreach ($meta_rows as $meta_key => $meta_value) {
+			$existing_meta = (int) $wpdb->get_var($wpdb->prepare(
+				"SELECT id FROM {$t['booking_meta']} WHERE booking_id=%d AND meta_key=%s ORDER BY id DESC LIMIT 1",
+				$booking_id,
+				$meta_key
+			));
+			if ($existing_meta > 0) {
+				$wpdb->update($t['booking_meta'], ['meta_value' => $meta_value], ['id' => $existing_meta], ['%s'], ['%d']); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+			} else {
+				$wpdb->insert($t['booking_meta'], ['booking_id' => $booking_id, 'meta_key' => $meta_key, 'meta_value' => $meta_value], ['%d', '%s', '%s']); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+			}
+		}
+
+		return true;
+	}
+
+	private static function booking_meta_upsert($booking_id, $meta_key, $meta_value) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+		$booking_id = (int) $booking_id;
+		$meta_key = sanitize_text_field((string) $meta_key);
+		if ($booking_id <= 0 || $meta_key === '') {
+			return false;
+		}
+
+		$existing_meta = (int) $wpdb->get_var($wpdb->prepare(
+			"SELECT id FROM {$t['booking_meta']} WHERE booking_id=%d AND meta_key=%s ORDER BY id DESC LIMIT 1",
+			$booking_id,
+			$meta_key
+		));
+		if ($existing_meta > 0) {
+			return false !== $wpdb->update($t['booking_meta'], ['meta_value' => (string) $meta_value], ['id' => $existing_meta], ['%s'], ['%d']);
+		}
+		return false !== $wpdb->insert($t['booking_meta'], ['booking_id' => $booking_id, 'meta_key' => $meta_key, 'meta_value' => (string) $meta_value], ['%d', '%s', '%s']);
+	}
+
+	private static function i18n_with_locale_fallback($msgid, $fallbacks = []) {
+		$locale = function_exists('determine_locale') ? (string) determine_locale() : (string) get_locale();
+		$locale = strtolower($locale);
+		$locale_fallback = '';
+		foreach ((array) $fallbacks as $prefix => $value) {
+			$prefix = strtolower((string) $prefix);
+			if ($prefix !== '' && strpos($locale, $prefix) === 0) {
+				$locale_fallback = (string) $value;
+				break;
+			}
+		}
+
+		// If locale-specific fallback exists (e.g. Czech), prefer it to avoid broken/invalid gettext entries.
+		if ($locale_fallback !== '') {
+			return $locale_fallback;
+		}
+
+		// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- Dynamic lookup is intentional in this fallback helper.
+		$translated = (string) __($msgid, 'vachr-short-term-rental-reservations');
+		$translated = (string) wp_check_invalid_utf8($translated, false);
+		if (trim($translated) !== '' && $translated !== $msgid) {
+			return $translated;
+		}
+
+		$msgid_safe = (string) wp_check_invalid_utf8((string) $msgid, false);
+		return (trim($msgid_safe) !== '') ? $msgid_safe : (string) $msgid;
+	}
+
 	private static function is_valid_ymd($value) {
 		if (!is_string($value) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $value)) {
 			return false;
@@ -293,15 +478,15 @@ class VSTRB_Admin {
 			'dashicons-calendar-alt',
 			26
 		);
-
+        add_submenu_page('vstrb', __('Guest Registrations', 'vachr-short-term-rental-reservations'), __('Guest Registrations', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-guests', [__CLASS__, 'page_guest_registrations']);
+        add_submenu_page('vstrb', __('Invoices & Transactions', 'vachr-short-term-rental-reservations'), __('Invoices & Transactions', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-transactions', [__CLASS__, 'page_transactions']);
 		add_submenu_page('vstrb', __('Calendar', 'vachr-short-term-rental-reservations'), __('Calendar', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-calendar', [__CLASS__, 'page_calendar']);
-		add_submenu_page('vstrb', __('General', 'vachr-short-term-rental-reservations'), __('General', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-general', [__CLASS__, 'page_general']);
 		add_submenu_page('vstrb', __('Rates', 'vachr-short-term-rental-reservations'), __('Rates', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-rates', [__CLASS__, 'page_rates']);
-		add_submenu_page('vstrb', __('Services', 'vachr-short-term-rental-reservations'), __('Services', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-services', [__CLASS__, 'page_services']);
-		add_submenu_page('vstrb', __('Styling', 'vachr-short-term-rental-reservations'), __('Styling', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-styling', [__CLASS__, 'page_styling']);
-		add_submenu_page('vstrb', __('iCal Imports', 'vachr-short-term-rental-reservations'), __('iCal Imports', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-ical', [__CLASS__, 'page_ical']);
+        add_submenu_page('vstrb', __('Services', 'vachr-short-term-rental-reservations'), __('Services', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-services', [__CLASS__, 'page_services']);
 		add_submenu_page('vstrb', __('Contact Fields', 'vachr-short-term-rental-reservations'), __('Contact Fields', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-contacts', [__CLASS__, 'page_contact_fields']);
-		add_submenu_page('vstrb', __('Guest Registrations', 'vachr-short-term-rental-reservations'), __('Guest Registrations', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-guests', [__CLASS__, 'page_guest_registrations']);
+        add_submenu_page('vstrb', __('iCal Imports', 'vachr-short-term-rental-reservations'), __('iCal Imports', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-ical', [__CLASS__, 'page_ical']);
+        add_submenu_page('vstrb', __('Styling', 'vachr-short-term-rental-reservations'), __('Styling', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-styling', [__CLASS__, 'page_styling']);
+        add_submenu_page('vstrb', __('Settings', 'vachr-short-term-rental-reservations'), __('Settings', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-general', [__CLASS__, 'page_general']);
 	}
 
 	public static function page_dashboard() {
@@ -325,10 +510,25 @@ class VSTRB_Admin {
 					$wpdb->update($t['bookings'], ['status'=>'pending'], ['id'=>$id]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
 					echo '<div class="notice notice-success"><p>' . esc_html__('Booking set to pending.', 'vachr-short-term-rental-reservations') . '</p></div>';
 				}
+				if ($action === 'mark_paid') {
+					$paid_ok = self::booking_mark_paid($id, 'manual');
+					if ($paid_ok) {
+						echo '<div class="notice notice-success"><p>' . esc_html__('Payment marked as paid and invoice matched.', 'vachr-short-term-rental-reservations') . '</p></div>';
+					} else {
+						echo '<div class="notice notice-error"><p>' . esc_html__('Unable to mark payment as paid.', 'vachr-short-term-rental-reservations') . '</p></div>';
+					}
+				}
 				if ($action === 'delete') {
 					// Delete dependencies
 					$wpdb->delete($t['booking_days'], ['booking_id'=>$id]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
 					$wpdb->delete($t['booking_services'], ['booking_id'=>$id]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+					$wpdb->delete($t['booking_meta'], ['booking_id'=>$id]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+					if (!empty($t['payments'])) {
+						$wpdb->delete($t['payments'], ['booking_id'=>$id]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+					}
+					if (!empty($t['invoices'])) {
+						$wpdb->delete($t['invoices'], ['booking_id'=>$id]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+					}
 					$wpdb->delete($t['bookings'], ['id'=>$id]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
 					echo '<div class="notice notice-success"><p>' . esc_html__('Booking deleted.', 'vachr-short-term-rental-reservations') . '</p></div>';
 				}
@@ -687,11 +887,51 @@ class VSTRB_Admin {
 		$field_id_by_key = [];
 		$field_label_locale = [];
 		$field_label_global = [];
+		$invoice_map = [];
+		$payment_map = [];
 
 		if (!empty($rows)) {
 			$booking_ids = array_values(array_unique(array_map('intval', array_column($rows, 'id'))));
 			if (!empty($booking_ids)) {
 				$booking_id_placeholders = implode(', ', array_fill(0, count($booking_ids), '%d'));
+
+				if (!empty($t['invoices'])) {
+					$invoice_rows = $wpdb->get_results(
+						$wpdb->prepare(
+							"SELECT id, booking_id, invoice_number, status, total_amount, currency, issued_at, paid_at
+							 FROM {$t['invoices']}
+							 WHERE booking_id IN ({$booking_id_placeholders})
+							 ORDER BY id DESC", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+							...$booking_ids
+						),
+						ARRAY_A
+					);
+					foreach ($invoice_rows as $ir) {
+						$bid = (int) $ir['booking_id'];
+						if (!isset($invoice_map[$bid])) {
+							$invoice_map[$bid] = $ir;
+						}
+					}
+				}
+
+				if (!empty($t['payments'])) {
+					$payment_rows = $wpdb->get_results(
+						$wpdb->prepare(
+							"SELECT id, booking_id, invoice_id, method, provider, status, amount, currency, provider_reference, gateway_session_id, paid_at
+							 FROM {$t['payments']}
+							 WHERE booking_id IN ({$booking_id_placeholders})
+							 ORDER BY id DESC", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+							...$booking_ids
+						),
+						ARRAY_A
+					);
+					foreach ($payment_rows as $pr) {
+						$bid = (int) $pr['booking_id'];
+						if (!isset($payment_map[$bid])) {
+							$payment_map[$bid] = $pr;
+						}
+					}
+				}
 
 				$meta_counts = $wpdb->get_results(
 					$wpdb->prepare(
@@ -844,6 +1084,8 @@ class VSTRB_Admin {
 				<th>' . wp_kses_post($sort_link('customer_name', esc_html__('Guest', 'vachr-short-term-rental-reservations'))) . '</th>
 				<th>'.esc_html__('Contact', 'vachr-short-term-rental-reservations').'</th>
 				<th>'.esc_html__('Reservation #', 'vachr-short-term-rental-reservations').'</th>
+				<th>'.esc_html__('Invoice', 'vachr-short-term-rental-reservations').'</th>
+				<th>'.esc_html__('Payment', 'vachr-short-term-rental-reservations').'</th>
 				<th>'.esc_html__('Total', 'vachr-short-term-rental-reservations').'</th>
 				<th>' . wp_kses_post($sort_link('created_at', esc_html__('Created', 'vachr-short-term-rental-reservations'))) . '</th>
 				<th>'.esc_html__('Actions', 'vachr-short-term-rental-reservations').'</th>
@@ -857,8 +1099,11 @@ class VSTRB_Admin {
 			$confirmUrl = wp_nonce_url(admin_url('admin.php?page=vstrb&action=confirm&id=' . $r['id']), 'vstrb_booking_action_' . $r['id']);
 			$unconfirmUrl = wp_nonce_url(admin_url('admin.php?page=vstrb&action=unconfirm&id=' . $r['id']), 'vstrb_booking_action_' . $r['id']);
 			$deleteUrl = wp_nonce_url(admin_url('admin.php?page=vstrb&action=delete&id=' . $r['id']), 'vstrb_booking_action_' . $r['id']);
+			$markPaidUrl = wp_nonce_url(admin_url('admin.php?page=vstrb&action=mark_paid&id=' . $r['id']), 'vstrb_booking_action_' . $r['id']);
 			$editUrl = admin_url('admin.php?page=vstrb&action=edit&id=' . $r['id']);
 			$is_imported_row = strpos((string) $r['source'], 'ical_') === 0;
+			$invoice_row = $invoice_map[(int) $r['id']] ?? null;
+			$payment_row = $payment_map[(int) $r['id']] ?? null;
 			
 			// Source badge
 			$source_display = '';
@@ -914,7 +1159,14 @@ class VSTRB_Admin {
 			if ($r['customer_phone']) echo esc_html($r['customer_phone']);
 			
 			// Show count of custom fields if any
-			$meta_count = (int) ($meta_count_map[(int) $r['id']] ?? 0);
+			$custom_meta_rows = array_values(array_filter(
+				$meta_rows_map[(int) $r['id']] ?? [],
+				static function($row) use ($field_id_by_key) {
+					$key = (string) ($row['meta_key'] ?? '');
+					return isset($field_id_by_key[$key]);
+				}
+			));
+			$meta_count = count($custom_meta_rows);
 			$service_count = (int) ($service_count_map[(int) $r['id']] ?? 0);
 			$booking_note = trim((string) ($r['note'] ?? ''));
 			$has_ical_details = !empty($r['ical_summary']) || !empty($r['ical_description']) || !empty($r['ical_uid']);
@@ -936,6 +1188,32 @@ class VSTRB_Admin {
 				echo '<br><a href="#" class="vstrb-toggle-details" data-booking-id="'.(int)$r['id'].'" style="font-size:11px">'.esc_html__('Show details', 'vachr-short-term-rental-reservations').'</a>';
 			}
 			echo '</td>';
+			echo '<td>';
+			if (is_array($invoice_row)) {
+				echo '<strong>' . esc_html((string) ($invoice_row['invoice_number'] ?? '')) . '</strong><br>';
+				echo '<span style="font-size:11px">' . esc_html((string) ($invoice_row['status'] ?? 'issued')) . '</span>';
+			} else {
+				echo '-';
+			}
+			echo '</td>';
+			echo '<td>';
+			if (is_array($payment_row)) {
+				echo '<strong>' . esc_html((string) ($payment_row['status'] ?? 'pending')) . '</strong><br>';
+				$payment_method_text = trim((string) (($payment_row['method'] ?? '') . ' ' . ($payment_row['provider'] ?? '')));
+				if ($payment_method_text !== '') {
+					echo '<span style="font-size:11px">' . esc_html($payment_method_text) . '</span>';
+				}
+			} else {
+				$fallback_payment_status = '';
+				$meta_rows = $meta_rows_map[(int) $r['id']] ?? [];
+				foreach ($meta_rows as $mr_status) {
+					if (($mr_status['meta_key'] ?? '') === 'payment_status') {
+						$fallback_payment_status = (string) ($mr_status['meta_value'] ?? '');
+					}
+				}
+				echo ($fallback_payment_status !== '' ? esc_html($fallback_payment_status) : '-');
+			}
+			echo '</td>';
 			echo '<td>' . ($r['total_price'] ? esc_html($r['total_price'] . ' ' . $r['currency']) : '-') . '</td>';
 			echo '<td>' . esc_html(substr($r['created_at'], 0, 16)) . '</td>';
 			echo '<td>';
@@ -944,6 +1222,13 @@ class VSTRB_Admin {
 			}
 			if ($r['status'] === 'confirmed') {
 				echo '<a href="' . esc_url($unconfirmUrl) . '" class="button button-small">' . esc_html__('Set to Pending', 'vachr-short-term-rental-reservations') . '</a> ';
+			}
+			$current_payment_status = '';
+			if (is_array($payment_row)) {
+				$current_payment_status = (string) ($payment_row['status'] ?? '');
+			}
+			if ($current_payment_status !== 'paid') {
+				echo '<a href="' . esc_url($markPaidUrl) . '" class="button button-small">' . esc_html__('Mark Paid', 'vachr-short-term-rental-reservations') . '</a> ';
 			}
 			echo '<a href="' . esc_url($editUrl) . '" class="button button-small">' . esc_html($is_imported_row ? __('Edit note', 'vachr-short-term-rental-reservations') : __('Edit', 'vachr-short-term-rental-reservations')) . '</a> ';
 			$registrations_url = admin_url('admin.php?page=vstrb-guests&unit_id=' . (int) $r['unit_id'] . '&booking_id=' . (int) $r['id']);
@@ -955,7 +1240,7 @@ class VSTRB_Admin {
 			// Hidden details row
 			if ($has_details) {
 				echo '<tr class="vstrb-details-row" id="vstrb-details-'.(int)$r['id'].'" style="display:none">';
-				echo '<td colspan="12" style="background:#f9f9f9;padding:15px">';
+				echo '<td colspan="14" style="background:#f9f9f9;padding:15px">';
 				if ($has_ical_details) {
 					echo '<strong>' . esc_html__('iCal Details:', 'vachr-short-term-rental-reservations') . '</strong><br>';
 					if (!empty($r['ical_summary'])) echo '<strong>' . esc_html__('Summary:', 'vachr-short-term-rental-reservations') . '</strong> ' . esc_html($r['ical_summary']) . '<br>';
@@ -993,11 +1278,10 @@ class VSTRB_Admin {
 				}
 				
 				// Custom fields
-				$meta_rows = $meta_rows_map[(int) $r['id']] ?? [];
-				if ($meta_rows) {
+				if ($custom_meta_rows) {
 					echo '<div style="margin-top:10px;padding:10px;background:#fff;border:1px solid #eee;border-left:4px solid #0073aa">';
 					echo '<strong>' . esc_html__('Custom Contact Fields:', 'vachr-short-term-rental-reservations') . '</strong><ul style="margin:5px 0 0 20px;list-style:disc">';
-					foreach ($meta_rows as $mr) {
+					foreach ($custom_meta_rows as $mr) {
 						$fid = (int) ($field_id_by_key[$mr['meta_key']] ?? 0);
 						$label = '';
 						if ($fid > 0) {
@@ -1012,7 +1296,7 @@ class VSTRB_Admin {
 			}
 		}
 		
-		if (!$rows) echo '<tr><td colspan="12">' . esc_html__('No bookings found.', 'vachr-short-term-rental-reservations') . '</td></tr>';
+		if (!$rows) echo '<tr><td colspan="14">' . esc_html__('No bookings found.', 'vachr-short-term-rental-reservations') . '</td></tr>';
 		echo '</tbody></table>';
 
 		// Pagination
@@ -1132,7 +1416,7 @@ class VSTRB_Admin {
 	}
 
 	public static function page_general() {
-		echo '<div class="wrap"><h1>' . esc_html__('General Settings', 'vachr-short-term-rental-reservations') . '</h1>';
+		echo '<div class="wrap"><h1>' . esc_html__('Settings', 'vachr-short-term-rental-reservations') . '</h1>';
 
 		if (isset($_POST['vstrb_save_general'])) {
 			check_admin_referer('vstrb_general', 'vstrb_general_nonce');
@@ -1204,6 +1488,32 @@ class VSTRB_Admin {
 			}
 			update_option('vstrb_cal_price_mode', $cal_price_mode_input);
 
+			$invoice_prefix_input = sanitize_text_field(wp_unslash($_POST['vstrb_invoice_prefix'] ?? 'INV-'));
+			$invoice_prefix = self::sanitize_invoice_prefix($invoice_prefix_input);
+			update_option('vstrb_invoice_prefix', $invoice_prefix);
+
+			$invoice_number_format_input = sanitize_text_field(wp_unslash($_POST['vstrb_invoice_number_format'] ?? '{prefix}{yyyy}{mm}{dd}-{id}'));
+			$invoice_number_format = self::sanitize_invoice_number_format($invoice_number_format_input);
+			update_option('vstrb_invoice_number_format', $invoice_number_format);
+
+			$stripe_publishable_key = sanitize_text_field(wp_unslash($_POST['vstrb_payment_stripe_publishable_key'] ?? ''));
+			$stripe_secret_key = sanitize_text_field(wp_unslash($_POST['vstrb_payment_stripe_secret_key'] ?? ''));
+			$stripe_webhook_secret = sanitize_text_field(wp_unslash($_POST['vstrb_payment_stripe_webhook_secret'] ?? ''));
+			$stripe_success_url = esc_url_raw(wp_unslash($_POST['vstrb_payment_stripe_success_url'] ?? ''));
+			$stripe_cancel_url = esc_url_raw(wp_unslash($_POST['vstrb_payment_stripe_cancel_url'] ?? ''));
+			$bank_details = sanitize_textarea_field(wp_unslash($_POST['vstrb_payment_bank_details'] ?? ''));
+			$bank_webhook_token = sanitize_text_field(wp_unslash($_POST['vstrb_payment_bank_webhook_token'] ?? ''));
+			$autoconfirm_paid = isset($_POST['vstrb_payment_autoconfirm_on_paid']) ? 1 : 0;
+
+			update_option('vstrb_payment_stripe_publishable_key', $stripe_publishable_key);
+			update_option('vstrb_payment_stripe_secret_key', $stripe_secret_key);
+			update_option('vstrb_payment_stripe_webhook_secret', $stripe_webhook_secret);
+			update_option('vstrb_payment_stripe_success_url', $stripe_success_url);
+			update_option('vstrb_payment_stripe_cancel_url', $stripe_cancel_url);
+			update_option('vstrb_payment_bank_details', $bank_details);
+			update_option('vstrb_payment_bank_webhook_token', $bank_webhook_token);
+			update_option('vstrb_payment_autoconfirm_on_paid', $autoconfirm_paid);
+
 			self::bump_services_cache_version();
 			echo '<div class="notice notice-success"><p>' . esc_html__('Settings saved.', 'vachr-short-term-rental-reservations') . '</p></div>';
 		}
@@ -1212,11 +1522,26 @@ class VSTRB_Admin {
 		$base_currency = self::get_base_currency($currencies);
 		$rates_string = (string) get_option('vstrb_currency_rates', '');
 		$languages = self::get_configured_language_codes();
+		$invoice_prefix = self::sanitize_invoice_prefix((string) get_option('vstrb_invoice_prefix', 'INV-'));
+		$invoice_number_format = self::sanitize_invoice_number_format((string) get_option('vstrb_invoice_number_format', '{prefix}{yyyy}{mm}{dd}-{id}'));
+		$stripe_publishable_key = (string) get_option('vstrb_payment_stripe_publishable_key', '');
+		$stripe_secret_key = (string) get_option('vstrb_payment_stripe_secret_key', '');
+		$stripe_webhook_secret = (string) get_option('vstrb_payment_stripe_webhook_secret', '');
+		$stripe_success_url = (string) get_option('vstrb_payment_stripe_success_url', '');
+		$stripe_cancel_url = (string) get_option('vstrb_payment_stripe_cancel_url', '');
+		$bank_details = (string) get_option('vstrb_payment_bank_details', '');
+		$bank_webhook_token = (string) get_option('vstrb_payment_bank_webhook_token', '');
+		$autoconfirm_paid = (int) get_option('vstrb_payment_autoconfirm_on_paid', 1);
+		$stripe_webhook_url = esc_url(rest_url('vstrb/v1/payment/stripe/webhook'));
+		$bank_notify_url = esc_url(rest_url('vstrb/v1/payment/bank-notify'));
 
 		?>
 		<form method="post" action="<?php echo esc_url(admin_url('admin.php?page=vstrb-general')); ?>">
 			<?php wp_nonce_field('vstrb_general', 'vstrb_general_nonce'); ?>
 			<table class="form-table">
+				<tr>
+					<th colspan="2" style="padding-top:6px;border-bottom:1px solid #dcdcde"><?php esc_html_e('Localization & Currency', 'vachr-short-term-rental-reservations'); ?></th>
+				</tr>
 				<tr>
 					<th scope="row"><?php esc_html_e('Available Currencies', 'vachr-short-term-rental-reservations'); ?></th>
 					<td>
@@ -1249,7 +1574,117 @@ class VSTRB_Admin {
 						<p class="description"><?php esc_html_e('Format: EUR=1,USD=1.08,CZK=24.50. Values are relative to base currency.', 'vachr-short-term-rental-reservations'); ?></p>
 					</td>
 				</tr>
-			
+				<tr>
+					<th colspan="2" style="padding-top:18px;border-top:1px solid #dcdcde"><?php esc_html_e('Invoicing', 'vachr-short-term-rental-reservations'); ?></th>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e('Invoice Prefix', 'vachr-short-term-rental-reservations'); ?></th>
+					<td>
+						<input type="text" name="vstrb_invoice_prefix" value="<?php echo esc_attr($invoice_prefix); ?>" class="regular-text">
+						<p class="description"><?php esc_html_e('Used as {prefix} in invoice number format. Example: INV- or 2026-.', 'vachr-short-term-rental-reservations'); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e('Invoice Number Format', 'vachr-short-term-rental-reservations'); ?></th>
+					<td>
+						<input type="text" name="vstrb_invoice_number_format" value="<?php echo esc_attr($invoice_number_format); ?>" class="regular-text">
+						<p class="description"><?php esc_html_e('Supported placeholders: {prefix}, {id}, {group_id}, {yyyy}, {yy}, {mm}, {dd}, {date}, {date_dash}.', 'vachr-short-term-rental-reservations'); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th colspan="2" style="padding-top:18px;border-top:1px solid #dcdcde"><?php esc_html_e('Payments & Invoices', 'vachr-short-term-rental-reservations'); ?></th>
+				</tr>
+				<tr>
+					<td colspan="2" style="padding-top:0">
+						<div style="background:#fff;border:1px solid #ccd0d4;padding:12px;margin:0 0 10px 0">
+							<strong><?php esc_html_e('Stripe Setup Guide', 'vachr-short-term-rental-reservations'); ?></strong>
+							<ol style="margin:8px 0 0 20px">
+								<li><?php esc_html_e('Open Stripe Dashboard -> Developers -> API keys and copy Publishable key (pk_...) and Secret key (sk_...).', 'vachr-short-term-rental-reservations'); ?></li>
+								<li><?php esc_html_e('Paste keys below and save this page.', 'vachr-short-term-rental-reservations'); ?></li>
+								<li><?php esc_html_e('Open Stripe Dashboard -> Developers -> Webhooks -> Add endpoint.', 'vachr-short-term-rental-reservations'); ?></li>
+								<li><?php esc_html_e('Endpoint URL:', 'vachr-short-term-rental-reservations'); ?> <code><?php echo esc_html($stripe_webhook_url); ?></code></li>
+								<li><?php esc_html_e('Select event: checkout.session.completed', 'vachr-short-term-rental-reservations'); ?></li>
+								<li><?php esc_html_e('Copy Signing secret (whsec_...) from Stripe webhook details and paste it below.', 'vachr-short-term-rental-reservations'); ?></li>
+							</ol>
+						</div>
+					</td>
+				</tr>
+				<tr>
+					<th colspan="2" style="padding-top:10px"><?php esc_html_e('Stripe Gateway', 'vachr-short-term-rental-reservations'); ?></th>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e('Stripe Publishable Key', 'vachr-short-term-rental-reservations'); ?></th>
+					<td>
+						<input type="text" name="vstrb_payment_stripe_publishable_key" value="<?php echo esc_attr($stripe_publishable_key); ?>" class="regular-text">
+						<p class="description"><?php esc_html_e('Public key from Stripe (pk_...).', 'vachr-short-term-rental-reservations'); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e('Stripe Secret Key', 'vachr-short-term-rental-reservations'); ?></th>
+					<td>
+						<input type="text" name="vstrb_payment_stripe_secret_key" value="<?php echo esc_attr($stripe_secret_key); ?>" class="regular-text">
+						<p class="description"><?php esc_html_e('Secret key from Stripe (sk_...).', 'vachr-short-term-rental-reservations'); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e('Stripe Webhook Secret', 'vachr-short-term-rental-reservations'); ?></th>
+					<td>
+						<input type="text" name="vstrb_payment_stripe_webhook_secret" value="<?php echo esc_attr($stripe_webhook_secret); ?>" class="regular-text">
+						<p class="description"><?php esc_html_e('Signing secret from Stripe webhook endpoint (whsec_...).', 'vachr-short-term-rental-reservations'); ?></p>
+						<p><strong><?php esc_html_e('Webhook URL', 'vachr-short-term-rental-reservations'); ?>:</strong> <code><?php echo esc_html($stripe_webhook_url); ?></code></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e('Stripe Success URL', 'vachr-short-term-rental-reservations'); ?></th>
+					<td>
+						<input type="url" name="vstrb_payment_stripe_success_url" value="<?php echo esc_attr($stripe_success_url); ?>" class="regular-text">
+						<p class="description"><?php esc_html_e('Optional. Leave empty to use current booking page URL.', 'vachr-short-term-rental-reservations'); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e('Stripe Cancel URL', 'vachr-short-term-rental-reservations'); ?></th>
+					<td>
+						<input type="url" name="vstrb_payment_stripe_cancel_url" value="<?php echo esc_attr($stripe_cancel_url); ?>" class="regular-text">
+						<p class="description"><?php esc_html_e('Optional. Leave empty to use current booking page URL.', 'vachr-short-term-rental-reservations'); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th colspan="2" style="padding-top:12px"><?php esc_html_e('Bank Transfer', 'vachr-short-term-rental-reservations'); ?></th>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e('Bank Transfer Instructions', 'vachr-short-term-rental-reservations'); ?></th>
+					<td>
+						<textarea name="vstrb_payment_bank_details" rows="4" class="large-text"><?php echo esc_textarea($bank_details); ?></textarea>
+						<p class="description"><?php esc_html_e('Shown after bank transfer booking submission (IBAN, variable symbol, due date, etc.).', 'vachr-short-term-rental-reservations'); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e('Bank Webhook Token', 'vachr-short-term-rental-reservations'); ?></th>
+					<td>
+						<input type="text" name="vstrb_payment_bank_webhook_token" value="<?php echo esc_attr($bank_webhook_token); ?>" class="regular-text">
+						<p class="description"><?php esc_html_e('Shared secret token for bank callback endpoint.', 'vachr-short-term-rental-reservations'); ?></p>
+						<p><strong><?php esc_html_e('Bank Notify URL', 'vachr-short-term-rental-reservations'); ?>:</strong> <code><?php echo esc_html($bank_notify_url); ?></code></p>
+					</td>
+				</tr>
+				<tr>
+					<th colspan="2" style="padding-top:12px"><?php esc_html_e('Booking Behavior', 'vachr-short-term-rental-reservations'); ?></th>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e('Auto-confirm Booking After Payment', 'vachr-short-term-rental-reservations'); ?></th>
+					<td>
+						<label><input type="checkbox" name="vstrb_payment_autoconfirm_on_paid" value="1" <?php checked($autoconfirm_paid, 1); ?>> <?php esc_html_e('Automatically set booking status to confirmed when payment is matched.', 'vachr-short-term-rental-reservations'); ?></label>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e('Booking Form Payment Shortcode', 'vachr-short-term-rental-reservations'); ?></th>
+					<td>
+						<code>[vstrb_booking_form unit="123" enable_card="1" enable_bank_transfer="1" enable_cash="1"]</code>
+						<p class="description"><?php esc_html_e('Use shortcode attributes to enable/disable payment methods per form.', 'vachr-short-term-rental-reservations'); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th colspan="2" style="padding-top:18px;border-top:1px solid #dcdcde"><?php esc_html_e('Calendar', 'vachr-short-term-rental-reservations'); ?></th>
+				</tr>
 				<tr>
 					<th scope="row"><?php esc_html_e('Calendar Price Display', 'vachr-short-term-rental-reservations'); ?></th>
 					<td>
@@ -1269,6 +1704,334 @@ class VSTRB_Admin {
 		</form>
 		</div>
 		<?php
+		self::render_donation_box();
+	}
+
+	public static function page_payments() {
+		wp_safe_redirect(admin_url('admin.php?page=vstrb-general'));
+		exit;
+	}
+
+	public static function page_transactions() {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+		$invoice_table = $t['invoices'] ?? '';
+		$payment_table = $t['payments'] ?? '';
+		if ($invoice_table === '' || $payment_table === '') {
+			echo '<div class="wrap"><h1>' . esc_html__('Invoices & Transactions', 'vachr-short-term-rental-reservations') . '</h1>';
+			echo '<div class="notice notice-error"><p>' . esc_html__('Invoice/payment tables are not available.', 'vachr-short-term-rental-reservations') . '</p></div></div>';
+			return;
+		}
+
+		$action = self::get_param_text('action', '');
+		$id = self::get_param_int('id', 0);
+		$nonce = self::get_param_text('_wpnonce', '');
+		$edit_invoice = null;
+
+		if (isset($_POST['vstrb_save_invoice'])) {
+			check_admin_referer('vstrb_save_invoice', 'vstrb_save_invoice_nonce');
+			$invoice_id = isset($_POST['invoice_id']) ? (int) sanitize_text_field(wp_unslash($_POST['invoice_id'])) : 0;
+			if ($invoice_id <= 0) {
+				echo '<div class="notice notice-error"><p>' . esc_html__('Invoice not found.', 'vachr-short-term-rental-reservations') . '</p></div>';
+			} else {
+				$current = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$invoice_table} WHERE id=%d", $invoice_id), ARRAY_A); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				if (!$current) {
+					echo '<div class="notice notice-error"><p>' . esc_html__('Invoice not found.', 'vachr-short-term-rental-reservations') . '</p></div>';
+				} else {
+					$status = sanitize_text_field(wp_unslash($_POST['invoice_status'] ?? (string) $current['status']));
+					if (!in_array($status, ['issued', 'paid', 'cancelled'], true)) {
+						$status = 'issued';
+					}
+					$total_amount = self::parse_decimal_input(sanitize_text_field(wp_unslash($_POST['invoice_total_amount'] ?? (string) $current['total_amount'])), (float) $current['total_amount']);
+					$currency = strtoupper(sanitize_text_field(wp_unslash($_POST['invoice_currency'] ?? (string) $current['currency'])));
+					if (!preg_match('/^[A-Z]{3}$/', $currency)) {
+						$currency = strtoupper((string) $current['currency']);
+					}
+					$invoice_number = sanitize_text_field(wp_unslash($_POST['invoice_number'] ?? (string) $current['invoice_number']));
+					$billing_enabled = isset($_POST['invoice_billing_enabled']) ? 1 : 0;
+					$billing_name = sanitize_text_field(wp_unslash($_POST['invoice_billing_name'] ?? ''));
+					$billing_company_id = sanitize_text_field(wp_unslash($_POST['invoice_billing_company_id'] ?? ''));
+					$billing_vat_id = sanitize_text_field(wp_unslash($_POST['invoice_billing_vat_id'] ?? ''));
+					$billing_street = sanitize_text_field(wp_unslash($_POST['invoice_billing_street'] ?? ''));
+					$billing_city = sanitize_text_field(wp_unslash($_POST['invoice_billing_city'] ?? ''));
+					$billing_zip = sanitize_text_field(wp_unslash($_POST['invoice_billing_zip'] ?? ''));
+					$billing_country = sanitize_text_field(wp_unslash($_POST['invoice_billing_country'] ?? ''));
+					$paid_at_input = sanitize_text_field(wp_unslash($_POST['invoice_paid_at'] ?? ''));
+					$paid_at = '';
+					if ($status === 'paid') {
+						$paid_at = ($paid_at_input !== '') ? $paid_at_input : current_time('mysql');
+					}
+
+					$update_data = [
+						'invoice_number' => $invoice_number,
+						'status' => $status,
+						'total_amount' => number_format((float) $total_amount, 2, '.', ''),
+						'currency' => $currency,
+						'billing_enabled' => $billing_enabled,
+						'billing_name' => $billing_enabled ? $billing_name : '',
+						'billing_company_id' => $billing_enabled ? $billing_company_id : '',
+						'billing_vat_id' => $billing_enabled ? $billing_vat_id : '',
+						'billing_street' => $billing_enabled ? $billing_street : '',
+						'billing_city' => $billing_enabled ? $billing_city : '',
+						'billing_zip' => $billing_enabled ? $billing_zip : '',
+						'billing_country' => $billing_enabled ? $billing_country : '',
+						'paid_at' => ($status === 'paid' ? $paid_at : null),
+					];
+
+					$updated = $wpdb->update($invoice_table, $update_data, ['id' => $invoice_id]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+					if ($updated === false) {
+						echo '<div class="notice notice-error"><p>' . esc_html__('Unable to save invoice.', 'vachr-short-term-rental-reservations') . '</p></div>';
+					} else {
+						$booking_id = (int) ($current['booking_id'] ?? 0);
+						if ($booking_id > 0) {
+							self::booking_meta_upsert($booking_id, 'invoice_number', $invoice_number);
+							self::booking_meta_upsert($booking_id, 'invoice_status', $status);
+							self::booking_meta_upsert($booking_id, 'invoice_total', number_format((float) $total_amount, 2, '.', ''));
+							self::booking_meta_upsert($booking_id, 'invoice_currency', $currency);
+							self::booking_meta_upsert($booking_id, 'billing_enabled', (string) $billing_enabled);
+							self::booking_meta_upsert($booking_id, 'billing_name', $billing_enabled ? $billing_name : '');
+							self::booking_meta_upsert($booking_id, 'billing_company_id', $billing_enabled ? $billing_company_id : '');
+							self::booking_meta_upsert($booking_id, 'billing_vat_id', $billing_enabled ? $billing_vat_id : '');
+							self::booking_meta_upsert($booking_id, 'billing_street', $billing_enabled ? $billing_street : '');
+							self::booking_meta_upsert($booking_id, 'billing_city', $billing_enabled ? $billing_city : '');
+							self::booking_meta_upsert($booking_id, 'billing_zip', $billing_enabled ? $billing_zip : '');
+							self::booking_meta_upsert($booking_id, 'billing_country', $billing_enabled ? $billing_country : '');
+							if ($status === 'paid') {
+								self::booking_meta_upsert($booking_id, 'payment_status', 'paid');
+								self::booking_meta_upsert($booking_id, 'payment_paid_at', $paid_at);
+								self::booking_meta_upsert($booking_id, 'invoice_paid_at', $paid_at);
+								$autoconfirm = (int) get_option('vstrb_payment_autoconfirm_on_paid', 1);
+								if ($autoconfirm === 1) {
+									$wpdb->update($t['bookings'], ['status' => 'confirmed'], ['id' => $booking_id], ['%s'], ['%d']); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+								}
+							}
+
+							$payment_row_id = (int) $wpdb->get_var($wpdb->prepare(
+								"SELECT id FROM {$payment_table} WHERE booking_id=%d ORDER BY id DESC LIMIT 1",
+								$booking_id
+							));
+							if ($payment_row_id > 0) {
+								$payment_status = ($status === 'paid') ? 'paid' : (($status === 'cancelled') ? 'cancelled' : 'pending');
+								$wpdb->update(
+									$payment_table,
+									[
+										'invoice_id' => $invoice_id,
+										'status' => $payment_status,
+										'amount' => number_format((float) $total_amount, 2, '.', ''),
+										'currency' => $currency,
+										'paid_at' => ($status === 'paid' ? $paid_at : null),
+									],
+									['id' => $payment_row_id]
+								); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+							}
+						}
+						echo '<div class="notice notice-success"><p>' . esc_html__('Invoice updated.', 'vachr-short-term-rental-reservations') . '</p></div>';
+					}
+				}
+			}
+		}
+
+		if ($action === 'edit_invoice' && $id > 0 && $nonce !== '' && wp_verify_nonce($nonce, 'vstrb_edit_invoice_' . $id)) {
+			$edit_invoice = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$invoice_table} WHERE id=%d", $id), ARRAY_A); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		}
+
+		echo '<div class="wrap"><h1>' . esc_html__('Invoices & Transactions', 'vachr-short-term-rental-reservations') . '</h1>';
+
+		if ($edit_invoice) {
+			$edit_action_url = add_query_arg(
+				['page' => 'vstrb-transactions', 'action' => 'edit_invoice', 'id' => (int) $edit_invoice['id']],
+				admin_url('admin.php')
+			);
+			$cancel_url = admin_url('admin.php?page=vstrb-transactions');
+			echo '<form method="post" action="' . esc_url($edit_action_url) . '" style="background:#fff;padding:15px;margin:15px 0;border:1px solid #ccd0d4">';
+			wp_nonce_field('vstrb_save_invoice', 'vstrb_save_invoice_nonce');
+			echo '<input type="hidden" name="invoice_id" value="' . (int) $edit_invoice['id'] . '">';
+			echo '<h3 style="margin-top:0;margin-bottom:10px">' . esc_html__('Edit Invoice', 'vachr-short-term-rental-reservations') . ' #' . (int) $edit_invoice['id'] . '</h3>';
+			echo '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">';
+			echo '<div><label>' . esc_html__('Booking ID', 'vachr-short-term-rental-reservations') . '<br><input type="text" value="' . (int) ($edit_invoice['booking_id'] ?? 0) . '" readonly style="width:100%"></label></div>';
+			echo '<div><label>' . esc_html__('Invoice Number', 'vachr-short-term-rental-reservations') . '<br><input type="text" name="invoice_number" value="' . esc_attr((string) ($edit_invoice['invoice_number'] ?? '')) . '" style="width:100%"></label></div>';
+			echo '<div><label>' . esc_html__('Status', 'vachr-short-term-rental-reservations') . '<br><select name="invoice_status" style="width:100%">';
+			foreach (['issued', 'paid', 'cancelled'] as $st) {
+				printf('<option value="%1$s" %2$s>%3$s</option>', esc_attr($st), selected((string) ($edit_invoice['status'] ?? 'issued'), $st, false), esc_html($st));
+			}
+			echo '</select></label></div>';
+			echo '<div><label>' . esc_html__('Total Amount', 'vachr-short-term-rental-reservations') . '<br><input type="text" name="invoice_total_amount" value="' . esc_attr((string) ($edit_invoice['total_amount'] ?? '0.00')) . '" style="width:100%"></label></div>';
+			echo '<div><label>' . esc_html__('Currency', 'vachr-short-term-rental-reservations') . '<br><input type="text" maxlength="3" name="invoice_currency" value="' . esc_attr((string) ($edit_invoice['currency'] ?? 'EUR')) . '" style="width:100%"></label></div>';
+			echo '<div><label>' . esc_html__('Paid At', 'vachr-short-term-rental-reservations') . '<br><input type="text" name="invoice_paid_at" value="' . esc_attr((string) ($edit_invoice['paid_at'] ?? '')) . '" placeholder="YYYY-MM-DD HH:MM:SS" style="width:100%"></label></div>';
+			echo '</div>';
+			echo '<p><label><input type="checkbox" name="invoice_billing_enabled" value="1" ' . checked(!empty($edit_invoice['billing_enabled']), true, false) . '> ' . esc_html__('Billing enabled', 'vachr-short-term-rental-reservations') . '</label></p>';
+			echo '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">';
+			echo '<div><label>' . esc_html__('Billing Name', 'vachr-short-term-rental-reservations') . '<br><input type="text" name="invoice_billing_name" value="' . esc_attr((string) ($edit_invoice['billing_name'] ?? '')) . '" style="width:100%"></label></div>';
+			echo '<div><label>' . esc_html__('Company ID', 'vachr-short-term-rental-reservations') . '<br><input type="text" name="invoice_billing_company_id" value="' . esc_attr((string) ($edit_invoice['billing_company_id'] ?? '')) . '" style="width:100%"></label></div>';
+			echo '<div><label>' . esc_html__('VAT ID', 'vachr-short-term-rental-reservations') . '<br><input type="text" name="invoice_billing_vat_id" value="' . esc_attr((string) ($edit_invoice['billing_vat_id'] ?? '')) . '" style="width:100%"></label></div>';
+			echo '<div><label>' . esc_html__('Billing Street', 'vachr-short-term-rental-reservations') . '<br><input type="text" name="invoice_billing_street" value="' . esc_attr((string) ($edit_invoice['billing_street'] ?? '')) . '" style="width:100%"></label></div>';
+			echo '<div><label>' . esc_html__('Billing City', 'vachr-short-term-rental-reservations') . '<br><input type="text" name="invoice_billing_city" value="' . esc_attr((string) ($edit_invoice['billing_city'] ?? '')) . '" style="width:100%"></label></div>';
+			echo '<div><label>' . esc_html__('ZIP Code', 'vachr-short-term-rental-reservations') . '<br><input type="text" name="invoice_billing_zip" value="' . esc_attr((string) ($edit_invoice['billing_zip'] ?? '')) . '" style="width:100%"></label></div>';
+			echo '<div><label>' . esc_html__('Billing Country', 'vachr-short-term-rental-reservations') . '<br><input type="text" name="invoice_billing_country" value="' . esc_attr((string) ($edit_invoice['billing_country'] ?? '')) . '" style="width:100%"></label></div>';
+			echo '</div>';
+			echo '<p style="margin-bottom:0"><button type="submit" name="vstrb_save_invoice" class="button button-primary">' . esc_html__('Save Invoice', 'vachr-short-term-rental-reservations') . '</button> <a class="button" href="' . esc_url($cancel_url) . '">' . esc_html__('Cancel', 'vachr-short-term-rental-reservations') . '</a></p>';
+			echo '</form>';
+		}
+
+		$filter_status = self::get_param_text('filter_status', '');
+		$filter_payment_method = self::get_param_text('filter_payment_method', '');
+		$filter_booking_id = self::get_param_int('filter_booking_id', 0);
+		$per_page = self::get_param_int('per_page', 50);
+		if ($per_page < 10) {
+			$per_page = 50;
+		}
+		$paged = max(1, self::get_param_int('paged', 1));
+		$offset = ($paged - 1) * $per_page;
+
+		echo '<form method="get" style="background:#fff;padding:15px;margin:15px 0;border:1px solid #ccd0d4">';
+		echo '<input type="hidden" name="page" value="vstrb-transactions">';
+		echo '<h3 style="margin-top:0">' . esc_html__('Filters', 'vachr-short-term-rental-reservations') . '</h3>';
+		echo '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:10px">';
+		echo '<div><label>' . esc_html__('Invoice Status', 'vachr-short-term-rental-reservations') . '<br><select name="filter_status" style="width:100%">';
+		echo '<option value="">' . esc_html__('All statuses', 'vachr-short-term-rental-reservations') . '</option>';
+		foreach (['issued', 'paid', 'cancelled'] as $st) {
+			printf('<option value="%1$s" %2$s>%3$s</option>', esc_attr($st), selected($filter_status, $st, false), esc_html($st));
+		}
+		echo '</select></label></div>';
+		echo '<div><label>' . esc_html__('Payment Method', 'vachr-short-term-rental-reservations') . '<br><select name="filter_payment_method" style="width:100%">';
+		echo '<option value="">' . esc_html__('All methods', 'vachr-short-term-rental-reservations') . '</option>';
+		foreach (['card', 'bank_transfer', 'cash', 'manual'] as $method) {
+			printf('<option value="%1$s" %2$s>%3$s</option>', esc_attr($method), selected($filter_payment_method, $method, false), esc_html($method));
+		}
+		echo '</select></label></div>';
+		echo '<div><label>' . esc_html__('Booking ID', 'vachr-short-term-rental-reservations') . '<br><input type="number" min="0" name="filter_booking_id" value="' . esc_attr((string) $filter_booking_id) . '" style="width:100%"></label></div>';
+		echo '</div>';
+		echo '<button type="submit" class="button button-primary">' . esc_html__('Apply Filters', 'vachr-short-term-rental-reservations') . '</button> ';
+		echo '<a href="' . esc_url(admin_url('admin.php?page=vstrb-transactions')) . '" class="button">' . esc_html__('Clear Filters', 'vachr-short-term-rental-reservations') . '</a>';
+		echo '</form>';
+
+		$where = ['1=1'];
+		$where_params = [];
+		if ($filter_status !== '') {
+			$where[] = 'i.status = %s';
+			$where_params[] = $filter_status;
+		}
+		if ($filter_payment_method !== '') {
+			$where[] = 'p.method = %s';
+			$where_params[] = $filter_payment_method;
+		}
+		if ($filter_booking_id > 0) {
+			$where[] = 'i.booking_id = %d';
+			$where_params[] = $filter_booking_id;
+		}
+		$where_clause = implode(' AND ', $where);
+
+		$count_sql = "SELECT COUNT(*) 
+			FROM {$invoice_table} i
+			LEFT JOIN {$payment_table} p ON p.id = (
+				SELECT p2.id FROM {$payment_table} p2 WHERE p2.booking_id = i.booking_id ORDER BY p2.id DESC LIMIT 1
+			)
+			WHERE {$where_clause}";
+		if (!empty($where_params)) {
+			$count_sql = $wpdb->prepare($count_sql, ...$where_params); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+		}
+		$total_items = (int) $wpdb->get_var($count_sql); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$total_pages = max(1, (int) ceil($total_items / $per_page));
+
+		$list_sql = "SELECT 
+				i.id AS invoice_id,
+				i.booking_id,
+				i.invoice_number,
+				i.status AS invoice_status,
+				i.total_amount,
+				i.currency AS invoice_currency,
+				i.issued_at,
+				i.paid_at AS invoice_paid_at,
+				b.unit_id,
+				b.customer_name,
+				b.customer_lastname,
+				b.customer_email,
+				b.status AS booking_status,
+				u.post_title AS unit_title,
+				p.id AS payment_id,
+				p.method AS payment_method,
+				p.provider AS payment_provider,
+				p.status AS payment_status,
+				p.amount AS payment_amount,
+				p.currency AS payment_currency,
+				p.paid_at AS payment_paid_at,
+				p.provider_reference
+			FROM {$invoice_table} i
+			LEFT JOIN {$t['bookings']} b ON b.id = i.booking_id
+			LEFT JOIN {$wpdb->posts} u ON u.ID = b.unit_id
+			LEFT JOIN {$payment_table} p ON p.id = (
+				SELECT p2.id FROM {$payment_table} p2 WHERE p2.booking_id = i.booking_id ORDER BY p2.id DESC LIMIT 1
+			)
+			WHERE {$where_clause}
+			ORDER BY i.id DESC
+			LIMIT %d OFFSET %d";
+		$list_params = array_merge($where_params, [$per_page, $offset]);
+		$rows = $wpdb->get_results($wpdb->prepare($list_sql, ...$list_params), ARRAY_A); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+
+		echo '<table class="widefat striped">';
+		echo '<thead><tr>';
+		echo '<th>ID</th>';
+		echo '<th>' . esc_html__('Invoice', 'vachr-short-term-rental-reservations') . '</th>';
+		echo '<th>' . esc_html__('Booking', 'vachr-short-term-rental-reservations') . '</th>';
+		echo '<th>' . esc_html__('Unit', 'vachr-short-term-rental-reservations') . '</th>';
+		echo '<th>' . esc_html__('Customer', 'vachr-short-term-rental-reservations') . '</th>';
+		echo '<th>' . esc_html__('Invoice Status', 'vachr-short-term-rental-reservations') . '</th>';
+		echo '<th>' . esc_html__('Invoice Total', 'vachr-short-term-rental-reservations') . '</th>';
+		echo '<th>' . esc_html__('Payment', 'vachr-short-term-rental-reservations') . '</th>';
+		echo '<th>' . esc_html__('Payment Status', 'vachr-short-term-rental-reservations') . '</th>';
+		echo '<th>' . esc_html__('Actions', 'vachr-short-term-rental-reservations') . '</th>';
+		echo '</tr></thead><tbody>';
+
+		if (empty($rows)) {
+			echo '<tr><td colspan="10">' . esc_html__('No invoices or payments found.', 'vachr-short-term-rental-reservations') . '</td></tr>';
+		} else {
+			foreach ($rows as $row) {
+				$edit_url = wp_nonce_url(
+					admin_url('admin.php?page=vstrb-transactions&action=edit_invoice&id=' . (int) $row['invoice_id']),
+					'vstrb_edit_invoice_' . (int) $row['invoice_id']
+				);
+				$booking_url = admin_url('admin.php?page=vstrb&filter_booking_id=' . (int) $row['booking_id']);
+				echo '<tr>';
+				echo '<td>' . (int) $row['invoice_id'] . '</td>';
+				echo '<td><strong>' . esc_html((string) ($row['invoice_number'] ?? '')) . '</strong><br><small>' . esc_html((string) ($row['issued_at'] ?? '')) . '</small></td>';
+				echo '<td><a href="' . esc_url($booking_url) . '">#' . (int) $row['booking_id'] . '</a><br><small>' . esc_html((string) ($row['booking_status'] ?? '')) . '</small></td>';
+				echo '<td>' . esc_html((string) ($row['unit_title'] ?: $row['unit_id'])) . '</td>';
+				$customer = trim((string) ($row['customer_name'] ?? '') . ' ' . (string) ($row['customer_lastname'] ?? ''));
+				echo '<td>' . esc_html($customer) . '<br><small>' . esc_html((string) ($row['customer_email'] ?? '')) . '</small></td>';
+				echo '<td>' . esc_html((string) ($row['invoice_status'] ?? '')) . '</td>';
+				echo '<td>' . esc_html(number_format_i18n((float) ($row['total_amount'] ?? 0), 2) . ' ' . (string) ($row['invoice_currency'] ?? '')) . '</td>';
+				$payment_text = '';
+				if (!empty($row['payment_id'])) {
+					$payment_text = '#' . (int) $row['payment_id'] . ' ' . trim((string) ($row['payment_method'] ?? '') . ' ' . (string) ($row['payment_provider'] ?? ''));
+				}
+				echo '<td>' . ($payment_text !== '' ? esc_html($payment_text) : '-') . '</td>';
+				$payment_status = (string) ($row['payment_status'] ?? '');
+				if ($payment_status === '') {
+					$payment_status = '-';
+				}
+				echo '<td>' . esc_html($payment_status) . (!empty($row['payment_paid_at']) ? '<br><small>' . esc_html((string) $row['payment_paid_at']) . '</small>' : '') . '</td>';
+				echo '<td><a class="button button-small" href="' . esc_url($edit_url) . '">' . esc_html__('Edit Invoice', 'vachr-short-term-rental-reservations') . '</a></td>';
+				echo '</tr>';
+			}
+		}
+
+		echo '</tbody></table>';
+
+		if ($total_pages > 1) {
+			echo '<div class="tablenav" style="margin-top:15px"><div class="tablenav-pages">';
+			$page_links = paginate_links([
+				'base' => add_query_arg('paged', '%#%'),
+				'format' => '',
+				'prev_text' => '&laquo;',
+				'next_text' => '&raquo;',
+				'total' => $total_pages,
+				'current' => $paged,
+			]);
+			echo '<span class="pagination-links">' . wp_kses_post($page_links) . '</span>';
+			echo '</div></div>';
+		}
+
+		echo '</div>';
 		self::render_donation_box();
 	}
 
@@ -2890,6 +3653,109 @@ class VSTRB_Admin {
 		return $wpdb->get_results($wpdb->prepare($sql, ...$params)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
 	}
 
+	private static function group_rows_for_guest_registration($rep) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+		$gr_table = $t['guest_registrations'];
+
+		$group_where = self::guest_registration_group_conditions($rep);
+		$sql = "SELECT * FROM {$gr_table} WHERE " . $group_where['sql'] . " ORDER BY id ASC";
+		return $wpdb->get_results($wpdb->prepare($sql, ...$group_where['params'])); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
+	}
+
+	private static function render_guest_invoice_page($rep, $group_rows, $booking = null) {
+		$site_name = wp_specialchars_decode(get_bloginfo('name'), ENT_QUOTES);
+		$unit_title = get_the_title((int) ($rep->unit_id ?? 0));
+		$invoice_no = self::build_guest_invoice_number($rep);
+		$issue_date = date_i18n('Y-m-d');
+		$currency = strtoupper(trim((string) ($booking->currency ?? '')));
+		$total_price = isset($booking->total_price) ? (float) $booking->total_price : null;
+		$show_price = ($total_price !== null && $total_price > 0 && $currency !== '');
+		$customer_name = trim((string) ($rep->billing_name ?? ''));
+		if ($customer_name === '') {
+			$customer_name = trim((string) ($rep->first_name ?? '') . ' ' . (string) ($rep->last_name ?? ''));
+		}
+
+		nocache_headers();
+		header('Content-Type: text/html; charset=' . get_option('blog_charset'));
+		?>
+		<!doctype html>
+		<html>
+		<head>
+			<meta charset="<?php echo esc_attr(get_option('blog_charset')); ?>">
+			<title><?php echo esc_html__('Invoice', 'vachr-short-term-rental-reservations'); ?> - <?php echo esc_html($invoice_no); ?></title>
+			<style>
+				body{font-family:Arial,sans-serif;color:#1d2327;margin:20px}
+				.vstrb-invoice-wrap{max-width:900px;margin:0 auto}
+				.vstrb-invoice-actions{display:flex;gap:8px;justify-content:flex-end;margin-bottom:16px}
+				.vstrb-invoice-card{border:1px solid #dcdcde;padding:20px}
+				.vstrb-invoice-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+				.vstrb-invoice-table{width:100%;border-collapse:collapse;margin-top:20px}
+				.vstrb-invoice-table th,.vstrb-invoice-table td{border:1px solid #dcdcde;padding:8px;text-align:left}
+				@media print {.vstrb-invoice-actions{display:none} body{margin:0}}
+			</style>
+		</head>
+		<body>
+			<div class="vstrb-invoice-wrap">
+				<div class="vstrb-invoice-actions">
+					<button type="button" onclick="window.print()"><?php esc_html_e('Print Invoice', 'vachr-short-term-rental-reservations'); ?></button>
+					<button type="button" onclick="window.close()"><?php esc_html_e('Close', 'vachr-short-term-rental-reservations'); ?></button>
+				</div>
+				<div class="vstrb-invoice-card">
+					<h1 style="margin:0"><?php esc_html_e('Invoice', 'vachr-short-term-rental-reservations'); ?></h1>
+					<p style="margin:6px 0 0 0"><?php echo esc_html($invoice_no); ?></p>
+					<div class="vstrb-invoice-grid">
+						<div>
+							<strong><?php esc_html_e('Supplier', 'vachr-short-term-rental-reservations'); ?></strong><br>
+							<?php echo esc_html($site_name); ?>
+						</div>
+						<div>
+							<strong><?php esc_html_e('Customer', 'vachr-short-term-rental-reservations'); ?></strong><br>
+							<?php echo esc_html($customer_name); ?><br>
+							<?php if (!empty($rep->billing_company_id)): ?>
+								<?php esc_html_e('Company ID', 'vachr-short-term-rental-reservations'); ?>: <?php echo esc_html($rep->billing_company_id); ?><br>
+							<?php endif; ?>
+							<?php if (!empty($rep->billing_vat_id)): ?>
+								<?php esc_html_e('VAT ID', 'vachr-short-term-rental-reservations'); ?>: <?php echo esc_html($rep->billing_vat_id); ?><br>
+							<?php endif; ?>
+							<?php echo esc_html(trim((string) ($rep->billing_street ?? ''))); ?><br>
+							<?php echo esc_html(trim((string) ($rep->billing_zip ?? '') . ' ' . (string) ($rep->billing_city ?? ''))); ?><br>
+							<?php echo esc_html(trim((string) ($rep->billing_country ?? ''))); ?>
+						</div>
+					</div>
+					<div class="vstrb-invoice-grid">
+						<div><strong><?php esc_html_e('Issue Date', 'vachr-short-term-rental-reservations'); ?>:</strong> <?php echo esc_html($issue_date); ?></div>
+						<div><strong><?php esc_html_e('Stay', 'vachr-short-term-rental-reservations'); ?>:</strong> <?php echo esc_html((string) ($rep->date_from ?? '') . ' - ' . (string) ($rep->date_to ?? '')); ?></div>
+					</div>
+					<table class="vstrb-invoice-table">
+						<thead>
+							<tr>
+								<th><?php esc_html_e('Description', 'vachr-short-term-rental-reservations'); ?></th>
+								<th><?php esc_html_e('Quantity', 'vachr-short-term-rental-reservations'); ?></th>
+								<th><?php esc_html_e('Unit Price', 'vachr-short-term-rental-reservations'); ?></th>
+								<th><?php esc_html_e('Total', 'vachr-short-term-rental-reservations'); ?></th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td><?php echo esc_html($unit_title . ' (' . (string) count($group_rows) . ' ' . __('guests', 'vachr-short-term-rental-reservations') . ')'); ?></td>
+								<td>1</td>
+								<td><?php echo esc_html($show_price ? number_format_i18n($total_price, 2) . ' ' . $currency : '-'); ?></td>
+								<td><?php echo esc_html($show_price ? number_format_i18n($total_price, 2) . ' ' . $currency : '-'); ?></td>
+							</tr>
+						</tbody>
+					</table>
+					<?php if (!$show_price): ?>
+						<p style="margin-top:10px;color:#646970"><?php esc_html_e('Price not available. Link this registration group to a booking with total price to print a complete invoice.', 'vachr-short-term-rental-reservations'); ?></p>
+					<?php endif; ?>
+				</div>
+			</div>
+		</body>
+		</html>
+		<?php
+		exit;
+	}
+
 	public static function page_guest_registrations() {
 		global $wpdb;
 		$t = VSTRB_DB::tables();
@@ -2932,6 +3798,154 @@ class VSTRB_Admin {
 				}
 			} else {
 				echo '<div class="notice notice-error"><p>' . esc_html__('Nonce verification failed.', 'vachr-short-term-rental-reservations') . '</p></div>';
+			}
+		}
+
+		if ($action === 'print_invoice_group' && $id > 0 && $nonce !== '') {
+			if (wp_verify_nonce($nonce, 'vstrb_guest_print_invoice_' . $id)) {
+				$rep = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+					$wpdb->prepare("SELECT * FROM {$gr_table} WHERE id = %d", $id)
+				);
+				if ($rep) {
+					$group_rows = self::group_rows_for_guest_registration($rep);
+					$booking_id = (int) ($rep->booking_id ?? 0);
+					$booking = null;
+					if ($booking_id > 0) {
+						$booking = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+							$wpdb->prepare("SELECT id, total_price, currency FROM {$t['bookings']} WHERE id = %d", $booking_id)
+						);
+					}
+					self::render_guest_invoice_page($rep, $group_rows, $booking);
+				}
+			}
+			wp_die(esc_html__('Registration group not found.', 'vachr-short-term-rental-reservations'));
+		}
+
+		if (isset($_POST['vstrb_update_contact_group'])) {
+			check_admin_referer('vstrb_update_contact_group', 'vstrb_update_contact_group_nonce');
+			$rep_id = isset($_POST['rep_id']) ? (int) sanitize_text_field(wp_unslash($_POST['rep_id'])) : 0;
+			if ($rep_id <= 0) {
+				echo '<div class="notice notice-error"><p>' . esc_html__('Registration group not found.', 'vachr-short-term-rental-reservations') . '</p></div>';
+			} else {
+				$rep = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$gr_table} WHERE id = %d", $rep_id)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				if (!$rep) {
+					echo '<div class="notice notice-error"><p>' . esc_html__('Registration group not found.', 'vachr-short-term-rental-reservations') . '</p></div>';
+				} else {
+					$group_date_from = isset($_POST['group_date_from']) ? sanitize_text_field(wp_unslash($_POST['group_date_from'])) : (string) $rep->date_from;
+					$group_date_to = isset($_POST['group_date_to']) ? sanitize_text_field(wp_unslash($_POST['group_date_to'])) : (string) $rep->date_to;
+					$group_email_raw = isset($_POST['group_email']) ? sanitize_email(wp_unslash($_POST['group_email'])) : (string) $rep->email;
+					$group_email = is_email($group_email_raw) ? $group_email_raw : '';
+					$allowed_sources = ['booking_com', 'airbnb', 'vrbo', 'expedia', 'direct', 'other', ''];
+					$group_source = isset($_POST['group_source']) ? sanitize_text_field(wp_unslash($_POST['group_source'])) : '';
+					if (!in_array($group_source, $allowed_sources, true)) {
+						$group_source = '';
+					}
+					$group_booking_reference = isset($_POST['group_booking_reference']) ? sanitize_text_field(wp_unslash($_POST['group_booking_reference'])) : '';
+					$billing_enabled = isset($_POST['group_billing_enabled']) ? 1 : 0;
+					$billing_name = isset($_POST['group_billing_name']) ? sanitize_text_field(wp_unslash($_POST['group_billing_name'])) : '';
+					$billing_company_id = isset($_POST['group_billing_company_id']) ? sanitize_text_field(wp_unslash($_POST['group_billing_company_id'])) : '';
+					$billing_vat_id = isset($_POST['group_billing_vat_id']) ? sanitize_text_field(wp_unslash($_POST['group_billing_vat_id'])) : '';
+					$billing_street = isset($_POST['group_billing_street']) ? sanitize_text_field(wp_unslash($_POST['group_billing_street'])) : '';
+					$billing_city = isset($_POST['group_billing_city']) ? sanitize_text_field(wp_unslash($_POST['group_billing_city'])) : '';
+					$billing_zip = isset($_POST['group_billing_zip']) ? sanitize_text_field(wp_unslash($_POST['group_billing_zip'])) : '';
+					$billing_country = isset($_POST['group_billing_country']) ? sanitize_text_field(wp_unslash($_POST['group_billing_country'])) : '';
+
+					$dates_valid = self::is_valid_ymd($group_date_from) && self::is_valid_ymd($group_date_to) && strtotime($group_date_to) > strtotime($group_date_from);
+					if (!$dates_valid || $group_email === '') {
+						echo '<div class="notice notice-error"><p>' . esc_html__('Please provide a valid email and stay dates.', 'vachr-short-term-rental-reservations') . '</p></div>';
+					} else {
+						$group_where = self::guest_registration_group_conditions($rep);
+						$sql = "UPDATE {$gr_table}
+							SET date_from = %s,
+								date_to = %s,
+								email = %s,
+								source = %s,
+								booking_reference = %s,
+								billing_enabled = %d,
+								billing_name = %s,
+								billing_company_id = %s,
+								billing_vat_id = %s,
+								billing_street = %s,
+								billing_city = %s,
+								billing_zip = %s,
+								billing_country = %s
+							WHERE " . $group_where['sql'];
+						$params = array_merge(
+							[
+								$group_date_from,
+								$group_date_to,
+								$group_email,
+								$group_source,
+								$group_booking_reference,
+								$billing_enabled,
+								$billing_enabled ? $billing_name : '',
+								$billing_enabled ? $billing_company_id : '',
+								$billing_enabled ? $billing_vat_id : '',
+								$billing_enabled ? $billing_street : '',
+								$billing_enabled ? $billing_city : '',
+								$billing_enabled ? $billing_zip : '',
+								$billing_enabled ? $billing_country : '',
+							],
+							$group_where['params']
+						);
+						$updated = $wpdb->query($wpdb->prepare($sql, ...$params)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+						if ($updated === false) {
+							echo '<div class="notice notice-error"><p>' . esc_html__('Unable to update contact details.', 'vachr-short-term-rental-reservations') . '</p></div>';
+						} else {
+							echo '<div class="notice notice-success"><p>' . esc_html__('Contact details updated.', 'vachr-short-term-rental-reservations') . '</p></div>';
+						}
+					}
+				}
+			}
+		}
+
+		if (isset($_POST['vstrb_update_guest_registration'])) {
+			check_admin_referer('vstrb_update_guest_registration', 'vstrb_update_guest_registration_nonce');
+			$guest_id = isset($_POST['guest_id']) ? (int) sanitize_text_field(wp_unslash($_POST['guest_id'])) : 0;
+			if ($guest_id <= 0) {
+				echo '<div class="notice notice-error"><p>' . esc_html__('Registration not found.', 'vachr-short-term-rental-reservations') . '</p></div>';
+			} else {
+				$guest = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$gr_table} WHERE id = %d", $guest_id)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				if (!$guest) {
+					echo '<div class="notice notice-error"><p>' . esc_html__('Registration not found.', 'vachr-short-term-rental-reservations') . '</p></div>';
+				} else {
+					$first_name = isset($_POST['guest_first_name']) ? sanitize_text_field(wp_unslash($_POST['guest_first_name'])) : '';
+					$last_name = isset($_POST['guest_last_name']) ? sanitize_text_field(wp_unslash($_POST['guest_last_name'])) : '';
+					$date_of_birth = isset($_POST['guest_date_of_birth']) ? sanitize_text_field(wp_unslash($_POST['guest_date_of_birth'])) : '';
+					$nationality = isset($_POST['guest_nationality']) ? sanitize_text_field(wp_unslash($_POST['guest_nationality'])) : '';
+					$document_type = isset($_POST['guest_document_type']) ? sanitize_text_field(wp_unslash($_POST['guest_document_type'])) : '';
+					$document_number = isset($_POST['guest_document_number']) ? sanitize_text_field(wp_unslash($_POST['guest_document_number'])) : '';
+					$street = isset($_POST['guest_street']) ? sanitize_text_field(wp_unslash($_POST['guest_street'])) : '';
+					$city = isset($_POST['guest_city']) ? sanitize_text_field(wp_unslash($_POST['guest_city'])) : '';
+					$state = isset($_POST['guest_state']) ? sanitize_text_field(wp_unslash($_POST['guest_state'])) : '';
+
+					if ($first_name === '' || $last_name === '' || $nationality === '' || $document_type === '' || $document_number === '' || $street === '' || $city === '' || $state === '' || !self::is_valid_ymd($date_of_birth)) {
+						echo '<div class="notice notice-error"><p>' . esc_html__('Please fill in all required guest fields.', 'vachr-short-term-rental-reservations') . '</p></div>';
+					} else {
+						$updated = $wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+							$gr_table,
+							[
+								'first_name' => $first_name,
+								'last_name' => $last_name,
+								'date_of_birth' => $date_of_birth,
+								'nationality' => $nationality,
+								'document_type' => $document_type,
+								'document_number' => $document_number,
+								'street' => $street,
+								'city' => $city,
+								'state' => $state,
+							],
+							['id' => $guest_id],
+							['%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s', '%s'],
+							['%d']
+						);
+						if ($updated === false) {
+							echo '<div class="notice notice-error"><p>' . esc_html__('Unable to update guest details.', 'vachr-short-term-rental-reservations') . '</p></div>';
+						} else {
+							echo '<div class="notice notice-success"><p>' . esc_html__('Guest details updated.', 'vachr-short-term-rental-reservations') . '</p></div>';
+						}
+					}
+				}
 			}
 		}
 
@@ -3117,6 +4131,11 @@ class VSTRB_Admin {
 							admin_url('admin.php?page=vstrb-guests&action=delete_group&id=' . $rep_id),
 							'vstrb_guest_delete_group_' . $rep_id
 						);
+						$invoice_group_url = wp_nonce_url(
+							admin_url('admin.php?page=vstrb-guests&action=print_invoice_group&id=' . $rep_id),
+							'vstrb_guest_print_invoice_' . $rep_id
+						);
+						$edit_form_id = 'vstrb-gr-edit-' . $rep_id;
 						$group_booking_ids = array_values(array_unique(array_filter(array_map(static function($item) {
 							return (int) ($item->booking_id ?? 0);
 						}, $group))));
@@ -3188,6 +4207,12 @@ class VSTRB_Admin {
 								</select>
 								<button type="submit" name="vstrb_pair_booking_group" value="1" class="button button-small"><?php esc_html_e('Pair', 'vachr-short-term-rental-reservations'); ?></button>
 							</form>
+							<a href="<?php echo esc_url($invoice_group_url); ?>" target="_blank" class="button button-small">
+								<?php esc_html_e('Print invoice', 'vachr-short-term-rental-reservations'); ?>
+							</a>
+							<button type="button" class="button button-small vstrb-gr-edit-toggle" data-edit-id="<?php echo esc_attr($edit_form_id); ?>">
+								<?php esc_html_e('Edit contact', 'vachr-short-term-rental-reservations'); ?>
+							</button>
 							<a href="<?php echo esc_url($del_group_url); ?>"
 							   onclick="return confirm('<?php esc_attr_e('Delete entire group?', 'vachr-short-term-rental-reservations'); ?>')"
 							   class="button button-small button-link-delete"
@@ -3196,6 +4221,29 @@ class VSTRB_Admin {
 					</tr>
 					<tr class="vstrb-gr-detail-row" id="<?php echo esc_attr($toggle_id); ?>" style="display:none">
 						<td colspan="9" style="background:#f9f9f9;padding:12px 16px">
+							<form method="post" id="<?php echo esc_attr($edit_form_id); ?>" class="vstrb-gr-edit-form" style="display:none;background:#fff;border:1px solid #dcdcde;padding:12px;margin-bottom:12px">
+								<?php wp_nonce_field('vstrb_update_contact_group', 'vstrb_update_contact_group_nonce'); ?>
+								<input type="hidden" name="rep_id" value="<?php echo (int) $rep_id; ?>">
+								<div style="display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:10px;margin-bottom:10px">
+									<label><?php esc_html_e('Email', 'vachr-short-term-rental-reservations'); ?><br><input type="email" name="group_email" value="<?php echo esc_attr((string) $rep->email); ?>" required style="width:100%"></label>
+									<label><?php esc_html_e('Check-in Date', 'vachr-short-term-rental-reservations'); ?><br><input type="date" name="group_date_from" value="<?php echo esc_attr((string) $rep->date_from); ?>" required style="width:100%"></label>
+									<label><?php esc_html_e('Check-out Date', 'vachr-short-term-rental-reservations'); ?><br><input type="date" name="group_date_to" value="<?php echo esc_attr((string) $rep->date_to); ?>" required style="width:100%"></label>
+									<label><?php esc_html_e('Booking Source', 'vachr-short-term-rental-reservations'); ?><br><input type="text" name="group_source" value="<?php echo esc_attr((string) ($rep->source ?? '')); ?>" style="width:100%"></label>
+									<label><?php esc_html_e('Booking Reference', 'vachr-short-term-rental-reservations'); ?><br><input type="text" name="group_booking_reference" value="<?php echo esc_attr((string) ($rep->booking_reference ?? '')); ?>" style="width:100%"></label>
+									<label style="display:flex;align-items:end;gap:6px"><input type="checkbox" name="group_billing_enabled" value="1" <?php checked(!empty($rep->billing_enabled)); ?>> <?php esc_html_e('Billing enabled', 'vachr-short-term-rental-reservations'); ?></label>
+								</div>
+								<div style="display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:10px;margin-bottom:10px">
+									<label><?php esc_html_e('Billing Name', 'vachr-short-term-rental-reservations'); ?><br><input type="text" name="group_billing_name" value="<?php echo esc_attr((string) ($rep->billing_name ?? '')); ?>" style="width:100%"></label>
+									<label><?php esc_html_e('Company ID', 'vachr-short-term-rental-reservations'); ?><br><input type="text" name="group_billing_company_id" value="<?php echo esc_attr((string) ($rep->billing_company_id ?? '')); ?>" style="width:100%"></label>
+									<label><?php esc_html_e('VAT ID', 'vachr-short-term-rental-reservations'); ?><br><input type="text" name="group_billing_vat_id" value="<?php echo esc_attr((string) ($rep->billing_vat_id ?? '')); ?>" style="width:100%"></label>
+									<label><?php esc_html_e('ZIP Code', 'vachr-short-term-rental-reservations'); ?><br><input type="text" name="group_billing_zip" value="<?php echo esc_attr((string) ($rep->billing_zip ?? '')); ?>" style="width:100%"></label>
+									<label><?php esc_html_e('Billing Street', 'vachr-short-term-rental-reservations'); ?><br><input type="text" name="group_billing_street" value="<?php echo esc_attr((string) ($rep->billing_street ?? '')); ?>" style="width:100%"></label>
+									<label><?php esc_html_e('Billing City', 'vachr-short-term-rental-reservations'); ?><br><input type="text" name="group_billing_city" value="<?php echo esc_attr((string) ($rep->billing_city ?? '')); ?>" style="width:100%"></label>
+									<label><?php esc_html_e('Billing Country', 'vachr-short-term-rental-reservations'); ?><br><input type="text" name="group_billing_country" value="<?php echo esc_attr((string) ($rep->billing_country ?? '')); ?>" style="width:100%"></label>
+								</div>
+								<?php $save_contact_label = self::i18n_with_locale_fallback('Save Contact', ['cs' => 'Uložit kontakt']); ?>
+								<input type="submit" name="vstrb_update_contact_group" value="<?php echo esc_attr($save_contact_label); ?>" class="button button-primary button-small" style="min-width:120px;color:#fff;font-size:13px;" />
+							</form>
 							<table class="widefat" style="background:#fff">
 								<thead>
 									<tr>
@@ -3212,6 +4260,7 @@ class VSTRB_Admin {
 								</thead>
 								<tbody>
 									<?php foreach ($group as $guest):
+										$guest_edit_form_id = 'vstrb-gr-guest-edit-' . (int) $guest->id;
 										$del_url = wp_nonce_url(
 											admin_url('admin.php?page=vstrb-guests&action=delete&id=' . (int)$guest->id),
 											'vstrb_guest_delete_' . (int)$guest->id
@@ -3227,10 +4276,30 @@ class VSTRB_Admin {
 										<td><?php echo esc_html($guest->city ?? ''); ?></td>
 										<td><?php echo esc_html($guest->state ?? ''); ?></td>
 										<td>
+											<button type="button" class="button button-small vstrb-gr-edit-guest-toggle" data-edit-id="<?php echo esc_attr($guest_edit_form_id); ?>">
+												<?php esc_html_e('Edit guest', 'vachr-short-term-rental-reservations'); ?>
+											</button>
 											<a href="<?php echo esc_url($del_url); ?>"
 											   onclick="return confirm('<?php esc_attr_e('Delete this registration?', 'vachr-short-term-rental-reservations'); ?>')"
 											   class="button button-small button-link-delete"
 											><?php esc_html_e('Delete', 'vachr-short-term-rental-reservations'); ?></a>
+											<form method="post" id="<?php echo esc_attr($guest_edit_form_id); ?>" class="vstrb-gr-edit-guest-form" style="display:none;margin-top:8px;padding:8px;background:#f6f7f7;border:1px solid #dcdcde">
+												<?php wp_nonce_field('vstrb_update_guest_registration', 'vstrb_update_guest_registration_nonce'); ?>
+												<input type="hidden" name="guest_id" value="<?php echo (int) $guest->id; ?>">
+												<div style="display:grid;grid-template-columns:repeat(2,minmax(120px,1fr));gap:6px">
+													<label><?php esc_html_e('First Name', 'vachr-short-term-rental-reservations'); ?><br><input type="text" name="guest_first_name" value="<?php echo esc_attr((string) ($guest->first_name ?? '')); ?>" required style="width:100%"></label>
+													<label><?php esc_html_e('Last Name', 'vachr-short-term-rental-reservations'); ?><br><input type="text" name="guest_last_name" value="<?php echo esc_attr((string) ($guest->last_name ?? '')); ?>" required style="width:100%"></label>
+													<label><?php esc_html_e('Date of Birth', 'vachr-short-term-rental-reservations'); ?><br><input type="date" name="guest_date_of_birth" value="<?php echo esc_attr((string) ($guest->date_of_birth ?? '')); ?>" required style="width:100%"></label>
+													<label><?php esc_html_e('Nationality', 'vachr-short-term-rental-reservations'); ?><br><input type="text" name="guest_nationality" value="<?php echo esc_attr((string) ($guest->nationality ?? '')); ?>" required style="width:100%"></label>
+													<label><?php esc_html_e('Document Type', 'vachr-short-term-rental-reservations'); ?><br><input type="text" name="guest_document_type" value="<?php echo esc_attr((string) ($guest->document_type ?? '')); ?>" required style="width:100%"></label>
+													<label><?php esc_html_e('Document Number', 'vachr-short-term-rental-reservations'); ?><br><input type="text" name="guest_document_number" value="<?php echo esc_attr((string) ($guest->document_number ?? '')); ?>" required style="width:100%"></label>
+													<label><?php esc_html_e('Street', 'vachr-short-term-rental-reservations'); ?><br><input type="text" name="guest_street" value="<?php echo esc_attr((string) ($guest->street ?? '')); ?>" required style="width:100%"></label>
+													<label><?php esc_html_e('City', 'vachr-short-term-rental-reservations'); ?><br><input type="text" name="guest_city" value="<?php echo esc_attr((string) ($guest->city ?? '')); ?>" required style="width:100%"></label>
+													<label><?php esc_html_e('Country', 'vachr-short-term-rental-reservations'); ?><br><input type="text" name="guest_state" value="<?php echo esc_attr((string) ($guest->state ?? '')); ?>" required style="width:100%"></label>
+												</div>
+												<?php $save_guest_label = self::i18n_with_locale_fallback('Save guest', ['cs' => 'Uložit hosta']); ?>
+												<input type="submit" name="vstrb_update_guest_registration" value="<?php echo esc_attr($save_guest_label); ?>" class="button button-primary button-small" style="margin-top:8px;min-width:110px;color:#fff;font-size:13px;" />
+											</form>
 										</td>
 									</tr>
 									<?php endforeach; ?>
@@ -3257,6 +4326,22 @@ class VSTRB_Admin {
 						var expanded = detailRow.style.display !== 'none';
 						detailRow.style.display = expanded ? 'none' : 'table-row';
 						this.textContent = expanded ? {$show_guests_text} : {$hide_guests_text};
+					});
+				});
+				document.querySelectorAll('.vstrb-gr-edit-toggle').forEach(function(btn) {
+					btn.addEventListener('click', function() {
+						var formId = this.getAttribute('data-edit-id');
+						var frm = document.getElementById(formId);
+						if (!frm) return;
+						frm.style.display = (frm.style.display === 'none' || !frm.style.display) ? 'block' : 'none';
+					});
+				});
+				document.querySelectorAll('.vstrb-gr-edit-guest-toggle').forEach(function(btn) {
+					btn.addEventListener('click', function() {
+						var formId = this.getAttribute('data-edit-id');
+						var frm = document.getElementById(formId);
+						if (!frm) return;
+						frm.style.display = (frm.style.display === 'none' || !frm.style.display) ? 'block' : 'none';
 					});
 				});
 			});
@@ -3315,6 +4400,14 @@ class VSTRB_Admin {
 			__('Email', 'vachr-short-term-rental-reservations'),
 			__('Source', 'vachr-short-term-rental-reservations'),
 			__('Booking Reference', 'vachr-short-term-rental-reservations'),
+			__('Billing Enabled', 'vachr-short-term-rental-reservations'),
+			__('Billing Name', 'vachr-short-term-rental-reservations'),
+			__('Company ID', 'vachr-short-term-rental-reservations'),
+			__('VAT ID', 'vachr-short-term-rental-reservations'),
+			__('Billing Street', 'vachr-short-term-rental-reservations'),
+			__('Billing City', 'vachr-short-term-rental-reservations'),
+			__('Billing ZIP', 'vachr-short-term-rental-reservations'),
+			__('Billing Country', 'vachr-short-term-rental-reservations'),
 			__('Submitted', 'vachr-short-term-rental-reservations'),
 		]);
 
@@ -3335,6 +4428,14 @@ class VSTRB_Admin {
 				$row->email,
 				$row->source,
 				$row->booking_reference,
+				!empty($row->billing_enabled) ? '1' : '0',
+				$row->billing_name ?? '',
+				$row->billing_company_id ?? '',
+				$row->billing_vat_id ?? '',
+				$row->billing_street ?? '',
+				$row->billing_city ?? '',
+				$row->billing_zip ?? '',
+				$row->billing_country ?? '',
 				$row->created_at,
 			]);
 		}

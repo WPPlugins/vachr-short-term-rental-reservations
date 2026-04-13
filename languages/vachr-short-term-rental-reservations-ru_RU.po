@@ -1159,8 +1159,14 @@ msgstr ""
 "небольшое пожертвование для поддержки дальнейшей разработки и обслуживания. "
 "Помогите мне сохранить его бесплатным!"
 
-msgid "Need help with setup? I offer one-time WordPress setup for short-term rentals, including connection to Booking.com, Airbnb, and more for 100 EUR, plus optional yearly light support for 20 EUR."
-msgstr "Нужна помощь с настройкой? Предлагаю разовую настройку WordPress для краткосрочной аренды, включая подключение к Booking.com, Airbnb и другим каналам за 100 EUR, плюс небольшой ежегодный саппорт по желанию за 20 EUR."
+msgid ""
+"Need help with setup? I offer one-time WordPress setup for short-term "
+"rentals, including connection to Booking.com, Airbnb, and more for 100 EUR, "
+"plus optional yearly light support for 20 EUR."
+msgstr ""
+"Нужна помощь с настройкой? Предлагаю разовую настройку WordPress для "
+"краткосрочной аренды, включая подключение к Booking.com, Airbnb и другим "
+"каналам за 100 EUR, плюс небольшой ежегодный саппорт по желанию за 20 EUR."
 
 msgid "Buy me a coffee"
 msgstr "Угостите меня кофе"
@@ -1814,3 +1820,408 @@ msgstr ""
 "дополнительные услуги (уборка, парковка и т. д.) и автоматические "
 "уведомления по электронной почте. Легкий, защищенный от столкновений и "
 "полностью переводимый."
+
+msgid "Add Billing Details"
+msgstr "Add Billing Details"
+
+msgid "Remove Billing Details"
+msgstr "Remove Billing Details"
+
+msgid "Billing Name"
+msgstr "Billing Name"
+
+msgid "Company ID"
+msgstr "Company ID"
+
+msgid "VAT ID"
+msgstr "VAT ID"
+
+msgid "Billing Street"
+msgstr "Billing Street"
+
+msgid "Billing City"
+msgstr "Billing City"
+
+msgid "ZIP Code"
+msgstr "ZIP Code"
+
+msgid "Billing Country"
+msgstr "Billing Country"
+
+msgid "Billing enabled"
+msgstr "Billing enabled"
+
+msgid "Billing Enabled"
+msgstr "Billing Enabled"
+
+msgid "Billing ZIP"
+msgstr "Billing ZIP"
+
+msgid "Print Invoice"
+msgstr "Print Invoice"
+
+msgid "Print invoice"
+msgstr "Print invoice"
+
+msgid "Invoice"
+msgstr "Invoice"
+
+msgid "Supplier"
+msgstr "Supplier"
+
+msgid "Customer"
+msgstr "Customer"
+
+msgid "Issue Date"
+msgstr "Issue Date"
+
+msgid "Quantity"
+msgstr "Quantity"
+
+msgid "Unit Price"
+msgstr "Unit Price"
+
+msgid "Close"
+msgstr "Close"
+
+msgid ""
+"Price not available. Link this registration group to a booking with total "
+"price to print a complete invoice."
+msgstr ""
+"Price not available. Link this registration group to a booking with total "
+"price to print a complete invoice."
+
+msgid "Please provide a valid email and stay dates."
+msgstr "Please provide a valid email and stay dates."
+
+msgid "Unable to update contact details."
+msgstr "Unable to update contact details."
+
+msgid "Contact details updated."
+msgstr "Contact details updated."
+
+msgid "Edit contact"
+msgstr "Edit contact"
+
+msgid "Save Contact"
+msgstr "Save Contact"
+
+msgid "Registration not found."
+msgstr "Registration not found."
+
+msgid "Please fill in all required guest fields."
+msgstr "Please fill in all required guest fields."
+
+msgid "Unable to update guest details."
+msgstr "Unable to update guest details."
+
+msgid "Guest details updated."
+msgstr "Guest details updated."
+
+msgid "Edit guest"
+msgstr "Edit guest"
+
+msgid "Save guest"
+msgstr "Save guest"
+
+msgid "Actions"
+msgstr "Действия"
+
+msgid "All methods"
+msgstr "Все методы"
+
+msgid "All statuses"
+msgstr "Все статусы"
+
+msgid "Apply Filters"
+msgstr "Применить фильтры"
+
+msgid "Auto-confirm Booking After Payment"
+msgstr "Автоматическое подтверждение бронирования после оплаты"
+
+msgid "Automatically set booking status to confirmed when payment is matched."
+msgstr ""
+"Автоматически устанавливать статус бронирования на подтверждение при "
+"подтверждении платежа."
+
+msgid "Bank Notify URL"
+msgstr "URL-адрес уведомления банка"
+
+msgid "Bank transfer"
+msgstr "Банковский перевод"
+
+msgid "Bank Transfer"
+msgstr "Банковский перевод"
+
+msgid "Bank Transfer Instructions"
+msgstr "Инструкции по банковскому переводу"
+
+msgid "Bank Webhook Token"
+msgstr "Банковский токен вебхука"
+
+msgid "Billing City"
+msgstr "Биллинг-Сити"
+
+msgid "Billing Country"
+msgstr "Страна выставления счета"
+
+msgid "Billing Details"
+msgstr "Платежные данные"
+
+msgid "Billing enabled"
+msgstr "Оплата включена"
+
+msgid "Billing Name"
+msgstr "Имя для выставления счета"
+
+msgid "Billing Street"
+msgstr "Биллинг-стрит"
+
+msgid "Booking"
+msgstr "Бронирование"
+
+msgid "Booking Behavior"
+msgstr "Поведение при бронировании"
+
+msgid "Booking Form Payment Shortcode"
+msgstr "Форма бронирования, короткий код оплаты"
+
+msgid "Booking ID"
+msgstr "Идентификатор бронирования"
+
+msgid "Calendar"
+msgstr "Календарь"
+
+msgid "Cash"
+msgstr "Наличные"
+
+msgid "Clear Filters"
+msgstr "Очистить фильтры"
+
+msgid "Company ID"
+msgstr "Идентификатор компании"
+
+msgid ""
+"Copy Signing secret (whsec_...) from Stripe webhook details and paste it "
+"below."
+msgstr ""
+"Скопируйте секрет подписи (whsec_...) из сведений о веб-перехватчике Stripe "
+"и вставьте его ниже."
+
+msgid "Currency"
+msgstr "Валюта"
+
+msgid "Customer"
+msgstr "Клиент"
+
+msgid "Edit Invoice"
+msgstr "Редактировать счет"
+
+msgid "Endpoint URL:"
+msgstr "URL-адрес конечной точки:"
+
+msgid "Fill in billing details for selected payment method."
+msgstr "Заполните платежные данные для выбранного способа оплаты."
+
+msgid "Filters"
+msgstr "Фильтры"
+
+msgid "Guest Registrations"
+msgstr "Регистрация гостей"
+
+msgid "iCal Imports"
+msgstr "iCal импорт"
+
+msgid "Invoice"
+msgstr "Счет"
+
+msgid "Invoice not found."
+msgstr "Счет-фактура не найден."
+
+msgid "Invoice Number"
+msgstr "Номер счета"
+
+msgid "Invoice Status"
+msgstr "Статус счета"
+
+msgid "Invoice Total"
+msgstr "Итого счета"
+
+msgid "Invoice updated."
+msgstr "Счет обновлен."
+
+msgid "Invoice/payment tables are not available."
+msgstr "Таблицы счетов/платежей недоступны."
+
+msgid "Invoices & Transactions"
+msgstr "Счета и транзакции"
+
+msgid "Invoicing"
+msgstr "Выставление счетов"
+
+msgid "Localization & Currency"
+msgstr "Локализация и валюта"
+
+msgid "Mark Paid"
+msgstr "Отметить оплаченное"
+
+msgid "No bookings found."
+msgstr "Бронирования не найдены."
+
+msgid "No invoices or payments found."
+msgstr "Счетов и платежей не найдено."
+
+msgid ""
+"Open Stripe Dashboard -> Developers -> API keys and copy Publishable key "
+"(pk_...) and Secret key (sk_...)."
+msgstr ""
+"Откройте панель управления Stripe -> Разработчики -> Ключи API и скопируйте "
+"публикуемый ключ (pk_...) и секретный ключ (sk_...)."
+
+msgid "Open Stripe Dashboard -> Developers -> Webhooks -> Add endpoint."
+msgstr ""
+"Откройте панель управления Stripe -> Разработчики -> Вебхуки -> Добавить "
+"конечную точку."
+
+msgid "Optional. Leave empty to use current booking page URL."
+msgstr ""
+"Необязательный. Оставьте пустым, чтобы использовать URL текущей страницы "
+"бронирования."
+
+msgid "Paid At"
+msgstr "Оплачено в"
+
+msgid "Paste keys below and save this page."
+msgstr "Вставьте ключи ниже и сохраните эту страницу."
+
+msgid "Payment"
+msgstr "Оплата"
+
+msgid "Payment card (Stripe)"
+msgstr "Платежная карта (Полоска)"
+
+msgid "Payment has been successfully completed. Thank you!"
+msgstr "Платеж успешно завершен. Спасибо!"
+
+msgid "Payment marked as paid and invoice matched."
+msgstr "Платеж помечен как оплаченный, и счет-фактура совпадает."
+
+msgid "Payment Method"
+msgstr "Способ оплаты"
+
+msgid "Payment Status"
+msgstr "Статус платежа"
+
+msgid "Payments & Invoices"
+msgstr "Платежи и счета"
+
+msgid "Public key from Stripe (pk_...)."
+msgstr "Открытый ключ от Stripe (pk_...)."
+
+msgid "Redirecting to payment gateway..."
+msgstr "Перенаправление на платежный шлюз..."
+
+msgid "Save Invoice"
+msgstr "Сохранить счет"
+
+msgid "Secret key from Stripe (sk_...)."
+msgstr "Секретный ключ от Stripe (sk_...)."
+
+msgid "Select event: checkout.session.completed"
+msgstr "Выберите событие: checkout.session.completed."
+
+msgid "Services"
+msgstr "Услуги"
+
+msgid "Settings"
+msgstr "Настройки"
+
+msgid "Shared secret token for bank callback endpoint."
+msgstr "Общий секретный токен для конечной точки обратного вызова банка."
+
+msgid ""
+"Shown after bank transfer booking submission (IBAN, variable symbol, due "
+"date, etc.)."
+msgstr ""
+"Отображается после отправки бронирования банковского перевода (IBAN, "
+"переменный символ, срок оплаты и т. д.)."
+
+msgid "Signing secret from Stripe webhook endpoint (whsec_...)."
+msgstr "Секрет подписи из конечной точки веб-перехватчика Stripe (whsec_...)."
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Stripe Cancel URL"
+msgstr "URL-адрес отмены полосы"
+
+msgid "Stripe Gateway"
+msgstr "Полосатый шлюз"
+
+msgid "Stripe Publishable Key"
+msgstr "Публикуемый ключ Stripe"
+
+msgid "Stripe Secret Key"
+msgstr "Секретный ключ в полоску"
+
+msgid "Stripe Setup Guide"
+msgstr "Руководство по настройке полосы"
+
+msgid "Stripe Success URL"
+msgstr "URL-адрес успеха полосы"
+
+msgid "Stripe Webhook Secret"
+msgstr "Секрет вебхука Stripe"
+
+msgid "Styling"
+msgstr "Стиль"
+
+msgid ""
+"There was a problem with payment confirmation. Please try again or contact "
+"us."
+msgstr ""
+"Возникла проблема с подтверждением платежа. Пожалуйста, попробуйте еще раз "
+"или свяжитесь с нами."
+
+msgid "Total Amount"
+msgstr "Общая сумма"
+
+msgid "Unable to mark payment as paid."
+msgstr "Невозможно отметить платеж как оплаченный."
+
+msgid "Unable to save invoice."
+msgstr "Не удалось сохранить счет."
+
+msgid "Unit"
+msgstr "Единица"
+
+msgid "Use shortcode attributes to enable/disable payment methods per form."
+msgstr ""
+"Используйте атрибуты шорткода, чтобы включить/отключить способы оплаты для "
+"каждой формы."
+
+msgid "VAT ID"
+msgstr "Идентификатор НДС"
+
+msgid "Webhook URL"
+msgstr "URL вебхука"
+
+msgid "ZIP Code"
+msgstr "Почтовый индекс"
+
+msgid "Enable credit card payments via Stripe."
+msgstr "Включите оплату кредитной картой через Stripe."
+
+msgid "Enable bank transfer payments."
+msgstr "Включите оплату банковским переводом."
+
+msgid "Enable cash payments."
+msgstr "Включите оплату наличными."
+
+msgid ""
+"Shows the booking form in USD with credit card (Stripe), bank transfer, and "
+"cash payments enabled, displayed as a one-column grid for 3 months."
+msgstr ""
+"Показывает форму бронирования в долларах США с включенной кредитной картой "
+"(Stripe), банковским переводом и наличными платежами, отображаемую в виде "
+"сетки в один столбец в течение 3 месяцев."

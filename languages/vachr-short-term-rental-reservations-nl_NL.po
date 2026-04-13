@@ -1163,8 +1163,14 @@ msgstr ""
 "donatie om verdere ontwikkeling en onderhoud te ondersteunen. Help me het "
 "gratis te houden!"
 
-msgid "Need help with setup? I offer one-time WordPress setup for short-term rentals, including connection to Booking.com, Airbnb, and more for 100 EUR, plus optional yearly light support for 20 EUR."
-msgstr "Hulp nodig bij de inrichting? Ik bied een eenmalige WordPress-inrichting voor kortetermijnverhuur aan, inclusief koppeling met Booking.com, Airbnb en meer voor 100 EUR, plus optionele lichte jaarlijkse support voor 20 EUR."
+msgid ""
+"Need help with setup? I offer one-time WordPress setup for short-term "
+"rentals, including connection to Booking.com, Airbnb, and more for 100 EUR, "
+"plus optional yearly light support for 20 EUR."
+msgstr ""
+"Hulp nodig bij de inrichting? Ik bied een eenmalige WordPress-inrichting "
+"voor kortetermijnverhuur aan, inclusief koppeling met Booking.com, Airbnb en"
+" meer voor 100 EUR, plus optionele lichte jaarlijkse support voor 20 EUR."
 
 msgid "Buy me a coffee"
 msgstr "Koop een koffie voor mij"
@@ -1817,3 +1823,407 @@ msgstr ""
 "contactvelden, aanvullende diensten (schoonmaak, parkeren, enz.) en "
 "geautomatiseerde e-mailmeldingen. Lichtgewicht, beschermd tegen botsingen en"
 " volledig vertaalbaar."
+
+msgid "Add Billing Details"
+msgstr "Add Billing Details"
+
+msgid "Remove Billing Details"
+msgstr "Remove Billing Details"
+
+msgid "Billing Name"
+msgstr "Billing Name"
+
+msgid "Company ID"
+msgstr "Company ID"
+
+msgid "VAT ID"
+msgstr "VAT ID"
+
+msgid "Billing Street"
+msgstr "Billing Street"
+
+msgid "Billing City"
+msgstr "Billing City"
+
+msgid "ZIP Code"
+msgstr "ZIP Code"
+
+msgid "Billing Country"
+msgstr "Billing Country"
+
+msgid "Billing enabled"
+msgstr "Billing enabled"
+
+msgid "Billing Enabled"
+msgstr "Billing Enabled"
+
+msgid "Billing ZIP"
+msgstr "Billing ZIP"
+
+msgid "Print Invoice"
+msgstr "Print Invoice"
+
+msgid "Print invoice"
+msgstr "Print invoice"
+
+msgid "Invoice"
+msgstr "Invoice"
+
+msgid "Supplier"
+msgstr "Supplier"
+
+msgid "Customer"
+msgstr "Customer"
+
+msgid "Issue Date"
+msgstr "Issue Date"
+
+msgid "Quantity"
+msgstr "Quantity"
+
+msgid "Unit Price"
+msgstr "Unit Price"
+
+msgid "Close"
+msgstr "Close"
+
+msgid ""
+"Price not available. Link this registration group to a booking with total "
+"price to print a complete invoice."
+msgstr ""
+"Price not available. Link this registration group to a booking with total "
+"price to print a complete invoice."
+
+msgid "Please provide a valid email and stay dates."
+msgstr "Please provide a valid email and stay dates."
+
+msgid "Unable to update contact details."
+msgstr "Unable to update contact details."
+
+msgid "Contact details updated."
+msgstr "Contact details updated."
+
+msgid "Edit contact"
+msgstr "Edit contact"
+
+msgid "Save Contact"
+msgstr "Save Contact"
+
+msgid "Registration not found."
+msgstr "Registration not found."
+
+msgid "Please fill in all required guest fields."
+msgstr "Please fill in all required guest fields."
+
+msgid "Unable to update guest details."
+msgstr "Unable to update guest details."
+
+msgid "Guest details updated."
+msgstr "Guest details updated."
+
+msgid "Edit guest"
+msgstr "Edit guest"
+
+msgid "Save guest"
+msgstr "Save guest"
+
+msgid "Actions"
+msgstr "Acties"
+
+msgid "All methods"
+msgstr "Alle methoden"
+
+msgid "All statuses"
+msgstr "Alle statussen"
+
+msgid "Apply Filters"
+msgstr "Filters toepassen"
+
+msgid "Auto-confirm Booking After Payment"
+msgstr "Boeking automatisch bevestigen na betaling"
+
+msgid "Automatically set booking status to confirmed when payment is matched."
+msgstr ""
+"Stel de boekingsstatus automatisch in op bevestigd wanneer de betaling is "
+"gematcht."
+
+msgid "Bank Notify URL"
+msgstr "URL voor bankmelding"
+
+msgid "Bank transfer"
+msgstr "Bankoverschrijving"
+
+msgid "Bank Transfer"
+msgstr "Bankoverschrijving"
+
+msgid "Bank Transfer Instructions"
+msgstr "Instructies voor bankoverschrijving"
+
+msgid "Bank Webhook Token"
+msgstr "Bank Webhook-token"
+
+msgid "Billing City"
+msgstr "Facturatie stad"
+
+msgid "Billing Country"
+msgstr "Factureringsland"
+
+msgid "Billing Details"
+msgstr "Factureringsgegevens"
+
+msgid "Billing enabled"
+msgstr "Facturering ingeschakeld"
+
+msgid "Billing Name"
+msgstr "Factuurnaam"
+
+msgid "Billing Street"
+msgstr "Billingstraat"
+
+msgid "Booking"
+msgstr "Boeking"
+
+msgid "Booking Behavior"
+msgstr "Boekingsgedrag"
+
+msgid "Booking Form Payment Shortcode"
+msgstr "Boekingsformulier Betaling Shortcode"
+
+msgid "Booking ID"
+msgstr "Boekings-ID"
+
+msgid "Calendar"
+msgstr "Kalender"
+
+msgid "Cash"
+msgstr "Contant geld"
+
+msgid "Clear Filters"
+msgstr "Filters wissen"
+
+msgid "Company ID"
+msgstr "Bedrijfs-ID"
+
+msgid ""
+"Copy Signing secret (whsec_...) from Stripe webhook details and paste it "
+"below."
+msgstr ""
+"Kopieer het ondertekeningsgeheim (whsec_...) uit de Stripe-webhookgegevens "
+"en plak het hieronder."
+
+msgid "Currency"
+msgstr "Munteenheid"
+
+msgid "Customer"
+msgstr "Klant"
+
+msgid "Edit Invoice"
+msgstr "Factuur bewerken"
+
+msgid "Endpoint URL:"
+msgstr "Eindpunt-URL:"
+
+msgid "Fill in billing details for selected payment method."
+msgstr "Vul de factuurgegevens in voor de geselecteerde betaalmethode."
+
+msgid "Filters"
+msgstr "Filteropties"
+
+msgid "Guest Registrations"
+msgstr "Gastregistraties"
+
+msgid "iCal Imports"
+msgstr "iCal-import"
+
+msgid "Invoice"
+msgstr "Factuur"
+
+msgid "Invoice not found."
+msgstr "Factuur niet gevonden."
+
+msgid "Invoice Number"
+msgstr "Factuurnummer"
+
+msgid "Invoice Status"
+msgstr "Factuurstatus"
+
+msgid "Invoice Total"
+msgstr "Factuur Totaal"
+
+msgid "Invoice updated."
+msgstr "Factuur bijgewerkt."
+
+msgid "Invoice/payment tables are not available."
+msgstr "Factuur-/betalingstabellen zijn niet beschikbaar."
+
+msgid "Invoices & Transactions"
+msgstr "Facturen en transacties"
+
+msgid "Invoicing"
+msgstr "Facturering"
+
+msgid "Localization & Currency"
+msgstr "Lokalisatie en valuta"
+
+msgid "Mark Paid"
+msgstr "Markeer betaald"
+
+msgid "No bookings found."
+msgstr "Geen boekingen gevonden."
+
+msgid "No invoices or payments found."
+msgstr "Geen facturen of betalingen gevonden."
+
+msgid ""
+"Open Stripe Dashboard -> Developers -> API keys and copy Publishable key "
+"(pk_...) and Secret key (sk_...)."
+msgstr ""
+"Open Stripe Dashboard -> Ontwikkelaars -> API-sleutels en kopieer de "
+"publiceerbare sleutel (pk_...) en de geheime sleutel (sk_...)."
+
+msgid "Open Stripe Dashboard -> Developers -> Webhooks -> Add endpoint."
+msgstr ""
+"Open Stripe Dashboard -> Ontwikkelaars -> Webhooks -> Eindpunt toevoegen."
+
+msgid "Optional. Leave empty to use current booking page URL."
+msgstr ""
+"Optioneel. Laat dit leeg om de huidige URL van de boekingspagina te "
+"gebruiken."
+
+msgid "Paid At"
+msgstr "Betaald op"
+
+msgid "Paste keys below and save this page."
+msgstr "Plak de sleutels hieronder en sla deze pagina op."
+
+msgid "Payment"
+msgstr "Betaling"
+
+msgid "Payment card (Stripe)"
+msgstr "Betaalkaart (Stripe)"
+
+msgid "Payment has been successfully completed. Thank you!"
+msgstr "De betaling is succesvol afgerond. Bedankt!"
+
+msgid "Payment marked as paid and invoice matched."
+msgstr "Betaling gemarkeerd als betaald en factuur gematcht."
+
+msgid "Payment Method"
+msgstr "Betaalmethode"
+
+msgid "Payment Status"
+msgstr "Betalingsstatus"
+
+msgid "Payments & Invoices"
+msgstr "Betalingen en facturen"
+
+msgid "Public key from Stripe (pk_...)."
+msgstr "Openbare sleutel van Stripe (pk_...)."
+
+msgid "Redirecting to payment gateway..."
+msgstr "Omleiden naar betalingsgateway..."
+
+msgid "Save Invoice"
+msgstr "Factuur opslaan"
+
+msgid "Secret key from Stripe (sk_...)."
+msgstr "Geheime sleutel van Stripe (sk_...)."
+
+msgid "Select event: checkout.session.completed"
+msgstr "Selecteer evenement: checkout.session.completed"
+
+msgid "Services"
+msgstr "Diensten"
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Shared secret token for bank callback endpoint."
+msgstr "Gedeeld geheim token voor het terugbeleindpunt van de bank."
+
+msgid ""
+"Shown after bank transfer booking submission (IBAN, variable symbol, due "
+"date, etc.)."
+msgstr ""
+"Getoond na indiening van de boeking via bankoverschrijving (IBAN, variabel "
+"symbool, vervaldatum, etc.)."
+
+msgid "Signing secret from Stripe webhook endpoint (whsec_...)."
+msgstr "Ondertekeningsgeheim van Stripe webhook-eindpunt (whsec_...)."
+
+msgid "Status"
+msgstr "Toestand"
+
+msgid "Stripe Cancel URL"
+msgstr "Stripe Annulerings-URL"
+
+msgid "Stripe Gateway"
+msgstr "Streep-gateway"
+
+msgid "Stripe Publishable Key"
+msgstr "Stripe publiceerbare sleutel"
+
+msgid "Stripe Secret Key"
+msgstr "Streep geheime sleutel"
+
+msgid "Stripe Setup Guide"
+msgstr "Installatiehandleiding voor strepen"
+
+msgid "Stripe Success URL"
+msgstr "Stripe Succes-URL"
+
+msgid "Stripe Webhook Secret"
+msgstr "Stripe Webhook-geheim"
+
+msgid "Styling"
+msgstr "Opmaak"
+
+msgid ""
+"There was a problem with payment confirmation. Please try again or contact "
+"us."
+msgstr ""
+"Er was een probleem met de betalingsbevestiging. Probeer het opnieuw of neem"
+" contact met ons op."
+
+msgid "Total Amount"
+msgstr "Totaal bedrag"
+
+msgid "Unable to mark payment as paid."
+msgstr "Kan de betaling niet als betaald markeren."
+
+msgid "Unable to save invoice."
+msgstr "Kan factuur niet opslaan."
+
+msgid "Unit"
+msgstr "Eenheid"
+
+msgid "Use shortcode attributes to enable/disable payment methods per form."
+msgstr ""
+"Gebruik shortcode-attributen om betaalmethoden per formulier in/uit te "
+"schakelen."
+
+msgid "VAT ID"
+msgstr "BTW-nummer"
+
+msgid "Webhook URL"
+msgstr "Webhook-URL"
+
+msgid "ZIP Code"
+msgstr "Postcode"
+
+msgid "Enable credit card payments via Stripe."
+msgstr "Schakel creditcardbetalingen in via Stripe."
+
+msgid "Enable bank transfer payments."
+msgstr "Schakel betalingen via overboeking in."
+
+msgid "Enable cash payments."
+msgstr "Schakel contante betalingen in."
+
+msgid ""
+"Shows the booking form in USD with credit card (Stripe), bank transfer, and "
+"cash payments enabled, displayed as a one-column grid for 3 months."
+msgstr ""
+"Toont het boekingsformulier in USD met creditcard (Stripe), "
+"bankoverschrijving en contante betalingen ingeschakeld, weergegeven als een "
+"raster met één kolom gedurende 3 maanden."
