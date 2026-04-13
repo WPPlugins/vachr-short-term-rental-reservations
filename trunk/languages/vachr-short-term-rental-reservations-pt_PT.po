@@ -1,0 +1,1429 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Vachr Short-Term Rental Reservations\n"
+"POT-Creation-Date: 2024-12-31 12:00+0100\n"
+"PO-Revision-Date: 2024-12-31 12:00+0100\n"
+"Last-Translator: Antigravity\n"
+"Language-Team: pt_PT\n"
+"Language: pt_PT\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: POEdit\n"
+
+msgid "Bookings"
+msgstr "Reservas"
+
+msgid "Calendar"
+msgstr "Calendário"
+
+msgid "Rates"
+msgstr "Tarifas"
+
+msgid "Services"
+msgstr "Serviços"
+
+msgid "Styling"
+msgstr "Aparência"
+
+msgid "iCal Imports"
+msgstr "Importações iCal"
+
+msgid "Booking confirmed."
+msgstr "Reserva confirmada."
+
+msgid "Booking deleted."
+msgstr "Reserva eliminada."
+
+msgid "Nonce verification failed."
+msgstr "Falha na verificação do nonce."
+
+msgid "Filters"
+msgstr "Filtros"
+
+msgid "Unit"
+msgstr "Unidade"
+
+msgid "All Units"
+msgstr "Todas as unidades"
+
+msgid "Status"
+msgstr "Estado"
+
+msgid "All Statuses"
+msgstr "Todos os estados"
+
+msgid "Pending"
+msgstr "Pendente"
+
+msgid "Confirmed"
+msgstr "Confirmada"
+
+msgid "Cancelled"
+msgstr "Cancelada"
+
+msgid "Blocked"
+msgstr "Bloqueada"
+
+msgid "Source"
+msgstr "Fonte"
+
+msgid "All Sources"
+msgstr "Todas as fontes"
+
+msgid "Direct"
+msgstr "Direto"
+
+msgid "Admin"
+msgstr "Admin"
+
+msgid "Date From"
+msgstr "Data de"
+
+msgid "Date To"
+msgstr "Data até"
+
+msgid "Guest Name"
+msgstr "Nome do hóspede"
+
+msgid "Search..."
+msgstr "Procurar..."
+
+msgid "Booking/Reservation ID"
+msgstr "ID da reserva"
+
+msgid "ID or Reservation #"
+msgstr "ID ou Nº de reserva"
+
+msgid "Apply Filters"
+msgstr "Aplicar filtros"
+
+msgid "Clear Filters"
+msgstr "Limpar filtros"
+
+msgid "Showing %d-%d of %d bookings"
+msgstr "A mostrar %d-%d de %d reservas"
+
+msgid "From"
+msgstr "De"
+
+msgid "To"
+msgstr "Até"
+
+msgid "Guest"
+msgstr "Hóspede"
+
+msgid "Contact"
+msgstr "Contacto"
+
+msgid "Reservation #"
+msgstr "Reserva #"
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Created"
+msgstr "Criada"
+
+msgid "Actions"
+msgstr "Ações"
+
+msgid "Show details"
+msgstr "Ver detalhes"
+
+msgid "Confirm"
+msgstr "Confirmar"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "Delete this booking?"
+msgstr "Eliminar esta reserva?"
+
+msgid "iCal Details:"
+msgstr "Detalhes iCal:"
+
+msgid "Summary:"
+msgstr "Resumo:"
+
+msgid "Description:"
+msgstr "Descrição:"
+
+msgid "No bookings found."
+msgstr "Nenhuma reserva encontrada."
+
+msgid "%s items"
+msgstr "%s itens"
+
+msgid "Items per page:"
+msgstr "Itens por página:"
+
+msgid "Hide details"
+msgstr "Ocultar detalhes"
+
+msgid "select unit"
+msgstr "selecionar unidade"
+
+msgid "Show"
+msgstr "Mostrar"
+
+msgid "Service deleted."
+msgstr "Serviço eliminado."
+
+msgid "Updated."
+msgstr "Atualizado."
+
+msgid "Saved."
+msgstr "Guardado."
+
+msgid "Quick Add:"
+msgstr "Adição rápida:"
+
+msgid "Cleaning"
+msgstr "Limpeza"
+
+msgid "Bed Linen"
+msgstr "Roupa de cama"
+
+msgid "Towels"
+msgstr "Toalhas"
+
+msgid "Parking"
+msgstr "Estacionamento"
+
+msgid "Garage"
+msgstr "Garagem"
+
+msgid "Breakfast"
+msgstr "Pequeno-almoço"
+
+msgid "Sauna"
+msgstr "Sauna"
+
+msgid "Pool"
+msgstr "Piscina"
+
+msgid "Late Check-out"
+msgstr "Check-out tardio"
+
+msgid "Pet Fee"
+msgstr "Taxa de animal"
+
+msgid "Edit Service"
+msgstr "Editar serviço"
+
+msgid "Add Service"
+msgstr "Adicionar serviço"
+
+msgid "Update"
+msgstr "Atualizar"
+
+msgid "Add"
+msgstr "Adicionar"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Name"
+msgstr "Nome"
+
+msgid "Code"
+msgstr "Código"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "per stay"
+msgstr "por estadia"
+
+msgid "per night"
+msgstr "por noite"
+
+msgid "per person"
+msgstr "por pessoa"
+
+msgid "per person/night"
+msgstr "por pessoa/noite"
+
+msgid "free"
+msgstr "grátis"
+
+msgid "Price"
+msgstr "Preço"
+
+msgid "Description"
+msgstr "Descrição"
+
+msgid "All (Global)"
+msgstr "Todos (Global)"
+
+msgid "Metadata (Key-Value)"
+msgstr "Metadados (Chave-Valor)"
+
+msgid "+ Add Meta"
+msgstr "+ Adicionar Meta"
+
+msgid "All"
+msgstr "Tudo"
+
+msgid "active"
+msgstr "ativo"
+
+msgid "List"
+msgstr "Lista"
+
+msgid "Active"
+msgstr "Ativo"
+
+msgid "yes"
+msgstr "sim"
+
+msgid "no"
+msgstr "não"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Are you sure?"
+msgstr "Tem a certeza?"
+
+msgid "Rates (Seasonal)"
+msgstr "Tarifas (Sazonais)"
+
+msgid "Add Rate"
+msgstr "Adicionar tarifa"
+
+msgid "Rule"
+msgstr "Regra"
+
+msgid "per unit/night"
+msgstr "por unidade/noite"
+
+msgid "weekend (MVP)"
+msgstr "fim de semana (MVP)"
+
+msgid "fixed (MVP)"
+msgstr "fixo (MVP)"
+
+msgid "Priority"
+msgstr "Prioridade"
+
+msgid "List (last 200)"
+msgstr "Lista (últimos 200)"
+
+msgid "Short Form Styling"
+msgstr "Estilo do formulário"
+
+msgid "Settings saved."
+msgstr "Definições guardadas."
+
+msgid "Styling Mode"
+msgstr "Modo de estilo"
+
+msgid "Default (Theme/Plugin CSS)"
+msgstr "Predefinido (Tema/Plugin CSS)"
+
+msgid "Custom CSS URL"
+msgstr "URL de CSS personalizado"
+
+msgid "Visual Settings"
+msgstr "Definições visuais"
+
+msgid "Custom CSS"
+msgstr "CSS personalizado"
+
+msgid "CSS File URL"
+msgstr "URL do ficheiro CSS"
+
+msgid "Font Family"
+msgstr "Família de tipos de letra"
+
+msgid "Enter font stack, e.g. \"Open Sans\", sans-serif"
+msgstr "Introduza o stack de fontes, ex. \"Open Sans\", sans-serif"
+
+msgid "Form Background"
+msgstr "Fundo do formulário"
+
+msgid "Background of the booking dialog/form"
+msgstr "Fundo do diálogo/formulário de reserva"
+
+msgid "Calendar Background"
+msgstr "Fundo do calendário"
+
+msgid "Calendar Text Color"
+msgstr "Cor do texto do calendário"
+
+msgid "Calendar Active/Selection"
+msgstr "Ativo/Seleção no calendário"
+
+msgid "Calendar Occupied Color"
+msgstr "Cor de ocupado no calendário"
+
+msgid "Max Width"
+msgstr "Largura máxima"
+
+msgid "Base Font Size (px)"
+msgstr "Tamanho de letra base (px)"
+
+msgid "Services & Metadata"
+msgstr "Serviços e metadados"
+
+msgid "Services Header Label"
+msgstr "Etiqueta de cabeçalho de serviços"
+
+msgid "Optional Services"
+msgstr "Serviços opcionais"
+
+msgid "Metadata Style"
+msgstr "Estilo de metadatos"
+
+msgid "List (Default)"
+msgstr "Lista (Predefinido)"
+
+msgid "Inline (Key Bold)"
+msgstr "Em linha (Chave em negrito)"
+
+msgid "Inline (Normal)"
+msgstr "Em linha (Normal)"
+
+msgid "Metadata Separator"
+msgstr "Separador de metadatos"
+
+msgid "Symbol to separate inline metadata items"
+msgstr "Símbolo para separar itens de metadatos em linha"
+
+msgid "Save Changes"
+msgstr "Guardar alterações"
+
+msgid "Available"
+msgstr "Disponível"
+
+msgid "Occupied"
+msgstr "Ocupado"
+
+msgid "Selection"
+msgstr "Seleção"
+
+msgid "Unit missing."
+msgstr "Unidade em falta."
+
+msgid "This apartment is temporarily unavailable for booking."
+msgstr "Este apartamento está temporariamente indisponível para reservas."
+
+msgid "Guests"
+msgstr "Hóspedes"
+
+msgid "Total price with selected services"
+msgstr "Preço total com serviços selecionados"
+
+msgid "First Name"
+msgstr "Nome"
+
+msgid "Last Name"
+msgstr "Apelido"
+
+msgid "Gender"
+msgstr "Género"
+
+msgid "Male"
+msgstr "Masculino"
+
+msgid "Female"
+msgstr "Feminino"
+
+msgid "Other"
+msgstr "Outro"
+
+msgid "Email"
+msgstr "Email"
+
+msgid "Phone"
+msgstr "Telefone"
+
+msgid "Note"
+msgstr "Nota"
+
+msgid "Are you a human? What is 2 + 3?"
+msgstr "É um humano? Quanto é 2 + 3?"
+
+msgid "Send Booking"
+msgstr "Enviar Reserva"
+
+msgid "Vachr Short-Term Rental Reservations"
+msgstr "Vachr Short-Term Rental Reservations"
+
+msgid ""
+"We have received your booking request. We are looking forward to your visit "
+"and will contact you shortly."
+msgstr ""
+"Recebemos o seu pedido de reserva. Esperamos a sua visita e contactá-lo-emos"
+" em breve."
+
+msgid "Temporarily unavailable."
+msgstr "Temporariamente indisponível."
+
+msgid "Select dates"
+msgstr "Selecionar datas"
+
+msgid "Loading…"
+msgstr "A carregar…"
+
+msgid "nights"
+msgstr "noites"
+
+msgid "Booking sent successfully!"
+msgstr "Reserva enviada com sucesso!"
+
+msgid "Error sending booking."
+msgstr "Erro ao enviar reserva."
+
+msgid "No services."
+msgstr "Sem serviços."
+
+msgid "Error loading services."
+msgstr "Erro ao carregar serviços."
+
+msgid "Fill in all required fields (indicated by *)."
+msgstr "Preencha todos os campos obrigatórios (marcados com *)."
+
+msgid "Check-out"
+msgstr "Check-out"
+
+msgid "Transition"
+msgstr "Transição"
+
+msgid "Minimum stay is %d nights."
+msgstr "A estadia mínima é de %d noites."
+
+msgid "Maximum stay is %d nights."
+msgstr "A estadia máxima é de %d noites."
+
+msgid "Please answer the security question correctly."
+msgstr "Por favor, responda corretamente à pergunta de segurança."
+
+msgid "Robots are not allowed!"
+msgstr "Robôs não são permitidos!"
+
+msgid "Apartments"
+msgstr "Apartamentos"
+
+msgid "Apartment"
+msgstr "Apartamento"
+
+msgid "Add Apartment"
+msgstr "Adicionar apartamento"
+
+msgid "Edit Apartment"
+msgstr "Editar apartamento"
+
+msgid "Amenities"
+msgstr "Comodidades"
+
+msgid "Amenity"
+msgstr "Comodidade"
+
+msgid "Apartment Details"
+msgstr "Detalhes do apartamento"
+
+msgid "Pricing (Base)"
+msgstr "Preços (Base)"
+
+msgid "iCal Sync"
+msgstr "Sincronização iCal"
+
+msgid "Pause Apartment"
+msgstr "Pausar apartamento"
+
+msgid "Temporarily stop new bookings"
+msgstr "Parar novas reservas temporariamente"
+
+msgid "Check-in time"
+msgstr "Hora de check-in"
+
+msgid "Check-out time"
+msgstr "Hora de check-out"
+
+msgid "Capacity (guests)"
+msgstr "Capacidade (hóspedes)"
+
+msgid "Minimum stay (days)"
+msgstr "Estadia mínima (dias)"
+
+msgid "Maximum stay (days)"
+msgstr "Estadia máxima (dias)"
+
+msgid "Booking Instructions"
+msgstr "Instruções de reserva"
+
+msgid "Set amenities in the \"Amenities\" box on the right (tags)."
+msgstr "Defina as comodidades no quadro \"Comodidades\" à direita (etiquetas)."
+
+msgid "Currency"
+msgstr "Moeda"
+
+msgid "Price mode"
+msgstr "Modo de preço"
+
+msgid "Price per unit / night"
+msgstr "Preço por unidade / noite"
+
+msgid "Price per person / night"
+msgstr "Preço por pessoa / noite"
+
+msgid "Price per stay (one-time)"
+msgstr "Preço por estadia (único)"
+
+msgid "Price per night"
+msgstr "Preço por noite"
+
+msgid "Price per person (one-time)"
+msgstr "Preço por pessoa (único)"
+
+msgid ""
+"Seasonal prices (Christmas, New Year, weekend...) can be set in the "
+"\"Apartments → Rates\" menu. (MVP: basic UI is simple.)"
+msgstr ""
+"Os preços sazonais podem ser configurados no menu \"Apartamentos → "
+"Tarifas\"."
+
+msgid ""
+"Select services available for this unit. You can override price or make them"
+" mandatory."
+msgstr ""
+"Selecione os serviços disponíveis. Pode substituir o preço ou torná-los "
+"obrigatórios."
+
+msgid "No active services defined."
+msgstr "Nenhum serviço ativo definido."
+
+msgid "Add Services"
+msgstr "Adicionar serviços"
+
+msgid "Service"
+msgstr "Serviço"
+
+msgid "Default Price"
+msgstr "Preço predefinido"
+
+msgid "Custom Price"
+msgstr "Preço personalizado"
+
+msgid "Pricing Type"
+msgstr "Tipo de preço"
+
+msgid "Mode"
+msgstr "Modo"
+
+msgid "Default"
+msgstr "Predefinido"
+
+msgid "Optional (Customer choice)"
+msgstr "Opcional (escolha do cliente)"
+
+msgid "Mandatory (Always added)"
+msgstr "Obrigatório (sempre adicionado)"
+
+msgid "iCal Export URL"
+msgstr "URL de exportação iCal"
+
+msgid "Paste this URL into Airbnb/Booking as a calendar import."
+msgstr "Cole este URL no Airbnb/Booking como importação de calendário."
+
+msgid "Configure Imports"
+msgstr "Configurar importações"
+
+msgid "New Booking: %s"
+msgstr "Nova reserva: %s"
+
+msgid "New booking received for %s"
+msgstr "Nova reserva recebida para %s"
+
+msgid "ID:"
+msgstr "ID:"
+
+msgid "Customer:"
+msgstr "Cliente:"
+
+msgid "Email:"
+msgstr "Email:"
+
+msgid "Phone:"
+msgstr "Telefone:"
+
+msgid "Dates:"
+msgstr "Datas:"
+
+msgid "Total:"
+msgstr "Total:"
+
+msgid "Note:"
+msgstr "Nota:"
+
+msgid "Manage bookings:"
+msgstr "Gerir reservas:"
+
+msgid "Booking Confirmed: %s"
+msgstr "Reserva confirmada: %s"
+
+msgid "Hello %s,"
+msgstr "Olá %s,"
+
+msgid "Your booking has been confirmed."
+msgstr "A sua reserva foi confirmada."
+
+msgid "Details:"
+msgstr "Detalhes:"
+
+msgid "Unit:"
+msgstr "Unidade:"
+
+msgid "Total Price:"
+msgstr "Preço total:"
+
+msgid "Thank you!"
+msgstr "Obrigado!"
+
+msgid "Mo"
+msgstr "Seg"
+
+msgid "Tu"
+msgstr "Ter"
+
+msgid "We"
+msgstr "Qua"
+
+msgid "Th"
+msgstr "Qui"
+
+msgid "Fr"
+msgstr "Sex"
+
+msgid "Sa"
+msgstr "Sáb"
+
+msgid "Su"
+msgstr "Dom"
+
+msgid "Prices in %s"
+msgstr "Preços em %s"
+
+msgid "General"
+msgstr "Geral"
+
+msgid "Shortcodes"
+msgstr "Shortcodes"
+
+msgid "Show more"
+msgstr "Mostrar mais"
+
+msgid "Shortcode Guide & Examples"
+msgstr "Guia e Exemplos de Shortcodes"
+
+msgid ""
+"You can customize the calendar/form using these parameters in the shortcode:"
+msgstr ""
+"Pode personalizar o calendário/formulário usando estes parâmetros no "
+"shortcode:"
+
+msgid "Number of months to display (e.g. 1, 3, 6, 12). Default is 1."
+msgstr "Número de meses a exibir (ex. 1, 3, 6, 12). O padrão é 1."
+
+msgid ""
+"How many months to show per row (grid layout). Useful for multi-month views."
+msgstr ""
+"Quantos meses mostrar por linha (layout de grelha). Útil para vistas de "
+"vários meses."
+
+msgid ""
+"Currency to use for prices (e.g. EUR, USD, CZK). Must be one of the defined "
+"active currencies."
+msgstr ""
+"Moeda a usar para os preços (ex. EUR, USD, CZK). Deve ser uma das moedas "
+"ativas definidas."
+
+msgid "Examples:"
+msgstr "Exemplos:"
+
+msgid "Shows a 3-month availability calendar in a single row."
+msgstr "Mostra um calendário de disponibilidade de 3 meses numa única linha."
+
+msgid "Shows a full year calendar, 4 months per row."
+msgstr "Mostra um calendário de um ano inteiro, 4 meses por linha."
+
+msgid "Shows the booking form with prices in USD."
+msgstr "Mostra o formulário de reserva com preços em USD."
+
+msgid ""
+"Select custom contact fields to be displayed in the booking form for this "
+"apartment."
+msgstr ""
+"Selecione campos de contacto personalizados para serem exibidos no "
+"formulário de reserva para este apartamento."
+
+msgid "No active contact fields defined."
+msgstr "Nenhum campo de contacto ativo definido."
+
+msgid "Add Fields"
+msgstr "Adicionar campos"
+
+msgid "Optional"
+msgstr "Opcional"
+
+msgid "Mandatory"
+msgstr "Obrigatório"
+
+msgid "No optional services."
+msgstr "Sem serviços opcionais."
+
+msgid "Discount"
+msgstr "Desconto"
+
+msgid "General Settings"
+msgstr "Definições gerais"
+
+msgid "Available Currencies"
+msgstr "Moedas disponíveis"
+
+msgid "Comma separated list, e.g. EUR,CZK"
+msgstr "Lista separada por vírgulas, ex. EUR,CZK"
+
+msgid "Rates & Discounts (Seasonal)"
+msgstr "Tarifas e Descontos (Sazonais)"
+
+msgid "Rate group deleted."
+msgstr "Grupo de tarifas eliminado."
+
+msgid "Edit Rate"
+msgstr "Editar tarifa"
+
+msgid "Add Rate/Discount"
+msgstr "Adicionar tarifa/desconto"
+
+msgid "Update All Currencies"
+msgstr "Atualizar todas as moedas"
+
+msgid "Type & Value"
+msgstr "Tipo e Valor"
+
+msgid "Operation"
+msgstr "Operação"
+
+msgid "Price Override (Standard)"
+msgstr "Substituição de preço (Padrão)"
+
+msgid "Discount (%)"
+msgstr "Desconto (%)"
+
+msgid "Discount (Fixed Amount)"
+msgstr "Desconto (Valor fixo)"
+
+msgid "Values per Currency:"
+msgstr "Valores por moeda:"
+
+msgid "Application Rule"
+msgstr "Regra de aplicação"
+
+msgid "Most discounts should use %s or %s"
+msgstr "A maioria dos descontos deve usar %s ou %s"
+
+msgid "Every Night (per unit)"
+msgstr "Todas as noites (por unidade)"
+
+msgid "Every Night (per person)"
+msgstr "Todas as noites (por pessoa)"
+
+msgid "Weekends Only (Fri/Sat/Sun)"
+msgstr "Apenas fins de semana (Sex/Sáb/Dom)"
+
+msgid "Workdays Only (Mon-Thu)"
+msgstr "Apenas dias úteis (Seg-Qui)"
+
+msgid "Christmas (Dec 24-26)"
+msgstr "Natal (24-26 de dezembro)"
+
+msgid "New Year (Dec 31)"
+msgstr "Ano Novo (31 de dezembro)"
+
+msgid "Winter Season (Dec-Mar)"
+msgstr "Temporada de inverno (Dez-Mar)"
+
+msgid "Summer Season (Jul-Aug)"
+msgstr "Temporada de verão (Jul-Ago)"
+
+msgid "Off-season (Apr-Jun, Sep-Nov)"
+msgstr "Época baixa (Abr-Jun, Set-Nov)"
+
+msgid "One-time Fixed (legacy)"
+msgstr "Fixo único (legado)"
+
+msgid "(Lower = applied first)"
+msgstr "(Mais baixo = aplicado primeiro)"
+
+msgid "Dates"
+msgstr "Datas"
+
+msgid "Values"
+msgstr "Valores"
+
+msgid "Prio"
+msgstr "Prio"
+
+msgid "Override"
+msgstr "Substituir"
+
+msgid "Discount %"
+msgstr "Desconto %"
+
+msgid "Discount $"
+msgstr "Desconto $"
+
+msgid "Delete group?"
+msgstr "Eliminar grupo?"
+
+msgid "%d custom fields"
+msgstr "%d campos personalizados"
+
+msgid "Custom Contact Fields:"
+msgstr "Campos de contacto personalizados:"
+
+msgid "Field deleted."
+msgstr "Campo eliminado."
+
+msgid "Edit Field"
+msgstr "Editar campo"
+
+msgid "Add Field"
+msgstr "Adicionar campo"
+
+msgid "Unique Key"
+msgstr "Chave única"
+
+msgid "Sort Order"
+msgstr "Ordem de classificação"
+
+msgid "Labels (per Language)"
+msgstr "Etiquetas (por idioma)"
+
+msgid "Label text..."
+msgstr "Texto da etiqueta..."
+
+msgid "+ Add Label"
+msgstr "+ Adicionar etiqueta"
+
+msgid "Available Contact Fields"
+msgstr "Campos de contacto disponíveis"
+
+msgid "Key"
+msgstr "Chave"
+
+msgid "Labels"
+msgstr "Etiquetas"
+
+msgid "Price (%s)"
+msgstr "Preço (%s)"
+
+msgid "Order"
+msgstr "Ordem"
+
+msgid "Optional (default)"
+msgstr "Opcional (padrão)"
+
+msgid "Half Board"
+msgstr "Meia pensão"
+
+msgid "All Inclusive"
+msgstr "Tudo incluído"
+
+msgid "Netflix / Streaming"
+msgstr "Netflix / Streaming"
+
+msgid "Game Console"
+msgstr "Consola de jogos"
+
+msgid "Wellness / Spa"
+msgstr "Bem-estar / Spa"
+
+msgid "Bike Rental"
+msgstr "Aluguer de bicicletas"
+
+msgid "EV Charging"
+msgstr "Carregamento de veículos elétricos"
+
+msgid "Wood for Fireplace"
+msgstr "Lenha para a lareira"
+
+msgid "Airport Shuttle"
+msgstr "Transporte de/para o aeroporto"
+
+msgid "Extra Bed"
+msgstr "Cama extra"
+
+msgid "Tourist Tax"
+msgstr "Taxa turística"
+
+msgid "Air Conditioning"
+msgstr "Ar condicionado"
+
+msgid "TV"
+msgstr "TV"
+
+msgid "WIFI"
+msgstr "WIFI"
+
+msgid "Boat Rental"
+msgstr "Aluguel de barco"
+
+msgid "Paddleboard Rental"
+msgstr "Aluguel de paddleboard"
+
+msgid "Beach Access"
+msgstr "Acesso à praia"
+
+msgid "Sunbed & Umbrella"
+msgstr "Espreguiçadeira e guarda-sol"
+
+msgid "Energy"
+msgstr "Energia"
+
+msgid "Car Rental"
+msgstr "Aluguel de carros"
+
+msgid "Motorcycle Rental"
+msgstr "Aluguel de motos"
+
+msgid "free (service)"
+msgstr "gratuito"
+
+msgid "Select All / Deselect All"
+msgstr "Selecionar tudo / Desmarcar tudo"
+
+msgid "Occupied Text Color"
+msgstr "Cor do texto ocupado"
+
+msgid "Selected Text Color"
+msgstr "Cor do texto selecionado"
+
+msgid "Calendar Text Outline"
+msgstr "Contorno do texto do calendário"
+
+msgid "Creates a slight shadow/outline for readability"
+msgstr "Cria uma leve sombra/contorno para facilitar a leitura"
+
+msgid "Calendar Text Shadow"
+msgstr "Sombra do texto do calendário"
+
+msgid "Color"
+msgstr "Cor"
+
+msgid "X Offset"
+msgstr "Deslocamento X"
+
+msgid "Y Offset"
+msgstr "Deslocamento Y"
+
+msgid "Blur"
+msgstr "Desfoque"
+
+msgid "Spread (Note: Text shadow might not support spread in all browsers)"
+msgstr ""
+"Extensão (Nota: a sombra do testo pode não suportar extensão em todos os "
+"navegadores)"
+
+msgid "Applies a shadow to the numbers (dates) inside the calendar."
+msgstr "Aplica uma sombra aos números (datas) dentro do calendário."
+
+msgid "Calendar Dates Font"
+msgstr "Fonte das datas do calendário"
+
+msgid "Font Size"
+msgstr "Tamanho da fonte"
+
+msgid "Bold"
+msgstr "Negrito"
+
+msgid "Styling for the day numbers in the calendar grid."
+msgstr "Estilização dos números dos dias na grade do calendário."
+
+msgid "Calendar Labels Font"
+msgstr "Fonte das etiquetas do calendário"
+
+msgid "Styling for the \"Available\", \"Occupied\", etc. labels below the calendar."
+msgstr ""
+"Estilização das etiquetas \"Disponível\", \"Ocupado\", etc. abaixo do "
+"calendário."
+
+msgid "Section Headings"
+msgstr "Cabeçalhos de seção"
+
+msgid "Calendar Heading"
+msgstr "Cabeçalho do calendário"
+
+msgid "Availability Calendar"
+msgstr "Calendário de Disponibilidade"
+
+msgid "Alignment"
+msgstr "Alinhamento"
+
+msgid "Left"
+msgstr "Esquerda"
+
+msgid "Center"
+msgstr "Centro"
+
+msgid "Right"
+msgstr "Direita"
+
+msgid "Booking Form Heading"
+msgstr "Cabeçalho do formulário de reserva"
+
+msgid "Booking Button"
+msgstr "Botão de Reserva"
+
+msgid "Button Label"
+msgstr "Rótulo do botão"
+
+msgid "Typography"
+msgstr "Tipografia"
+
+msgid "Visuals"
+msgstr "Visuais"
+
+msgid "Background Color"
+msgstr "Cor de fundo"
+
+msgid "Text Color"
+msgstr "Cor do texto"
+
+msgid "Border Radius"
+msgstr "Raio da borda"
+
+msgid "Booking Received: %s"
+msgstr "Reserva recebida: %s"
+
+msgid ""
+"We received your booking request. We look forward to your visit and will "
+"contact you soon."
+msgstr ""
+"Recebemos o seu pedido de reserva. Aguardamos a sua visita e entraremos em "
+"contacto consigo em breve."
+
+msgid "iCal Export Link"
+msgstr "Link de exportação iCal"
+
+msgid ""
+"Use this link to sync THIS apartment to other channels (Airbnb, Booking.com,"
+" etc):"
+msgstr ""
+"Use este link para sincronizar ESTE apartamento com outros canais (Airbnb, "
+"Booking.com, etc.):"
+
+msgid "iCal feed deleted."
+msgstr "Feed iCal eliminado."
+
+msgid "Feed saved."
+msgstr "Feed guardado."
+
+msgid "Provider / Name"
+msgstr "Fornecedor / Nome"
+
+msgid "e.g. Airbnb, My Channel..."
+msgstr "ex. Airbnb, Meu Canal..."
+
+msgid "Add Import URL"
+msgstr "Adicionar URL de importação"
+
+msgid "Imports"
+msgstr "Importações"
+
+msgid "Last Import"
+msgstr "Última importação"
+
+msgid "Error"
+msgstr "Erro"
+
+msgid "Delete this iCal feed?"
+msgstr "Eliminar este feed iCal?"
+
+msgid "Run Import Now"
+msgstr "Executar importação agora"
+
+msgid "Import:"
+msgstr "Importação:"
+
+msgid "Support Developer"
+msgstr "Apoiar o desenvolvedor"
+
+msgid ""
+"If you like this plugin and find it useful, please consider a small donation"
+" to support further development and maintenance. Help me keep it free!"
+msgstr ""
+"Se gosta deste plugin e o acha útil, considere uma pequena doação para "
+"apoiar o desenvolvimento e manutenção contínuos. Ajude-me a mantê-lo "
+"gratuito!"
+
+msgid "Buy me a coffee"
+msgstr "Pague-me um café"
+
+msgid "Contact Fields"
+msgstr "Campos de contacto"
+
+msgid "No custom fields defined."
+msgstr "Nenhum campo personalizado definido."
+
+msgid "Minimum Stay (nights)"
+msgstr "Estadia mínima (noites)"
+
+msgid "(Leave empty = applies to any stay length)"
+msgstr "(Deixar vazio = aplica-se a qualquer duração da estadia)"
+
+msgid "(Lower = applied first when Min Nights is the same)"
+msgstr "(Mais baixo = aplicado primeiro quando as Noites mín. são iguais)"
+
+msgid "Min Nights"
+msgstr "Noites mín."
+
+msgid "Nights"
+msgstr "Noites"
+
+msgid "Accommodation"
+msgstr "Alojamento"
+
+msgid "Final total"
+msgstr "Total final"
+
+msgid "Surcharge"
+msgstr "Sobretaxa"
+
+msgid "Surcharge $"
+msgstr "Sobretaxa $"
+
+msgid "Surcharge (Fixed Amount)"
+msgstr "Sobretaxa (valor fixo)"
+
+msgid "Surcharge %"
+msgstr "Sobretaxa %"
+
+msgid "Single Night Only"
+msgstr "Apenas uma noite"
+
+msgid "Surcharge (%)"
+msgstr "Sobretaxa (%)"
+
+msgid "No end date (valid indefinitely)"
+msgstr "Sem data de fim (válido indefinidamente)"
+
+msgid "Base Currency"
+msgstr "Moeda base"
+
+msgid "Reference currency used for automatic conversion."
+msgstr "Moeda de referência usada para conversão automática."
+
+msgid "Currency Rates"
+msgstr "Taxas de câmbio"
+
+msgid ""
+"Format: EUR=1,USD=1.08,CZK=24.50. Values are relative to base currency."
+msgstr ""
+"Formato: EUR=1,USD=1.08,CZK=24.50. Os valores são relativos à moeda base."
+
+msgid "Pricing (Standard Fields)"
+msgstr "Preços (campos padrão)"
+
+msgid ""
+"Set base price once and optionally auto-calculate currency prices using "
+"rates from General settings."
+msgstr ""
+"Defina o preço base uma vez e, opcionalmente, calcule automaticamente os "
+"preços em moeda usando as taxas das Configurações gerais."
+
+msgid "Auto convert prices from base currency"
+msgstr "Converter automaticamente os preços a partir da moeda base"
+
+msgid "Base Price"
+msgstr "Preço base"
+
+msgid "auto"
+msgstr "automático"
+
+msgid "Translations (Standard Fields)"
+msgstr "Traduções (campos padrão)"
+
+msgid ""
+"Global Name and Description are above. Fill locale-specific translations "
+"below if needed."
+msgstr ""
+"O nome e a descrição globais estão acima. Se necessário, preencha abaixo as "
+"traduções específicas por idioma."
+
+msgid "Locale"
+msgstr "Idioma"
+
+msgid "Name Translation"
+msgstr "Tradução do nome"
+
+msgid "Description Translation"
+msgstr "Tradução da descrição"
+
+msgid "optional"
+msgstr "opcional"
+
+msgid "Additional Metadata (Advanced)"
+msgstr "Metadados adicionais (avançado)"
+
+msgid "Guest Registrations"
+msgstr "Registos de hóspedes"
+
+msgid "Registration deleted."
+msgstr "Registo eliminado."
+
+msgid "No registrations found."
+msgstr "Nenhum registo encontrado."
+
+msgid "— All Apartments —"
+msgstr "— Todos os apartamentos —"
+
+msgid "Date of Birth"
+msgstr "Data de nascimento"
+
+msgid "Nationality"
+msgstr "Nacionalidade"
+
+msgid "Document Type"
+msgstr "Tipo de documento"
+
+msgid "— select —"
+msgstr "— selecionar —"
+
+msgid "Passport"
+msgstr "Passaporte"
+
+msgid "ID Card"
+msgstr "Cartão de cidadão"
+
+msgid "Driving License"
+msgstr "Carta de condução"
+
+msgid "Document Number"
+msgstr "Número do documento"
+
+msgid "Check-in Date"
+msgstr "Data de chegada"
+
+msgid "Check-out Date"
+msgstr "Data de saída"
+
+msgid "Your registration has been submitted. Thank you!"
+msgstr "O seu registo foi enviado. Obrigado!"
+
+msgid "Please fill in all required fields."
+msgstr "Por favor, preencha todos os campos obrigatórios."
+
+msgid "Check-out must be after check-in."
+msgstr "A data de saída deve ser posterior à data de chegada."
+
+msgid "An error occurred. Please try again."
+msgstr "Ocorreu um erro. Por favor, tente novamente."
+
+msgid "Invalid or missing apartment."
+msgstr "Apartamento inválido ou em falta."
+
+msgid "New Guest Registration: %s"
+msgstr "Novo registo de hóspede: %s"
+
+msgid "New guest registration received for %s"
+msgstr "Novo registo de hóspede recebido para %s"
+
+msgid "Date of Birth:"
+msgstr "Data de nascimento:"
+
+msgid "Document Type:"
+msgstr "Tipo de documento:"
+
+msgid "Document Number:"
+msgstr "Número do documento:"
+
+msgid "Nationality:"
+msgstr "Nacionalidade:"
+
+msgid "Stay:"
+msgstr "Estadia:"
+
+msgid "View registrations:"
+msgstr "Ver registos:"
+
+msgid "Registration Received: %s"
+msgstr "Registo recebido: %s"
+
+msgid "Your registration details have been received. Thank you!"
+msgstr "Os seus dados de registo foram recebidos. Obrigado!"
+
+msgid "Delete this registration?"
+msgstr "Eliminar este registo?"
+
+msgid "Guest %d"
+msgstr "Hóspede %d"
+
+msgid "Add Guest"
+msgstr "Adicionar hóspede"
+
+msgid "Remove"
+msgstr "Remover"
+
+msgid "Hello,"
+msgstr "Olá,"
+
+msgid "New guest registration received for %2$s (%1$d guest)"
+msgstr "Novo registo de hóspede recebido para %2$s (%1$d hóspede)"
+
+msgid "New guest registration received for %2$s (%1$d guests)"
+msgstr "Novo registo de hóspedes recebido para %2$s (%1$d hóspedes)"
+
+msgid "Booking Source"
+msgstr "Origem da reserva"
+
+msgid "Booking Reference"
+msgstr "Número de reserva"
+
+msgid "Submit Form"
+msgstr "Enviar formulário"
+
+msgid "Street"
+msgstr "Rua"
+
+msgid "City"
+msgstr "Cidade"
+
+msgid "Country"
+msgstr "País"
+
+msgid "Street:"
+msgstr "Rua:"
+
+msgid "City:"
+msgstr "Cidade:"
+
+msgid "Country:"
+msgstr "País:"
+
+msgid "Thank You!"
+msgstr "Obrigado!"
+
+msgid "Your registration has been submitted successfully. We look forward to your stay!"
+msgstr "O seu registo foi enviado com sucesso. Aguardamos a sua estadia com prazer!"
+
+msgid "Show guests"
+msgstr "Mostrar hóspedes"
+
+msgid "Hide guests"
+msgstr "Ocultar hóspedes"
+
+msgid "Delete group"
+msgstr "Eliminar grupo"
+
+msgid "Delete entire group?"
+msgstr "Eliminar todo o grupo?"
+
+msgid "Group deleted."
+msgstr "Grupo eliminado."
+

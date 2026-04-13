@@ -1,0 +1,1337 @@
+<?php
+/**
+ * REST API endpoints.
+ *
+ * @package Vachr Short-Term Rental Reservations
+ * @license GPLv2 or later
+ */
+
+if (!defined('ABSPATH')) exit;
+
+class VSTRB_REST {
+	// This class uses custom plugin tables and explicit SQL for pricing/performance logic.
+	// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value, PluginCheck.Security.DirectDB.UnescapedDBParameter
+	private static function db_prepare($sql, $params = array()) {
+		global $wpdb;
+		if (empty($params)) {
+			return $sql;
+		}
+		array_unshift($params, $sql);
+		return call_user_func_array(array($wpdb, 'prepare'), $params);
+	}
+
+	private static function normalize_locale_code($locale) {
+		$locale = strtolower(trim((string) $locale));
+		return str_replace('-', '_', $locale);
+	}
+
+	private static function locale_matches($meta_locale, $requested_locale) {
+		$meta = self::normalize_locale_code($meta_locale);
+		$req = self::normalize_locale_code($requested_locale);
+		if ($meta === '' || $req === '') {
+			return false;
+		}
+		if ($meta === $req) {
+			return true;
+		}
+		return (strpos($meta, $req . '_') === 0 || strpos($req, $meta . '_') === 0);
+	}
+
+	private static function parse_decimal_input($raw, $default = null) {
+		if (is_array($raw)) {
+			return $default;
+		}
+		$val = trim((string) $raw);
+		if ($val === '') {
+			return $default;
+		}
+		$val = str_replace(' ', '', $val);
+		$val = str_replace(',', '.', $val);
+		if (!is_numeric($val)) {
+			return $default;
+		}
+		return (float) $val;
+	}
+
+	private static function sanitize_scalar_text($value, $default = '') {
+		if (is_array($value) || is_object($value)) {
+			return (string) $default;
+		}
+		return sanitize_text_field((string) $value);
+	}
+
+	private static function sanitize_scalar_email($value) {
+		if (is_array($value) || is_object($value)) {
+			return '';
+		}
+		$email = sanitize_email((string) $value);
+		return is_email($email) ? $email : '';
+	}
+
+	private static function request_json_array($req) {
+		$data = $req->get_json_params();
+		return is_array($data) ? $data : [];
+	}
+
+	private static function sanitize_currency_code($value, $default = 'EUR') {
+		$currency = strtoupper(self::sanitize_scalar_text($value, $default));
+		if (!preg_match('/^[A-Z]{3}$/', $currency)) {
+			return strtoupper((string) $default);
+		}
+		return $currency;
+	}
+
+	private static function is_valid_ymd($value) {
+		if (!is_string($value) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $value)) {
+			return false;
+		}
+		$dt = DateTime::createFromFormat('Y-m-d', $value);
+		return $dt && $dt->format('Y-m-d') === $value;
+	}
+
+	private static function is_valid_ym($value) {
+		if (!is_string($value) || !preg_match('/^\d{4}-\d{2}$/', $value)) {
+			return false;
+		}
+		$dt = DateTime::createFromFormat('Y-m', $value);
+		return $dt && $dt->format('Y-m') === $value;
+	}
+
+	private static function get_currency_rates_map($base_currency = 'EUR') {
+		$base = strtoupper(trim((string) $base_currency));
+		if ($base === '') {
+			$base = 'EUR';
+		}
+
+		$rates = [$base => 1.0];
+		$raw = (string) get_option('vstrb_currency_rates', '');
+		$pairs = array_map('trim', explode(',', strtoupper($raw)));
+		foreach ($pairs as $pair) {
+			if ($pair === '' || strpos($pair, '=') === false) {
+				continue;
+			}
+			[$code, $val] = array_map('trim', explode('=', $pair, 2));
+			$code = preg_replace('/[^A-Z]/', '', $code);
+			if (strlen($code) !== 3) {
+				continue;
+			}
+			$rate = self::parse_decimal_input($val, null);
+			if ($rate === null || $rate <= 0) {
+				continue;
+			}
+			$rates[$code] = (float) $rate;
+		}
+		$rates[$base] = 1.0;
+		return $rates;
+	}
+
+	private static function convert_price_by_rate($amount, $from_currency, $to_currency, $rates) {
+		$amt = self::parse_decimal_input($amount, null);
+		$from = strtoupper(trim((string) $from_currency));
+		$to = strtoupper(trim((string) $to_currency));
+		if ($amt === null || $from === '' || $to === '') {
+			return null;
+		}
+		if ($from === $to) {
+			return round((float) $amt, 2);
+		}
+		$from_rate = isset($rates[$from]) ? (float) $rates[$from] : 0.0;
+		$to_rate = isset($rates[$to]) ? (float) $rates[$to] : 0.0;
+		if ($from_rate <= 0 || $to_rate <= 0) {
+			return null;
+		}
+		return round((((float) $amt / $from_rate) * $to_rate), 2);
+	}
+
+	private static function service_price_from_meta_rows($meta_rows, $target_currency, $global_price = 0) {
+		$target = strtoupper(trim((string) $target_currency));
+		if ($target === '') {
+			$target = 'EUR';
+		}
+
+		$auto_fx = false;
+		$base_currency = strtoupper(trim((string) get_option('vstrb_base_currency', 'EUR')));
+		if ($base_currency === '') {
+			$base_currency = 'EUR';
+		}
+		$base_amount = null;
+		$target_key = 'price_' . strtolower($target);
+
+		foreach ($meta_rows as $mr) {
+			$key = strtolower(trim((string) ($mr['meta_key'] ?? '')));
+			$value = $mr['meta_value'] ?? null;
+
+			if ($key === $target_key) {
+				$explicit = self::parse_decimal_input($value, null);
+				if ($explicit !== null) {
+					return (float) $explicit;
+				}
+			}
+			if ($key === 'price_auto_fx') {
+				$auto_fx = in_array(strtolower(trim((string) $value)), ['1', 'yes', 'true', 'on'], true);
+				continue;
+			}
+			if ($key === 'price_base_currency') {
+				$candidate = strtoupper(trim((string) $value));
+				if (strlen($candidate) === 3) {
+					$base_currency = $candidate;
+				}
+				continue;
+			}
+			if ($key === 'price_base_amount') {
+				$base_candidate = self::parse_decimal_input($value, null);
+				if ($base_candidate !== null) {
+					$base_amount = (float) $base_candidate;
+				}
+			}
+		}
+
+		if (!$auto_fx) {
+			return null;
+		}
+
+		if ($base_amount === null) {
+			$base_key = 'price_' . strtolower($base_currency);
+			foreach ($meta_rows as $mr) {
+				$key = strtolower(trim((string) ($mr['meta_key'] ?? '')));
+				if ($key !== $base_key) {
+					continue;
+				}
+				$base_candidate = self::parse_decimal_input($mr['meta_value'] ?? null, null);
+				if ($base_candidate !== null) {
+					$base_amount = (float) $base_candidate;
+					break;
+				}
+			}
+		}
+
+		if ($base_amount === null) {
+			$base_amount = self::parse_decimal_input($global_price, null);
+		}
+
+		if ($base_amount === null) {
+			return null;
+		}
+
+		$rates = self::get_currency_rates_map($base_currency);
+		$converted = self::convert_price_by_rate($base_amount, $base_currency, $target, $rates);
+		return ($converted !== null) ? (float) $converted : null;
+	}
+
+	private static function services_cache_version() {
+		$v = wp_cache_get('vstrb_v_services', 'vstrb_services');
+		if (false === $v) {
+			$v = 1;
+			wp_cache_set('vstrb_v_services', $v, 'vstrb_services', 3600);
+		}
+		return (int) $v;
+	}
+
+	public static function register() {
+		register_rest_route('vstrb/v1', '/calendar', [
+			'methods' => 'GET',
+			'callback' => [__CLASS__, 'calendar'],
+			'permission_callback' => '__return_true',
+			'args' => [
+				'unit_id' => ['required'=>true],
+				'month' => ['required'=>true], // YYYY-MM
+				'months' => ['required'=>false, 'default'=>1],
+			]
+		]);
+
+		register_rest_route('vstrb/v1', '/services', [
+			'methods' => 'GET',
+			'callback' => [__CLASS__, 'services'],
+			'permission_callback' => '__return_true',
+			'args' => [
+				'unit_id' => ['required'=>true],
+				'currency' => ['required'=>false, 'default'=>'EUR'],
+				'locale' => ['required'=>false],
+			]
+		]);
+
+		register_rest_route('vstrb/v1', '/quote', [
+			'methods' => 'POST',
+			'callback' => [__CLASS__, 'quote'],
+			'permission_callback' => '__return_true',
+		]);
+
+		register_rest_route('vstrb/v1', '/book', [
+			'methods' => 'POST',
+			'callback' => [__CLASS__, 'book'],
+			// Public booking allowed, but still requires basic validation.
+			'permission_callback' => '__return_true',
+		]);
+
+		register_rest_route('vstrb/v1', '/ical/export', [
+			'methods' => 'GET',
+			'callback' => ['VSTRB_iCal', 'export'],
+			'permission_callback' => '__return_true',
+		]);
+
+		register_rest_route('vstrb/v1', '/ical/export.ics', [
+			'methods' => 'GET',
+			'callback' => ['VSTRB_iCal', 'export'],
+			'permission_callback' => '__return_true',
+		]);
+
+		register_rest_route('vstrb/v1', '/ical/export/(?P<unit_id>\d+)/(?P<token>[a-zA-Z0-9]+)\.ics', [
+			'methods' => 'GET',
+			'callback' => ['VSTRB_iCal', 'export'],
+			'permission_callback' => '__return_true',
+		]);
+
+		register_rest_route('vstrb/v1', '/contact-fields', [
+			'methods' => 'GET',
+			'callback' => [__CLASS__, 'contact_fields'],
+			'permission_callback' => '__return_true',
+			'args' => [
+				'locale' => ['required'=>false],
+			]
+		]);
+
+		register_rest_route('vstrb/v1', '/guest-register', [
+			'methods' => 'POST',
+			'callback' => [__CLASS__, 'guest_register'],
+			'permission_callback' => '__return_true',
+		]);
+	}
+
+	public static function calendar($req) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+
+		$unit_id = (int)$req->get_param('unit_id');
+		$month = self::sanitize_scalar_text($req->get_param('month'));
+		$months = max(1, min(12, (int)$req->get_param('months'))); // limit to 1-12 months
+
+		if (!VSTRB_DB::unit_exists($unit_id)) {
+			return new WP_REST_Response(['error'=>'unit_not_found'], 404);
+		}
+		if (get_post_meta($unit_id, '_vstrb_is_paused', true)) {
+			return new WP_REST_Response(['error'=>'unit_paused'], 400);
+		}
+
+		if (!self::is_valid_ym($month)) {
+			return new WP_REST_Response(['error'=>'invalid_month'], 400);
+		}
+
+		$from = $month . '-01';
+		$dt = new DateTime($from);
+		$dt_end = clone $dt;
+		$dt_end->modify('+' . $months . ' months');
+
+		$to = $dt_end->format('Y-m-d');
+
+		// Get occupied days
+		$v = wp_cache_get('vstrb_v_' . $unit_id, 'vstrb_calendar');
+		if (false === $v) {
+			$v = 1;
+			wp_cache_set('vstrb_v_' . $unit_id, $v, 'vstrb_calendar', 3600);
+		}
+
+		$cache_key = 'vstrb_occupied_' . $v . '_' . md5($unit_id . $from . $to);
+		$rows = wp_cache_get($cache_key, 'vstrb_calendar');
+
+		if (false === $rows) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$rows = $wpdb->get_results($wpdb->prepare(
+				"SELECT day, booking_id FROM {$t['booking_days']} WHERE unit_id=%d AND day >= %s AND day < %s",
+				$unit_id, $from, $to
+			), ARRAY_A);
+			wp_cache_set($cache_key, $rows, 'vstrb_calendar', 3600);
+		}
+
+		$occupied = [];
+		foreach ($rows as $r) {
+			$occupied[$r['day']] = (int)$r['booking_id'];
+		}
+
+		// For nicer UI: get booking ranges overlapping this month
+		$cache_key_ranges = 'vstrb_ranges_' . $v . '_' . md5($unit_id . $from . $to);
+		$ranges = wp_cache_get($cache_key_ranges, 'vstrb_calendar');
+
+		if (false === $ranges) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$ranges = $wpdb->get_results($wpdb->prepare(
+				"SELECT id, date_from, date_to, status FROM {$t['bookings']}
+				 WHERE unit_id=%d AND status IN ('pending','confirmed','blocked')
+				 AND NOT (date_to <= %s OR date_from >= %s)",
+				$unit_id, $from, $to
+			), ARRAY_A);
+			wp_cache_set($cache_key_ranges, $ranges, 'vstrb_calendar', 3600);
+		}
+
+		return new WP_REST_Response([
+			'month' => $month,
+			'from' => $from,
+			'to' => $to,
+			'occupiedDays' => array_keys($occupied),
+			'ranges' => $ranges,
+		], 200);
+	}
+
+	public static function services($req) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+		$unit_id = (int)$req->get_param('unit_id');
+		if (!VSTRB_DB::unit_exists($unit_id)) return new WP_REST_Response(['error'=>'unit_not_found'], 404);
+
+		$currency = self::sanitize_currency_code($req->get_param('currency') ?? 'EUR');
+		
+		// Fetch all services enabled for this unit (any currency)
+		$cache_v = self::services_cache_version();
+		$cache_key = 'vstrb_services_' . $cache_v . '_' . md5($unit_id . $currency);
+		$raw_items = wp_cache_get($cache_key, 'vstrb_services');
+
+		if (false === $raw_items) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$raw_items = $wpdb->get_results($wpdb->prepare(
+				"SELECT s.id, s.name, s.code, 
+					   s.pricing_type as global_pricing_type,
+					   s.price as global_price,
+					   s.description,
+					   us.price_override,
+					   us.pricing_type as override_pricing_type,
+					   us.is_optional,
+					   us.currency
+				FROM {$t['services']} s
+				INNER JOIN {$t['unit_services']} us ON us.service_id=s.id
+				WHERE us.unit_id=%d AND s.is_active=1
+				ORDER BY s.sort_order ASC, s.name ASC, (us.currency = %s) DESC, (us.currency = 'EUR') DESC",
+				$unit_id, $currency
+			), ARRAY_A);
+			wp_cache_set($cache_key, $raw_items, 'vstrb_services', 3600);
+		}
+		$req_locale = self::sanitize_scalar_text($req->get_param('locale') ?? '');
+		$items = [];
+		$seen = [];
+		$service_ids = [];
+		foreach ($raw_items as $row) {
+			$sid = (int) $row['id'];
+			if (!isset($seen[$sid])) {
+				$seen[$sid] = true;
+				$service_ids[] = $sid;
+			}
+		}
+
+		$service_price_map = [];
+		$service_meta_map = [];
+		if (!empty($service_ids)) {
+			$ids_placeholders = implode(', ', array_fill(0, count($service_ids), '%d'));
+			$bulk_cache_key = 'vstrb_services_bulk_' . $cache_v . '_' . md5(implode(',', $service_ids) . '|' . $currency . '|' . $req_locale);
+			$bulk_cache = wp_cache_get($bulk_cache_key, 'vstrb_services');
+			if (is_array($bulk_cache) && isset($bulk_cache['prices'], $bulk_cache['meta'])) {
+				$service_price_map = $bulk_cache['prices'];
+				$service_meta_map = $bulk_cache['meta'];
+			} else {
+
+				$price_rows = $wpdb->get_results(
+					self::db_prepare(
+						"SELECT service_id, meta_value
+						 FROM {$t['service_meta']}
+						 WHERE meta_key=%s AND service_id IN ({$ids_placeholders})",
+						array_merge(array('price_' . $currency), $service_ids)
+					),
+					ARRAY_A
+				);
+				foreach ($price_rows as $price_row) {
+					$service_price_map[(int) $price_row['service_id']] = $price_row['meta_value'];
+				}
+
+				if ($req_locale) {
+					$meta_rows_all = $wpdb->get_results(
+						self::db_prepare(
+							"SELECT service_id, meta_key, meta_value, locale
+							 FROM {$t['service_meta']}
+							 WHERE service_id IN ({$ids_placeholders})
+							   AND (locale IS NULL OR locale = %s OR locale = '')",
+							array_merge($service_ids, array($req_locale))
+						),
+						ARRAY_A
+					);
+				} else {
+					$meta_rows_all = $wpdb->get_results(
+						self::db_prepare(
+							"SELECT service_id, meta_key, meta_value, locale
+							 FROM {$t['service_meta']}
+							 WHERE service_id IN ({$ids_placeholders})",
+							$service_ids
+						),
+						ARRAY_A
+					);
+				}
+				foreach ($meta_rows_all as $meta_row) {
+					$sid = (int) $meta_row['service_id'];
+					if (!isset($service_meta_map[$sid])) {
+						$service_meta_map[$sid] = [];
+					}
+					$service_meta_map[$sid][] = $meta_row;
+				}
+
+				wp_cache_set(
+					$bulk_cache_key,
+					[
+						'prices' => $service_price_map,
+						'meta' => $service_meta_map,
+					],
+					'vstrb_services',
+					3600
+				);
+			}
+		}
+		$seen = [];
+
+		foreach ($raw_items as $row) {
+			$sid = $row['id'];
+			if (isset($seen[$sid])) continue;
+			$seen[$sid] = true;
+
+				$item = [
+					'id' => (int) $row['id'],
+					'name' => self::sanitize_scalar_text($row['name']),
+					'code' => self::sanitize_scalar_text($row['code']),
+					'description' => sanitize_textarea_field((string) ($row['description'] ?? '')),
+					'pricing_type' => self::sanitize_scalar_text($row['override_pricing_type'] ?: $row['global_pricing_type']),
+					'is_optional' => (int) $row['is_optional'],
+				];
+
+			$meta_rows = $service_meta_map[(int) $item['id']] ?? [];
+
+			// Determine price: unit_override (for this curr) > explicit meta(price_CUR) > auto FX from base > global_price
+			// Since our query orders by matching currency first, we can check if this row IS the matching currency.
+			if ($row['currency'] === $currency && !is_null($row['price_override'])) {
+				$item['price'] = (float)$row['price_override'];
+			} else {
+				$meta_price = $service_price_map[(int) $row['id']] ?? null;
+				if (is_null($meta_price)) {
+					$meta_price = self::service_price_from_meta_rows($meta_rows, $currency, $row['global_price']);
+				}
+				$item['price'] = !is_null($meta_price) ? (float)$meta_price : (float)$row['global_price'];
+			}
+
+			$meta = [];
+			$translated_name_local = null;
+			$translated_name_global = null;
+			$translated_desc_local = null;
+			$translated_desc_global = null;
+			foreach ($meta_rows as $mr) {
+				$meta_key_raw = (string) ($mr['meta_key'] ?? '');
+				$meta_key = strtolower(trim($meta_key_raw));
+				$meta_value = (string) ($mr['meta_value'] ?? '');
+				$meta_locale = (string) ($mr['locale'] ?? '');
+
+				if (strpos($meta_key, 'price_') === 0) continue;
+
+				if (in_array($meta_key, ['label', 'name'], true)) {
+					if (self::locale_matches($meta_locale, $req_locale) && $translated_name_local === null) {
+						$translated_name_local = $meta_value;
+					} elseif (self::normalize_locale_code($meta_locale) === '' && $translated_name_global === null) {
+						$translated_name_global = $meta_value;
+					}
+					continue;
+				}
+
+				if (in_array($meta_key, ['description', 'desc'], true)) {
+					if (self::locale_matches($meta_locale, $req_locale) && $translated_desc_local === null) {
+						$translated_desc_local = $meta_value;
+					} elseif (self::normalize_locale_code($meta_locale) === '' && $translated_desc_global === null) {
+						$translated_desc_global = $meta_value;
+					}
+					continue;
+				}
+
+				$meta[] = [
+					'key' => $meta_key_raw,
+					'value' => $meta_value,
+					'locale' => $meta_locale
+				];
+			}
+			if ($translated_name_local !== null) {
+					$item['name'] = self::sanitize_scalar_text($translated_name_local);
+				} elseif ($translated_name_global !== null) {
+					$item['name'] = self::sanitize_scalar_text($translated_name_global);
+				}
+			if ($translated_desc_local !== null) {
+				$item['description'] = sanitize_textarea_field($translated_desc_local);
+			} elseif ($translated_desc_global !== null) {
+				$item['description'] = sanitize_textarea_field($translated_desc_global);
+			}
+			$item['meta_data'] = $meta;
+			$items[] = $item;
+		}
+
+		return new WP_REST_Response(['services' => $items], 200);
+	}
+
+	public static function contact_fields($req) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+		$locale = self::sanitize_scalar_text($req->get_param('locale') ?? '');
+		$unit_id = (int)$req->get_param('unit_id');
+
+		if ($unit_id > 0) {
+			$sql = $wpdb->prepare(
+				"SELECT f.id, f.field_key 
+				 FROM {$t['contact_fields']} f
+				 INNER JOIN {$t['unit_contact_fields']} uf ON uf.field_id = f.id
+				 WHERE f.is_active=1 AND uf.unit_id=%d 
+				 ORDER BY f.sort_order ASC",
+				$unit_id
+			);
+		} else {
+			$sql = "SELECT id, field_key FROM {$t['contact_fields']} WHERE is_active=1 ORDER BY sort_order ASC";
+		}
+		
+		$cache_key = 'vstrb_contact_fields_' . md5($sql);
+		$fields = wp_cache_get($cache_key, 'vstrb_contact_fields');
+
+		if (false === $fields) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared
+			$fields = $wpdb->get_results($sql, ARRAY_A);
+			wp_cache_set($cache_key, $fields, 'vstrb_contact_fields', 3600);
+		}
+		
+		$res = [];
+		$field_ids = array_values(array_unique(array_map('intval', array_column($fields, 'id'))));
+		$label_locale_map = [];
+		$label_global_map = [];
+		if (!empty($field_ids)) {
+			$field_ids_placeholders = implode(', ', array_fill(0, count($field_ids), '%d'));
+			$labels_cache_key = 'vstrb_cf_labels_' . md5(implode(',', $field_ids) . '|' . $locale);
+			$labels_cache = wp_cache_get($labels_cache_key, 'vstrb_contact_fields');
+			if (is_array($labels_cache) && isset($labels_cache['locale'], $labels_cache['global'])) {
+				$label_locale_map = $labels_cache['locale'];
+				$label_global_map = $labels_cache['global'];
+			} else {
+				if ($locale !== '') {
+					$label_locale_rows = $wpdb->get_results(
+						self::db_prepare(
+							"SELECT field_id, meta_value
+							 FROM {$t['contact_field_meta']}
+							 WHERE meta_key='label' AND locale=%s AND field_id IN ({$field_ids_placeholders})",
+							array_merge(array($locale), $field_ids)
+						),
+						ARRAY_A
+					);
+					foreach ($label_locale_rows as $lr) {
+						$label_locale_map[(int) $lr['field_id']] = $lr['meta_value'];
+					}
+				}
+
+				$label_global_rows = $wpdb->get_results(
+					self::db_prepare(
+						"SELECT field_id, meta_value
+						 FROM {$t['contact_field_meta']}
+						 WHERE meta_key='label' AND (locale IS NULL OR locale = '') AND field_id IN ({$field_ids_placeholders})",
+						$field_ids
+					),
+					ARRAY_A
+				);
+				foreach ($label_global_rows as $lr) {
+					$fid = (int) $lr['field_id'];
+					if (!isset($label_locale_map[$fid])) {
+						$label_global_map[$fid] = $lr['meta_value'];
+					}
+				}
+
+				wp_cache_set(
+					$labels_cache_key,
+					[
+						'locale' => $label_locale_map,
+						'global' => $label_global_map,
+					],
+					'vstrb_contact_fields',
+					3600
+				);
+			}
+		}
+
+		foreach ($fields as $f) {
+			$fid = (int) $f['id'];
+			$label = $label_locale_map[$fid] ?? ($label_global_map[$fid] ?? '');
+			if (!$label) {
+				$label = $f['field_key'];
+			}
+
+				$res[] = [
+					'key' => self::sanitize_scalar_text($f['field_key']),
+					'label' => self::sanitize_scalar_text($label),
+				];
+			}
+
+		return new WP_REST_Response(['fields' => $res], 200);
+	}
+
+	private static function date_range_days($date_from, $date_to) {
+		$days = [];
+		$d1 = new DateTime($date_from);
+		$d2 = new DateTime($date_to);
+		// nights: [from, to)
+		while ($d1 < $d2) {
+			$days[] = $d1->format('Y-m-d');
+			$d1->modify('+1 day');
+		}
+		return $days;
+	}
+
+	private static function base_price($unit_id, $date_from, $date_to, $guests, $currency = 'EUR') {
+		// MVP pricing:
+		// - base mode from post meta
+		// - optional seasonal override via vstrb_rates
+		//   (higher minimum stay threshold always wins, then lower priority number)
+		$mode = get_post_meta($unit_id, '_vstrb_price_mode', true) ?: 'per_unit_night';
+		
+		$get_meta = function($key) use ($unit_id, $currency) {
+			$val = get_post_meta($unit_id, $key . '_' . $currency, true);
+			if ($val === '' && $currency !== 'EUR') $val = get_post_meta($unit_id, $key . '_EUR', true);
+			if ($val === '') $val = get_post_meta($unit_id, $key, true);
+			return (float)$val;
+		};
+
+		$pppn = $get_meta('_vstrb_price_per_person_night');
+		$pun  = $get_meta('_vstrb_price_per_unit_night');
+		$per_stay = $get_meta('_vstrb_price_per_stay');
+		$per_night = $get_meta('_vstrb_price_per_night');
+		$per_person = $get_meta('_vstrb_price_per_person');
+
+		$nights = max(0, (new DateTime($date_to))->diff(new DateTime($date_from))->days);
+		if ($nights <= 0) return [0, 0, 0, 0];
+
+		$base = 0;
+		switch ($mode) {
+			case 'per_person_night':
+				$base = $pppn * $guests * $nights;
+				break;
+			case 'per_unit_night':
+				$base = $pun * $nights;
+				break;
+			case 'per_stay':
+				$base = $per_stay;
+				break;
+			case 'per_night':
+				$base = $per_night * $nights;
+				break;
+			case 'per_person':
+				$base = $per_person * $guests;
+				break;
+			default:
+				$base = $pun * $nights; // fallback to per_unit_night
+		}
+
+		// Rates override: sum per-night based on matching rates (simple: pick best rate per day)
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+
+		$days = self::date_range_days($date_from, $date_to);
+		if (!$days) return [$base, $nights, 0, 0];
+
+		$cache_key = 'vstrb_rates_' . md5($unit_id . $currency . $date_from . $date_to);
+		$rates = wp_cache_get($cache_key, 'vstrb_rates');
+
+		if (false === $rates) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$rates = $wpdb->get_results($wpdb->prepare(
+				"SELECT * FROM {$t['rates']}
+				 WHERE unit_id=%d AND currency=%s AND NOT (date_to < %s OR date_from > %s)
+				 ORDER BY COALESCE(min_nights, 0) DESC, priority ASC, id ASC",
+				$unit_id, $currency, $date_from, $date_to
+			), ARRAY_A);
+			wp_cache_set($cache_key, $rates, 'vstrb_rates', 3600);
+		}
+
+		if (!$rates) return [$base, $nights, 0, 0];
+
+		$eligible_rates = [];
+		foreach ($rates as $r) {
+			$rate_min_nights = isset($r['min_nights']) ? (int)$r['min_nights'] : 0;
+			if ($rate_min_nights > 0 && $nights < $rate_min_nights) {
+				continue;
+			}
+			$eligible_rates[] = $r;
+		}
+
+		if (!$eligible_rates) return [$base, $nights, 0, 0];
+		usort($eligible_rates, static function ($a, $b) {
+			$amin = isset($a['min_nights']) ? (int)$a['min_nights'] : 0;
+			$bmin = isset($b['min_nights']) ? (int)$b['min_nights'] : 0;
+			if ($amin !== $bmin) return $bmin <=> $amin;
+
+			$aprio = isset($a['priority']) ? (int)$a['priority'] : 100;
+			$bprio = isset($b['priority']) ? (int)$b['priority'] : 100;
+			if ($aprio !== $bprio) return $aprio <=> $bprio;
+
+			$aid = isset($a['id']) ? (int)$a['id'] : 0;
+			$bid = isset($b['id']) ? (int)$b['id'] : 0;
+			return $aid <=> $bid;
+		});
+
+		$sum = 0.0;
+		$total_discount = 0.0;
+		$total_surcharge = 0.0;
+
+		foreach ($days as $day) {
+			$applied = false;
+			foreach ($eligible_rates as $r) {
+				if ($day < $r['date_from'] || $day > $r['date_to']) continue;
+				
+				$r_price = (float)$r['price'];
+				$r_op = $r['operation'] ?? 'replace'; // Default for older DB entries
+				
+				// Calculate "Base Price" for this specific day/guest config (for discount calculation)
+				$day_base = 0;
+				switch ($mode) {
+					case 'per_person_night': $day_base = $pppn * $guests; break;
+					case 'per_unit_night':   $day_base = $pun; break;
+					case 'per_night':        $day_base = $per_night; break;
+					default: $day_base = $pun;
+				}
+
+				$dt_obj = new DateTime($day);
+				$dow = (int)$dt_obj->format('N');
+				$month = (int)$dt_obj->format('n');
+				$md = $dt_obj->format('m-d');
+
+				$matches_rule = false;
+				switch ($r['rule']) {
+					case 'per_person_night': 
+					case 'per_unit_night':
+					case 'fixed':
+						$matches_rule = true; 
+						break;
+					case 'weekend':
+						if ($dow >= 5) $matches_rule = true;
+						break;
+					case 'workday':
+						if ($dow < 5) $matches_rule = true;
+						break;
+					case 'christmas':
+						if (in_array($md, ['12-24','12-25','12-26'])) $matches_rule = true;
+						break;
+					case 'new_year':
+						if ($md === '12-31') $matches_rule = true;
+						break;
+					case 'winter':
+						if (in_array($month, [12,1,2,3])) $matches_rule = true;
+						break;
+					case 'summer':
+						if (in_array($month, [7,8])) $matches_rule = true;
+						break;
+					case 'off_season':
+						if (in_array($month, [4,5,6,9,10,11])) $matches_rule = true;
+						break;
+					case 'single_night':
+						if ($nights === 1) $matches_rule = true;
+						break;
+				}
+
+				if (!$matches_rule) continue;
+
+				if ($r_op === 'replace') {
+					// behaviors based on RULE (legacy)
+					switch ($r['rule']) {
+						case 'per_person_night': $sum += $r_price * $guests; $applied = true; break;
+						case 'per_unit_night': 
+						case 'weekend':
+						case 'workday':
+						case 'christmas':
+						case 'new_year':
+						case 'winter':
+						case 'summer':
+						case 'off_season':
+						case 'single_night':
+							$sum += $r_price; $applied = true; 
+							break;
+						case 'fixed':
+							$sum += $r_price; $applied = true;
+							break;
+					}
+				} elseif ($r_op === 'discount_percent') {
+					 // Discount % from the Base Price of that day
+					 $discount_amount = $day_base * ($r_price / 100);
+					 $final = max(0, $day_base - $discount_amount);
+					 $sum += $final;
+					 $total_discount += $discount_amount;
+					 $applied = true;
+					 
+				} elseif ($r_op === 'discount_amount') {
+					 // Discount fixed amount from the Base Price
+					 $final = max(0, $day_base - $r_price);
+					 $sum += $final;
+					 $total_discount += ($day_base - $final);
+					 $applied = true;
+				} elseif ($r_op === 'surcharge_percent') {
+					 $surcharge_amount = $day_base * ($r_price / 100);
+					 $sum += $day_base + $surcharge_amount;
+					 $total_surcharge += $surcharge_amount;
+					 $applied = true;
+				} elseif ($r_op === 'surcharge_amount') {
+					 $sum += $day_base + $r_price;
+					 $total_surcharge += $r_price;
+					 $applied = true;
+				}
+
+				if ($applied) break;
+			}
+			if (!$applied) {
+				// fallback to base per-night calculation
+				switch ($mode) {
+					case 'per_person_night':
+						$sum += ($pppn * $guests);
+						break;
+					case 'per_unit_night':
+						$sum += $pun;
+						break;
+					case 'per_night':
+						$sum += $per_night;
+						break;
+					case 'per_stay':
+					case 'per_person':
+						// For per_stay and per_person, we don't add per-day, already counted in base
+						break;
+					default:
+						$sum += $pun;
+				}
+			}
+		}
+
+		// For per_stay and per_person modes, if rates were applied... 
+		// Logic is tricky because these modes aren't per-night.
+		// But our discount logic allows per-night discounts. 
+		// If a discount was applied to the "Base Daily Price", we implicitly converted the booking to daily calculation.
+		// Ideally, if any rate is applied, we trust $sum.
+		
+		return [$sum, $nights, $total_discount, $total_surcharge];
+	}
+
+	private static function services_price($unit_id, $services_selected, $date_from, $date_to, $guests, $currency = 'EUR') {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+		if (!$services_selected) return [0, []];
+
+		$service_ids = array_values(array_filter(array_map('intval', $services_selected)));
+		if (!$service_ids) return [0, []];
+
+		$placeholders = implode(',', array_fill(0, count($service_ids), '%%d'));
+
+		$sql = sprintf(
+			"SELECT s.id, s.name, s.price as global_price,
+					COALESCE(us.pricing_type, s.pricing_type) AS pricing_type,
+					us.price_override,
+					us.currency
+			 FROM %s s
+			 INNER JOIN %s us ON us.service_id=s.id
+			 WHERE us.unit_id=%%d AND s.id IN ($placeholders) AND s.is_active=1
+			 ORDER BY s.sort_order ASC, s.name ASC, (us.currency = %%s) DESC, (us.currency = 'EUR') DESC",
+			$t['services'],
+			$t['unit_services']
+		);
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared
+		$rows = $wpdb->get_results(self::db_prepare(
+			$sql,
+			array_merge(array($unit_id), array_values($service_ids), array($currency))
+		), ARRAY_A);
+		// phpcs:enable WordPress.DB.PreparedSQL.NotPrepared
+
+		$service_meta_map = [];
+		if (!empty($rows)) {
+			$meta_service_ids = [];
+			foreach ($rows as $row_item) {
+				$sid = (int) ($row_item['id'] ?? 0);
+				if ($sid > 0 && !in_array($sid, $meta_service_ids, true)) {
+					$meta_service_ids[] = $sid;
+				}
+			}
+			if (!empty($meta_service_ids)) {
+				$meta_ids_placeholders = implode(', ', array_fill(0, count($meta_service_ids), '%d'));
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				$meta_rows = $wpdb->get_results(
+					$wpdb->prepare(
+						// phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare -- placeholders are in $meta_ids_placeholders variable
+						"SELECT service_id, meta_key, meta_value, locale FROM {$t['service_meta']} WHERE service_id IN ({$meta_ids_placeholders})",
+						...$meta_service_ids
+					),
+					ARRAY_A
+				);
+				foreach ($meta_rows as $mr) {
+					$sid = (int) ($mr['service_id'] ?? 0);
+					if (!isset($service_meta_map[$sid])) {
+						$service_meta_map[$sid] = [];
+					}
+					$service_meta_map[$sid][] = $mr;
+				}
+			}
+		}
+
+		$nights = max(0, (new DateTime($date_to))->diff(new DateTime($date_from))->days);
+
+		$sum = 0.0;
+		$line = [];
+		$seen = [];
+		foreach ($rows as $r) {
+			if (isset($seen[$r['id']])) continue;
+			$seen[$r['id']] = true;
+			$meta_rows = $service_meta_map[(int) $r['id']] ?? [];
+
+			if ($r['currency'] === $currency && !is_null($r['price_override'])) {
+				$p = (float)$r['price_override'];
+			} else {
+				$resolved_price = self::service_price_from_meta_rows($meta_rows, $currency, $r['global_price']);
+				$p = !is_null($resolved_price) ? (float) $resolved_price : (float) $r['global_price'];
+			}
+			$qty = 1.0;
+			switch ($r['pricing_type']) {
+				case 'free': $p = 0; break;
+				case 'per_stay': $qty = 1; break;
+				case 'per_night': $qty = $nights; break;
+				case 'per_person': $qty = $guests; break;
+				case 'per_person_night': $qty = $guests * $nights; break;
+			}
+			$item_total = $p * $qty;
+			$sum += $item_total;
+			$line[] = [
+				'id' => (int)$r['id'],
+				'name' => sanitize_text_field($r['name']),
+				'unit_price' => $p,
+				'qty' => $qty,
+				'total' => $item_total
+			];
+		}
+		return [$sum, $line];
+	}
+
+	public static function quote($req) {
+		$data = self::request_json_array($req);
+		$unit_id = (int)($data['unit_id'] ?? 0);
+		$date_from = self::sanitize_scalar_text($data['date_from'] ?? '');
+		$date_to = self::sanitize_scalar_text($data['date_to'] ?? '');
+		$guests = max(1, (int)($data['guests'] ?? 1));
+		$services = isset($data['services']) && is_array($data['services']) ? $data['services'] : [];
+		$currency = self::sanitize_currency_code($data['currency'] ?? 'EUR');
+
+		if (!VSTRB_DB::unit_exists($unit_id)) return new WP_REST_Response(['error'=>'unit_not_found'], 404);
+		if (get_post_meta($unit_id, '_vstrb_is_paused', true)) return new WP_REST_Response(['error'=>'unit_paused'], 400);
+		if (!self::is_valid_ymd($date_from) || !self::is_valid_ymd($date_to)) {
+			return new WP_REST_Response(['error'=>'invalid_dates'], 400);
+		}
+		if (strtotime($date_to) <= strtotime($date_from)) return new WP_REST_Response(['error'=>'invalid_range'], 400);
+
+		[$base, $nights, $discount_total, $surcharge_total] = self::base_price($unit_id, $date_from, $date_to, $guests, $currency);
+
+		// Validation: Min/Max stay
+		$min_stay = (int)get_post_meta($unit_id, '_vstrb_min_stay', true);
+		$max_stay = (int)get_post_meta($unit_id, '_vstrb_max_stay', true);
+		if ($min_stay > 0 && $nights < $min_stay) return new WP_REST_Response(['error'=>'min_stay_violation', 'limit'=>$min_stay], 400);
+		if ($max_stay > 0 && $nights > $max_stay) return new WP_REST_Response(['error'=>'max_stay_violation', 'limit'=>$max_stay], 400);
+
+		[$svc_sum, $svc_lines] = self::services_price($unit_id, $services, $date_from, $date_to, $guests, $currency);
+
+		$total = $base + $svc_sum;
+
+		return new WP_REST_Response([
+			'nights' => $nights,
+			'base' => round($base, 2),
+			'discount_total' => round($discount_total, 2),
+			'surcharge_total' => round($surcharge_total, 2),
+			'services' => $svc_lines,
+			'services_total' => round($svc_sum, 2),
+			'total' => round($total, 2),
+			'currency' => $currency,
+		], 200);
+	}
+
+	public static function book($req) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+
+		$data = self::request_json_array($req);
+		$unit_id = (int)($data['unit_id'] ?? 0);
+		$date_from = self::sanitize_scalar_text($data['date_from'] ?? '');
+		$date_to = self::sanitize_scalar_text($data['date_to'] ?? '');
+		$guests = max(1, (int)($data['guests'] ?? 1));
+		$services = isset($data['services']) && is_array($data['services']) ? $data['services'] : [];
+		$currency = self::sanitize_currency_code($data['currency'] ?? 'EUR');
+		$name = self::sanitize_scalar_text($data['name'] ?? '');
+		$lastname = self::sanitize_scalar_text($data['lastname'] ?? '');
+		$gender = self::sanitize_scalar_text($data['gender'] ?? '');
+		$email = self::sanitize_scalar_email($data['email'] ?? '');
+		$phone = self::sanitize_scalar_text($data['phone'] ?? '');
+		$note = sanitize_textarea_field($data['note'] ?? '');
+		$hp = self::sanitize_scalar_text($data['hp'] ?? '');
+		$captcha = trim(self::sanitize_scalar_text($data['captcha'] ?? ''));
+		$custom_fields = isset($data['custom_fields']) && is_array($data['custom_fields']) ? $data['custom_fields'] : [];
+
+		if (!VSTRB_DB::unit_exists($unit_id)) {
+			return new WP_REST_Response(['error'=>'unit_not_found'], 404);
+		}
+
+		// Anti-bot check
+		if (!empty($hp)) {
+			return new WP_REST_Response(['error'=>'robot_detected'], 400);
+		}
+		if ($captcha !== '5') {
+			return new WP_REST_Response(['error'=>'captcha_invalid'], 400);
+		}
+		if (get_post_meta($unit_id, '_vstrb_is_paused', true)) {
+			return new WP_REST_Response(['error'=>'unit_paused'], 400);
+		}
+		if (!self::is_valid_ymd($date_from) || !self::is_valid_ymd($date_to)) {
+			return new WP_REST_Response(['error'=>'invalid_dates'], 400);
+		}
+		if (strtotime($date_to) <= strtotime($date_from)) {
+			return new WP_REST_Response(['error'=>'invalid_range'], 400);
+		}
+		if (!$name || !$lastname || !$email || !$phone) {
+			return new WP_REST_Response(['error'=>'missing_contact'], 400);
+		}
+
+		// Quote
+		[$base, $nights] = self::base_price($unit_id, $date_from, $date_to, $guests, $currency);
+
+		// Validation: Min/Max stay
+		$min_stay = (int)get_post_meta($unit_id, '_vstrb_min_stay', true);
+		$max_stay = (int)get_post_meta($unit_id, '_vstrb_max_stay', true);
+		if ($min_stay > 0 && $nights < $min_stay) {
+			return new WP_REST_Response(['error'=>'min_stay_violation', 'limit'=>$min_stay], 400);
+		}
+		if ($max_stay > 0 && $nights > $max_stay) {
+			return new WP_REST_Response(['error'=>'max_stay_violation', 'limit'=>$max_stay], 400);
+		}
+
+		[$svc_sum, $svc_lines] = self::services_price($unit_id, $services, $date_from, $date_to, $guests, $currency);
+		$total = round($base + $svc_sum, 2);
+
+		$status = 'pending';
+		// Admin: Allow immediate confirmation
+		if (!empty($data['confirm_now']) && current_user_can('manage_options')) {
+			$status = 'confirmed';
+		}
+
+		// Transaction + lock days via booking_days UNIQUE(unit_id, day)
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->query('START TRANSACTION');
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$ok = $wpdb->insert($t['bookings'], [
+			'unit_id' => $unit_id,
+			'status' => $status,
+			'source' => 'direct',
+			'date_from' => $date_from,
+			'date_to' => $date_to,
+			'guests' => $guests,
+			'customer_name' => $name,
+			'customer_lastname' => $lastname,
+			'customer_gender' => $gender,
+			'customer_email' => $email,
+			'customer_phone' => $phone,
+			'note' => $note,
+			'total_price' => $total,
+			'currency' => $currency,
+		]);
+
+		if (!$ok) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->query('ROLLBACK');
+			return new WP_REST_Response(['error'=>'db_insert_failed'], 500);
+		}
+
+		$booking_id = (int)$wpdb->insert_id;
+
+		// Insert booking_days locks
+		$days = self::date_range_days($date_from, $date_to);
+		$sql_ins = sprintf("INSERT INTO %s (unit_id, day, booking_id) VALUES (%%d, %%s, %%d)", $t['booking_days']);
+		foreach ($days as $day) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			// phpcs:disable WordPress.DB.PreparedSQL.NotPrepared
+			$ins = $wpdb->query($wpdb->prepare(
+				$sql_ins,
+				(int)$unit_id, $day, (int)$booking_id
+			));
+			// phpcs:enable WordPress.DB.PreparedSQL.NotPrepared
+			if ($ins === false) {
+				// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				$wpdb->query('ROLLBACK');
+				return new WP_REST_Response(['error'=>'date_conflict'], 409);
+			}
+		}
+
+		// Booking services rows
+		foreach ($svc_lines as $sl) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->insert($t['booking_services'], [
+				'booking_id' => $booking_id,
+				'service_id' => (int)$sl['id'],
+				'qty' => (float)$sl['qty'],
+				'price' => (float)$sl['unit_price'],
+			]);
+		}
+
+		// Save Custom Fields (Metadata)
+		if (!empty($custom_fields)) {
+			// Get allowed fields for this unit
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$allowed_keys = $wpdb->get_col($wpdb->prepare(
+				"SELECT f.field_key 
+				 FROM {$t['contact_fields']} f
+				 INNER JOIN {$t['unit_contact_fields']} uf ON uf.field_id = f.id
+				 WHERE uf.unit_id = %d AND f.is_active = 1",
+				$unit_id
+			));
+
+				foreach ($custom_fields as $key => $val) {
+				$key = self::sanitize_scalar_text($key);
+				$val = self::sanitize_scalar_text($val);
+				if ($key === '') {
+					continue;
+				}
+				// Verify if this key is allowed.
+				if (in_array($key, $allowed_keys, true)) {
+						// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+						$wpdb->insert($t['booking_meta'], [
+							'booking_id' => $booking_id,
+							'meta_key' => $key,
+							'meta_value' => $val
+						]);
+					}
+				}
+			}
+
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->query('COMMIT');
+
+		// Invalidate calendar cache for this unit
+		$v = wp_cache_get('vstrb_v_' . $unit_id, 'vstrb_calendar');
+		if (false === $v) {
+			wp_cache_set('vstrb_v_' . $unit_id, 2, 'vstrb_calendar', 3600);
+		} else {
+			wp_cache_incr('vstrb_v_' . $unit_id, 1, 'vstrb_calendar');
+		}
+
+		// Email Notification
+		VSTRB_Emails::notify_admin_new_booking($booking_id);
+		if ($status === 'confirmed') {
+			VSTRB_Emails::notify_customer_confirmed($booking_id);
+		} else {
+			VSTRB_Emails::notify_customer_booking_received($booking_id);
+		}
+
+		return new WP_REST_Response([
+			'ok' => true,
+			'booking_id' => $booking_id,
+			'status' => $status,
+			'total' => $total,
+			'currency' => $currency,
+		], 201);
+	}
+	public static function guest_register($req) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+
+		$data      = self::request_json_array($req);
+		$unit_id   = (int)($data['unit_id'] ?? 0);
+		$date_from = self::sanitize_scalar_text($data['date_from'] ?? '');
+		$date_to   = self::sanitize_scalar_text($data['date_to'] ?? '');
+		$email     = self::sanitize_scalar_email($data['email'] ?? '');
+		$hp        = self::sanitize_scalar_text($data['hp'] ?? '');
+		$captcha   = trim(self::sanitize_scalar_text($data['captcha'] ?? ''));
+		$guests    = isset($data['guests']) && is_array($data['guests']) ? $data['guests'] : [];
+		$allowed_sources = ['booking_com', 'airbnb', 'vrbo', 'expedia', 'direct', 'other'];
+		$source_raw       = self::sanitize_scalar_text($data['source'] ?? '');
+		$source           = in_array($source_raw, $allowed_sources, true) ? $source_raw : '';
+		$booking_reference = self::sanitize_scalar_text($data['booking_reference'] ?? '');
+		if (empty($booking_reference)) {
+			$booking_reference = 'VSTRB-' . $unit_id . '-' . gmdate('Ymd') . '-' . strtoupper(substr(md5(uniqid('', true)), 0, 6));
+		}
+
+		// Anti-bot
+		if (!empty($hp)) {
+			return new WP_REST_Response(['error' => 'robot_detected'], 400);
+		}
+		if ($captcha !== '5') {
+			return new WP_REST_Response(['error' => 'captcha_invalid'], 400);
+		}
+
+		if (!VSTRB_DB::unit_exists($unit_id)) {
+			return new WP_REST_Response(['error' => 'unit_not_found'], 404);
+		}
+
+		if (!$date_from || !$date_to || !$email || empty($guests)) {
+			return new WP_REST_Response(['error' => 'missing_fields'], 400);
+		}
+
+		foreach ([$date_from, $date_to] as $d) {
+			if (!self::is_valid_ymd($d)) {
+				return new WP_REST_Response(['error' => 'invalid_date_format'], 400);
+			}
+		}
+
+		if (strtotime($date_to) <= strtotime($date_from)) {
+			return new WP_REST_Response(['error' => 'invalid_date_range'], 400);
+		}
+
+		// Sanitize and validate each guest
+		$clean_guests = [];
+		foreach ($guests as $g) {
+			if (!is_array($g)) {
+				return new WP_REST_Response(['error' => 'invalid_guest_payload'], 400);
+			}
+				$first_name  = self::sanitize_scalar_text($g['first_name'] ?? '');
+				$last_name   = self::sanitize_scalar_text($g['last_name'] ?? '');
+				$dob         = self::sanitize_scalar_text($g['date_of_birth'] ?? '');
+				$street      = self::sanitize_scalar_text($g['street'] ?? '');
+				$city        = self::sanitize_scalar_text($g['city'] ?? '');
+				$state       = self::sanitize_scalar_text($g['state'] ?? '');
+				$doc_type    = self::sanitize_scalar_text($g['document_type'] ?? '');
+				$doc_number  = self::sanitize_scalar_text($g['document_number'] ?? '');
+				$nationality = self::sanitize_scalar_text($g['nationality'] ?? '');
+
+			if (!$first_name || !$last_name || !$dob || !$street || !$city || !$doc_type || !$doc_number || !$nationality) {
+				return new WP_REST_Response(['error' => 'missing_fields'], 400);
+			}
+			if (!self::is_valid_ymd($dob)) {
+				return new WP_REST_Response(['error' => 'invalid_date_format'], 400);
+			}
+
+			$clean_guests[] = [
+				'first_name'      => $first_name,
+				'last_name'       => $last_name,
+				'date_of_birth'   => $dob,
+				'street'          => $street,
+				'city'            => $city,
+				'state'           => $state,
+				'document_type'   => $doc_type,
+				'document_number' => $doc_number,
+				'nationality'     => $nationality,
+			];
+		}
+
+		// Insert all guests
+		$gr_table = $t['guest_registrations'];
+		$ids = [];
+		foreach ($clean_guests as $g) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$ok = $wpdb->insert($gr_table, array_merge($g, [
+				'unit_id'          => $unit_id,
+				'date_from'        => $date_from,
+				'date_to'          => $date_to,
+				'email'            => $email,
+				'source'           => $source,
+				'booking_reference' => $booking_reference,
+			]));
+			if (!$ok) {
+				return new WP_REST_Response(['error' => 'db_error'], 500);
+			}
+			$ids[] = (int) $wpdb->insert_id;
+		}
+
+		VSTRB_Emails::notify_admin_guest_registration_group($unit_id, $ids, $date_from, $date_to, $email);
+		VSTRB_Emails::notify_guest_registration_group_received($unit_id, $ids, $date_from, $date_to, $email);
+
+		return new WP_REST_Response(['ok' => true, 'ids' => $ids, 'count' => count($ids)], 201);
+	}
+	// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value, PluginCheck.Security.DirectDB.UnescapedDBParameter
+}
+
+add_action('rest_api_init', ['VSTRB_REST', 'register']);
