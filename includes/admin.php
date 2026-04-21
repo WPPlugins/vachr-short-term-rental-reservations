@@ -2632,10 +2632,16 @@ class VSTRB_Admin {
 		if (isset($_POST['vstrb_save_rate'])) {
 			check_admin_referer('vstrb_rates', 'vstrb_rates_nonce');
 			$min_nights_input = isset($_POST['min_nights']) ? (int) sanitize_text_field(wp_unslash($_POST['min_nights'])) : 0;
-			$apply_mode = self::sanitize_rate_apply_mode(wp_unslash($_POST['apply_mode'] ?? 'date_range'));
-			$months_mask = self::sanitize_rate_months_mask($_POST['months_of_year'] ?? '');
-			$day_of_year_from = self::sanitize_day_of_year(wp_unslash($_POST['day_of_year_from'] ?? ''));
-			$day_of_year_to = self::sanitize_day_of_year(wp_unslash($_POST['day_of_year_to'] ?? ''));
+			$apply_mode_raw = isset($_POST['apply_mode']) ? sanitize_text_field(wp_unslash($_POST['apply_mode'])) : 'date_range';
+			$months_of_year_raw = isset($_POST['months_of_year'])
+				? array_map('sanitize_text_field', (array) wp_unslash($_POST['months_of_year']))
+				: [];
+			$day_of_year_from_raw = isset($_POST['day_of_year_from']) ? sanitize_text_field(wp_unslash($_POST['day_of_year_from'])) : '';
+			$day_of_year_to_raw = isset($_POST['day_of_year_to']) ? sanitize_text_field(wp_unslash($_POST['day_of_year_to'])) : '';
+			$apply_mode = self::sanitize_rate_apply_mode($apply_mode_raw);
+			$months_mask = self::sanitize_rate_months_mask($months_of_year_raw);
+			$day_of_year_from = self::sanitize_day_of_year($day_of_year_from_raw);
+			$day_of_year_to = self::sanitize_day_of_year($day_of_year_to_raw);
 			$no_end_date = self::post_checkbox_enabled('no_end_date') === 1;
 			$date_from_input = sanitize_text_field(wp_unslash($_POST['date_from'] ?? ''));
 			$date_to_input = sanitize_text_field(wp_unslash($_POST['date_to'] ?? ''));
@@ -2924,7 +2930,7 @@ class VSTRB_Admin {
 			elseif ($op_label === 'surcharge_amount') $op_label = esc_html__('Surcharge $', 'vachr-short-term-rental-reservations');
 			$apply_mode = self::sanitize_rate_apply_mode($g['apply_mode'] ?? 'date_range');
 			$to_display = ($g['date_to'] === '9999-12-31') ? 'unlimited' : $g['date_to'];
-			$date_scope = esc_html($g['date_from']) . ' &rarr; ' . esc_html($to_display);
+			$date_scope = $g['date_from'] . ' -> ' . $to_display;
 			if ($apply_mode === 'months_of_year') {
 				$months = self::parse_rate_months_mask($g['months_mask'] ?? '');
 				$date_scope = esc_html__('Months:', 'vachr-short-term-rental-reservations') . ' ' . esc_html(implode(', ', $months));
@@ -2937,7 +2943,7 @@ class VSTRB_Admin {
 			echo '<tr>
 				<td>'.esc_html($g['post_title'] ?: $g['unit_id']).'</td>
 				<td><strong>'.esc_html($g['name']).'</strong></td>
-				<td>'.$date_scope.'</td>
+				<td>'.esc_html($date_scope).'</td>
 				<td>'.esc_html($op_label).'</td>
 				<td>'.(!empty($g['highlight_in_calendar']) ? esc_html__('yes', 'vachr-short-term-rental-reservations') : esc_html__('no', 'vachr-short-term-rental-reservations')).'</td>
 				<td>'.implode('<br>', array_map('esc_html', $g['price_html'])).'</td>

@@ -2290,7 +2290,43 @@ msgid "Fill valid day-of-year values (1-366)."
 msgstr "Vyplňte platné hodnoty dne v roce (1-366)."
 
 msgid "Months:"
-msgstr "Mesice:"
+msgstr "Měsíce:"
 
 msgid "Days in year:"
 msgstr "Dny v roce:"
+msgid "Jan"
+msgstr "Led"
+
+msgid "Feb"
+msgstr "Úno"
+
+msgid "Mar"
+msgstr "Bře"
+
+msgid "Apr"
+msgstr "Dub"
+
+msgid "May"
+msgstr "Kvě"
+
+msgid "Jun"
+msgstr "Čvn"
+
+msgid "Jul"
+msgstr "Čvc"
+
+msgid "Aug"
+msgstr "Srp"
+
+msgid "Sep"
+msgstr "Zář"
+
+msgid "Oct"
+msgstr "Říj"
+
+msgid "Nov"
+msgstr "Lis"
+
+msgid "Dec"
+msgstr "Pro"
+

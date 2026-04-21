@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.6.0
+Stable tag: 1.6.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -109,6 +109,12 @@ Example URL:
 This is useful when sending a registration link directly from a booking confirmation email.
 
 == Changelog ==
+
+= 1.6.2 =
+* Fixed months translations in admin rates.
+* Fixed sanitization/unslashing in Rates admin save handler for `apply_mode`, `months_of_year`, `day_of_year_from`, and `day_of_year_to`.
+* Fixed escaped output in Rates admin list (`date_scope`).
+* Normalized line endings in `includes/shortcodes.php` to avoid mixed line-ending warnings.
 
 = 1.6.1 =
 * Improved calendar month navigation usability: previous/next month names are now displayed next to left/right arrow buttons.
