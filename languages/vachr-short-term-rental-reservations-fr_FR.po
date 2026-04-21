@@ -2235,3 +2235,45 @@ msgstr ""
 "Affiche le formulaire de réservation en USD avec les paiements par carte de "
 "crédit (Stripe), par virement bancaire et en espèces activés, affiché sous "
 "forme de grille à une colonne pendant 3 mois."
+
+msgid "When should this apply?"
+msgstr "Quand cela doit-il s'appliquer ?"
+
+msgid "Specific dates"
+msgstr "Dates specifiques"
+
+msgid "Selected months every year"
+msgstr "Mois sélectionnés chaque année"
+
+msgid "Day-of-year range every year"
+msgstr "Plage de jours de l'année chaque année"
+
+msgid "Months in year"
+msgstr "Mois de l'année"
+
+msgid "Day from (1-366)"
+msgstr "Jour de debut (1-366)"
+
+msgid "Day to (1-366)"
+msgstr "Jour de fin (1-366)"
+
+msgid "Supports wrap-around ranges, e.g. 350 to 20."
+msgstr "Prend en charge les plages qui chevauchent la fin d'année, p. ex. 350 à 20."
+
+msgid "Please fill a valid \"From\" date."
+msgstr "Veuillez saisir une date \"Du\" valide."
+
+msgid "Please fill a valid \"To\" date later than \"From\"."
+msgstr "Veuillez saisir une date \"Au\" valide, postérieure à \"Du\"."
+
+msgid "Select at least one month."
+msgstr "Sélectionnez au moins un mois."
+
+msgid "Fill valid day-of-year values (1-366)."
+msgstr "Veuillez saisir des valeurs valides de jour de l'année (1-366)."
+
+msgid "Months:"
+msgstr "Mois :"
+
+msgid "Days in year:"
+msgstr "Jours de l'année :"

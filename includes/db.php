@@ -139,6 +139,10 @@ class VSTRB_DB {
 			name VARCHAR(190) NOT NULL,
 			date_from DATE NOT NULL,
 			date_to DATE NOT NULL,
+			apply_mode ENUM('date_range','months_of_year','days_of_year') NOT NULL DEFAULT 'date_range',
+			months_mask VARCHAR(64) NOT NULL DEFAULT '',
+			day_of_year_from SMALLINT UNSIGNED NULL,
+			day_of_year_to SMALLINT UNSIGNED NULL,
 			rule ENUM('per_person_night','per_unit_night','weekend','workday','christmas','new_year','winter','summer','off_season','fixed','single_night') NOT NULL DEFAULT 'per_unit_night',
 			operation ENUM('replace','discount_percent','discount_amount','surcharge_percent','surcharge_amount') NOT NULL DEFAULT 'replace',
 			price DECIMAL(10,2) NOT NULL DEFAULT 0,
@@ -390,6 +394,10 @@ class VSTRB_DB {
 		$wpdb->query("ALTER TABLE {$t['bookings']} MODIFY source VARCHAR(50) NOT NULL DEFAULT 'direct'");
 		$wpdb->query("ALTER TABLE {$t['rates']} MODIFY rule ENUM('per_person_night','per_unit_night','weekend','workday','christmas','new_year','winter','summer','off_season','fixed','single_night') NOT NULL DEFAULT 'per_unit_night'");
 		$wpdb->query("ALTER TABLE {$t['rates']} MODIFY operation ENUM('replace','discount_percent','discount_amount','surcharge_percent','surcharge_amount') NOT NULL DEFAULT 'replace'");
+		$wpdb->query("ALTER TABLE {$t['rates']} ADD COLUMN IF NOT EXISTS apply_mode ENUM('date_range','months_of_year','days_of_year') NOT NULL DEFAULT 'date_range'");
+		$wpdb->query("ALTER TABLE {$t['rates']} ADD COLUMN IF NOT EXISTS months_mask VARCHAR(64) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['rates']} ADD COLUMN IF NOT EXISTS day_of_year_from SMALLINT UNSIGNED NULL");
+		$wpdb->query("ALTER TABLE {$t['rates']} ADD COLUMN IF NOT EXISTS day_of_year_to SMALLINT UNSIGNED NULL");
 		$wpdb->query("ALTER TABLE {$t['rates']} ADD COLUMN IF NOT EXISTS highlight_in_calendar TINYINT(1) NOT NULL DEFAULT 0");
 
 		// Seed a couple of common services if empty

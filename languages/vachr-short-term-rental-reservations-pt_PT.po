@@ -2226,3 +2226,45 @@ msgstr ""
 "Mostra o formulário de reserva em dólares americanos com cartão de crédito "
 "(Stripe), transferência bancária e pagamentos em dinheiro habilitados, "
 "exibido como uma grade de uma coluna por 3 meses."
+
+msgid "When should this apply?"
+msgstr "Quando deve ser aplicado?"
+
+msgid "Specific dates"
+msgstr "Datas especificas"
+
+msgid "Selected months every year"
+msgstr "Meses selecionados todos os anos"
+
+msgid "Day-of-year range every year"
+msgstr "Intervalo de dias do ano todos os anos"
+
+msgid "Months in year"
+msgstr "Meses do ano"
+
+msgid "Day from (1-366)"
+msgstr "Dia de (1-366)"
+
+msgid "Day to (1-366)"
+msgstr "Dia ate (1-366)"
+
+msgid "Supports wrap-around ranges, e.g. 350 to 20."
+msgstr "Suporta intervalos que atravessam o fim do ano, por exemplo 350 a 20."
+
+msgid "Please fill a valid \"From\" date."
+msgstr "Preencha uma data \"De\" válida."
+
+msgid "Please fill a valid \"To\" date later than \"From\"."
+msgstr "Preencha uma data \"Até\" válida e posterior a \"De\"."
+
+msgid "Select at least one month."
+msgstr "Selecione pelo menos um mes."
+
+msgid "Fill valid day-of-year values (1-366)."
+msgstr "Preencha valores validos de dia do ano (1-366)."
+
+msgid "Months:"
+msgstr "Meses:"
+
+msgid "Days in year:"
+msgstr "Dias do ano:"

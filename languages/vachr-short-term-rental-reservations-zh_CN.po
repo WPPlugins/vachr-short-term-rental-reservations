@@ -2160,3 +2160,45 @@ msgid ""
 "Shows the booking form in USD with credit card (Stripe), bank transfer, and "
 "cash payments enabled, displayed as a one-column grid for 3 months."
 msgstr "显示启用信用卡 (Stripe)、银行转帐和现金付款的美元预订表格，以一列网格形式显示 3 个月。"
+
+msgid "When should this apply?"
+msgstr "应在何时应用？"
+
+msgid "Specific dates"
+msgstr "指定日期"
+
+msgid "Selected months every year"
+msgstr "每年所选月份"
+
+msgid "Day-of-year range every year"
+msgstr "每年按年内天数范围"
+
+msgid "Months in year"
+msgstr "一年中的月份"
+
+msgid "Day from (1-366)"
+msgstr "起始天（1-366）"
+
+msgid "Day to (1-366)"
+msgstr "结束天（1-366）"
+
+msgid "Supports wrap-around ranges, e.g. 350 to 20."
+msgstr "支持跨年范围，例如 350 到 20。"
+
+msgid "Please fill a valid \"From\" date."
+msgstr "请填写有效的\"开始\"日期。"
+
+msgid "Please fill a valid \"To\" date later than \"From\"."
+msgstr "请填写有效且晚于\"开始\"的\"结束\"日期。"
+
+msgid "Select at least one month."
+msgstr "请至少选择一个月份。"
+
+msgid "Fill valid day-of-year values (1-366)."
+msgstr "请填写有效的年内天数值（1-366）。"
+
+msgid "Months:"
+msgstr "月份："
+
+msgid "Days in year:"
+msgstr "年内天数："

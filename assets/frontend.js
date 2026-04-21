@@ -25,6 +25,9 @@
     const d = new Date(y, m - 1, 1);
     return d.toLocaleString(locale || window.VSTRB?.locale || undefined, { month: 'long', year: 'numeric' });
   }
+  function fmtMonthName(date, locale) {
+    return date.toLocaleString(locale || window.VSTRB?.locale || undefined, { month: 'long' });
+  }
 
   async function loadServices(box, unitId, root) {
     try {
@@ -553,6 +556,8 @@
 
       const selectedLabel = qs(root, '.vstrb-selected-range');
       const bookingRoot = root.closest('.vstrb-booking');
+      const prevLabel = qs(root, '.vstrb-prev-label');
+      const nextLabel = qs(root, '.vstrb-next-label');
 
       let cur = new Date();
       let selFrom = null;
@@ -562,6 +567,16 @@
 
       async function load() {
         const startMonth = `${cur.getFullYear()}-${String(cur.getMonth() + 1).padStart(2, '0')}`;
+        const locale = getLocale(root);
+
+        if (prevLabel) {
+          const prevMonthDate = new Date(cur.getFullYear(), cur.getMonth() - 1, 1);
+          prevLabel.textContent = fmtMonthName(prevMonthDate, locale);
+        }
+        if (nextLabel) {
+          const nextMonthDate = new Date(cur.getFullYear(), cur.getMonth() + monthsCount, 1);
+          nextLabel.textContent = fmtMonthName(nextMonthDate, locale);
+        }
 
         const currencyParam = calCurrency ? `&currency=${encodeURIComponent(calCurrency)}` : '';
         const res = await api({ path: `/vstrb/v1/calendar?unit_id=${unitId}&month=${startMonth}&months=${monthsCount}${currencyParam}` });
@@ -587,7 +602,7 @@
         if (monthsCount > 1) {
           mainTitle.style.display = 'none';
         } else {
-          mainTitle.textContent = fmtMonthTitle(startMonth, getLocale(root));
+          mainTitle.textContent = fmtMonthTitle(startMonth, locale);
           mainTitle.style.display = '';
         }
 

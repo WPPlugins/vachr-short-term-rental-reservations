@@ -2236,3 +2236,45 @@ msgstr ""
 "Muestra el formulario de reserva en USD con tarjeta de crédito (Stripe), "
 "transferencia bancaria y pagos en efectivo habilitados, mostrado como una "
 "cuadrícula de una columna durante 3 meses."
+
+msgid "When should this apply?"
+msgstr "Cuando debe aplicarse esto?"
+
+msgid "Specific dates"
+msgstr "Fechas especificas"
+
+msgid "Selected months every year"
+msgstr "Meses seleccionados cada ano"
+
+msgid "Day-of-year range every year"
+msgstr "Rango de dias del ano cada ano"
+
+msgid "Months in year"
+msgstr "Meses del ano"
+
+msgid "Day from (1-366)"
+msgstr "Dia desde (1-366)"
+
+msgid "Day to (1-366)"
+msgstr "Dia hasta (1-366)"
+
+msgid "Supports wrap-around ranges, e.g. 350 to 20."
+msgstr "Admite rangos que cruzan el fin de ano, por ejemplo 350 a 20."
+
+msgid "Please fill a valid \"From\" date."
+msgstr "Introduce una fecha \"Desde\" válida."
+
+msgid "Please fill a valid \"To\" date later than \"From\"."
+msgstr "Introduce una fecha \"Hasta\" válida posterior a \"Desde\"."
+
+msgid "Select at least one month."
+msgstr "Selecciona al menos un mes."
+
+msgid "Fill valid day-of-year values (1-366)."
+msgstr "Introduce valores validos de dia del ano (1-366)."
+
+msgid "Months:"
+msgstr "Meses:"
+
+msgid "Days in year:"
+msgstr "Dias del ano:"

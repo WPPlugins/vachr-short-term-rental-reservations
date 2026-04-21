@@ -279,6 +279,60 @@ class VSTRB_Admin {
 		return $dt && $dt->format('Y-m-d') === $value;
 	}
 
+	private static function sanitize_rate_apply_mode($value) {
+		$mode = sanitize_text_field((string) $value);
+		$allowed = ['date_range', 'months_of_year', 'days_of_year'];
+		return in_array($mode, $allowed, true) ? $mode : 'date_range';
+	}
+
+	private static function sanitize_rate_months_mask($value) {
+		$months = [];
+		if (is_array($value)) {
+			foreach ($value as $month) {
+				$m = (int) $month;
+				if ($m >= 1 && $m <= 12 && !in_array($m, $months, true)) {
+					$months[] = $m;
+				}
+			}
+		} else {
+			$raw = sanitize_text_field((string) $value);
+			if ($raw !== '') {
+				foreach (explode(',', $raw) as $month) {
+					$m = (int) trim((string) $month);
+					if ($m >= 1 && $m <= 12 && !in_array($m, $months, true)) {
+						$months[] = $m;
+					}
+				}
+			}
+		}
+		sort($months, SORT_NUMERIC);
+		return implode(',', $months);
+	}
+
+	private static function parse_rate_months_mask($mask) {
+		$out = [];
+		$mask = sanitize_text_field((string) $mask);
+		if ($mask === '') {
+			return $out;
+		}
+		foreach (explode(',', $mask) as $month) {
+			$m = (int) trim((string) $month);
+			if ($m >= 1 && $m <= 12 && !in_array($m, $out, true)) {
+				$out[] = $m;
+			}
+		}
+		sort($out, SORT_NUMERIC);
+		return $out;
+	}
+
+	private static function sanitize_day_of_year($value) {
+		$day = (int) sanitize_text_field((string) $value);
+		if ($day < 1 || $day > 366) {
+			return null;
+		}
+		return $day;
+	}
+
 	private static function date_range_days($date_from, $date_to) {
 		$days = [];
 		$from_ts = strtotime($date_from);
@@ -2508,7 +2562,7 @@ class VSTRB_Admin {
 		if ($wpdb->get_var("SHOW TABLES LIKE '{$t['rates']}'") != $t['rates']) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table direct check.
 			VSTRB_DB::migrate();
 		} else {
-			$required_rate_columns = ['operation', 'min_nights', 'highlight_in_calendar'];
+			$required_rate_columns = ['operation', 'min_nights', 'highlight_in_calendar', 'apply_mode', 'months_mask', 'day_of_year_from', 'day_of_year_to'];
 			foreach ($required_rate_columns as $required_col) {
 				$col = $wpdb->get_results($wpdb->prepare("SHOW COLUMNS FROM {$t['rates']} LIKE %s", $required_col)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table direct check.
 				if (empty($col)) {
@@ -2531,9 +2585,13 @@ class VSTRB_Admin {
 				$row_min_nights = isset($row->min_nights) ? (int)$row->min_nights : 0;
 				// Delete the rate and its "siblings" (same definition, different currency).
 				$row_hl = isset($row->highlight_in_calendar) ? (int) $row->highlight_in_calendar : 0;
+				$row_apply_mode = isset($row->apply_mode) ? self::sanitize_rate_apply_mode($row->apply_mode) : 'date_range';
+				$row_months_mask = isset($row->months_mask) ? self::sanitize_rate_months_mask($row->months_mask) : '';
+				$row_day_from = isset($row->day_of_year_from) ? (int) $row->day_of_year_from : 0;
+				$row_day_to = isset($row->day_of_year_to) ? (int) $row->day_of_year_to : 0;
 				$wpdb->query($wpdb->prepare(
-					"DELETE FROM {$t['rates']} WHERE unit_id=%d AND name=%s AND date_from=%s AND date_to=%s AND rule=%s AND operation=%s AND priority=%d AND COALESCE(min_nights,0)=%d AND COALESCE(highlight_in_calendar,0)=%d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-					$row->unit_id, $row->name, $row->date_from, $row->date_to, $row->rule, $row->operation, (int)$row->priority, $row_min_nights, $row_hl
+					"DELETE FROM {$t['rates']} WHERE unit_id=%d AND name=%s AND date_from=%s AND date_to=%s AND rule=%s AND operation=%s AND priority=%d AND COALESCE(min_nights,0)=%d AND COALESCE(highlight_in_calendar,0)=%d AND COALESCE(apply_mode,'date_range')=%s AND COALESCE(months_mask,'')=%s AND COALESCE(day_of_year_from,0)=%d AND COALESCE(day_of_year_to,0)=%d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					$row->unit_id, $row->name, $row->date_from, $row->date_to, $row->rule, $row->operation, (int)$row->priority, $row_min_nights, $row_hl, $row_apply_mode, $row_months_mask, $row_day_from, $row_day_to
 				)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table query.
 				self::bump_rates_cache_version();
 				echo '<div class="notice notice-success"><p>' . esc_html__('Rate group deleted.', 'vachr-short-term-rental-reservations') . '</p></div>';
@@ -2553,10 +2611,14 @@ class VSTRB_Admin {
 				$edit_min_nights = isset($edit_data->min_nights) ? (int)$edit_data->min_nights : 0;
 				// Find siblings (same unit, name, dates, rule, operation, priority, min_nights) to populate other currencies.
 				$edit_hl = isset($edit_data->highlight_in_calendar) ? (int) $edit_data->highlight_in_calendar : 0;
+				$edit_apply_mode = isset($edit_data->apply_mode) ? self::sanitize_rate_apply_mode($edit_data->apply_mode) : 'date_range';
+				$edit_months_mask = isset($edit_data->months_mask) ? self::sanitize_rate_months_mask($edit_data->months_mask) : '';
+				$edit_day_from = isset($edit_data->day_of_year_from) ? (int) $edit_data->day_of_year_from : 0;
+				$edit_day_to = isset($edit_data->day_of_year_to) ? (int) $edit_data->day_of_year_to : 0;
 				$siblings = $wpdb->get_results($wpdb->prepare(
 					"SELECT id, currency, price FROM {$t['rates']} 
-					 WHERE unit_id=%d AND name=%s AND date_from=%s AND date_to=%s AND rule=%s AND operation=%s AND priority=%d AND COALESCE(min_nights,0)=%d AND COALESCE(highlight_in_calendar,0)=%d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-					$edit_data->unit_id, $edit_data->name, $edit_data->date_from, $edit_data->date_to, $edit_data->rule, $edit_data->operation, (int)$edit_data->priority, $edit_min_nights, $edit_hl
+					 WHERE unit_id=%d AND name=%s AND date_from=%s AND date_to=%s AND rule=%s AND operation=%s AND priority=%d AND COALESCE(min_nights,0)=%d AND COALESCE(highlight_in_calendar,0)=%d AND COALESCE(apply_mode,'date_range')=%s AND COALESCE(months_mask,'')=%s AND COALESCE(day_of_year_from,0)=%d AND COALESCE(day_of_year_to,0)=%d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					$edit_data->unit_id, $edit_data->name, $edit_data->date_from, $edit_data->date_to, $edit_data->rule, $edit_data->operation, (int)$edit_data->priority, $edit_min_nights, $edit_hl, $edit_apply_mode, $edit_months_mask, $edit_day_from, $edit_day_to
 				)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
 				if ($siblings && is_array($siblings)) {
 					foreach ($siblings as $sib) {
@@ -2570,14 +2632,44 @@ class VSTRB_Admin {
 		if (isset($_POST['vstrb_save_rate'])) {
 			check_admin_referer('vstrb_rates', 'vstrb_rates_nonce');
 			$min_nights_input = isset($_POST['min_nights']) ? (int) sanitize_text_field(wp_unslash($_POST['min_nights'])) : 0;
-			$no_end_date = !empty($_POST['no_end_date']);
-			$date_to = $no_end_date ? '9999-12-31' : sanitize_text_field(wp_unslash($_POST['date_to'] ?? ''));
-			
+			$apply_mode = self::sanitize_rate_apply_mode(wp_unslash($_POST['apply_mode'] ?? 'date_range'));
+			$months_mask = self::sanitize_rate_months_mask($_POST['months_of_year'] ?? '');
+			$day_of_year_from = self::sanitize_day_of_year(wp_unslash($_POST['day_of_year_from'] ?? ''));
+			$day_of_year_to = self::sanitize_day_of_year(wp_unslash($_POST['day_of_year_to'] ?? ''));
+			$no_end_date = self::post_checkbox_enabled('no_end_date') === 1;
+			$date_from_input = sanitize_text_field(wp_unslash($_POST['date_from'] ?? ''));
+			$date_to_input = sanitize_text_field(wp_unslash($_POST['date_to'] ?? ''));
+			$save_error = '';
+
+			$date_from = '1970-01-01';
+			$date_to = '9999-12-31';
+			if ($apply_mode === 'date_range') {
+				$date_from = $date_from_input;
+				$date_to = $no_end_date ? '9999-12-31' : $date_to_input;
+				if (!self::is_valid_ymd($date_from)) {
+					$save_error = esc_html__('Please fill a valid "From" date.', 'vachr-short-term-rental-reservations');
+				} elseif ($date_to !== '9999-12-31' && (!self::is_valid_ymd($date_to) || strtotime($date_to) <= strtotime($date_from))) {
+					$save_error = esc_html__('Please fill a valid "To" date later than "From".', 'vachr-short-term-rental-reservations');
+				}
+			} elseif ($apply_mode === 'months_of_year') {
+				if ($months_mask === '') {
+					$save_error = esc_html__('Select at least one month.', 'vachr-short-term-rental-reservations');
+				}
+			} elseif ($apply_mode === 'days_of_year') {
+				if ($day_of_year_from === null || $day_of_year_to === null) {
+					$save_error = esc_html__('Fill valid day-of-year values (1-366).', 'vachr-short-term-rental-reservations');
+				}
+			}
+
 			$common_data = [
 				'unit_id' => isset($_POST['unit_id']) ? (int) sanitize_text_field(wp_unslash($_POST['unit_id'])) : 0,
 				'name' => sanitize_text_field(wp_unslash($_POST['name'] ?? '')),
-				'date_from' => sanitize_text_field(wp_unslash($_POST['date_from'] ?? '')),
+				'date_from' => $date_from,
 				'date_to' => $date_to,
+				'apply_mode' => $apply_mode,
+				'months_mask' => $apply_mode === 'months_of_year' ? $months_mask : '',
+				'day_of_year_from' => $apply_mode === 'days_of_year' ? $day_of_year_from : null,
+				'day_of_year_to' => $apply_mode === 'days_of_year' ? $day_of_year_to : null,
 				'rule' => sanitize_text_field(wp_unslash($_POST['rule'] ?? 'per_unit_night')),
 				'operation' => sanitize_text_field(wp_unslash($_POST['operation'] ?? 'replace')),
 				'min_nights' => $min_nights_input > 0 ? $min_nights_input : null,
@@ -2585,47 +2677,55 @@ class VSTRB_Admin {
 				'highlight_in_calendar' => self::post_checkbox_enabled('highlight_in_calendar'),
 			];
 
-			// 1. If edit_id is set, determine target group via original data
-			$targets = [];
-			 if ($edit_id) {
-				$orig = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$t['rates']} WHERE id=%d", $edit_id)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table query.
-				if ($orig) {
-					$orig_min_nights = isset($orig->min_nights) ? (int)$orig->min_nights : 0;
-					$orig_hl = isset($orig->highlight_in_calendar) ? (int) $orig->highlight_in_calendar : 0;
-					 $sibs = $wpdb->get_results($wpdb->prepare(
-						"SELECT id, currency FROM {$t['rates']} 
-						 WHERE unit_id=%d AND name=%s AND date_from=%s AND date_to=%s AND rule=%s AND operation=%s AND priority=%d AND COALESCE(min_nights,0)=%d AND COALESCE(highlight_in_calendar,0)=%d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-						$orig->unit_id, $orig->name, $orig->date_from, $orig->date_to, $orig->rule, $orig->operation, (int)$orig->priority, $orig_min_nights, $orig_hl
-					)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table query.
-					if ($sibs && is_array($sibs)) {
-						foreach ($sibs as $s) $targets[$s->currency] = $s->id;
+			if ($save_error !== '') {
+				echo '<div class="notice notice-error"><p>' . esc_html($save_error) . '</p></div>';
+			} else {
+				// 1. If edit_id is set, determine target group via original data
+				$targets = [];
+				 if ($edit_id) {
+					$orig = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$t['rates']} WHERE id=%d", $edit_id)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table query.
+					if ($orig) {
+						$orig_min_nights = isset($orig->min_nights) ? (int)$orig->min_nights : 0;
+						$orig_hl = isset($orig->highlight_in_calendar) ? (int) $orig->highlight_in_calendar : 0;
+						$orig_apply_mode = isset($orig->apply_mode) ? self::sanitize_rate_apply_mode($orig->apply_mode) : 'date_range';
+						$orig_months_mask = isset($orig->months_mask) ? self::sanitize_rate_months_mask($orig->months_mask) : '';
+						$orig_day_from = isset($orig->day_of_year_from) ? (int) $orig->day_of_year_from : 0;
+						$orig_day_to = isset($orig->day_of_year_to) ? (int) $orig->day_of_year_to : 0;
+						 $sibs = $wpdb->get_results($wpdb->prepare(
+							"SELECT id, currency FROM {$t['rates']} 
+							 WHERE unit_id=%d AND name=%s AND date_from=%s AND date_to=%s AND rule=%s AND operation=%s AND priority=%d AND COALESCE(min_nights,0)=%d AND COALESCE(highlight_in_calendar,0)=%d AND COALESCE(apply_mode,'date_range')=%s AND COALESCE(months_mask,'')=%s AND COALESCE(day_of_year_from,0)=%d AND COALESCE(day_of_year_to,0)=%d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+							$orig->unit_id, $orig->name, $orig->date_from, $orig->date_to, $orig->rule, $orig->operation, (int)$orig->priority, $orig_min_nights, $orig_hl, $orig_apply_mode, $orig_months_mask, $orig_day_from, $orig_day_to
+						)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table query.
+						if ($sibs && is_array($sibs)) {
+							foreach ($sibs as $s) $targets[$s->currency] = $s->id;
+						}
 					}
 				}
-			}
 
-			foreach ($avail_currencies as $curr) {
-				$price_val = isset($_POST['price_' . $curr]) ? (float) sanitize_text_field(wp_unslash($_POST['price_' . $curr])) : 0;
-				
-				$row_data = array_merge($common_data, [
-					'price' => $price_val,
-					'currency' => $curr
-				]);
+				foreach ($avail_currencies as $curr) {
+					$price_val = isset($_POST['price_' . $curr]) ? (float) sanitize_text_field(wp_unslash($_POST['price_' . $curr])) : 0;
+					
+					$row_data = array_merge($common_data, [
+						'price' => $price_val,
+						'currency' => $curr
+					]);
 
-				if (isset($targets[$curr])) {
-					$wpdb->update($t['rates'], $row_data, ['id' => $targets[$curr]]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
-					unset($targets[$curr]);
-				} else {
-					$wpdb->insert($t['rates'], $row_data); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+					if (isset($targets[$curr])) {
+						$wpdb->update($t['rates'], $row_data, ['id' => $targets[$curr]]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+						unset($targets[$curr]);
+					} else {
+						$wpdb->insert($t['rates'], $row_data); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+					}
 				}
+				self::bump_rates_cache_version();
+				
+				echo '<div class="notice notice-success"><p>' . esc_html__('Saved.', 'vachr-short-term-rental-reservations') . '</p></div>';
+				
+				// Clear edit mode
+				$edit_id = 0; 
+				$edit_data = null;
+				$sibling_map = [];
 			}
-			self::bump_rates_cache_version();
-			
-			echo '<div class="notice notice-success"><p>' . esc_html__('Saved.', 'vachr-short-term-rental-reservations') . '</p></div>';
-			
-			// Clear edit mode
-			$edit_id = 0; 
-			$edit_data = null;
-			$sibling_map = [];
 		}
 
 		// Form Defaults
@@ -2633,8 +2733,17 @@ class VSTRB_Admin {
 		$val_name = $edit_data ? $edit_data->name : '';
 		$val_from = $edit_data ? $edit_data->date_from : '';
 		$val_to   = $edit_data ? $edit_data->date_to : '';
-		$val_no_end_date = ($val_to === '9999-12-31');
+		$val_apply_mode = $edit_data ? self::sanitize_rate_apply_mode($edit_data->apply_mode ?? 'date_range') : 'date_range';
+		$val_months_mask = $edit_data ? self::sanitize_rate_months_mask($edit_data->months_mask ?? '') : '';
+		$val_months = self::parse_rate_months_mask($val_months_mask);
+		$val_day_of_year_from = ($edit_data && !empty($edit_data->day_of_year_from)) ? (int)$edit_data->day_of_year_from : '';
+		$val_day_of_year_to = ($edit_data && !empty($edit_data->day_of_year_to)) ? (int)$edit_data->day_of_year_to : '';
+		$val_no_end_date = ($val_apply_mode === 'date_range' && $val_to === '9999-12-31');
 		if ($val_no_end_date) $val_to = '';
+		if ($val_apply_mode !== 'date_range') {
+			$val_from = '';
+			$val_to = '';
+		}
 		$val_rule = $edit_data ? $edit_data->rule : 'per_unit_night';
 		$val_op   = $edit_data ? ($edit_data->operation ?? 'replace') : 'replace';
 		$val_min_nights = ($edit_data && !empty($edit_data->min_nights)) ? (int)$edit_data->min_nights : '';
@@ -2659,11 +2768,51 @@ class VSTRB_Admin {
 
 		echo '<p><label><strong>' . esc_html__('Name', 'vachr-short-term-rental-reservations') . '</strong> ' . esc_html__('(e.g. Summer Season, Long Stay Discount)', 'vachr-short-term-rental-reservations') . '<br><input name="name" required value="'.esc_attr($val_name).'" style="width:100%"></label></p>';
 
+		echo '<p><label><strong>' . esc_html__('When should this apply?', 'vachr-short-term-rental-reservations') . '</strong><br>';
+		echo '<select id="vstrb-rate-apply-mode" name="apply_mode">';
+		echo '<option value="date_range" '.selected($val_apply_mode,'date_range',false).'>'.esc_html__('Specific dates', 'vachr-short-term-rental-reservations').'</option>';
+		echo '<option value="months_of_year" '.selected($val_apply_mode,'months_of_year',false).'>'.esc_html__('Selected months every year', 'vachr-short-term-rental-reservations').'</option>';
+		echo '<option value="days_of_year" '.selected($val_apply_mode,'days_of_year',false).'>'.esc_html__('Day-of-year range every year', 'vachr-short-term-rental-reservations').'</option>';
+		echo '</select></label></p>';
+
+		echo '<div id="vstrb-rate-date-mode-wrap">';
 		echo '<div style="display:flex;gap:10px;flex-wrap:wrap">';
-		echo '<div><label><strong>' . esc_html__('From', 'vachr-short-term-rental-reservations') . '</strong><br><input type="date" name="date_from" required value="'.esc_attr($val_from).'"></label></div>';
-		echo '<div id="vstrb-rate-date-to-wrap"><label><strong>' . esc_html__('To', 'vachr-short-term-rental-reservations') . '</strong><br><input type="date" id="vstrb-rate-date-to" name="date_to" required value="'.esc_attr($val_to).'"></label></div>';
+		echo '<div><label><strong>' . esc_html__('From', 'vachr-short-term-rental-reservations') . '</strong><br><input type="date" id="vstrb-rate-date-from" name="date_from" value="'.esc_attr($val_from).'"></label></div>';
+		echo '<div id="vstrb-rate-date-to-wrap"><label><strong>' . esc_html__('To', 'vachr-short-term-rental-reservations') . '</strong><br><input type="date" id="vstrb-rate-date-to" name="date_to" value="'.esc_attr($val_to).'"></label></div>';
 		echo '</div>';
 		echo '<p><label><input type="checkbox" id="vstrb-rate-no-end" name="no_end_date" value="1" '.checked($val_no_end_date, true, false).'> ' . esc_html__('No end date (valid indefinitely)', 'vachr-short-term-rental-reservations') . '</label></p>';
+		echo '</div>';
+
+		echo '<div id="vstrb-rate-months-mode-wrap" style="display:none">';
+		echo '<p><strong>' . esc_html__('Months in year', 'vachr-short-term-rental-reservations') . '</strong></p>';
+		$month_labels = [
+			1 => esc_html__('Jan', 'vachr-short-term-rental-reservations'),
+			2 => esc_html__('Feb', 'vachr-short-term-rental-reservations'),
+			3 => esc_html__('Mar', 'vachr-short-term-rental-reservations'),
+			4 => esc_html__('Apr', 'vachr-short-term-rental-reservations'),
+			5 => esc_html__('May', 'vachr-short-term-rental-reservations'),
+			6 => esc_html__('Jun', 'vachr-short-term-rental-reservations'),
+			7 => esc_html__('Jul', 'vachr-short-term-rental-reservations'),
+			8 => esc_html__('Aug', 'vachr-short-term-rental-reservations'),
+			9 => esc_html__('Sep', 'vachr-short-term-rental-reservations'),
+			10 => esc_html__('Oct', 'vachr-short-term-rental-reservations'),
+			11 => esc_html__('Nov', 'vachr-short-term-rental-reservations'),
+			12 => esc_html__('Dec', 'vachr-short-term-rental-reservations'),
+		];
+		echo '<div style="display:flex;gap:10px;flex-wrap:wrap;max-width:520px">';
+		foreach ($month_labels as $m_num => $m_label) {
+			echo '<label style="min-width:72px"><input type="checkbox" class="vstrb-rate-month" name="months_of_year[]" value="' . esc_attr($m_num) . '" ' . checked(in_array($m_num, $val_months, true), true, false) . '> ' . esc_html($m_label) . '</label>';
+		}
+		echo '</div>';
+		echo '</div>';
+
+		echo '<div id="vstrb-rate-days-mode-wrap" style="display:none">';
+		echo '<div style="display:flex;gap:10px;flex-wrap:wrap">';
+		echo '<div><label><strong>' . esc_html__('Day from (1-366)', 'vachr-short-term-rental-reservations') . '</strong><br><input type="number" min="1" max="366" id="vstrb-rate-day-from" name="day_of_year_from" value="'.esc_attr($val_day_of_year_from).'" style="width:120px"></label></div>';
+		echo '<div><label><strong>' . esc_html__('Day to (1-366)', 'vachr-short-term-rental-reservations') . '</strong><br><input type="number" min="1" max="366" id="vstrb-rate-day-to" name="day_of_year_to" value="'.esc_attr($val_day_of_year_to).'" style="width:120px"></label></div>';
+		echo '</div>';
+		echo '<p class="description">' . esc_html__('Supports wrap-around ranges, e.g. 350 to 20.', 'vachr-short-term-rental-reservations') . '</p>';
+		echo '</div>';
 
 		echo '<p><strong>' . esc_html__('Type & Value', 'vachr-short-term-rental-reservations') . '</strong></p>';
 		echo '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:10px">';
@@ -2734,7 +2883,7 @@ class VSTRB_Admin {
 		$groups = [];
 		if ($rates && is_array($rates)) {
 			foreach ($rates as $r) {
-				$key = implode('|', [$r['unit_id'], $r['name'], $r['date_from'], $r['date_to'], $r['rule'], ($r['operation'] ?? 'replace'), $r['priority'], ($r['min_nights'] ?? 0), (int)($r['highlight_in_calendar'] ?? 0)]);
+				$key = implode('|', [$r['unit_id'], $r['name'], $r['date_from'], $r['date_to'], ($r['apply_mode'] ?? 'date_range'), ($r['months_mask'] ?? ''), ($r['day_of_year_from'] ?? 0), ($r['day_of_year_to'] ?? 0), $r['rule'], ($r['operation'] ?? 'replace'), $r['priority'], ($r['min_nights'] ?? 0), (int)($r['highlight_in_calendar'] ?? 0)]);
 				if (!isset($groups[$key])) {
 					$groups[$key] = $r; // keep main info
 					$groups[$key]['price_html'] = [];
@@ -2773,12 +2922,22 @@ class VSTRB_Admin {
 			elseif ($op_label === 'discount_amount') $op_label = esc_html__('Discount $', 'vachr-short-term-rental-reservations');
 			elseif ($op_label === 'surcharge_percent') $op_label = esc_html__('Surcharge %', 'vachr-short-term-rental-reservations');
 			elseif ($op_label === 'surcharge_amount') $op_label = esc_html__('Surcharge $', 'vachr-short-term-rental-reservations');
+			$apply_mode = self::sanitize_rate_apply_mode($g['apply_mode'] ?? 'date_range');
 			$to_display = ($g['date_to'] === '9999-12-31') ? 'unlimited' : $g['date_to'];
+			$date_scope = esc_html($g['date_from']) . ' &rarr; ' . esc_html($to_display);
+			if ($apply_mode === 'months_of_year') {
+				$months = self::parse_rate_months_mask($g['months_mask'] ?? '');
+				$date_scope = esc_html__('Months:', 'vachr-short-term-rental-reservations') . ' ' . esc_html(implode(', ', $months));
+			} elseif ($apply_mode === 'days_of_year') {
+				$from_day = !empty($g['day_of_year_from']) ? (int) $g['day_of_year_from'] : 1;
+				$to_day = !empty($g['day_of_year_to']) ? (int) $g['day_of_year_to'] : 366;
+				$date_scope = esc_html__('Days in year:', 'vachr-short-term-rental-reservations') . ' ' . esc_html($from_day . ' - ' . $to_day);
+			}
 
 			echo '<tr>
 				<td>'.esc_html($g['post_title'] ?: $g['unit_id']).'</td>
 				<td><strong>'.esc_html($g['name']).'</strong></td>
-				<td>'.esc_html($g['date_from']) . ' &rarr; ' . esc_html($to_display) .'</td>
+				<td>'.$date_scope.'</td>
 				<td>'.esc_html($op_label).'</td>
 				<td>'.(!empty($g['highlight_in_calendar']) ? esc_html__('yes', 'vachr-short-term-rental-reservations') : esc_html__('no', 'vachr-short-term-rental-reservations')).'</td>
 				<td>'.implode('<br>', array_map('esc_html', $g['price_html'])).'</td>
@@ -2794,15 +2953,22 @@ class VSTRB_Admin {
 		echo '</tbody></table>';
 		self::add_inline_admin_script("
 			(function () {
+				var applyModeEl = document.getElementById('vstrb-rate-apply-mode');
+				var dateModeWrapEl = document.getElementById('vstrb-rate-date-mode-wrap');
+				var monthsModeWrapEl = document.getElementById('vstrb-rate-months-mode-wrap');
+				var daysModeWrapEl = document.getElementById('vstrb-rate-days-mode-wrap');
+				var dateFromEl = document.getElementById('vstrb-rate-date-from');
 				var noEndEl = document.getElementById('vstrb-rate-no-end');
 				var dateToEl = document.getElementById('vstrb-rate-date-to');
 				var dateToWrapEl = document.getElementById('vstrb-rate-date-to-wrap');
+				var dayFromEl = document.getElementById('vstrb-rate-day-from');
+				var dayToEl = document.getElementById('vstrb-rate-day-to');
 				var operationEl = document.getElementById('vstrb-rate-operation');
 				var highlightEl = document.getElementById('vstrb-rate-highlight');
-				if (!noEndEl || !dateToEl || !dateToWrapEl) return;
-				var lastDateToValue = dateToEl.value || '';
+				var lastDateToValue = dateToEl ? (dateToEl.value || '') : '';
 
 				function syncNoEndDate() {
+					if (!noEndEl || !dateToEl || !dateToWrapEl) return;
 					if (noEndEl.checked) {
 						lastDateToValue = dateToEl.value || lastDateToValue;
 						dateToEl.value = '';
@@ -2815,8 +2981,39 @@ class VSTRB_Admin {
 					if (!dateToEl.value && lastDateToValue) dateToEl.value = lastDateToValue;
 				}
 
-				noEndEl.addEventListener('change', syncNoEndDate);
-				syncNoEndDate();
+				function syncApplyMode() {
+					if (!applyModeEl) return;
+					var mode = applyModeEl.value || 'date_range';
+					var isDateMode = mode === 'date_range';
+					var isMonthsMode = mode === 'months_of_year';
+					var isDaysMode = mode === 'days_of_year';
+
+					if (dateModeWrapEl) dateModeWrapEl.style.display = isDateMode ? '' : 'none';
+					if (monthsModeWrapEl) monthsModeWrapEl.style.display = isMonthsMode ? '' : 'none';
+					if (daysModeWrapEl) daysModeWrapEl.style.display = isDaysMode ? '' : 'none';
+
+					if (dateFromEl) {
+						if (isDateMode) dateFromEl.setAttribute('required', 'required');
+						else dateFromEl.removeAttribute('required');
+					}
+					if (dateToEl) {
+						if (!isDateMode) dateToEl.removeAttribute('required');
+					}
+					if (dayFromEl) {
+						if (isDaysMode) dayFromEl.setAttribute('required', 'required');
+						else dayFromEl.removeAttribute('required');
+					}
+					if (dayToEl) {
+						if (isDaysMode) dayToEl.setAttribute('required', 'required');
+						else dayToEl.removeAttribute('required');
+					}
+
+					if (isDateMode) syncNoEndDate();
+				}
+
+				if (noEndEl) noEndEl.addEventListener('change', syncNoEndDate);
+				if (applyModeEl) applyModeEl.addEventListener('change', syncApplyMode);
+				syncApplyMode();
 
 				if (operationEl && highlightEl) {
 					var highlightDirty = false;

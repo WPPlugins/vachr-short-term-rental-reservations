@@ -259,11 +259,27 @@
 
 .vstrb-prev,
 .vstrb-next {
-    width: 36px;
+    min-width: 36px;
     height: 36px;
-    padding: 0 !important;
-    border-radius: 50% !important;
-    font-size: 20px !important;
+    padding: 0 10px !important;
+    border-radius: 999px !important;
+    font-size: 16px !important;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.vstrb-nav-arrow {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.vstrb-nav-label {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1;
+    text-transform: capitalize;
 }
 
 .vstrb-cal-title {
@@ -501,6 +517,10 @@
     }
 
     .vstrb-cal-day .price:not(.disc):not(.surch) {
+        display: none;
+    }
+
+    .vstrb-nav-label {
         display: none;
     }
 }

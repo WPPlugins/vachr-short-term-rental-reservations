@@ -98,6 +98,66 @@ class VSTRB_REST {
 		return $dt && $dt->format('Y-m') === $value;
 	}
 
+	private static function sanitize_rate_apply_mode($value) {
+		$mode = self::sanitize_scalar_text($value, 'date_range');
+		$allowed = ['date_range', 'months_of_year', 'days_of_year'];
+		return in_array($mode, $allowed, true) ? $mode : 'date_range';
+	}
+
+	private static function parse_rate_months_mask($mask) {
+		$out = [];
+		$mask = self::sanitize_scalar_text($mask, '');
+		if ($mask === '') {
+			return $out;
+		}
+		foreach (explode(',', $mask) as $month) {
+			$m = (int) trim((string) $month);
+			if ($m >= 1 && $m <= 12 && !in_array($m, $out, true)) {
+				$out[] = $m;
+			}
+		}
+		sort($out, SORT_NUMERIC);
+		return $out;
+	}
+
+	private static function day_of_year_matches_range($current_day, $from_day, $to_day) {
+		$day = (int) $current_day;
+		$from = (int) $from_day;
+		$to = (int) $to_day;
+		if ($day < 1 || $day > 366 || $from < 1 || $from > 366 || $to < 1 || $to > 366) {
+			return false;
+		}
+		// Wrapped ranges are supported (e.g. 350 -> 20).
+		if ($from <= $to) {
+			return ($day >= $from && $day <= $to);
+		}
+		return ($day >= $from || $day <= $to);
+	}
+
+	private static function rate_matches_temporal_scope($day, $rate) {
+		$apply_mode = self::sanitize_rate_apply_mode($rate['apply_mode'] ?? 'date_range');
+		if ($apply_mode === 'months_of_year') {
+			$months = self::parse_rate_months_mask($rate['months_mask'] ?? '');
+			if (!$months) {
+				return false;
+			}
+			$month = (int) (new DateTime($day))->format('n');
+			return in_array($month, $months, true);
+		}
+		if ($apply_mode === 'days_of_year') {
+			$current_day = (int) (new DateTime($day))->format('z') + 1;
+			$from_day = isset($rate['day_of_year_from']) ? (int) $rate['day_of_year_from'] : 0;
+			$to_day = isset($rate['day_of_year_to']) ? (int) $rate['day_of_year_to'] : 0;
+			return self::day_of_year_matches_range($current_day, $from_day, $to_day);
+		}
+		$date_from = (string) ($rate['date_from'] ?? '');
+		$date_to = (string) ($rate['date_to'] ?? '');
+		if ($date_from === '' || $date_to === '') {
+			return false;
+		}
+		return !($day < $date_from || $day > $date_to);
+	}
+
 	private static function sanitize_payment_method($value, $default = 'cash') {
 		$method = strtolower(self::sanitize_scalar_text($value, $default));
 		$allowed = ['card', 'bank_transfer', 'cash', 'manual'];
@@ -1235,8 +1295,9 @@ class VSTRB_REST {
 		$rule = (string) ($rate['rule'] ?? '');
 		$date_from = (string) ($rate['date_from'] ?? '');
 		$date_to = (string) ($rate['date_to'] ?? '');
+		$apply_mode = self::sanitize_rate_apply_mode($rate['apply_mode'] ?? 'date_range');
 		// Explicit finite date-window overrides (e.g. "Autumn Sep 1-30") should beat broad seasonal windows.
-		$has_finite_window = ($date_from !== '' && $date_to !== '' && $date_to !== '9999-12-31');
+		$has_finite_window = ($apply_mode === 'date_range' && $date_from !== '' && $date_to !== '' && $date_to !== '9999-12-31');
 		if ($has_finite_window && in_array($rule, ['per_unit_night', 'per_person_night', 'fixed'], true)) {
 			return 15;
 		}
@@ -1401,7 +1462,7 @@ class VSTRB_REST {
 			$matched_adjust = null;
 
 			foreach ($eligible_rates as $r) {
-				if ($day < $r['date_from'] || $day > $r['date_to']) continue;
+				if (!self::rate_matches_temporal_scope($day, $r)) continue;
 
 				$dt_obj = new DateTime($day);
 				$dow = (int)$dt_obj->format('N');

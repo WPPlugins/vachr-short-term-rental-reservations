@@ -2225,3 +2225,45 @@ msgstr ""
 "Показывает форму бронирования в долларах США с включенной кредитной картой "
 "(Stripe), банковским переводом и наличными платежами, отображаемую в виде "
 "сетки в один столбец в течение 3 месяцев."
+
+msgid "When should this apply?"
+msgstr "Когда это должно применяться?"
+
+msgid "Specific dates"
+msgstr "Конкретные даты"
+
+msgid "Selected months every year"
+msgstr "Выбранные месяцы каждый год"
+
+msgid "Day-of-year range every year"
+msgstr "Диапазон дней в году каждый год"
+
+msgid "Months in year"
+msgstr "Месяцы в году"
+
+msgid "Day from (1-366)"
+msgstr "День с (1-366)"
+
+msgid "Day to (1-366)"
+msgstr "День по (1-366)"
+
+msgid "Supports wrap-around ranges, e.g. 350 to 20."
+msgstr "Поддерживает диапазоны через конец года, например с 350 по 20."
+
+msgid "Please fill a valid \"From\" date."
+msgstr "Введите корректную дату \"С\"."
+
+msgid "Please fill a valid \"To\" date later than \"From\"."
+msgstr "Введите корректную дату \"По\", более позднюю чем \"С\"."
+
+msgid "Select at least one month."
+msgstr "Выберите как минимум один месяц."
+
+msgid "Fill valid day-of-year values (1-366)."
+msgstr "Введите корректные значения дня в году (1-366)."
+
+msgid "Months:"
+msgstr "Месяцы:"
+
+msgid "Days in year:"
+msgstr "Дни в году:"

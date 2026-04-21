@@ -509,9 +509,15 @@ class VSTRB_Shortcodes {
 			 data-grid="<?php echo (int)$grid; ?>"
 			 data-currency="<?php echo esc_attr($atts['currency'] ?? ''); ?>">
 		  <div class="vstrb-cal-head">
-            <button class="vstrb-btn vstrb-prev" type="button">&lsaquo;</button>
+            <button class="vstrb-btn vstrb-prev" type="button">
+				<span class="vstrb-nav-arrow" aria-hidden="true">&lsaquo;</span>
+				<span class="vstrb-nav-label vstrb-prev-label"></span>
+			</button>
 			<div class="vstrb-cal-title"></div>
-            <button class="vstrb-btn vstrb-next" type="button">&rsaquo;</button>
+            <button class="vstrb-btn vstrb-next" type="button">
+				<span class="vstrb-nav-label vstrb-next-label"></span>
+				<span class="vstrb-nav-arrow" aria-hidden="true">&rsaquo;</span>
+			</button>
 		  </div>
 		  <div class="vstrb-cal-grid-container">
 			<div class="vstrb-cal-grid"></div>

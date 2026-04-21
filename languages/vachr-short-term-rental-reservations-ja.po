@@ -2163,3 +2163,45 @@ msgid ""
 msgstr ""
 "クレジット カード (Stripe)、銀行振込、現金支払いが有効になっている予約フォームを USD で表示し、3 か月間 1 "
 "列のグリッドとして表示します。"
+
+msgid "When should this apply?"
+msgstr "いつ適用しますか？"
+
+msgid "Specific dates"
+msgstr "特定の日付"
+
+msgid "Selected months every year"
+msgstr "毎年の選択した月"
+
+msgid "Day-of-year range every year"
+msgstr "毎年の年内日範囲"
+
+msgid "Months in year"
+msgstr "年内の月"
+
+msgid "Day from (1-366)"
+msgstr "開始日（1-366）"
+
+msgid "Day to (1-366)"
+msgstr "終了日（1-366）"
+
+msgid "Supports wrap-around ranges, e.g. 350 to 20."
+msgstr "年末をまたぐ範囲に対応（例: 350 から 20）。"
+
+msgid "Please fill a valid \"From\" date."
+msgstr "有効な「開始日」を入力してください。"
+
+msgid "Please fill a valid \"To\" date later than \"From\"."
+msgstr "「開始日」より後の有効な「終了日」を入力してください。"
+
+msgid "Select at least one month."
+msgstr "少なくとも1つの月を選択してください。"
+
+msgid "Fill valid day-of-year values (1-366)."
+msgstr "有効な年内日（1-366）を入力してください。"
+
+msgid "Months:"
+msgstr "月:"
+
+msgid "Days in year:"
+msgstr "年内日:"

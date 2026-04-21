@@ -2223,3 +2223,45 @@ msgstr ""
 "Pokazuje formularz rezerwacji w USD z włączoną kartą kredytową (Stripe), "
 "przelewem bankowym i płatnością gotówką, wyświetlany jako jednokolumnowa "
 "siatka przez 3 miesiące."
+
+msgid "When should this apply?"
+msgstr "Kiedy ma to obowiazywac?"
+
+msgid "Specific dates"
+msgstr "Konkretne daty"
+
+msgid "Selected months every year"
+msgstr "Wybrane miesiace kazdego roku"
+
+msgid "Day-of-year range every year"
+msgstr "Zakres dni w roku kazdego roku"
+
+msgid "Months in year"
+msgstr "Miesiace w roku"
+
+msgid "Day from (1-366)"
+msgstr "Dzien od (1-366)"
+
+msgid "Day to (1-366)"
+msgstr "Dzien do (1-366)"
+
+msgid "Supports wrap-around ranges, e.g. 350 to 20."
+msgstr "Obsluguje zakresy przechodzace przez koniec roku, np. 350 do 20."
+
+msgid "Please fill a valid \"From\" date."
+msgstr "Podaj prawidłową datę \"Od\"."
+
+msgid "Please fill a valid \"To\" date later than \"From\"."
+msgstr "Podaj prawidłową datę \"Do\" późniejszą niż \"Od\"."
+
+msgid "Select at least one month."
+msgstr "Wybierz co najmniej jeden miesiac."
+
+msgid "Fill valid day-of-year values (1-366)."
+msgstr "Podaj prawidłowe wartości dnia w roku (1-366)."
+
+msgid "Months:"
+msgstr "Miesiace:"
+
+msgid "Days in year:"
+msgstr "Dni w roku:"

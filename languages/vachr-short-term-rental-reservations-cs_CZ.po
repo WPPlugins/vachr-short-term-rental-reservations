@@ -1826,31 +1826,31 @@ msgstr ""
 "přeložitelný."
 
 msgid "Add Billing Details"
-msgstr "P�idat faktura�n� �daje"
+msgstr "Přidat fakturační údaje"
 
 msgid "Remove Billing Details"
-msgstr "Odebrat faktura�n� �daje"
+msgstr "Odebrat fakturační údaje"
 
 msgid "Billing Name"
-msgstr "Faktura�n� jm�no"
+msgstr "Fakturační jméno"
 
 msgid "Company ID"
-msgstr "I�O"
+msgstr "IČO"
 
 msgid "VAT ID"
-msgstr "DI�"
+msgstr "DIČ"
 
 msgid "Billing Street"
-msgstr "Faktura�n� ulice"
+msgstr "Fakturační ulice"
 
 msgid "Billing City"
-msgstr "Faktura�n� m�sto"
+msgstr "Fakturační město"
 
 msgid "ZIP Code"
-msgstr "PS�"
+msgstr "PSČ"
 
 msgid "Billing Country"
-msgstr "Faktura�n� zem�"
+msgstr "Fakturační země"
 
 msgid "Billing enabled"
 msgstr "Fakturace zapnuta"
@@ -1859,7 +1859,7 @@ msgid "Billing Enabled"
 msgstr "Fakturace zapnuta"
 
 msgid "Billing ZIP"
-msgstr "Faktura�n� PS�"
+msgstr "Fakturační PSČ"
 
 msgid "Print Invoice"
 msgstr "Tisk faktury"
@@ -1874,59 +1874,59 @@ msgid "Supplier"
 msgstr "Dodavatel"
 
 msgid "Customer"
-msgstr "Odb�ratel"
+msgstr "Odběratel"
 
 msgid "Issue Date"
-msgstr "Datum vystaven�"
+msgstr "Datum vystavení"
 
 msgid "Quantity"
-msgstr "Mno�stv�"
+msgstr "Množství"
 
 msgid "Unit Price"
-msgstr "Jednotkov� cena"
+msgstr "Jednotková cena"
 
 msgid "Close"
-msgstr "Zav��t"
+msgstr "Zavřít"
 
 msgid ""
 "Price not available. Link this registration group to a booking with total "
 "price to print a complete invoice."
 msgstr ""
-"Cena nen� k dispozici. Pro tisk kompletn� faktury propojte tuto registra�n� "
-"skupinu s rezervac�, kter� m� vypln�nou celkovou cenu."
+"Cena není k dispozici. Pro tisk kompletní faktury propojte tuto registrační "
+"skupinu s rezervací, která má vyplněnou celkovou cenu."
 
 msgid "Please provide a valid email and stay dates."
-msgstr "Zadejte pros�m platn� e-mail a term�n pobytu."
+msgstr "Zadejte prosím platný e-mail a termín pobytu."
 
 msgid "Unable to update contact details."
-msgstr "Nepoda�ilo se aktualizovat kontaktn� �daje."
+msgstr "Nepodařilo se aktualizovat kontaktní údaje."
 
 msgid "Contact details updated."
-msgstr "Kontaktn� �daje byly aktualizov�ny."
+msgstr "Kontaktní údaje byly aktualizovány."
 
 msgid "Edit contact"
 msgstr "Upravit kontakt"
 
 msgid "Save Contact"
-msgstr "Ulo�it kontakt"
+msgstr "Uložit kontakt"
 
 msgid "Registration not found."
 msgstr "Registrace nebyla nalezena."
 
 msgid "Please fill in all required guest fields."
-msgstr "Vypl�te pros�m v�echna povinn� pole hosta."
+msgstr "Vyplňte prosím všechna povinná pole hosta."
 
 msgid "Unable to update guest details."
-msgstr "Nepoda�ilo se aktualizovat �daje hosta."
+msgstr "Nepodařilo se aktualizovat údaje hosta."
 
 msgid "Guest details updated."
-msgstr "�daje hosta byly aktualizov�ny."
+msgstr "Údaje hosta byly aktualizovány."
 
 msgid "Edit guest"
 msgstr "Upravit hosta"
 
 msgid "Save guest"
-msgstr "Ulo�it hosta"
+msgstr "Uložit hosta"
 
 msgid "Actions"
 msgstr "Akce"
@@ -1935,86 +1935,86 @@ msgid "All methods"
 msgstr "Vsechny metody"
 
 msgid "All statuses"
-msgstr "Vsechny stavy"
+msgstr "Všechny stavy"
 
 msgid "Apply Filters"
-msgstr "Pouzit filtry"
+msgstr "Použít filtry"
 
 msgid "Auto-confirm Booking After Payment"
-msgstr "Automaticky potvrdit rezervaci po platbe"
+msgstr "Automaticky potvrdit rezervaci po platbě"
 
 msgid "Automatically set booking status to confirmed when payment is matched."
-msgstr "Automaticky nastavi stav rezervace na potvrzeno pri sparovani platby."
+msgstr "Automaticky nastaví stav rezervace na potvrzeno při spárování platby."
 
 msgid "Bank Notify URL"
-msgstr "Bankovni oznamovaci URL"
+msgstr "Bankovní oznamovací URL"
 
 msgid "Bank transfer"
-msgstr "Bankovni prevod"
+msgstr "Bankovní převod"
 
 msgid "Bank Transfer"
-msgstr "Bankovni prevod"
+msgstr "Bankovní převod"
 
 msgid "Bank Transfer Instructions"
-msgstr "Pokyny k bankovnimu prevodu"
+msgstr "Pokyny k bankovnímu převodu"
 
 msgid "Bank Webhook Token"
-msgstr "Token bankovniho webhooku"
+msgstr "Token bankovního webhooku"
 
 msgid "Billing City"
-msgstr "Fakturacni mesto"
+msgstr "Fakturační město"
 
 msgid "Billing Country"
-msgstr "Fakturacni zeme"
+msgstr "Fakturační země"
 
 msgid "Billing Details"
-msgstr "Fakturacni udaje"
+msgstr "Fakturační údaje"
 
 msgid "Billing enabled"
 msgstr "Fakturace zapnuta"
 
 msgid "Billing Name"
-msgstr "Fakturacni jmeno"
+msgstr "Fakturační jméno"
 
 msgid "Billing Street"
-msgstr "Fakturacni ulice"
+msgstr "Fakturační ulice"
 
 msgid "Booking"
 msgstr "Rezervace"
 
 msgid "Booking Behavior"
-msgstr "Chovani rezervace"
+msgstr "Chování rezervace"
 
 msgid "Booking Form Payment Shortcode"
-msgstr "Shortcode plateb v rezervacnim formulari"
+msgstr "Shortcode plateb v rezervačním formuláři"
 
 msgid "Booking ID"
 msgstr "ID rezervace"
 
 msgid "Calendar"
-msgstr "Kalendar"
+msgstr "Kalendář"
 
 msgid "Cash"
-msgstr "Hotove"
+msgstr "Hotově"
 
 msgid "Clear Filters"
 msgstr "Vymazat filtry"
 
 msgid "Company ID"
-msgstr "ICO"
+msgstr "IČO"
 
 msgid ""
 "Copy Signing secret (whsec_...) from Stripe webhook details and paste it "
 "below."
 msgstr ""
-"Zkopirujte Signing secret (whsec_...) z detailu Stripe webhooku a vlozte jej"
-" nize."
+"Zkopírujte Signing secret (whsec_...) z detailů Stripe webhooku a vložte jej"
+" níže."
 
 msgid "Currency"
-msgstr "Mena"
+msgstr "Měna"
 
 msgid "Customer"
-msgstr "Odberatel"
+msgstr "Odběratel"
 
 msgid "Edit Invoice"
 msgstr "Upravit fakturu"
@@ -2023,13 +2023,13 @@ msgid "Endpoint URL:"
 msgstr "URL endpointu:"
 
 msgid "Fill in billing details for selected payment method."
-msgstr "Vyplnte fakturacni udaje pro zvolenou platebni metodu."
+msgstr "Vyplňte fakturační údaje pro zvolenou platební metodu."
 
 msgid "Filters"
 msgstr "Filtry"
 
 msgid "Guest Registrations"
-msgstr "Registrace hostu"
+msgstr "Registrace hostů"
 
 msgid "iCal Imports"
 msgstr "iCal importy"
@@ -2041,19 +2041,19 @@ msgid "Invoice not found."
 msgstr "Faktura nebyla nalezena."
 
 msgid "Invoice Number"
-msgstr "Cislo faktury"
+msgstr "Číslo faktury"
 
 msgid "Invoice Status"
 msgstr "Stav faktury"
 
 msgid "Invoice Total"
-msgstr "Celkem faktura"
+msgstr "Celková částka faktury"
 
 msgid "Invoice updated."
-msgstr "Faktura byla aktualizovana."
+msgstr "Faktura byla aktualizována."
 
 msgid "Invoice/payment tables are not available."
-msgstr "Tabulky faktur/plateb nejsou dostupne."
+msgstr "Tabulky faktur/plateb nejsou dostupné."
 
 msgid "Invoices & Transactions"
 msgstr "Faktury a transakce"
@@ -2062,51 +2062,51 @@ msgid "Invoicing"
 msgstr "Fakturace"
 
 msgid "Localization & Currency"
-msgstr "Lokalizace a mena"
+msgstr "Lokalizace a měna"
 
 msgid "Mark Paid"
-msgstr "Oznacit jako zaplacene"
+msgstr "Označit jako zaplacené"
 
 msgid "No bookings found."
-msgstr "Nenalezeny zadne rezervace."
+msgstr "Nenalezeny žádné rezervace."
 
 msgid "No invoices or payments found."
-msgstr "Nenalezeny zadne faktury ani platby."
+msgstr "Nenalezeny žádné faktury ani platby."
 
 msgid ""
 "Open Stripe Dashboard -> Developers -> API keys and copy Publishable key "
 "(pk_...) and Secret key (sk_...)."
 msgstr ""
-"Otevrete Stripe Dashboard -> Developers -> API keys a zkopirujte Publishable"
+"Otevřete Stripe Dashboard -> Developers -> API keys a zkopírujte Publishable"
 " key (pk_...) a Secret key (sk_...)."
 
 msgid "Open Stripe Dashboard -> Developers -> Webhooks -> Add endpoint."
-msgstr "Otevrete Stripe Dashboard -> Developers -> Webhooks -> Add endpoint."
+msgstr "Otevřete Stripe Dashboard -> Developers -> Webhooks -> Add endpoint."
 
 msgid "Optional. Leave empty to use current booking page URL."
 msgstr ""
-"Volitelne. Nechte prazdne pro pouziti aktualni URL rezervacni stranky."
+"Volitelné. Nechte prázdné pro použití aktuální URL rezervační stránky."
 
 msgid "Paid At"
 msgstr "Zaplaceno dne"
 
 msgid "Paste keys below and save this page."
-msgstr "Vlozte klice nize a ulozte tuto stranku."
+msgstr "Vložte klíče níže a uložte tuto stránku."
 
 msgid "Payment"
 msgstr "Platba"
 
 msgid "Payment card (Stripe)"
-msgstr "Platebni karta (Stripe)"
+msgstr "Platební karta (Stripe)"
 
 msgid "Payment has been successfully completed. Thank you!"
-msgstr "Platba byla uspesne dokoncena. Dekujeme!"
+msgstr "Platba byla úspěšně dokončena. Děkujeme!"
 
 msgid "Payment marked as paid and invoice matched."
-msgstr "Platba oznacena jako zaplacena a sparovana s fakturou."
+msgstr "Platba označena jako zaplacená a spárovaná s fakturou."
 
 msgid "Payment Method"
-msgstr "Zpusob platby"
+msgstr "Způsob platby"
 
 msgid "Payment Status"
 msgstr "Stav platby"
@@ -2115,34 +2115,34 @@ msgid "Payments & Invoices"
 msgstr "Platby a faktury"
 
 msgid "Public key from Stripe (pk_...)."
-msgstr "Verejny klic ze Stripe (pk_...)."
+msgstr "Veřejný klíč ze Stripe (pk_...)."
 
 msgid "Redirecting to payment gateway..."
-msgstr "Presmerovani na platebni branu..."
+msgstr "Přesměrování na platební bránu..."
 
 msgid "Save Invoice"
-msgstr "Ulozit fakturu"
+msgstr "Uložit fakturu"
 
 msgid "Secret key from Stripe (sk_...)."
-msgstr "Tajny klic ze Stripe (sk_...)."
+msgstr "Tajný klíč ze Stripe (sk_...)."
 
 msgid "Select event: checkout.session.completed"
-msgstr "Vyberte udalost: checkout.session.completed"
+msgstr "Vyberte událost: checkout.session.completed"
 
 msgid "Services"
-msgstr "Sluzby"
+msgstr "Služby"
 
 msgid "Settings"
-msgstr "Nastaveni"
+msgstr "Nastavení"
 
 msgid "Shared secret token for bank callback endpoint."
-msgstr "Sdileny tajny token pro endpoint bankovniho callbacku."
+msgstr "Sdílený tajný token pro endpoint bankovního callbacku."
 
 msgid ""
 "Shown after bank transfer booking submission (IBAN, variable symbol, due "
 "date, etc.)."
 msgstr ""
-"Zobrazi se po odeslani rezervace s bankovnim prevodem (IBAN, variabilni "
+"Zobrazí se po odeslání rezervace s bankovním převodem (IBAN, variabilní "
 "symbol, datum splatnosti atd.)."
 
 msgid "Signing secret from Stripe webhook endpoint (whsec_...)."
@@ -2155,16 +2155,16 @@ msgid "Stripe Cancel URL"
 msgstr "Stripe Cancel URL"
 
 msgid "Stripe Gateway"
-msgstr "Stripe brana"
+msgstr "Stripe brána"
 
 msgid "Stripe Publishable Key"
-msgstr "Stripe verejny klic"
+msgstr "Stripe veřejný klíč"
 
 msgid "Stripe Secret Key"
-msgstr "Stripe tajny klic"
+msgstr "Stripe tajný klíč"
 
 msgid "Stripe Setup Guide"
-msgstr "Navod k nastaveni Stripe"
+msgstr "Návod k nastavení Stripe"
 
 msgid "Stripe Success URL"
 msgstr "Stripe Success URL"
@@ -2179,69 +2179,69 @@ msgid ""
 "There was a problem with payment confirmation. Please try again or contact "
 "us."
 msgstr ""
-"Doslo k problemu s potvrzenim platby. Zkuste to prosim znovu nebo nas "
+"Došlo k problému s potvrzením platby. Zkuste to prosím znovu nebo nás "
 "kontaktujte."
 
 msgid "Total Amount"
-msgstr "Celkova castka"
+msgstr "Celková částka"
 
 msgid "Unable to mark payment as paid."
-msgstr "Platbu se nepodarilo oznacit jako zaplacenou."
+msgstr "Platbu se nepodařilo označit jako zaplacenou."
 
 msgid "Unable to save invoice."
-msgstr "Fakturu se nepodarilo ulozit."
+msgstr "Fakturu se nepodařilo uložit."
 
 msgid "Unit"
 msgstr "Jednotka"
 
 msgid "Use shortcode attributes to enable/disable payment methods per form."
 msgstr ""
-"Pomoci atributu shortcodu muzete povolit/zakazat platebni metody pro "
-"formular."
+"Pomocí atributů shortcodu můžete povolit/zakázat platební metody pro "
+"formulář."
 
 msgid "VAT ID"
-msgstr "DIC"
+msgstr "DIČ"
 
 msgid "Webhook URL"
 msgstr "Webhook URL"
 
 msgid "ZIP Code"
-msgstr "PSC"
+msgstr "PSČ"
 
 msgid ""
 "Format: EUR=1,USD=1.08,CZK=24.50. Values are relative to base currency."
 msgstr ""
-"Format: EUR=1,USD=1.08,CZK=24.50. Hodnoty jsou relativni k zakladni mene."
+"Formát: EUR=1,USD=1.08,CZK=24.50. Hodnoty jsou relativní k základní měně."
 
 msgid "Invoice Prefix"
 msgstr "Prefix faktury"
 
 msgid "Used as {prefix} in invoice number format. Example: INV- or 2026-."
 msgstr ""
-"Pouzito jako {prefix} ve formatu cisla faktury. Priklad: INV- nebo 2026-."
+"Použito jako {prefix} ve formátu čísla faktury. Příklad: INV- nebo 2026-."
 
 msgid "Invoice Number Format"
-msgstr "Format cisla faktury"
+msgstr "Formát čísla faktury"
 
 msgid ""
 "Supported placeholders: {prefix}, {id}, {group_id}, {yyyy}, {yy}, {mm}, "
 "{dd}, {date}, {date_dash}."
 msgstr ""
-"Podporovane zastupne znaky: {prefix}, {id}, {group_id}, {yyyy}, {yy}, {mm}, "
+"Podporované zástupné znaky: {prefix}, {id}, {group_id}, {yyyy}, {yy}, {mm}, "
 "{dd}, {date}, {date_dash}."
 
 msgid ""
 "Controls what is shown in each calendar day cell. Per-apartment override is "
 "available in the apartment editor."
 msgstr ""
-"Urci, co se zobrazuje v kazde bunce dne v kalendari. Pro konkretni apartman "
-"lze nastavit vyjimku v editoru apartmanu."
+"Určí, co se zobrazuje v každé buňce dne v kalendáři. Pro konkrétní apartmán "
+"lze nastavit výjimku v editoru apartmánu."
 
 msgid "Enable credit card payments via Stripe."
-msgstr "Povolit platby kartou pres Stripe."
+msgstr "Povolit platby kartou přes Stripe."
 
 msgid "Enable bank transfer payments."
-msgstr "Povolit platby bankovnim prevodem."
+msgstr "Povolit platby bankovním převodem."
 
 msgid "Enable cash payments."
 msgstr "Povolit platby v hotovosti."
@@ -2250,5 +2250,47 @@ msgid ""
 "Shows the booking form in USD with credit card (Stripe), bank transfer, and "
 "cash payments enabled, displayed as a one-column grid for 3 months."
 msgstr ""
-"Zobrazuje rezervacni formular v USD s povolenymi platbami kartou (Stripe), "
-"bankovnim prevodem a hotove, zobrazeny v jednom sloupci na 3 mesice."
+"Zobrazuje rezervační formulář v USD s povolenými platbami kartou (Stripe), "
+"bankovním převodem a hotově, zobrazený v jednom sloupci na 3 měsíce."
+
+msgid "When should this apply?"
+msgstr "Kdy se to má použít?"
+
+msgid "Specific dates"
+msgstr "Konkrétní data"
+
+msgid "Selected months every year"
+msgstr "Vybrané měsíce každý rok"
+
+msgid "Day-of-year range every year"
+msgstr "Rozsah dnů v roce každý rok"
+
+msgid "Months in year"
+msgstr "Měsíce v roce"
+
+msgid "Day from (1-366)"
+msgstr "Den od (1-366)"
+
+msgid "Day to (1-366)"
+msgstr "Den do (1-366)"
+
+msgid "Supports wrap-around ranges, e.g. 350 to 20."
+msgstr "Podporuje rozsahy přes konec roku, například 350 až 20."
+
+msgid "Please fill a valid \"From\" date."
+msgstr "Vyplňte platné datum \"Od\"."
+
+msgid "Please fill a valid \"To\" date later than \"From\"."
+msgstr "Vyplňte platné datum \"Do\", které je později než \"Od\"."
+
+msgid "Select at least one month."
+msgstr "Vyberte alespoň jeden měsíc."
+
+msgid "Fill valid day-of-year values (1-366)."
+msgstr "Vyplňte platné hodnoty dne v roce (1-366)."
+
+msgid "Months:"
+msgstr "Mesice:"
+
+msgid "Days in year:"
+msgstr "Dny v roce:"

@@ -2231,3 +2231,45 @@ msgstr ""
 "Zeigt das Buchungsformular in USD mit aktivierter Kreditkarte (Stripe), "
 "Banküberweisung und Barzahlung an, angezeigt als einspaltiges Raster für 3 "
 "Monate."
+
+msgid "When should this apply?"
+msgstr "Wann soll dies gelten?"
+
+msgid "Specific dates"
+msgstr "Konkrete Daten"
+
+msgid "Selected months every year"
+msgstr "Ausgewahlte Monate jedes Jahr"
+
+msgid "Day-of-year range every year"
+msgstr "Tagesbereich im Jahr jedes Jahr"
+
+msgid "Months in year"
+msgstr "Monate im Jahr"
+
+msgid "Day from (1-366)"
+msgstr "Tag von (1-366)"
+
+msgid "Day to (1-366)"
+msgstr "Tag bis (1-366)"
+
+msgid "Supports wrap-around ranges, e.g. 350 to 20."
+msgstr "Unterstuetzt Bereiche uber den Jahreswechsel, z. B. 350 bis 20."
+
+msgid "Please fill a valid \"From\" date."
+msgstr "Bitte ein gültiges \"Von\"-Datum eingeben."
+
+msgid "Please fill a valid \"To\" date later than \"From\"."
+msgstr "Bitte ein gültiges \"Bis\"-Datum eingeben, das nach \"Von\" liegt."
+
+msgid "Select at least one month."
+msgstr "Bitte mindestens einen Monat auswahlen."
+
+msgid "Fill valid day-of-year values (1-366)."
+msgstr "Bitte gültige Tag-im-Jahr-Werte eingeben (1-366)."
+
+msgid "Months:"
+msgstr "Monate:"
+
+msgid "Days in year:"
+msgstr "Tage im Jahr:"

@@ -2227,3 +2227,45 @@ msgstr ""
 "Toont het boekingsformulier in USD met creditcard (Stripe), "
 "bankoverschrijving en contante betalingen ingeschakeld, weergegeven als een "
 "raster met één kolom gedurende 3 maanden."
+
+msgid "When should this apply?"
+msgstr "Wanneer moet dit worden toegepast?"
+
+msgid "Specific dates"
+msgstr "Specifieke datums"
+
+msgid "Selected months every year"
+msgstr "Geselecteerde maanden elk jaar"
+
+msgid "Day-of-year range every year"
+msgstr "Dagbereik in het jaar elk jaar"
+
+msgid "Months in year"
+msgstr "Maanden in het jaar"
+
+msgid "Day from (1-366)"
+msgstr "Dag vanaf (1-366)"
+
+msgid "Day to (1-366)"
+msgstr "Dag t/m (1-366)"
+
+msgid "Supports wrap-around ranges, e.g. 350 to 20."
+msgstr "Ondersteunt bereiken over de jaargrens, bijv. 350 tot 20."
+
+msgid "Please fill a valid \"From\" date."
+msgstr "Vul een geldige \"Van\"-datum in."
+
+msgid "Please fill a valid \"To\" date later than \"From\"."
+msgstr "Vul een geldige \"Tot\"-datum in die later is dan \"Van\"."
+
+msgid "Select at least one month."
+msgstr "Selecteer ten minste een maand."
+
+msgid "Fill valid day-of-year values (1-366)."
+msgstr "Vul geldige dag-van-het-jaar waarden in (1-366)."
+
+msgid "Months:"
+msgstr "Maanden:"
+
+msgid "Days in year:"
+msgstr "Dagen in het jaar:"
