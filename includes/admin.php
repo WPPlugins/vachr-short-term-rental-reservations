@@ -1558,6 +1558,7 @@ class VSTRB_Admin {
 			$bank_details = sanitize_textarea_field(wp_unslash($_POST['vstrb_payment_bank_details'] ?? ''));
 			$bank_webhook_token = sanitize_text_field(wp_unslash($_POST['vstrb_payment_bank_webhook_token'] ?? ''));
 			$autoconfirm_paid = isset($_POST['vstrb_payment_autoconfirm_on_paid']) ? 1 : 0;
+			$include_refundable_deposit = isset($_POST['vstrb_payment_include_refundable_deposit']) ? 1 : 0;
 
 			update_option('vstrb_payment_stripe_publishable_key', $stripe_publishable_key);
 			update_option('vstrb_payment_stripe_secret_key', $stripe_secret_key);
@@ -1567,6 +1568,7 @@ class VSTRB_Admin {
 			update_option('vstrb_payment_bank_details', $bank_details);
 			update_option('vstrb_payment_bank_webhook_token', $bank_webhook_token);
 			update_option('vstrb_payment_autoconfirm_on_paid', $autoconfirm_paid);
+			update_option('vstrb_payment_include_refundable_deposit', $include_refundable_deposit);
 
 			self::bump_services_cache_version();
 			echo '<div class="notice notice-success"><p>' . esc_html__('Settings saved.', 'vachr-short-term-rental-reservations') . '</p></div>';
@@ -1586,6 +1588,7 @@ class VSTRB_Admin {
 		$bank_details = (string) get_option('vstrb_payment_bank_details', '');
 		$bank_webhook_token = (string) get_option('vstrb_payment_bank_webhook_token', '');
 		$autoconfirm_paid = (int) get_option('vstrb_payment_autoconfirm_on_paid', 1);
+		$include_refundable_deposit = (int) get_option('vstrb_payment_include_refundable_deposit', 0);
 		$stripe_webhook_url = esc_url(rest_url('vstrb/v1/payment/stripe/webhook'));
 		$bank_notify_url = esc_url(rest_url('vstrb/v1/payment/bank-notify'));
 
@@ -1727,6 +1730,12 @@ class VSTRB_Admin {
 					<th scope="row"><?php esc_html_e('Auto-confirm Booking After Payment', 'vachr-short-term-rental-reservations'); ?></th>
 					<td>
 						<label><input type="checkbox" name="vstrb_payment_autoconfirm_on_paid" value="1" <?php checked($autoconfirm_paid, 1); ?>> <?php esc_html_e('Automatically set booking status to confirmed when payment is matched.', 'vachr-short-term-rental-reservations'); ?></label>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e('Include Refundable Deposit in Online Payment', 'vachr-short-term-rental-reservations'); ?></th>
+					<td>
+						<label><input type="checkbox" name="vstrb_payment_include_refundable_deposit" value="1" <?php checked($include_refundable_deposit, 1); ?>> <?php esc_html_e('When enabled, card and bank transfer payments are charged including refundable deposit.', 'vachr-short-term-rental-reservations'); ?></label>
 					</td>
 				</tr>
 				<tr>
@@ -2562,7 +2571,7 @@ class VSTRB_Admin {
 		if ($wpdb->get_var("SHOW TABLES LIKE '{$t['rates']}'") != $t['rates']) { // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table direct check.
 			VSTRB_DB::migrate();
 		} else {
-			$required_rate_columns = ['operation', 'min_nights', 'highlight_in_calendar', 'apply_mode', 'months_mask', 'day_of_year_from', 'day_of_year_to'];
+			$required_rate_columns = ['operation', 'min_nights', 'highlight_in_calendar', 'apply_mode', 'months_mask', 'day_of_year_from', 'day_of_year_to', 'show_name_in_breakdown', 'breakdown_label_i18n'];
 			foreach ($required_rate_columns as $required_col) {
 				$col = $wpdb->get_results($wpdb->prepare("SHOW COLUMNS FROM {$t['rates']} LIKE %s", $required_col)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table direct check.
 				if (empty($col)) {
@@ -2598,10 +2607,40 @@ class VSTRB_Admin {
 			}
 		}
 
-		$avail_currencies = array_map('trim', explode(',', get_option('vstrb_available_currencies', 'EUR')));
+		$removed_duplicate_rates = $wpdb->query(
+			"DELETE r2 FROM {$t['rates']} r1
+			 INNER JOIN {$t['rates']} r2
+				ON r1.id < r2.id
+				AND r1.unit_id = r2.unit_id
+				AND r1.name = r2.name
+				AND r1.date_from = r2.date_from
+				AND r1.date_to = r2.date_to
+				AND COALESCE(r1.apply_mode,'date_range') = COALESCE(r2.apply_mode,'date_range')
+				AND COALESCE(r1.months_mask,'') = COALESCE(r2.months_mask,'')
+				AND COALESCE(r1.day_of_year_from,0) = COALESCE(r2.day_of_year_from,0)
+				AND COALESCE(r1.day_of_year_to,0) = COALESCE(r2.day_of_year_to,0)
+				AND r1.rule = r2.rule
+				AND r1.operation = r2.operation
+				AND r1.currency = r2.currency
+				AND r1.priority = r2.priority
+				AND COALESCE(r1.min_nights,0) = COALESCE(r2.min_nights,0)
+				AND COALESCE(r1.highlight_in_calendar,0) = COALESCE(r2.highlight_in_calendar,0)"
+		); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Self-healing duplicate cleanup for custom rates table.
+		if ((int) $removed_duplicate_rates > 0) {
+			self::bump_rates_cache_version();
+		}
+
+		$avail_currencies = array_filter(array_map(static function ($currency) {
+			$currency = strtoupper(trim((string) $currency));
+			return preg_match('/^[A-Z]{3}$/', $currency) ? $currency : '';
+		}, explode(',', get_option('vstrb_available_currencies', 'EUR'))));
+		$avail_currencies = array_values(array_unique($avail_currencies));
+		if (empty($avail_currencies)) {
+			$avail_currencies = ['EUR'];
+		}
 
 		// Edit Data
-		$edit_id = self::get_param_int('edit_id', 0);
+		$edit_id = self::request_param_int('edit_id', 0);
 		$edit_data = null;
 		$sibling_map = []; // currency => id
 
@@ -2622,7 +2661,9 @@ class VSTRB_Admin {
 				)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
 				if ($siblings && is_array($siblings)) {
 					foreach ($siblings as $sib) {
-						$sibling_map[$sib->currency] = $sib;
+						if (!isset($sibling_map[$sib->currency])) {
+							$sibling_map[$sib->currency] = $sib;
+						}
 					}
 				}
 			}
@@ -2653,9 +2694,9 @@ class VSTRB_Admin {
 				$date_from = $date_from_input;
 				$date_to = $no_end_date ? '9999-12-31' : $date_to_input;
 				if (!self::is_valid_ymd($date_from)) {
-					$save_error = esc_html__('Please fill a valid "From" date.', 'vachr-short-term-rental-reservations');
+					$save_error = esc_html__("Please fill a valid 'From' date.", 'vachr-short-term-rental-reservations');
 				} elseif ($date_to !== '9999-12-31' && (!self::is_valid_ymd($date_to) || strtotime($date_to) <= strtotime($date_from))) {
-					$save_error = esc_html__('Please fill a valid "To" date later than "From".', 'vachr-short-term-rental-reservations');
+					$save_error = esc_html__("Please fill a valid 'To' date later than 'From'.", 'vachr-short-term-rental-reservations');
 				}
 			} elseif ($apply_mode === 'months_of_year') {
 				if ($months_mask === '') {
@@ -2681,13 +2722,32 @@ class VSTRB_Admin {
 				'min_nights' => $min_nights_input > 0 ? $min_nights_input : null,
 				'priority' => isset($_POST['priority']) ? (int) sanitize_text_field(wp_unslash($_POST['priority'])) : 100,
 				'highlight_in_calendar' => self::post_checkbox_enabled('highlight_in_calendar'),
+				'show_name_in_breakdown' => self::post_checkbox_enabled('show_name_in_breakdown'),
+				'breakdown_label_i18n' => '',
 			];
+
+			$allowed_rate_locales = array_keys(self::get_language_options(false));
+			$posted_rate_labels = isset($_POST['rate_label_i18n']) ? (array) map_deep(wp_unslash($_POST['rate_label_i18n']), 'sanitize_text_field') : [];
+			$rate_labels_clean = [];
+			foreach ($posted_rate_labels as $loc_code => $loc_val) {
+				$loc_code = sanitize_text_field((string) $loc_code);
+				if (!in_array($loc_code, $allowed_rate_locales, true)) {
+					continue;
+				}
+				$label_val = sanitize_text_field((string) $loc_val);
+				if ($label_val === '') {
+					continue;
+				}
+				$rate_labels_clean[$loc_code] = $label_val;
+			}
+			$common_data['breakdown_label_i18n'] = !empty($rate_labels_clean) ? wp_json_encode($rate_labels_clean) : '';
 
 			if ($save_error !== '') {
 				echo '<div class="notice notice-error"><p>' . esc_html($save_error) . '</p></div>';
 			} else {
-				// 1. If edit_id is set, determine target group via original data
+				// 1. If edit_id is set, determine target group via original data.
 				$targets = [];
+				$duplicate_target_ids = [];
 				 if ($edit_id) {
 					$orig = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$t['rates']} WHERE id=%d", $edit_id)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table query.
 					if ($orig) {
@@ -2703,13 +2763,25 @@ class VSTRB_Admin {
 							$orig->unit_id, $orig->name, $orig->date_from, $orig->date_to, $orig->rule, $orig->operation, (int)$orig->priority, $orig_min_nights, $orig_hl, $orig_apply_mode, $orig_months_mask, $orig_day_from, $orig_day_to
 						)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table query.
 						if ($sibs && is_array($sibs)) {
-							foreach ($sibs as $s) $targets[$s->currency] = $s->id;
+							foreach ($sibs as $s) {
+								$currency_key = strtoupper(trim((string) $s->currency));
+								if (!isset($targets[$currency_key])) {
+									$targets[$currency_key] = (int) $s->id;
+								} else {
+									$duplicate_target_ids[] = (int) $s->id;
+								}
+							}
 						}
+					}
+				}
+				foreach ($duplicate_target_ids as $duplicate_id) {
+					if ($duplicate_id > 0) {
+						$wpdb->delete($t['rates'], ['id' => $duplicate_id], ['%d']); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
 					}
 				}
 
 				foreach ($avail_currencies as $curr) {
-					$price_val = isset($_POST['price_' . $curr]) ? (float) sanitize_text_field(wp_unslash($_POST['price_' . $curr])) : 0;
+					$price_val = isset($_POST['price_' . $curr]) ? self::parse_decimal_input(sanitize_text_field(wp_unslash($_POST['price_' . $curr])), 0) : 0;
 					
 					$row_data = array_merge($common_data, [
 						'price' => $price_val,
@@ -2720,7 +2792,34 @@ class VSTRB_Admin {
 						$wpdb->update($t['rates'], $row_data, ['id' => $targets[$curr]]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
 						unset($targets[$curr]);
 					} else {
-						$wpdb->insert($t['rates'], $row_data); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+						$existing_ids = $wpdb->get_col($wpdb->prepare(
+							"SELECT id FROM {$t['rates']}
+							 WHERE unit_id=%d AND name=%s AND date_from=%s AND date_to=%s AND rule=%s AND operation=%s AND priority=%d AND COALESCE(min_nights,0)=%d AND COALESCE(highlight_in_calendar,0)=%d AND COALESCE(apply_mode,'date_range')=%s AND COALESCE(months_mask,'')=%s AND COALESCE(day_of_year_from,0)=%d AND COALESCE(day_of_year_to,0)=%d AND currency=%s
+							 ORDER BY id ASC", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+							$common_data['unit_id'],
+							$common_data['name'],
+							$common_data['date_from'],
+							$common_data['date_to'],
+							$common_data['rule'],
+							$common_data['operation'],
+							(int) $common_data['priority'],
+							!empty($common_data['min_nights']) ? (int) $common_data['min_nights'] : 0,
+							(int) $common_data['highlight_in_calendar'],
+							$common_data['apply_mode'],
+							$common_data['months_mask'],
+							!empty($common_data['day_of_year_from']) ? (int) $common_data['day_of_year_from'] : 0,
+							!empty($common_data['day_of_year_to']) ? (int) $common_data['day_of_year_to'] : 0,
+							$curr
+						)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table query.
+						if (!empty($existing_ids)) {
+							$keep_id = (int) array_shift($existing_ids);
+							$wpdb->update($t['rates'], $row_data, ['id' => $keep_id]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+							foreach ($existing_ids as $duplicate_id) {
+								$wpdb->delete($t['rates'], ['id' => (int) $duplicate_id], ['%d']); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+							}
+						} else {
+							$wpdb->insert($t['rates'], $row_data); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+						}
 					}
 				}
 				self::bump_rates_cache_version();
@@ -2754,9 +2853,22 @@ class VSTRB_Admin {
 		$val_op   = $edit_data ? ($edit_data->operation ?? 'replace') : 'replace';
 		$val_min_nights = ($edit_data && !empty($edit_data->min_nights)) ? (int)$edit_data->min_nights : '';
 		$val_prio = $edit_data ? $edit_data->priority : 100;
+		$val_show_name_in_breakdown = $edit_data ? !empty($edit_data->show_name_in_breakdown) : false;
+		$val_rate_label_i18n = [];
+		if ($edit_data && !empty($edit_data->breakdown_label_i18n)) {
+			$decoded_rate_labels = json_decode((string) $edit_data->breakdown_label_i18n, true);
+			if (is_array($decoded_rate_labels)) {
+				foreach ($decoded_rate_labels as $loc_code => $loc_label) {
+					$loc_key = sanitize_text_field((string) $loc_code);
+					if ($loc_key === '') continue;
+					$val_rate_label_i18n[$loc_key] = sanitize_text_field((string) $loc_label);
+				}
+			}
+		}
+		$rate_label_locales = self::get_language_options(false);
 		$val_hl = $edit_data
 			? !empty($edit_data->highlight_in_calendar)
-			: in_array($val_op, ['discount_percent', 'discount_amount', 'surcharge_percent', 'surcharge_amount'], true);
+			: in_array($val_op, ['discount_percent', 'discount_amount', 'discount_amount_stay', 'discount_percent_stay', 'surcharge_percent', 'surcharge_amount', 'surcharge_amount_stay', 'surcharge_percent_stay'], true);
 
 		$lbl = $edit_id ? esc_html__('Edit Rate', 'vachr-short-term-rental-reservations') : esc_html__('Add Rate/Discount', 'vachr-short-term-rental-reservations');
 		$btn = $edit_id ? esc_html__('Update All Currencies', 'vachr-short-term-rental-reservations') : esc_html__('Add', 'vachr-short-term-rental-reservations');
@@ -2764,6 +2876,9 @@ class VSTRB_Admin {
 		$form_action = admin_url('admin.php?page=vstrb-rates');
 		echo '<form method="post" action="' . esc_url($form_action) . '">';
 		wp_nonce_field('vstrb_rates', 'vstrb_rates_nonce');
+		if ($edit_id) {
+			echo '<input type="hidden" name="edit_id" value="' . esc_attr((int) $edit_id) . '">';
+		}
 		echo '<h2>' . esc_html($lbl) . ($edit_id ? ' <a href="'.esc_url(admin_url('admin.php?page=vstrb-rates')).'" class="page-title-action">'.esc_html__('Cancel', 'vachr-short-term-rental-reservations').'</a>' : '') . '</h2>';
 		
 		echo '<div style="background:#fff;padding:15px;border:1px solid #ccd0d4;max-width:800px">';
@@ -2773,6 +2888,16 @@ class VSTRB_Admin {
 		echo '</label></p>';
 
 		echo '<p><label><strong>' . esc_html__('Name', 'vachr-short-term-rental-reservations') . '</strong> ' . esc_html__('(e.g. Summer Season, Long Stay Discount)', 'vachr-short-term-rental-reservations') . '<br><input name="name" required value="'.esc_attr($val_name).'" style="width:100%"></label></p>';
+		echo '<p><label><input type="checkbox" name="show_name_in_breakdown" value="1" ' . checked($val_show_name_in_breakdown, true, false) . '> ' . esc_html__('Show this rate name in calculator breakdown', 'vachr-short-term-rental-reservations') . '</label></p>';
+		echo '<details style="margin:8px 0 15px 0;border:1px solid #e5e5e5;background:#fafafa;padding:8px 10px">';
+		echo '<summary style="cursor:pointer;font-weight:600">' . esc_html__('Rate name translations for calculator', 'vachr-short-term-rental-reservations') . '</summary>';
+		echo '<p class="description" style="margin:10px 0">' . esc_html__('Used only when \'Show this rate name in calculator breakdown\' is enabled. Empty value = fallback to Name.', 'vachr-short-term-rental-reservations') . '</p>';
+		echo '<table class="widefat striped" style="max-width:560px"><thead><tr><th style="width:90px">' . esc_html__('Language', 'vachr-short-term-rental-reservations') . '</th><th>' . esc_html__('Translated Name', 'vachr-short-term-rental-reservations') . '</th></tr></thead><tbody>';
+		foreach ($rate_label_locales as $loc_key => $loc_label) {
+			echo '<tr><td><strong>' . esc_html($loc_label) . '</strong></td><td><input type="text" name="rate_label_i18n[' . esc_attr($loc_key) . ']" value="' . esc_attr($val_rate_label_i18n[$loc_key] ?? '') . '" style="width:100%" placeholder="' . esc_attr__('optional', 'vachr-short-term-rental-reservations') . '"></td></tr>';
+		}
+		echo '</tbody></table>';
+		echo '</details>';
 
 		echo '<p><label><strong>' . esc_html__('When should this apply?', 'vachr-short-term-rental-reservations') . '</strong><br>';
 		echo '<select id="vstrb-rate-apply-mode" name="apply_mode">';
@@ -2828,8 +2953,12 @@ class VSTRB_Admin {
 		echo '<option value="replace" '.selected($val_op,'replace',false).'>'.esc_html__('Price Override (Standard)', 'vachr-short-term-rental-reservations').'</option>';
 		echo '<option value="discount_percent" '.selected($val_op,'discount_percent',false).'>'.esc_html__('Discount (%)', 'vachr-short-term-rental-reservations').'</option>';
 		echo '<option value="discount_amount" '.selected($val_op,'discount_amount',false).'>'.esc_html__('Discount (Fixed Amount)', 'vachr-short-term-rental-reservations').'</option>';
+		echo '<option value="discount_amount_stay" '.selected($val_op,'discount_amount_stay',false).'>'.esc_html__('Discount (Fixed Amount per Stay)', 'vachr-short-term-rental-reservations').'</option>';
+		echo '<option value="discount_percent_stay" '.selected($val_op,'discount_percent_stay',false).'>'.esc_html__('Discount (% per Stay)', 'vachr-short-term-rental-reservations').'</option>';
 		echo '<option value="surcharge_percent" '.selected($val_op,'surcharge_percent',false).'>'.esc_html__('Surcharge (%)', 'vachr-short-term-rental-reservations').'</option>';
 		echo '<option value="surcharge_amount" '.selected($val_op,'surcharge_amount',false).'>'.esc_html__('Surcharge (Fixed Amount)', 'vachr-short-term-rental-reservations').'</option>';
+		echo '<option value="surcharge_amount_stay" '.selected($val_op,'surcharge_amount_stay',false).'>'.esc_html__('Surcharge (Fixed Amount per Stay)', 'vachr-short-term-rental-reservations').'</option>';
+		echo '<option value="surcharge_percent_stay" '.selected($val_op,'surcharge_percent_stay',false).'>'.esc_html__('Surcharge (% per Stay)', 'vachr-short-term-rental-reservations').'</option>';
 		echo '</select></label></div>';
 		echo '<div><label><input type="checkbox" id="vstrb-rate-highlight" name="highlight_in_calendar" value="1" '.checked($val_hl, true, false).'> '.esc_html__('Highlight in calendar', 'vachr-short-term-rental-reservations').'</label></div>';
 		echo '</div>'; // end op row
@@ -2896,7 +3025,7 @@ class VSTRB_Admin {
 				}
 				
 				$val_display = esc_html($r['price']);
-				if (in_array(($r['operation'] ?? ''), ['discount_percent', 'surcharge_percent'], true)) $val_display .= '% ' . esc_html($r['currency']);
+				if (in_array(($r['operation'] ?? ''), ['discount_percent', 'surcharge_percent', 'discount_percent_stay', 'surcharge_percent_stay'], true)) $val_display .= '% ' . esc_html($r['currency']);
 				else $val_display .= ' ' . esc_html($r['currency']);
 				
 				$groups[$key]['price_html'][] = $val_display;
@@ -2926,8 +3055,12 @@ class VSTRB_Admin {
 			if ($op_label === 'replace') $op_label = esc_html__('Override', 'vachr-short-term-rental-reservations');
 			elseif ($op_label === 'discount_percent') $op_label = esc_html__('Discount %', 'vachr-short-term-rental-reservations');
 			elseif ($op_label === 'discount_amount') $op_label = esc_html__('Discount $', 'vachr-short-term-rental-reservations');
+			elseif ($op_label === 'discount_amount_stay') $op_label = esc_html__('Discount $ (per stay)', 'vachr-short-term-rental-reservations');
+			elseif ($op_label === 'discount_percent_stay') $op_label = esc_html__('Discount % (per stay)', 'vachr-short-term-rental-reservations');
 			elseif ($op_label === 'surcharge_percent') $op_label = esc_html__('Surcharge %', 'vachr-short-term-rental-reservations');
 			elseif ($op_label === 'surcharge_amount') $op_label = esc_html__('Surcharge $', 'vachr-short-term-rental-reservations');
+			elseif ($op_label === 'surcharge_amount_stay') $op_label = esc_html__('Surcharge $ (per stay)', 'vachr-short-term-rental-reservations');
+			elseif ($op_label === 'surcharge_percent_stay') $op_label = esc_html__('Surcharge % (per stay)', 'vachr-short-term-rental-reservations');
 			$apply_mode = self::sanitize_rate_apply_mode($g['apply_mode'] ?? 'date_range');
 			$to_display = ($g['date_to'] === '9999-12-31') ? 'unlimited' : $g['date_to'];
 			$date_scope = $g['date_from'] . ' -> ' . $to_display;
@@ -3023,7 +3156,7 @@ class VSTRB_Admin {
 
 				if (operationEl && highlightEl) {
 					var highlightDirty = false;
-					var discountOps = ['discount_percent', 'discount_amount', 'surcharge_percent', 'surcharge_amount'];
+					var discountOps = ['discount_percent', 'discount_amount', 'discount_amount_stay', 'discount_percent_stay', 'surcharge_percent', 'surcharge_amount', 'surcharge_amount_stay', 'surcharge_percent_stay'];
 					highlightEl.addEventListener('change', function () { highlightDirty = true; });
 					operationEl.addEventListener('change', function () {
 						if (highlightDirty) return;
@@ -3140,7 +3273,7 @@ class VSTRB_Admin {
 					</th>
 					<td>
 						<input type="text" name="vis_font_family" value="<?php echo esc_attr($v_font); ?>" placeholder="e.g. Arial, sans-serif" class="regular-text">
-						<p class="description"><?php esc_html_e('Enter font stack, e.g. "Open Sans", sans-serif', 'vachr-short-term-rental-reservations'); ?></p>
+						<p class="description"><?php esc_html_e("Enter font stack, e.g. 'Open Sans', sans-serif", 'vachr-short-term-rental-reservations'); ?></p>
 					</td>
 				</tr>
 				<tr>
@@ -3251,7 +3384,7 @@ class VSTRB_Admin {
 							<label title="<?php esc_attr_e('Color', 'vachr-short-term-rental-reservations'); ?>"><input type="checkbox" name="vis_cal_lbl_color_en" class="vstrb-style-en" <?php echo esc_attr($en('cal_lbl_color')); ?>> <input type="color" name="vis_cal_lbl_color" value="<?php echo esc_attr($visual['cal_lbl_color'] ?? '#666666'); ?>"></label>
 							<label title="<?php esc_attr_e('Bold', 'vachr-short-term-rental-reservations'); ?>"><input type="checkbox" name="vis_cal_lbl_weight_en" class="vstrb-style-en" <?php echo esc_attr($en('cal_lbl_weight')); ?>> <?php esc_html_e('Bold', 'vachr-short-term-rental-reservations'); ?> <input type="hidden" name="vis_cal_lbl_weight" value="bold"></label>
 						</div>
-						<p class="description"><?php esc_html_e('Styling for the "Available", "Occupied", etc. labels below the calendar.', 'vachr-short-term-rental-reservations'); ?></p>
+						<p class="description"><?php esc_html_e("Styling for the 'Available', 'Occupied', etc. labels below the calendar.", 'vachr-short-term-rental-reservations'); ?></p>
 					</td>
 				</tr>
 			</table>

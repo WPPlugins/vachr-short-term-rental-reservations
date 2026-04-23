@@ -621,22 +621,28 @@ class VSTRB_Shortcodes {
 				<span><?php esc_html_e('Accommodation', 'vachr-short-term-rental-reservations'); ?></span>
 				<span class="vstrb-price-base">-</span>
 			</div>
-			<div class="vstrb-price-line">
+			<div class="vstrb-price-line vstrb-price-services-row">
 				<span><?php esc_html_e('Services', 'vachr-short-term-rental-reservations'); ?></span>
 				<span class="vstrb-price-services">-</span>
 			</div>
 			<div class="vstrb-price-service-lines" hidden></div>
 			<div class="vstrb-price-line vstrb-price-discount-row" hidden>
-				<span><?php esc_html_e('Discount', 'vachr-short-term-rental-reservations'); ?></span>
+				<span class="vstrb-price-discount-label"><?php esc_html_e('Discount', 'vachr-short-term-rental-reservations'); ?></span>
 				<span class="vstrb-price-discount">-</span>
 			</div>
+			<div class="vstrb-price-discount-lines" hidden></div>
 			<div class="vstrb-price-line vstrb-price-surcharge-row" hidden>
-				<span><?php esc_html_e('Surcharge', 'vachr-short-term-rental-reservations'); ?></span>
+				<span class="vstrb-price-surcharge-label"><?php esc_html_e('Surcharge', 'vachr-short-term-rental-reservations'); ?></span>
 				<span class="vstrb-price-surcharge">-</span>
 			</div>
+			<div class="vstrb-price-surcharge-lines" hidden></div>
 			<div class="vstrb-price-line vstrb-price-final-line">
 				<span><?php esc_html_e('Final total', 'vachr-short-term-rental-reservations'); ?></span>
 				<span class="vstrb-price-final">-</span>
+			</div>
+			<div class="vstrb-price-line vstrb-price-deposit-row" hidden>
+				<span><?php esc_html_e('Refundable deposit', 'vachr-short-term-rental-reservations'); ?></span>
+				<span class="vstrb-price-deposit">-</span>
 			</div>
 		  </div>
 

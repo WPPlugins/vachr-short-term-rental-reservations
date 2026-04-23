@@ -182,25 +182,45 @@
     const nightsEl = qs(breakdown, '.vstrb-price-nights');
     const baseEl = qs(breakdown, '.vstrb-price-base');
     const servicesEl = qs(breakdown, '.vstrb-price-services');
+    const servicesRow = qs(breakdown, '.vstrb-price-services-row');
     const serviceLinesEl = qs(breakdown, '.vstrb-price-service-lines');
     const discountEl = qs(breakdown, '.vstrb-price-discount');
+    const discountLabelEl = qs(breakdown, '.vstrb-price-discount-label');
     const discountRow = qs(breakdown, '.vstrb-price-discount-row');
+    const discountLinesEl = qs(breakdown, '.vstrb-price-discount-lines');
     const surchargeEl = qs(breakdown, '.vstrb-price-surcharge');
+    const surchargeLabelEl = qs(breakdown, '.vstrb-price-surcharge-label');
     const surchargeRow = qs(breakdown, '.vstrb-price-surcharge-row');
+    const surchargeLinesEl = qs(breakdown, '.vstrb-price-surcharge-lines');
+    const depositEl = qs(breakdown, '.vstrb-price-deposit');
+    const depositRow = qs(breakdown, '.vstrb-price-deposit-row');
     const finalEl = qs(breakdown, '.vstrb-price-final');
 
     if (nightsEl) nightsEl.textContent = '-';
     if (baseEl) baseEl.textContent = '-';
-    if (servicesEl) servicesEl.textContent = '-';
+    if (servicesEl) servicesEl.textContent = '';
+    if (servicesRow) servicesRow.hidden = true;
     if (serviceLinesEl) {
       serviceLinesEl.innerHTML = '';
       serviceLinesEl.hidden = true;
     }
-    if (discountEl) discountEl.textContent = '-';
-    if (surchargeEl) surchargeEl.textContent = '-';
+    if (discountEl) discountEl.textContent = '';
+    if (surchargeEl) surchargeEl.textContent = '';
+    if (depositEl) depositEl.textContent = '';
+    if (discountLabelEl) discountLabelEl.textContent = window.VSTRB?.i18n?.discount || 'Discount';
+    if (surchargeLabelEl) surchargeLabelEl.textContent = window.VSTRB?.i18n?.surcharge || 'Surcharge';
+    if (discountLinesEl) {
+      discountLinesEl.innerHTML = '';
+      discountLinesEl.hidden = true;
+    }
+    if (surchargeLinesEl) {
+      surchargeLinesEl.innerHTML = '';
+      surchargeLinesEl.hidden = true;
+    }
     if (finalEl) finalEl.textContent = '-';
     if (discountRow) discountRow.hidden = true;
     if (surchargeRow) surchargeRow.hidden = true;
+    if (depositRow) depositRow.hidden = true;
   }
 
   function renderQuoteBreakdown(root, res) {
@@ -217,21 +237,44 @@
     const nightsEl = qs(breakdown, '.vstrb-price-nights');
     const baseEl = qs(breakdown, '.vstrb-price-base');
     const servicesEl = qs(breakdown, '.vstrb-price-services');
+    const servicesRow = qs(breakdown, '.vstrb-price-services-row');
     const serviceLinesEl = qs(breakdown, '.vstrb-price-service-lines');
     const discountEl = qs(breakdown, '.vstrb-price-discount');
+    const discountLabelEl = qs(breakdown, '.vstrb-price-discount-label');
     const discountRow = qs(breakdown, '.vstrb-price-discount-row');
+    const discountLinesEl = qs(breakdown, '.vstrb-price-discount-lines');
     const surchargeEl = qs(breakdown, '.vstrb-price-surcharge');
+    const surchargeLabelEl = qs(breakdown, '.vstrb-price-surcharge-label');
     const surchargeRow = qs(breakdown, '.vstrb-price-surcharge-row');
+    const surchargeLinesEl = qs(breakdown, '.vstrb-price-surcharge-lines');
+    const depositEl = qs(breakdown, '.vstrb-price-deposit');
+    const depositRow = qs(breakdown, '.vstrb-price-deposit-row');
     const finalEl = qs(breakdown, '.vstrb-price-final');
 
     const nights = Number(res.nights ?? 0);
+    const base = Number(res.base ?? 0);
     const discount = Number(res.discount_total ?? 0);
+    const discountKind = String(res.discount_kind || 'none');
+    const discountAmountNights = Number(res.discount_amount_nights ?? 0);
+    const discountAmountStays = Number(res.discount_amount_stays ?? 0);
     const surcharge = Number(res.surcharge_total ?? 0);
+    const refundableDeposit = Number(res.refundable_deposit ?? 0);
+    const servicesTotal = Number(res.services_total ?? 0);
     const serviceLines = Array.isArray(res.services) ? res.services : [];
+    const discountLines = Array.isArray(res.discount_lines) ? res.discount_lines : [];
+    const surchargeLines = Array.isArray(res.surcharge_lines) ? res.surcharge_lines : [];
 
     if (nightsEl) nightsEl.textContent = `${nights} ${nightsLabel}`;
-    if (baseEl) baseEl.textContent = formatMoney(res.base ?? 0, currency);
-    if (servicesEl) servicesEl.textContent = formatMoney(res.services_total ?? 0, currency);
+    if (baseEl) baseEl.textContent = formatMoney(base, currency);
+    if (servicesRow && servicesEl) {
+      if (servicesTotal > 0 || serviceLines.length) {
+        servicesRow.hidden = false;
+        servicesEl.textContent = formatMoney(servicesTotal, currency);
+      } else {
+        servicesRow.hidden = true;
+        servicesEl.textContent = '';
+      }
+    }
     if (serviceLinesEl) {
       if (serviceLines.length) {
         serviceLinesEl.hidden = false;
@@ -257,20 +300,93 @@
     if (discountRow && discountEl) {
       if (discount > 0) {
         discountRow.hidden = false;
+        let discountDetail = '';
+        if (discountKind === 'amount' && discountAmountNights > 0) {
+          const perNightDiscount = discount / discountAmountNights;
+          const perNightLabel = window.VSTRB?.i18n?.priceModes?.per_night || 'per night';
+          discountDetail = ` (${formatMoney(perNightDiscount, currency)} ${perNightLabel})`;
+        } else if (discountKind === 'amount_stay' && discountAmountStays > 0) {
+          const perStayLabel = window.VSTRB?.i18n?.priceModes?.per_stay || 'per stay';
+          discountDetail = ` (${perStayLabel})`;
+        } else if (discountKind === 'percent_stay') {
+          const perStayLabel = window.VSTRB?.i18n?.priceModes?.per_stay || 'per stay';
+          discountDetail = ` (${perStayLabel})`;
+        } else if (discountKind === 'percent') {
+          const discountPct = base > 0 ? (discount / base) * 100 : 0;
+          if (discountPct > 0) {
+            discountDetail = ` (${discountPct.toFixed(1)}%)`;
+          }
+        }
+        if (discountLabelEl) discountLabelEl.textContent = `${window.VSTRB?.i18n?.discount || 'Discount'}${discountDetail}`;
         discountEl.textContent = `-${formatMoney(discount, currency)}`;
+        if (discountLinesEl) {
+          if (discountLines.length) {
+            discountLinesEl.hidden = false;
+            discountLinesEl.innerHTML = discountLines.map((line) => {
+              const label = escapeHtml(line.label || window.VSTRB?.i18n?.discount || 'Discount');
+              return `
+                <div class="vstrb-price-line vstrb-price-service-line">
+                  <span>${label}</span>
+                  <span>-${formatMoney(line.amount ?? 0, currency)}</span>
+                </div>
+              `;
+            }).join('');
+          } else {
+            discountLinesEl.innerHTML = '';
+            discountLinesEl.hidden = true;
+          }
+        }
       } else {
         discountRow.hidden = true;
-        discountEl.textContent = '-';
+        discountEl.textContent = '';
+        if (discountLabelEl) discountLabelEl.textContent = window.VSTRB?.i18n?.discount || 'Discount';
+        if (discountLinesEl) {
+          discountLinesEl.innerHTML = '';
+          discountLinesEl.hidden = true;
+        }
       }
     }
 
     if (surchargeRow && surchargeEl) {
       if (surcharge > 0) {
         surchargeRow.hidden = false;
+        if (surchargeLabelEl) surchargeLabelEl.textContent = window.VSTRB?.i18n?.surcharge || 'Surcharge';
         surchargeEl.textContent = `+${formatMoney(surcharge, currency)}`;
+        if (surchargeLinesEl) {
+          if (surchargeLines.length) {
+            surchargeLinesEl.hidden = false;
+            surchargeLinesEl.innerHTML = surchargeLines.map((line) => {
+              const label = escapeHtml(line.label || window.VSTRB?.i18n?.surcharge || 'Surcharge');
+              return `
+                <div class="vstrb-price-line vstrb-price-service-line">
+                  <span>${label}</span>
+                  <span>+${formatMoney(line.amount ?? 0, currency)}</span>
+                </div>
+              `;
+            }).join('');
+          } else {
+            surchargeLinesEl.innerHTML = '';
+            surchargeLinesEl.hidden = true;
+          }
+        }
       } else {
         surchargeRow.hidden = true;
-        surchargeEl.textContent = '-';
+        surchargeEl.textContent = '';
+        if (surchargeLabelEl) surchargeLabelEl.textContent = window.VSTRB?.i18n?.surcharge || 'Surcharge';
+        if (surchargeLinesEl) {
+          surchargeLinesEl.innerHTML = '';
+          surchargeLinesEl.hidden = true;
+        }
+      }
+    }
+
+    if (depositRow && depositEl) {
+      if (refundableDeposit > 0) {
+        depositRow.hidden = false;
+        depositEl.textContent = `+${formatMoney(refundableDeposit, currency)}`;
+      } else {
+        depositRow.hidden = true;
+        depositEl.textContent = '';
       }
     }
   }

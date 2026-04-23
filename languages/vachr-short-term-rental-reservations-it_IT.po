@@ -342,8 +342,8 @@ msgstr "URL file CSS"
 msgid "Font Family"
 msgstr "Famiglia caratteri"
 
-msgid "Enter font stack, e.g. \"Open Sans\", sans-serif"
-msgstr "Inserisci le famiglie di caratteri, es. \"Open Sans\", sans-serif"
+msgid "Enter font stack, e.g. 'Open Sans', sans-serif"
+msgstr "Inserisci le famiglie di caratteri, es. 'Open Sans', sans-serif"
 
 msgid "Form Background"
 msgstr "Sfondo modulo"
@@ -561,8 +561,8 @@ msgstr "Soggiorno massimo (giorni)"
 msgid "Booking Instructions"
 msgstr "Istruzioni per la prenotazione"
 
-msgid "Set amenities in the \"Amenities\" box on the right (tags)."
-msgstr "Imposta i comfort nella casella \"Comfort\" a destra (tag)."
+msgid "Set amenities in the 'Amenities' box on the right (tags)."
+msgstr "Imposta i comfort nella casella 'Comfort' a destra (tag)."
 
 msgid "Currency"
 msgstr "Valuta"
@@ -587,10 +587,10 @@ msgstr "Prezzo per persona (singolo)"
 
 msgid ""
 "Seasonal prices (Christmas, New Year, weekend...) can be set in the "
-"\"Apartments → Rates\" menu. (MVP: basic UI is simple.)"
+"'Apartments → Rates' menu. (MVP: basic UI is simple.)"
 msgstr ""
 "I prezzi stagionali (Natale, Capodanno, fine settimana...) possono essere "
-"impostati nel menu \"Appartamenti → Tariffe\"."
+"impostati nel menu 'Appartamenti → Tariffe'."
 
 msgid ""
 "Select services available for this unit. You can override price or make them"
@@ -1052,9 +1052,9 @@ msgstr "Styling per i numeri dei giorni nella griglia del calendario."
 msgid "Calendar Labels Font"
 msgstr "Carattere etichette calendario"
 
-msgid "Styling for the \"Available\", \"Occupied\", etc. labels below the calendar."
+msgid "Styling for the 'Available', 'Occupied', etc. labels below the calendar."
 msgstr ""
-"Styling per le etichette \"Disponibile\", \"Occupato\", ecc. sotto il "
+"Styling per le etichette 'Disponibile', 'Occupato', ecc. sotto il "
 "calendario."
 
 msgid "Section Headings"
@@ -1678,10 +1678,10 @@ msgstr[1] "Nuova registrazione ospite ricevuta per %2$s (%1$d ospiti)"
 #: includes/cpt.php:260
 msgid ""
 "Seasonal prices (Christmas, New Year, weekend...) can be set in the "
-"\"Apartments -> Rates\" menu."
+"'Apartments -> Rates' menu."
 msgstr ""
 "I prezzi stagionali (Natale, Capodanno, week-end...) possono essere "
-"impostati nel menù \"Appartamenti -> Tariffe\"."
+"impostati nel menù 'Appartamenti -> Tariffe'."
 
 #: includes/cpt.php:128
 msgid "Guest registration form with a custom heading in English."
@@ -2255,13 +2255,14 @@ msgid "Day to (1-366)"
 msgstr "Giorno a (1-366)"
 
 msgid "Supports wrap-around ranges, e.g. 350 to 20."
-msgstr "Supporta intervalli che attraversano la fine dell'anno, ad esempio 350 a 20."
+msgstr ""
+"Supporta intervalli che attraversano la fine dell'anno, ad esempio 350 a 20."
 
-msgid "Please fill a valid \"From\" date."
-msgstr "Inserisci una data \"Da\" valida."
+msgid "Please fill a valid 'From' date."
+msgstr "Inserisci una data 'Da' valida."
 
-msgid "Please fill a valid \"To\" date later than \"From\"."
-msgstr "Inserisci una data \"A\" valida successiva a \"Da\"."
+msgid "Please fill a valid 'To' date later than 'From'."
+msgstr "Inserisci una data 'A' valida successiva a 'Da'."
 
 msgid "Select at least one month."
 msgstr "Seleziona almeno un mese."
@@ -2274,6 +2275,7 @@ msgstr "Mesi:"
 
 msgid "Days in year:"
 msgstr "Giorni dell'anno:"
+
 msgid "Jan"
 msgstr "Gen"
 
@@ -2309,4 +2311,61 @@ msgstr "Nov"
 
 msgid "Dec"
 msgstr "Dic"
+
+msgid "Refundable deposit"
+msgstr "Deposito rimborsabile"
+
+msgid "Refundable deposit (per stay)"
+msgstr "Deposito rimborsabile (per soggiorno)"
+
+msgid "Discount (Fixed Amount per Stay)"
+msgstr "Sconto (importo fisso per soggiorno)"
+
+msgid "Surcharge (Fixed Amount per Stay)"
+msgstr "Supplemento (importo fisso per soggiorno)"
+
+msgid "Discount (% per Stay)"
+msgstr "Sconto (% per soggiorno)"
+
+msgid "Surcharge (% per Stay)"
+msgstr "Supplemento (% per soggiorno)"
+
+msgid "Discount $ (per stay)"
+msgstr "Sconto $ (per soggiorno)"
+
+msgid "Surcharge $ (per stay)"
+msgstr "Supplemento $ (per soggiorno)"
+
+msgid "Discount % (per stay)"
+msgstr "Sconto % (per soggiorno)"
+
+msgid "Surcharge % (per stay)"
+msgstr "Supplemento % (per soggiorno)"
+
+msgid "Show this rate name in calculator breakdown"
+msgstr "Mostra questo nome tariffa nel riepilogo del calcolatore"
+
+msgid "Rate name translations for calculator"
+msgstr "Traduzioni del nome tariffa per il calcolatore"
+
+msgid ""
+"Used only when 'Show this rate name in calculator breakdown' is enabled. "
+"Empty value = fallback to Name."
+msgstr ""
+"Usato solo quando ? attivo 'Mostra questo nome tariffa nel riepilogo del "
+"calcolatore'. Valore vuoto = fallback a Nome."
+
+msgid "Translated Name"
+msgstr "Nome tradotto"
+
+msgid "Language"
+msgstr "Lingua"
+
+#: includes/admin.php
+msgid "Include Refundable Deposit in Online Payment"
+msgstr "Includi il deposito rimborsabile nel pagamento online"
+
+#: includes/admin.php
+msgid "When enabled, card and bank transfer payments are charged including refundable deposit."
+msgstr "Quando abilitato, i pagamenti con carta e bonifico bancario vengono addebitati includendo il deposito rimborsabile."
 

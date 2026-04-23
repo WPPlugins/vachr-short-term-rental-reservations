@@ -339,8 +339,8 @@ msgstr "URL файла CSS"
 msgid "Font Family"
 msgstr "Шрифт"
 
-msgid "Enter font stack, e.g. \"Open Sans\", sans-serif"
-msgstr "Введите шрифты, например \"Open Sans\", sans-serif"
+msgid "Enter font stack, e.g. 'Open Sans', sans-serif"
+msgstr "Введите шрифты, например 'Open Sans', sans-serif"
 
 msgid "Form Background"
 msgstr "Фон формы"
@@ -557,7 +557,7 @@ msgstr "Макс. срок (дни)"
 msgid "Booking Instructions"
 msgstr "Инструкции по бронированию"
 
-msgid "Set amenities in the \"Amenities\" box on the right (tags)."
+msgid "Set amenities in the 'Amenities' box on the right (tags)."
 msgstr "Укажите удобства в блоке «Удобства» справа (теги)."
 
 msgid "Currency"
@@ -583,7 +583,7 @@ msgstr "Цена за человека (разовая)"
 
 msgid ""
 "Seasonal prices (Christmas, New Year, weekend...) can be set in the "
-"\"Apartments → Rates\" menu. (MVP: basic UI is simple.)"
+"'Apartments → Rates' menu. (MVP: basic UI is simple.)"
 msgstr "Сезонные цены можно настроить в меню «Апартаменты → Тарифы»."
 
 msgid ""
@@ -1047,7 +1047,7 @@ msgstr "Стилизация чисел дней в сетке календар�
 msgid "Calendar Labels Font"
 msgstr "Шрифт меток календаря"
 
-msgid "Styling for the \"Available\", \"Occupied\", etc. labels below the calendar."
+msgid "Styling for the 'Available', 'Occupied', etc. labels below the calendar."
 msgstr "Стилизация меток «Свободно», «Занято» и т. д. под календарем."
 
 msgid "Section Headings"
@@ -1669,7 +1669,7 @@ msgstr[1] "Получена новая регистрация гостя для 
 #: includes/cpt.php:260
 msgid ""
 "Seasonal prices (Christmas, New Year, weekend...) can be set in the "
-"\"Apartments -> Rates\" menu."
+"'Apartments -> Rates' menu."
 msgstr ""
 "Сезонные цены (Рождество, Новый год, выходные...) можно установить в меню "
 "«Апартаменты -> Цены»."
@@ -2250,11 +2250,11 @@ msgstr "День по (1-366)"
 msgid "Supports wrap-around ranges, e.g. 350 to 20."
 msgstr "Поддерживает диапазоны через конец года, например с 350 по 20."
 
-msgid "Please fill a valid \"From\" date."
-msgstr "Введите корректную дату \"С\"."
+msgid "Please fill a valid 'From' date."
+msgstr "Введите корректную дату 'С'."
 
-msgid "Please fill a valid \"To\" date later than \"From\"."
-msgstr "Введите корректную дату \"По\", более позднюю чем \"С\"."
+msgid "Please fill a valid 'To' date later than 'From'."
+msgstr "Введите корректную дату 'По', более позднюю чем 'С'."
 
 msgid "Select at least one month."
 msgstr "Выберите как минимум один месяц."
@@ -2267,6 +2267,7 @@ msgstr "Месяцы:"
 
 msgid "Days in year:"
 msgstr "Дни в году:"
+
 msgid "Jan"
 msgstr "Янв"
 
@@ -2302,4 +2303,61 @@ msgstr "Ноя"
 
 msgid "Dec"
 msgstr "Дек"
+
+msgid "Refundable deposit"
+msgstr "Возвратный залог"
+
+msgid "Refundable deposit (per stay)"
+msgstr "Возвратный залог (за проживание)"
+
+msgid "Discount (Fixed Amount per Stay)"
+msgstr "?????? (????????????? ????? ?? ??????????)"
+
+msgid "Surcharge (Fixed Amount per Stay)"
+msgstr "??????? (????????????? ????? ?? ??????????)"
+
+msgid "Discount (% per Stay)"
+msgstr "?????? (% ?? ??????????)"
+
+msgid "Surcharge (% per Stay)"
+msgstr "??????? (% ?? ??????????)"
+
+msgid "Discount $ (per stay)"
+msgstr "?????? $ (?? ??????????)"
+
+msgid "Surcharge $ (per stay)"
+msgstr "??????? $ (?? ??????????)"
+
+msgid "Discount % (per stay)"
+msgstr "?????? % (?? ??????????)"
+
+msgid "Surcharge % (per stay)"
+msgstr "??????? % (?? ??????????)"
+
+msgid "Show this rate name in calculator breakdown"
+msgstr "?????????? ??? ???????? ?????? ? ??????????? ????????????"
+
+msgid "Rate name translations for calculator"
+msgstr "???????? ???????? ?????? ??? ????????????"
+
+msgid ""
+"Used only when 'Show this rate name in calculator breakdown' is enabled. "
+"Empty value = fallback to Name."
+msgstr ""
+"???????????? ?????? ????? ???????? ??????????? ??? ???????? ?????? ? "
+"??????????? ?????????????. ?????? ???????? = ???????????? ????????."
+
+msgid "Translated Name"
+msgstr "Переведённое название"
+
+msgid "Language"
+msgstr "Язык"
+
+#: includes/admin.php
+msgid "Include Refundable Deposit in Online Payment"
+msgstr "Включать возвратный депозит в онлайн-оплату"
+
+#: includes/admin.php
+msgid "When enabled, card and bank transfer payments are charged including refundable deposit."
+msgstr "Если включено, при оплате картой и банковским переводом взимается сумма с учётом возвратного депозита."
 

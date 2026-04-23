@@ -339,8 +339,8 @@ msgstr "CSS 文件 URL"
 msgid "Font Family"
 msgstr "字体族"
 
-msgid "Enter font stack, e.g. \"Open Sans\", sans-serif"
-msgstr "输入字体栈，例如 \"Open Sans\", sans-serif"
+msgid "Enter font stack, e.g. 'Open Sans', sans-serif"
+msgstr "输入字体栈，例如 'Open Sans', sans-serif"
 
 msgid "Form Background"
 msgstr "表单背景"
@@ -555,7 +555,7 @@ msgstr "最多入住（天）"
 msgid "Booking Instructions"
 msgstr "预订说明"
 
-msgid "Set amenities in the \"Amenities\" box on the right (tags)."
+msgid "Set amenities in the 'Amenities' box on the right (tags)."
 msgstr "在右侧的“设施”框中设置设施（标签）。"
 
 msgid "Currency"
@@ -581,7 +581,7 @@ msgstr "每人价格（一次性）"
 
 msgid ""
 "Seasonal prices (Christmas, New Year, weekend...) can be set in the "
-"\"Apartments → Rates\" menu. (MVP: basic UI is simple.)"
+"'Apartments → Rates' menu. (MVP: basic UI is simple.)"
 msgstr "可以在“公寓 → 房价”菜单中设置季节性价格。"
 
 msgid ""
@@ -1033,7 +1033,7 @@ msgstr "日历网格中日期的样式。"
 msgid "Calendar Labels Font"
 msgstr "日历标签字体"
 
-msgid "Styling for the \"Available\", \"Occupied\", etc. labels below the calendar."
+msgid "Styling for the 'Available', 'Occupied', etc. labels below the calendar."
 msgstr "日历下方“可用”、“占用”等标签的样式。"
 
 msgid "Section Headings"
@@ -1635,7 +1635,7 @@ msgstr[1] "收到 %2$s 位新客人登记（%1$d 位客人）"
 #: includes/cpt.php:260
 msgid ""
 "Seasonal prices (Christmas, New Year, weekend...) can be set in the "
-"\"Apartments -> Rates\" menu."
+"'Apartments -> Rates' menu."
 msgstr "季节性价格（圣诞节、新年、周末...）可以在“公寓 -> 价格”菜单中设置。"
 
 #: includes/cpt.php:128
@@ -2185,11 +2185,11 @@ msgstr "结束天（1-366）"
 msgid "Supports wrap-around ranges, e.g. 350 to 20."
 msgstr "支持跨年范围，例如 350 到 20。"
 
-msgid "Please fill a valid \"From\" date."
-msgstr "请填写有效的\"开始\"日期。"
+msgid "Please fill a valid 'From' date."
+msgstr "请填写有效的'开始'日期。"
 
-msgid "Please fill a valid \"To\" date later than \"From\"."
-msgstr "请填写有效且晚于\"开始\"的\"结束\"日期。"
+msgid "Please fill a valid 'To' date later than 'From'."
+msgstr "请填写有效且晚于'开始'的'结束'日期。"
 
 msgid "Select at least one month."
 msgstr "请至少选择一个月份。"
@@ -2202,6 +2202,7 @@ msgstr "月份："
 
 msgid "Days in year:"
 msgstr "年内天数："
+
 msgid "Jan"
 msgstr "1月"
 
@@ -2237,4 +2238,59 @@ msgstr "11月"
 
 msgid "Dec"
 msgstr "12月"
+
+msgid "Refundable deposit"
+msgstr "可退还押金"
+
+msgid "Refundable deposit (per stay)"
+msgstr "可退还押金（按次入住）"
+
+msgid "Discount (Fixed Amount per Stay)"
+msgstr "????????????"
+
+msgid "Surcharge (Fixed Amount per Stay)"
+msgstr "?????????????"
+
+msgid "Discount (% per Stay)"
+msgstr "???????????"
+
+msgid "Surcharge (% per Stay)"
+msgstr "????????????"
+
+msgid "Discount $ (per stay)"
+msgstr "?? $??????"
+
+msgid "Surcharge $ (per stay)"
+msgstr "??? $??????"
+
+msgid "Discount % (per stay)"
+msgstr "?? %??????"
+
+msgid "Surcharge % (per stay)"
+msgstr "??? %??????"
+
+msgid "Show this rate name in calculator breakdown"
+msgstr "??????????????"
+
+msgid "Rate name translations for calculator"
+msgstr "?????????"
+
+msgid ""
+"Used only when 'Show this rate name in calculator breakdown' is enabled. "
+"Empty value = fallback to Name."
+msgstr "?????????????????????????? = ??????"
+
+msgid "Translated Name"
+msgstr "翻译名称"
+
+msgid "Language"
+msgstr "语言"
+
+#: includes/admin.php
+msgid "Include Refundable Deposit in Online Payment"
+msgstr "在在线支付中包含可退还押金"
+
+#: includes/admin.php
+msgid "When enabled, card and bank transfer payments are charged including refundable deposit."
+msgstr "启用后，银行卡和银行转账支付将按包含可退还押金的金额收取。"
 

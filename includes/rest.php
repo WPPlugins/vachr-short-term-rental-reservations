@@ -921,8 +921,8 @@ class VSTRB_REST {
 								$day_price_kinds[$day_str] = 'surch';
 							}
 						}
-						if ($cal_price_mode === 'price' && $info['price'] > 0) {
-							$day_prices[$day_str] = round($info['price'], 2);
+						if ($cal_price_mode === 'price' && $info['base'] > 0) {
+							$day_prices[$day_str] = round($info['base'], 2);
 						} elseif ($cal_price_mode === 'diff') {
 							if ($diff != 0) {
 								$base_for_pct = (float) ($info_cal['base'] ?? 0);
@@ -933,8 +933,8 @@ class VSTRB_REST {
 								}
 							}
 						}
-						if ($info['price'] > 0 && ($min_price === null || $info['price'] < $min_price)) {
-							$min_price = $info['price'];
+						if ($info['base'] > 0 && ($min_price === null || $info['base'] < $min_price)) {
+							$min_price = $info['base'];
 						}
 					}
 					$dt_iter->modify('+1 day');
@@ -1320,6 +1320,49 @@ class VSTRB_REST {
 		}
 	}
 
+	private static function decode_rate_label_i18n($raw) {
+		if (!is_string($raw) || trim($raw) === '') {
+			return [];
+		}
+		$decoded = json_decode($raw, true);
+		if (!is_array($decoded)) {
+			return [];
+		}
+		$out = [];
+		foreach ($decoded as $loc => $val) {
+			$loc_key = self::sanitize_scalar_text($loc, '');
+			$val_txt = self::sanitize_scalar_text($val, '');
+			if ($loc_key === '' || $val_txt === '') {
+				continue;
+			}
+			$out[$loc_key] = $val_txt;
+		}
+		return $out;
+	}
+
+	private static function resolve_rate_label_for_locale($rate, $locale, $fallback) {
+		$show_name = !empty($rate['show_name_in_breakdown']);
+		if (!$show_name) {
+			return $fallback;
+		}
+
+		$label_i18n = self::decode_rate_label_i18n((string) ($rate['breakdown_label_i18n'] ?? ''));
+		$locale = self::sanitize_scalar_text($locale, '');
+		if ($locale !== '' && !empty($label_i18n)) {
+			if (isset($label_i18n[$locale]) && $label_i18n[$locale] !== '') {
+				return $label_i18n[$locale];
+			}
+			foreach ($label_i18n as $loc => $value) {
+				if (self::locale_matches($loc, $locale) && $value !== '') {
+					return $value;
+				}
+			}
+		}
+
+		$name = self::sanitize_scalar_text((string) ($rate['name'] ?? ''), '');
+		return $name !== '' ? $name : $fallback;
+	}
+
 	private static function rates_cache_version() {
 		$v = wp_cache_get('vstrb_v_rates', 'vstrb_rates');
 		if (false === $v) {
@@ -1329,7 +1372,7 @@ class VSTRB_REST {
 		return (int) $v;
 	}
 
-	private static function base_price($unit_id, $date_from, $date_to, $guests, $currency = 'EUR', $cal_only = false, $ignore_min_nights = false) {
+	private static function base_price($unit_id, $date_from, $date_to, $guests, $currency = 'EUR', $cal_only = false, $ignore_min_nights = false, $locale = '') {
 		// MVP pricing:
 		// - base mode from post meta
 		// - optional seasonal override via vstrb_rates
@@ -1350,7 +1393,7 @@ class VSTRB_REST {
 		$per_person = $get_meta('_vstrb_price_per_person');
 
 		$nights = max(0, (new DateTime($date_to))->diff(new DateTime($date_from))->days);
-		if ($nights <= 0) return [0, 0, 0, 0];
+		if ($nights <= 0) return [0, 0, 0, 0, ['highlight' => false], [], []];
 
 		$base = 0;
 		switch ($mode) {
@@ -1378,7 +1421,7 @@ class VSTRB_REST {
 		$t = VSTRB_DB::tables();
 
 		$days = self::date_range_days($date_from, $date_to);
-		if (!$days) return [$base, $nights, 0, 0, ['highlight' => false]];
+		if (!$days) return [$base, $nights, 0, 0, ['highlight' => false], [], []];
 
 		$cache_v = self::rates_cache_version();
 		$cache_key = 'vstrb_rates_' . $cache_v . '_' . md5($unit_id . $currency . $date_from . $date_to);
@@ -1395,7 +1438,7 @@ class VSTRB_REST {
 			wp_cache_set($cache_key, $rates, 'vstrb_rates', 3600);
 		}
 
-		if (!$rates) return [$base, $nights, 0, 0, ['highlight' => false]];
+		if (!$rates) return [$base, $nights, 0, 0, ['highlight' => false], [], []];
 
 		$cal_ops = ['discount_percent', 'discount_amount', 'surcharge_percent', 'surcharge_amount'];
 		$eligible_rates = [];
@@ -1411,7 +1454,7 @@ class VSTRB_REST {
 			$eligible_rates[] = $r;
 		}
 
-		if (!$eligible_rates) return [$base, $nights, 0, 0, ['highlight' => false]];
+		if (!$eligible_rates) return [$base, $nights, 0, 0, ['highlight' => false], [], []];
 		usort($eligible_rates, static function ($a, $b) use ($ignore_min_nights) {
 			if (!$ignore_min_nights) {
 				$amin = isset($a['min_nights']) ? (int)$a['min_nights'] : 0;
@@ -1435,8 +1478,30 @@ class VSTRB_REST {
 		$sum = 0.0;
 		$total_discount = 0.0;
 		$total_surcharge = 0.0;
+		$discount_amount_nights = 0;
+		$discount_amount_stays = 0;
+		$discount_percent_nights = 0;
+		$discount_percent_stays = 0;
+		$stay_adjust_rates = [];
 		$first_day_applied_meta = ['highlight' => false];
-		$adjustment_ops = ['discount_percent', 'discount_amount', 'surcharge_percent', 'surcharge_amount'];
+		$discount_lines = [];
+		$surcharge_lines = [];
+		$adjustment_ops = ['discount_percent', 'discount_amount', 'discount_amount_stay', 'discount_percent_stay', 'surcharge_percent', 'surcharge_amount', 'surcharge_amount_stay', 'surcharge_percent_stay'];
+		$add_adjustment_line = static function (&$bucket, $rate, $amount, $fallback_label) use ($locale) {
+			$amount = (float) $amount;
+			if ($amount <= 0 || !is_array($rate)) {
+				return;
+			}
+			$rate_id = (int) ($rate['id'] ?? 0);
+			$key = $rate_id > 0 ? (string) $rate_id : md5(wp_json_encode($rate));
+			if (!isset($bucket[$key])) {
+				$bucket[$key] = [
+					'label' => self::resolve_rate_label_for_locale($rate, $locale, $fallback_label),
+					'amount' => 0.0,
+				];
+			}
+			$bucket[$key]['amount'] += $amount;
+		};
 
 		foreach ($days as $day) {
 			$day_base = 0.0;
@@ -1459,7 +1524,7 @@ class VSTRB_REST {
 			}
 
 			$matched_replace = null;
-			$matched_adjust = null;
+			$matched_adjust_day = null;
 
 			foreach ($eligible_rates as $r) {
 				if (!self::rate_matches_temporal_scope($day, $r)) continue;
@@ -1504,12 +1569,21 @@ class VSTRB_REST {
 
 				if (!$matches_rule) continue;
 				$r_op = (string) ($r['operation'] ?? 'replace');
+				$is_stay_adjust = in_array($r_op, ['discount_amount_stay', 'discount_percent_stay', 'surcharge_amount_stay', 'surcharge_percent_stay'], true);
 				if ($r_op === 'replace' && $matched_replace === null) {
 					$matched_replace = $r;
-				} elseif (in_array($r_op, $adjustment_ops, true) && $matched_adjust === null) {
-					$matched_adjust = $r;
+				} elseif (in_array($r_op, $adjustment_ops, true)) {
+					if ($is_stay_adjust) {
+						$stay_rate_id = (int) ($r['id'] ?? 0);
+						$stay_key = $stay_rate_id > 0 ? (string) $stay_rate_id : md5(wp_json_encode($r));
+						if (!isset($stay_adjust_rates[$stay_key])) {
+							$stay_adjust_rates[$stay_key] = $r;
+						}
+					} elseif (!$is_stay_adjust && $matched_adjust_day === null) {
+						$matched_adjust_day = $r;
+					}
 				}
-				if ($matched_replace !== null && $matched_adjust !== null) {
+				if ($matched_replace !== null && $matched_adjust_day !== null) {
 					break;
 				}
 			}
@@ -1538,26 +1612,37 @@ class VSTRB_REST {
 			}
 
 			$meta_rate = $matched_replace;
-			if ($matched_adjust !== null) {
-				$meta_rate = $matched_adjust;
-				$r_price = (float) ($matched_adjust['price'] ?? 0);
-				$r_op = (string) ($matched_adjust['operation'] ?? '');
+			if ($matched_adjust_day !== null) {
+				$meta_rate = $matched_adjust_day;
+				$r_price = (float) ($matched_adjust_day['price'] ?? 0);
+				$r_op = (string) ($matched_adjust_day['operation'] ?? '');
 				$base_for_adj = $day_total;
 
 				if ($r_op === 'discount_percent') {
 					$discount_amount = $base_for_adj * ($r_price / 100);
 					$day_total = max(0, $base_for_adj - $discount_amount);
 					$total_discount += $discount_amount;
+					$add_adjustment_line($discount_lines, $matched_adjust_day, $discount_amount, 'Discount');
+					if ($discount_amount > 0) {
+						$discount_percent_nights++;
+					}
 				} elseif ($r_op === 'discount_amount') {
 					$day_total = max(0, $base_for_adj - $r_price);
-					$total_discount += ($base_for_adj - $day_total);
+					$applied_discount_amount = ($base_for_adj - $day_total);
+					$total_discount += $applied_discount_amount;
+					$add_adjustment_line($discount_lines, $matched_adjust_day, $applied_discount_amount, 'Discount');
+					if ($applied_discount_amount > 0) {
+						$discount_amount_nights++;
+					}
 				} elseif ($r_op === 'surcharge_percent') {
 					$surcharge_amount = $base_for_adj * ($r_price / 100);
 					$day_total = $base_for_adj + $surcharge_amount;
 					$total_surcharge += $surcharge_amount;
+					$add_adjustment_line($surcharge_lines, $matched_adjust_day, $surcharge_amount, 'Surcharge');
 				} elseif ($r_op === 'surcharge_amount') {
 					$day_total = $base_for_adj + $r_price;
 					$total_surcharge += $r_price;
+					$add_adjustment_line($surcharge_lines, $matched_adjust_day, max(0, $r_price), 'Surcharge');
 				}
 			}
 
@@ -1577,7 +1662,77 @@ class VSTRB_REST {
 		// If a discount was applied to the "Base Daily Price", we implicitly converted the booking to daily calculation.
 		// Ideally, if any rate is applied, we trust $sum.
 		
-		return [$sum, $nights, $total_discount, $total_surcharge, $first_day_applied_meta];
+		if (!empty($stay_adjust_rates)) {
+			foreach ($stay_adjust_rates as $stay_adjust_rate) {
+				$stay_op = (string) ($stay_adjust_rate['operation'] ?? '');
+				$stay_price = (float) ($stay_adjust_rate['price'] ?? 0);
+				if ($stay_op === 'discount_amount_stay') {
+					$applied_discount = min($sum, max(0, $stay_price));
+					$sum = max(0, $sum - $stay_price);
+					$total_discount += $applied_discount;
+					$add_adjustment_line($discount_lines, $stay_adjust_rate, $applied_discount, 'Discount');
+					if ($applied_discount > 0) {
+						$discount_amount_stays = 1;
+					}
+				} elseif ($stay_op === 'discount_percent_stay') {
+					$discount_pct = max(0, $stay_price);
+					$discount_amount = $sum * ($discount_pct / 100);
+					$discount_amount = min($sum, $discount_amount);
+					$sum = max(0, $sum - $discount_amount);
+					$total_discount += $discount_amount;
+					$add_adjustment_line($discount_lines, $stay_adjust_rate, $discount_amount, 'Discount');
+					if ($discount_amount > 0) {
+						$discount_percent_stays = 1;
+					}
+				} elseif ($stay_op === 'surcharge_amount_stay') {
+					$sum += max(0, $stay_price);
+					$total_surcharge += max(0, $stay_price);
+					$add_adjustment_line($surcharge_lines, $stay_adjust_rate, max(0, $stay_price), 'Surcharge');
+				} elseif ($stay_op === 'surcharge_percent_stay') {
+					$surcharge_pct = max(0, $stay_price);
+					$surcharge_amount = $sum * ($surcharge_pct / 100);
+					$sum += $surcharge_amount;
+					$total_surcharge += $surcharge_amount;
+					$add_adjustment_line($surcharge_lines, $stay_adjust_rate, $surcharge_amount, 'Surcharge');
+				}
+			}
+		}
+
+		$discount_kind = 'none';
+		if ($discount_amount_stays > 0) {
+			$discount_kind = 'amount_stay';
+		} elseif ($discount_percent_stays > 0) {
+			$discount_kind = 'percent_stay';
+		} elseif ($discount_amount_nights > 0 && $discount_percent_nights > 0) {
+			$discount_kind = 'mixed';
+		} elseif ($discount_amount_nights > 0) {
+			$discount_kind = 'amount';
+		} elseif ($discount_percent_nights > 0) {
+			$discount_kind = 'percent';
+		}
+
+		$discount_breakdown = [
+			'kind' => $discount_kind,
+			'amount_nights' => $discount_amount_nights,
+			'amount_stays' => $discount_amount_stays,
+			'percent_nights' => $discount_percent_nights,
+			'percent_stays' => $discount_percent_stays,
+		];
+
+		$discount_lines = array_values(array_map(static function ($line) {
+			return [
+				'label' => self::sanitize_scalar_text($line['label'] ?? 'Discount', 'Discount'),
+				'amount' => round((float) ($line['amount'] ?? 0), 2),
+			];
+		}, $discount_lines));
+		$surcharge_lines = array_values(array_map(static function ($line) {
+			return [
+				'label' => self::sanitize_scalar_text($line['label'] ?? 'Surcharge', 'Surcharge'),
+				'amount' => round((float) ($line['amount'] ?? 0), 2),
+			];
+		}, $surcharge_lines));
+
+		return [$sum, $nights, $total_discount, $total_surcharge, $first_day_applied_meta, $discount_breakdown, $discount_lines, $surcharge_lines];
 	}
 
 	private static function get_calendar_price_mode($unit_id) {
@@ -1591,7 +1746,7 @@ class VSTRB_REST {
 
 	private static function day_price($unit_id, $day, $guests, $currency, $cal_only = false, $ignore_min_nights = false) {
 		$date_to = (new DateTime($day))->modify('+1 day')->format('Y-m-d');
-		[$sum, , $disc, $surch, $meta] = self::base_price($unit_id, $day, $date_to, $guests, $currency, $cal_only, $ignore_min_nights);
+		[$sum, , $disc, $surch, $meta] = self::base_price($unit_id, $day, $date_to, $guests, $currency, $cal_only, $ignore_min_nights, '');
 		return [
 			'price' => $sum,
 			'base' => $sum + $disc - $surch,
@@ -1739,6 +1894,12 @@ class VSTRB_REST {
 		$services = isset($data['services']) && is_array($data['services']) ? $data['services'] : [];
 		$currency = self::sanitize_currency_code($data['currency'] ?? 'EUR');
 		$locale = self::sanitize_scalar_text($data['locale'] ?? '');
+		$get_meta = function($key) use ($unit_id, $currency) {
+			$val = get_post_meta($unit_id, $key . '_' . $currency, true);
+			if ($val === '' && $currency !== 'EUR') $val = get_post_meta($unit_id, $key . '_EUR', true);
+			if ($val === '') $val = get_post_meta($unit_id, $key, true);
+			return (float) $val;
+		};
 
 		if (!VSTRB_DB::unit_exists($unit_id)) return new WP_REST_Response(['error'=>'unit_not_found'], 404);
 		if (get_post_meta($unit_id, '_vstrb_is_paused', true)) return new WP_REST_Response(['error'=>'unit_paused'], 400);
@@ -1747,7 +1908,9 @@ class VSTRB_REST {
 		}
 		if (strtotime($date_to) <= strtotime($date_from)) return new WP_REST_Response(['error'=>'invalid_range'], 400);
 
-		[$base, $nights, $discount_total, $surcharge_total] = self::base_price($unit_id, $date_from, $date_to, $guests, $currency);
+		[$base, $nights, $discount_total, $surcharge_total, , $discount_breakdown, $discount_lines, $surcharge_lines] = self::base_price($unit_id, $date_from, $date_to, $guests, $currency, false, false, $locale);
+		$display_base = $base + $discount_total - $surcharge_total;
+		$discount_breakdown = is_array($discount_breakdown) ? $discount_breakdown : [];
 
 		// Validation: Min/Max stay
 		$min_stay = (int)get_post_meta($unit_id, '_vstrb_min_stay', true);
@@ -1756,17 +1919,27 @@ class VSTRB_REST {
 		if ($max_stay > 0 && $nights > $max_stay) return new WP_REST_Response(['error'=>'max_stay_violation', 'limit'=>$max_stay], 400);
 
 		[$svc_sum, $svc_lines] = self::services_price($unit_id, $services, $date_from, $date_to, $guests, $currency, $locale);
+		$refundable_deposit = max(0, $get_meta('_vstrb_refundable_deposit'));
 
 		$total = $base + $svc_sum;
 
 		return new WP_REST_Response([
 			'nights' => $nights,
-			'base' => round($base, 2),
+			'base' => round($display_base, 2),
 			'discount_total' => round($discount_total, 2),
+			'discount_kind' => (string) ($discount_breakdown['kind'] ?? 'none'),
+			'discount_amount_nights' => (int) ($discount_breakdown['amount_nights'] ?? 0),
+			'discount_amount_stays' => (int) ($discount_breakdown['amount_stays'] ?? 0),
+			'discount_percent_nights' => (int) ($discount_breakdown['percent_nights'] ?? 0),
+			'discount_percent_stays' => (int) ($discount_breakdown['percent_stays'] ?? 0),
+			'discount_lines' => is_array($discount_lines) ? $discount_lines : [],
 			'surcharge_total' => round($surcharge_total, 2),
+			'surcharge_lines' => is_array($surcharge_lines) ? $surcharge_lines : [],
+			'refundable_deposit' => round($refundable_deposit, 2),
 			'services' => $svc_lines,
 			'services_total' => round($svc_sum, 2),
 			'total' => round($total, 2),
+			'total_with_deposit' => round($total + $refundable_deposit, 2),
 			'currency' => $currency,
 		], 200);
 	}
@@ -1843,6 +2016,13 @@ class VSTRB_REST {
 			$billing['billing_enabled'] = 1;
 		}
 
+		$get_meta = function($key) use ($unit_id, $currency) {
+			$val = get_post_meta($unit_id, $key . '_' . $currency, true);
+			if ($val === '' && $currency !== 'EUR') $val = get_post_meta($unit_id, $key . '_EUR', true);
+			if ($val === '') $val = get_post_meta($unit_id, $key, true);
+			return (float) $val;
+		};
+
 		// Quote
 		[$base, $nights] = self::base_price($unit_id, $date_from, $date_to, $guests, $currency);
 
@@ -1858,6 +2038,13 @@ class VSTRB_REST {
 
 		[$svc_sum, $svc_lines] = self::services_price($unit_id, $services, $date_from, $date_to, $guests, $currency);
 		$total = round($base + $svc_sum, 2);
+		$refundable_deposit = max(0, $get_meta('_vstrb_refundable_deposit'));
+		$total_with_deposit = round($total + $refundable_deposit, 2);
+		$include_refundable_deposit = ((int) get_option('vstrb_payment_include_refundable_deposit', 0) === 1);
+		$online_methods = ['card', 'bank_transfer'];
+		$payment_amount_due = (in_array($payment_method, $online_methods, true) && $include_refundable_deposit)
+			? $total_with_deposit
+			: $total;
 		$invoice_number = '';
 		$invoice_id = 0;
 		$payment_status = 'pending_cash';
@@ -1993,16 +2180,18 @@ class VSTRB_REST {
 		if ($payment_provider !== '') {
 			self::booking_meta_upsert($booking_id, 'payment_provider', $payment_provider);
 		}
-		self::booking_meta_upsert($booking_id, 'payment_amount_due', number_format((float) $total, 2, '.', ''));
+		self::booking_meta_upsert($booking_id, 'payment_amount_due', number_format((float) $payment_amount_due, 2, '.', ''));
 		self::booking_meta_upsert($booking_id, 'payment_currency', $currency);
 		self::booking_meta_upsert($booking_id, 'payment_created_at', current_time('mysql'));
+		self::booking_meta_upsert($booking_id, 'refundable_deposit', number_format((float) $refundable_deposit, 2, '.', ''));
+		self::booking_meta_upsert($booking_id, 'total_with_deposit', number_format((float) $total_with_deposit, 2, '.', ''));
 		self::payment_upsert_for_booking(
 			$booking_id,
 			$invoice_id,
 			$payment_method,
 			$payment_provider,
 			($payment_method === 'cash' ? 'paid' : 'pending'),
-			$total,
+			$payment_amount_due,
 			$currency
 		);
 		if ($payment_method === 'cash') {
@@ -2043,7 +2232,7 @@ class VSTRB_REST {
 			$stripe_session = self::stripe_create_checkout_session([
 				'booking_id' => $booking_id,
 				'invoice_number' => $invoice_number,
-				'amount' => $total,
+				'amount' => $payment_amount_due,
 				'currency' => $currency,
 				'customer_email' => $email,
 				'success_url' => $success_url,
@@ -2065,9 +2254,12 @@ class VSTRB_REST {
 			'booking_id' => $booking_id,
 			'status' => $status,
 			'total' => $total,
+			'payment_amount_due' => round($payment_amount_due, 2),
 			'currency' => $currency,
 			'payment_method' => $payment_method,
 			'payment_status' => $payment_status,
+			'refundable_deposit' => round($refundable_deposit, 2),
+			'total_with_deposit' => round($total_with_deposit, 2),
 			'invoice_number' => $invoice_number !== '' ? $invoice_number : null,
 			'payment_redirect_url' => ($payment_redirect_url !== '' ? $payment_redirect_url : null),
 			'payment_instructions' => ($payment_instructions !== '' ? $payment_instructions : null),

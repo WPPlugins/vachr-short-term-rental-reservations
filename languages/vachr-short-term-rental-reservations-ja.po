@@ -339,8 +339,8 @@ msgstr "CSS ファイル URL"
 msgid "Font Family"
 msgstr "フォントファミリー"
 
-msgid "Enter font stack, e.g. \"Open Sans\", sans-serif"
-msgstr "フォントスタックを入力してください（例: \"Open Sans\", sans-serif）"
+msgid "Enter font stack, e.g. 'Open Sans', sans-serif"
+msgstr "フォントスタックを入力してください（例: 'Open Sans', sans-serif）"
 
 msgid "Form Background"
 msgstr "フォームの背景"
@@ -555,7 +555,7 @@ msgstr "最长宿泊日数"
 msgid "Booking Instructions"
 msgstr "予約手順"
 
-msgid "Set amenities in the \"Amenities\" box on the right (tags)."
+msgid "Set amenities in the 'Amenities' box on the right (tags)."
 msgstr "右側の「アメニティ」ボックスでアメニティを設定してください（タグ）。"
 
 msgid "Currency"
@@ -581,7 +581,7 @@ msgstr "1名あたりの料金（1回限り）"
 
 msgid ""
 "Seasonal prices (Christmas, New Year, weekend...) can be set in the "
-"\"Apartments → Rates\" menu. (MVP: basic UI is simple.)"
+"'Apartments → Rates' menu. (MVP: basic UI is simple.)"
 msgstr "季節ごとの料金は「アパートメント → 料金」メニューで設定できます。"
 
 msgid ""
@@ -1033,7 +1033,7 @@ msgstr "カレンダーグリッド内の日付数字のスタイリング。"
 msgid "Calendar Labels Font"
 msgstr "カレンダーラベルのフォント"
 
-msgid "Styling for the \"Available\", \"Occupied\", etc. labels below the calendar."
+msgid "Styling for the 'Available', 'Occupied', etc. labels below the calendar."
 msgstr "カレンダーの下にある「予約可能」、「予約済み」などのラベルのスタイリング。"
 
 msgid "Section Headings"
@@ -1635,7 +1635,7 @@ msgstr[1] "%2$s 件の新規ゲスト登録を受け取りました (%1$d 件の
 #: includes/cpt.php:260
 msgid ""
 "Seasonal prices (Christmas, New Year, weekend...) can be set in the "
-"\"Apartments -> Rates\" menu."
+"'Apartments -> Rates' menu."
 msgstr "季節料金（クリスマス、新年、週末など）は、「アパートメント -> 料金」メニューで設定できます。"
 
 #: includes/cpt.php:128
@@ -2188,10 +2188,10 @@ msgstr "終了日（1-366）"
 msgid "Supports wrap-around ranges, e.g. 350 to 20."
 msgstr "年末をまたぐ範囲に対応（例: 350 から 20）。"
 
-msgid "Please fill a valid \"From\" date."
+msgid "Please fill a valid 'From' date."
 msgstr "有効な「開始日」を入力してください。"
 
-msgid "Please fill a valid \"To\" date later than \"From\"."
+msgid "Please fill a valid 'To' date later than 'From'."
 msgstr "「開始日」より後の有効な「終了日」を入力してください。"
 
 msgid "Select at least one month."
@@ -2205,6 +2205,7 @@ msgstr "月:"
 
 msgid "Days in year:"
 msgstr "年内日:"
+
 msgid "Jan"
 msgstr "1月"
 
@@ -2240,4 +2241,59 @@ msgstr "11月"
 
 msgid "Dec"
 msgstr "12月"
+
+msgid "Refundable deposit"
+msgstr "返金可能な保証金"
+
+msgid "Refundable deposit (per stay)"
+msgstr "返金可能な保証金（滞在ごと）"
+
+msgid "Discount (Fixed Amount per Stay)"
+msgstr "????????????"
+
+msgid "Surcharge (Fixed Amount per Stay)"
+msgstr "??????????????"
+
+msgid "Discount (% per Stay)"
+msgstr "??????????"
+
+msgid "Surcharge (% per Stay)"
+msgstr "????????????"
+
+msgid "Discount $ (per stay)"
+msgstr "?? $??????"
+
+msgid "Surcharge $ (per stay)"
+msgstr "???? $??????"
+
+msgid "Discount % (per stay)"
+msgstr "?? %??????"
+
+msgid "Surcharge % (per stay)"
+msgstr "???? %??????"
+
+msgid "Show this rate name in calculator breakdown"
+msgstr "???????????????"
+
+msgid "Rate name translations for calculator"
+msgstr "??????????"
+
+msgid ""
+"Used only when 'Show this rate name in calculator breakdown' is enabled. "
+"Empty value = fallback to Name."
+msgstr "???????????????????????????????????????????????"
+
+msgid "Translated Name"
+msgstr "翻訳名"
+
+msgid "Language"
+msgstr "言語"
+
+#: includes/admin.php
+msgid "Include Refundable Deposit in Online Payment"
+msgstr "オンライン決済に返金可能なデポジットを含める"
+
+#: includes/admin.php
+msgid "When enabled, card and bank transfer payments are charged including refundable deposit."
+msgstr "有効にすると、カード決済と銀行振込の請求額に返金可能なデポジットが含まれます。"
 

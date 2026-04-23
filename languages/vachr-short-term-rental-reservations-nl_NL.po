@@ -342,8 +342,8 @@ msgstr "CSS bestand URL"
 msgid "Font Family"
 msgstr "Font-familie"
 
-msgid "Enter font stack, e.g. \"Open Sans\", sans-serif"
-msgstr "Voer font stack in, bijv. \"Open Sans\", sans-serif"
+msgid "Enter font stack, e.g. 'Open Sans', sans-serif"
+msgstr "Voer font stack in, bijv. 'Open Sans', sans-serif"
 
 msgid "Form Background"
 msgstr "Formulier achtergrond"
@@ -560,9 +560,9 @@ msgstr "Maximaal verblijf (dagen)"
 msgid "Booking Instructions"
 msgstr "Instructies voor boeking"
 
-msgid "Set amenities in the \"Amenities\" box on the right (tags)."
+msgid "Set amenities in the 'Amenities' box on the right (tags)."
 msgstr ""
-"Stel voorzieningen in bij de sectie \"Voorzieningen\" aan de rechterkant "
+"Stel voorzieningen in bij de sectie 'Voorzieningen' aan de rechterkant "
 "(tags)."
 
 msgid "Currency"
@@ -588,10 +588,10 @@ msgstr "Prijs per persoon (eenmalig)"
 
 msgid ""
 "Seasonal prices (Christmas, New Year, weekend...) can be set in the "
-"\"Apartments → Rates\" menu. (MVP: basic UI is simple.)"
+"'Apartments → Rates' menu. (MVP: basic UI is simple.)"
 msgstr ""
 "Seizoensgebonden prijzen (Kerstmis, Oud en Nieuw, weekend...) kunnen worden "
-"ingesteld in het menu \"Appartementen → Tarieven\"."
+"ingesteld in het menu 'Appartementen → Tarieven'."
 
 msgid ""
 "Select services available for this unit. You can override price or make them"
@@ -1051,8 +1051,8 @@ msgstr "Styling voor de dagnummers in het kalenderraster."
 msgid "Calendar Labels Font"
 msgstr "Lettertype kalenderlabels"
 
-msgid "Styling for the \"Available\", \"Occupied\", etc. labels below the calendar.\\"
-msgstr "Styling voor de labels \"Beschikbaar\", \"Bezet\", enz. onder de kalender."
+msgid "Styling for the 'Available', 'Occupied', etc. labels below the calendar."
+msgstr "Styling voor de labels 'Beschikbaar', 'Bezet', enz. onder de kalender."
 
 msgid "Section Headings"
 msgstr "Sectiekopjes"
@@ -1673,10 +1673,10 @@ msgstr[1] "Nieuwe gastregistratie ontvangen voor %2$s (%1$d gasten)"
 #: includes/cpt.php:260
 msgid ""
 "Seasonal prices (Christmas, New Year, weekend...) can be set in the "
-"\"Apartments -> Rates\" menu."
+"'Apartments -> Rates' menu."
 msgstr ""
 "Seizoensprijzen (Kerstmis, Nieuwjaar, weekend...) kunnen worden ingesteld in"
-" het menu \"Appartementen -> Tarieven\"."
+" het menu 'Appartementen -> Tarieven'."
 
 #: includes/cpt.php:128
 msgid "Guest registration form with a custom heading in English."
@@ -2252,11 +2252,11 @@ msgstr "Dag t/m (1-366)"
 msgid "Supports wrap-around ranges, e.g. 350 to 20."
 msgstr "Ondersteunt bereiken over de jaargrens, bijv. 350 tot 20."
 
-msgid "Please fill a valid \"From\" date."
-msgstr "Vul een geldige \"Van\"-datum in."
+msgid "Please fill a valid 'From' date."
+msgstr "Vul een geldige 'Van'-datum in."
 
-msgid "Please fill a valid \"To\" date later than \"From\"."
-msgstr "Vul een geldige \"Tot\"-datum in die later is dan \"Van\"."
+msgid "Please fill a valid 'To' date later than 'From'."
+msgstr "Vul een geldige 'Tot'-datum in die later is dan 'Van'."
 
 msgid "Select at least one month."
 msgstr "Selecteer ten minste een maand."
@@ -2269,6 +2269,7 @@ msgstr "Maanden:"
 
 msgid "Days in year:"
 msgstr "Dagen in het jaar:"
+
 msgid "Jan"
 msgstr "Jan"
 
@@ -2304,4 +2305,61 @@ msgstr "Nov"
 
 msgid "Dec"
 msgstr "Dec"
+
+msgid "Refundable deposit"
+msgstr "Terugbetaalbare borg"
+
+msgid "Refundable deposit (per stay)"
+msgstr "Terugbetaalbare borg (per verblijf)"
+
+msgid "Discount (Fixed Amount per Stay)"
+msgstr "Korting (vast bedrag per verblijf)"
+
+msgid "Surcharge (Fixed Amount per Stay)"
+msgstr "Toeslag (vast bedrag per verblijf)"
+
+msgid "Discount (% per Stay)"
+msgstr "Korting (% per verblijf)"
+
+msgid "Surcharge (% per Stay)"
+msgstr "Toeslag (% per verblijf)"
+
+msgid "Discount $ (per stay)"
+msgstr "Korting $ (per verblijf)"
+
+msgid "Surcharge $ (per stay)"
+msgstr "Toeslag $ (per verblijf)"
+
+msgid "Discount % (per stay)"
+msgstr "Korting % (per verblijf)"
+
+msgid "Surcharge % (per stay)"
+msgstr "Toeslag % (per verblijf)"
+
+msgid "Show this rate name in calculator breakdown"
+msgstr "Toon deze tariefnaam in de calculator-uitsplitsing"
+
+msgid "Rate name translations for calculator"
+msgstr "Vertalingen van tariefnaam voor calculator"
+
+msgid ""
+"Used only when 'Show this rate name in calculator breakdown' is enabled. "
+"Empty value = fallback to Name."
+msgstr ""
+"Alleen gebruikt wanneer 'Toon deze tariefnaam in de calculator-"
+"uitsplitsing' is ingeschakeld. Lege waarde = terugvallen op Naam."
+
+msgid "Translated Name"
+msgstr "Vertaalde naam"
+
+msgid "Language"
+msgstr "Taal"
+
+#: includes/admin.php
+msgid "Include Refundable Deposit in Online Payment"
+msgstr "Terugbetaalbare borg opnemen in online betaling"
+
+#: includes/admin.php
+msgid "When enabled, card and bank transfer payments are charged including refundable deposit."
+msgstr "Wanneer ingeschakeld, worden kaart- en bankoverschrijvingsbetalingen inclusief terugbetaalbare borg in rekening gebracht."
 

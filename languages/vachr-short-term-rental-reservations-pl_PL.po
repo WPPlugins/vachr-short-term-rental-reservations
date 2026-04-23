@@ -342,8 +342,8 @@ msgstr "URL pliku CSS"
 msgid "Font Family"
 msgstr "Rodzina czcionek"
 
-msgid "Enter font stack, e.g. \"Open Sans\", sans-serif"
-msgstr "Wprowadź czcionki, np. \"Open Sans\", sans-serif"
+msgid "Enter font stack, e.g. 'Open Sans', sans-serif"
+msgstr "Wprowadź czcionki, np. 'Open Sans', sans-serif"
 
 msgid "Form Background"
 msgstr "Tło formularza"
@@ -557,8 +557,8 @@ msgstr "Maksymalny pobyt (dni)"
 msgid "Booking Instructions"
 msgstr "Instrukcje rezerwacji"
 
-msgid "Set amenities in the \"Amenities\" box on the right (tags)."
-msgstr "Ustaw udogodnienia w polu \"Udogodnienia\" po prawej stronie (tagi)."
+msgid "Set amenities in the 'Amenities' box on the right (tags)."
+msgstr "Ustaw udogodnienia w polu 'Udogodnienia' po prawej stronie (tagi)."
 
 msgid "Currency"
 msgstr "Waluta"
@@ -583,10 +583,10 @@ msgstr "Cena za osobę (jednorazowo)"
 
 msgid ""
 "Seasonal prices (Christmas, New Year, weekend...) can be set in the "
-"\"Apartments → Rates\" menu. (MVP: basic UI is simple.)"
+"'Apartments → Rates' menu. (MVP: basic UI is simple.)"
 msgstr ""
 "Ceny sezonowe (Boże Narodzenie, Nowy Rok, weekendy...) można ustawić w menu "
-"\"Apartamenty → Ceny\"."
+"'Apartamenty → Ceny'."
 
 msgid ""
 "Select services available for this unit. You can override price or make them"
@@ -1046,7 +1046,7 @@ msgstr "Stylizacja numerów dni w siatce kalendarza."
 msgid "Calendar Labels Font"
 msgstr "Czcionka etykiet kalendarza"
 
-msgid "Styling for the \"Available\", \"Occupied\", etc. labels below the calendar."
+msgid "Styling for the 'Available', 'Occupied', etc. labels below the calendar."
 msgstr "Stylizacja etykiet „Dostępne”, „Zajęte” itp. pod kalendarzem."
 
 msgid "Section Headings"
@@ -1668,7 +1668,7 @@ msgstr[1] "Otrzymano nową rejestrację gościa dla %2$s (%1$d gości)"
 #: includes/cpt.php:260
 msgid ""
 "Seasonal prices (Christmas, New Year, weekend...) can be set in the "
-"\"Apartments -> Rates\" menu."
+"'Apartments -> Rates' menu."
 msgstr ""
 "Ceny sezonowe (Boże Narodzenie, Nowy Rok, weekend...) można ustawić w menu "
 "„Apartamenty -> Ceny”."
@@ -2248,11 +2248,11 @@ msgstr "Dzien do (1-366)"
 msgid "Supports wrap-around ranges, e.g. 350 to 20."
 msgstr "Obsluguje zakresy przechodzace przez koniec roku, np. 350 do 20."
 
-msgid "Please fill a valid \"From\" date."
-msgstr "Podaj prawidłową datę \"Od\"."
+msgid "Please fill a valid 'From' date."
+msgstr "Podaj prawidłową datę 'Od'."
 
-msgid "Please fill a valid \"To\" date later than \"From\"."
-msgstr "Podaj prawidłową datę \"Do\" późniejszą niż \"Od\"."
+msgid "Please fill a valid 'To' date later than 'From'."
+msgstr "Podaj prawidłową datę 'Do' późniejszą niż 'Od'."
 
 msgid "Select at least one month."
 msgstr "Wybierz co najmniej jeden miesiac."
@@ -2265,6 +2265,7 @@ msgstr "Miesiace:"
 
 msgid "Days in year:"
 msgstr "Dni w roku:"
+
 msgid "Jan"
 msgstr "Sty"
 
@@ -2300,4 +2301,61 @@ msgstr "Lis"
 
 msgid "Dec"
 msgstr "Gru"
+
+msgid "Refundable deposit"
+msgstr "Zwrotna kaucja"
+
+msgid "Refundable deposit (per stay)"
+msgstr "Zwrotna kaucja (za pobyt)"
+
+msgid "Discount (Fixed Amount per Stay)"
+msgstr "Rabat (stała kwota za pobyt)"
+
+msgid "Surcharge (Fixed Amount per Stay)"
+msgstr "Dopłata (stała kwota za pobyt)"
+
+msgid "Discount (% per Stay)"
+msgstr "Rabat (% za pobyt)"
+
+msgid "Surcharge (% per Stay)"
+msgstr "Dopłata (% za pobyt)"
+
+msgid "Discount $ (per stay)"
+msgstr "Rabat $ (za pobyt)"
+
+msgid "Surcharge $ (per stay)"
+msgstr "Dopłata $ (za pobyt)"
+
+msgid "Discount % (per stay)"
+msgstr "Rabat % (za pobyt)"
+
+msgid "Surcharge % (per stay)"
+msgstr "Dopłata % (za pobyt)"
+
+msgid "Show this rate name in calculator breakdown"
+msgstr "Pokaż nazwę tej stawki w rozbiciu kalkulatora"
+
+msgid "Rate name translations for calculator"
+msgstr "Tłumaczenia nazwy stawki dla kalkulatora"
+
+msgid ""
+"Used only when 'Show this rate name in calculator breakdown' is enabled. "
+"Empty value = fallback to Name."
+msgstr ""
+"Używane tylko, gdy włączono „Pokaż nazwę tej stawki w rozbiciu kalkulatora”."
+" Pusta wartość = użyj Nazwy."
+
+msgid "Translated Name"
+msgstr "Przetłumaczona nazwa"
+
+msgid "Language"
+msgstr "Język"
+
+#: includes/admin.php
+msgid "Include Refundable Deposit in Online Payment"
+msgstr "Uwzględnij kaucję zwrotną w płatności online"
+
+#: includes/admin.php
+msgid "When enabled, card and bank transfer payments are charged including refundable deposit."
+msgstr "Po włączeniu płatności kartą i przelewem bankowym są pobierane razem z kaucją zwrotną."
 

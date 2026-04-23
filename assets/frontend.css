@@ -13,6 +13,11 @@
     flex-wrap: wrap;
 }
 
+/* Ensure hidden rows in price breakdown stay hidden even when display is defined elsewhere. */
+.vstrb [hidden] {
+    display: none !important;
+}
+
 /* Honeypot must stay hidden even if inline styles are altered by filters. */
 .vstrb .vstrb-hp {
     display: none !important;

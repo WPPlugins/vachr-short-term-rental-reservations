@@ -206,7 +206,7 @@ class VSTRB_CPT {
 
 		echo '<p><label><strong>'.esc_html__('Booking Instructions', 'vachr-short-term-rental-reservations').'</strong></label><br/>'.
 			 '<textarea style="width:100%;min-height:120px" name="_vstrb_instructions">'.esc_textarea($instructions).'</textarea></p>';
-		echo '<p style="color:#666">'.esc_html__('Set amenities in the "Amenities" box on the right (tags).', 'vachr-short-term-rental-reservations').'</p>';
+		echo '<p style="color:#666">'.esc_html__("Set amenities in the 'Amenities' box on the right (tags).", 'vachr-short-term-rental-reservations').'</p>';
 	}
 
 	public static function render_pricing($post) {
@@ -239,6 +239,7 @@ class VSTRB_CPT {
 			$c_per_stay = get_post_meta($post->ID, '_vstrb_price_per_stay_' . $c, true);
 			$c_per_night = get_post_meta($post->ID, '_vstrb_price_per_night_' . $c, true);
 			$c_per_person = get_post_meta($post->ID, '_vstrb_price_per_person_' . $c, true);
+			$c_refundable_deposit = get_post_meta($post->ID, '_vstrb_refundable_deposit_' . $c, true);
 
 			echo '<div style="background:#f9f9f9;padding:10px;margin-bottom:10px;border:1px solid #ddd;">';
 			echo '<h4>' . sprintf(
@@ -257,6 +258,8 @@ class VSTRB_CPT {
 				 wp_kses(self::field('_vstrb_price_per_night_'.$c, $c_per_night, 'number', 'e.g. 100'), self::allowed_input_html()).'</p>';
 			echo '<p><label><strong>'.esc_html__('Price per person (one-time)', 'vachr-short-term-rental-reservations').'</strong></label><br/>'.
 				 wp_kses(self::field('_vstrb_price_per_person_'.$c, $c_per_person, 'number', 'e.g. 50'), self::allowed_input_html()).'</p>';
+			echo '<p><label><strong>'.esc_html__('Refundable deposit (per stay)', 'vachr-short-term-rental-reservations').'</strong></label><br/>'.
+				 wp_kses(self::field('_vstrb_refundable_deposit_'.$c, $c_refundable_deposit, 'number', 'e.g. 200'), self::allowed_input_html()).'</p>';
 			echo '</div></div>';
 		}
 
@@ -446,6 +449,7 @@ class VSTRB_CPT {
 			$fields[] = '_vstrb_price_per_stay_' . $c;
 			$fields[] = '_vstrb_price_per_night_' . $c;
 			$fields[] = '_vstrb_price_per_person_' . $c;
+			$fields[] = '_vstrb_refundable_deposit_' . $c;
 		}
 
 		foreach ($fields as $f) {

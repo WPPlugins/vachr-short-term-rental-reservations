@@ -1,10 +1,10 @@
-=== Vachr Short-Term Rental Reservations ===
+﻿=== Vachr Short-Term Rental Reservations ===
 Contributors: chuckumi
 Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.6.2
+Stable tag: 1.7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -73,10 +73,10 @@ Use the shortcode `[vstrb_booking_form unit="YOUR_ID"]`.
 
 Optional parameters:
 
-* `months="N"` Ä‚ËĂ˘â€šÂ¬Ă˘â‚¬ĹĄ number of calendar months to display (default: `1`).
-* `grid="N"` Ä‚ËĂ˘â€šÂ¬Ă˘â‚¬ĹĄ number of month columns in the calendar grid (default: `1`).
-* `currency="CODE"` Ä‚ËĂ˘â€šÂ¬Ă˘â‚¬ĹĄ currency code used in the price breakdown (default: `EUR`).
-* `language="CODE"` Ä‚ËĂ˘â€šÂ¬Ă˘â‚¬ĹĄ two-letter language code (e.g. `cs`, `de`, `en`) used for services, contact field labels, and the price quote. If omitted, the language of the current page (reflected in the `<html lang>` attribute, set automatically by multilingual plugins) is used; the visitor's browser language serves as a last resort fallback.
+* `months="N"` - number of calendar months to display (default: `1`).
+* `grid="N"` - number of month columns in the calendar grid (default: `1`).
+* `currency="CODE"` - currency code used in the price breakdown (default: `EUR`).
+* `language="CODE"` - two-letter language code (e.g. `cs`, `de`, `en`) used for services, contact field labels, and the price quote. If omitted, the language of the current page (reflected in the `<html lang>` attribute, set automatically by multilingual plugins) is used; the visitor's browser language serves as a last resort fallback.
 
 Example: `[vstrb_booking_form unit="YOUR_ID" language="de"]`
 
@@ -84,24 +84,24 @@ Example: `[vstrb_booking_form unit="YOUR_ID" language="de"]`
 Use the shortcode `[vstrb_availability_calendar unit="YOUR_ID" months="3"]`.
 
 = How do I collect guest registration data (e.g. from Booking.com guests)? =
-Use the shortcode `[vstrb_guest_registration unit="YOUR_ID"]` on any page. Share the link with your guest Ä‚ËĂ˘â€šÂ¬Ă˘â‚¬ĹĄ they fill in their personal details without needing to register. Submitted data is saved to the database and sent by email to both the admin and the guest. You can review all registrations under **Bookings Ä‚ËĂ˘â‚¬Â Ă˘â‚¬â„˘ Guest Registrations** in the admin panel.
+Use the shortcode `[vstrb_guest_registration unit="YOUR_ID"]` on any page. Share the link with your guest - they fill in their personal details without needing to register. Submitted data is saved to the database and sent by email to both the admin and the guest. You can review all registrations under **Bookings -> Guest Registrations** in the admin panel.
 
 Optional parameters:
 
-* `title="TEXT"` Ä‚ËĂ˘â€šÂ¬Ă˘â‚¬ĹĄ custom heading displayed above the form. If omitted, the apartment name is used as the heading.
-* `language="LOCALE"` Ä‚ËĂ˘â€šÂ¬Ă˘â‚¬ĹĄ locale code (e.g. `cs_CZ`, `de_DE`, `en_US`) to render the form labels in a specific language. If omitted, the current site language is used.
+* `title="TEXT"` - custom heading displayed above the form. If omitted, the apartment name is used as the heading.
+* `language="LOCALE"` - locale code (e.g. `cs_CZ`, `de_DE`, `en_US`) to render the form labels in a specific language. If omitted, the current site language is used.
 
-Example: `[vstrb_guest_registration unit="YOUR_ID" title="ApartmĂ„â€šĂ‹â€ˇn ModrĂ„â€šĂ‹ĹĄ dĂ„Ä…ÄąÂ»m" language="cs_CZ"]`
+Example: `[vstrb_guest_registration unit="YOUR_ID" title="Apartment Modry Dum" language="cs_CZ"]`
 
 = Can I pre-fill the guest registration form from a URL? =
 Yes. The `[vstrb_guest_registration]` shortcode reads the following GET parameters and pre-fills the corresponding form fields:
 
-* `date_from` Ä‚ËĂ˘â€šÂ¬Ă˘â‚¬ĹĄ check-in date (format: `YYYY-MM-DD`)
-* `date_to` Ä‚ËĂ˘â€šÂ¬Ă˘â‚¬ĹĄ check-out date (format: `YYYY-MM-DD`)
-* `first_name` Ä‚ËĂ˘â€šÂ¬Ă˘â‚¬ĹĄ guest's first name (pre-fills the first guest block)
-* `last_name` Ä‚ËĂ˘â€šÂ¬Ă˘â‚¬ĹĄ guest's last name (pre-fills the first guest block)
-* `source` Ä‚ËĂ˘â€šÂ¬Ă˘â‚¬ĹĄ booking source; accepted values: `booking_com`, `airbnb`, `vrbo`, `expedia`, `direct`, `other`
-* `booking_ref` Ä‚ËĂ˘â€šÂ¬Ă˘â‚¬ĹĄ booking reference number
+* `date_from` - check-in date (format: `YYYY-MM-DD`)
+* `date_to` - check-out date (format: `YYYY-MM-DD`)
+* `first_name` - guest's first name (pre-fills the first guest block)
+* `last_name` - guest's last name (pre-fills the first guest block)
+* `source` - booking source; accepted values: `booking_com`, `airbnb`, `vrbo`, `expedia`, `direct`, `other`
+* `booking_ref` - booking reference number
 
 Example URL:
 `https://bayernrelax.eu/en/accommodation-registration-tourist-tax/?date_from=2026-07-01&date_to=2026-07-07&first_name=John&last_name=Doe&source=booking_com&booking_ref=1234567890`
@@ -109,6 +109,25 @@ Example URL:
 This is useful when sending a registration link directly from a booking confirmation email.
 
 == Changelog ==
+
+= 1.7.3 =
+* Fixed Rates & Discounts editing so updating an existing rate no longer duplicates currency values or applies the same discount multiple times.
+* Added automatic cleanup for duplicate rate rows created by previous edits.
+* Added setting **Include Refundable Deposit in Online Payment** to control whether refundable deposit is charged during online card payment.
+* Improved stay adjustment flow and corrected refundable deposit placement in total calculations.
+* Updated and standardized translation strings/quote formatting across all bundled language files.
+
+= 1.7.2 =
+* Added detailed discount and surcharge breakdown in frontend price summary, including full i18n support.
+* Refactored pricing adjustment logic to clearly separate per-day and per-stay adjustments.
+* Improved rates engine support for fixed amount and percentage discounts/surcharges applied per stay.
+
+= 1.7.1 =
+* Added refundable deposit support to booking flow, REST responses, and frontend quote display.
+* Added/updated localization strings for refundable deposit labels across bundled language packs.
+
+= 1.7.0 =
+* Enhanced pricing calculations and discount breakdown handling in quote computation.
 
 = 1.6.2 =
 * Fixed months translations in admin rates.
@@ -143,7 +162,7 @@ This is useful when sending a registration link directly from a booking confirma
 = 1.5.5 =
 * Extended guest registration form with optional billing details section (`Add Billing Details` button).
 * Added billing fields storage for guest registration groups (`billing_name`, `company_id`, `vat_id`, billing address).
-* Added `Edit contact` action in **Bookings Ä‚ËĂ˘â‚¬Â Ă˘â‚¬â„˘ Guest Registrations** to update shared contact and billing data for a whole registration group.
+* Added `Edit contact` action in **Bookings -> Guest Registrations** to update shared contact and billing data for a whole registration group.
 * Added `Edit guest` action in registration detail rows to update individual guest identity/document/address fields.
 * Added `Print invoice` action for registration groups with a one-click printable invoice page.
 * Extended Guest Registrations CSV export with billing columns.
@@ -174,7 +193,7 @@ This is useful when sending a registration link directly from a booking confirma
 * update: Simplify plugin references and add styling enhancements with external link
 
 = 1.5.0 =
-* Added optional per-night price display directly in calendar day cells. Configure in **General Settings Ä‚ËĂ˘â‚¬Â Ă˘â‚¬â„˘ Calendar Price Display** (global default) or override per apartment in the apartment editor (Details metabox). Three modes: hidden (default), show nightly price, or show discount/surcharge delta only. For per-person pricing modes, the nightly price is calculated using the apartment's configured capacity. Rates with a minimum stay requirement higher than 1 night are excluded from the calendar display.
+* Added optional per-night price display directly in calendar day cells. Configure in **General Settings -> Calendar Price Display** (global default) or override per apartment in the apartment editor (Details metabox). Three modes: hidden (default), show nightly price, or show discount/surcharge delta only. For per-person pricing modes, the nightly price is calculated using the apartment's configured capacity. Rates with a minimum stay requirement higher than 1 night are excluded from the calendar display.
 * Added minimum price support for calendars and new "from price" labels to clarify displayed pricing context.
 * Added configurable styling options for calendar price badges, including badge background/text colors, badge size, discount strip color, surcharge strip color, and price-mode label color/size/style.
 * Added bold and italic styling options for the calendar price-mode label.
@@ -185,10 +204,10 @@ This is useful when sending a registration link directly from a booking confirma
 
 = 1.4.9 =
 * Fixed service names displaying in wrong language when using a multilingual plugin (e.g. Polylang): REST endpoints now correctly switch locale using the full locale code resolved via the active multilingual plugin.
-* Replaced static CAPTCHA (`2 + 3`) with a server-signed dynamic math challenge (random addition or subtraction of small numbers). The correct answer is HMAC-signed with a 30-minute expiry Ä‚ËĂ˘â€šÂ¬Ă˘â‚¬ĹĄ impossible to bypass by hardcoding the answer.
+* Replaced static CAPTCHA (`2 + 3`) with a server-signed dynamic math challenge (random addition or subtraction of small numbers). The correct answer is HMAC-signed with a 30-minute expiry - impossible to bypass by hardcoding the answer.
 
 = 1.4.8 =
-* Added `language` attribute to `[vstrb_booking_form]` shortcode Ä‚ËĂ˘â€šÂ¬Ă˘â‚¬ĹĄ sets the locale for services, contact field labels, and price quote. Priority: shortcode attribute Ä‚ËĂ˘â‚¬Â Ă˘â‚¬â„˘ page language (`<html lang>`) Ä‚ËĂ˘â‚¬Â Ă˘â‚¬â„˘ visitor's browser language.
+* Added `language` attribute to `[vstrb_booking_form]` shortcode - sets the locale for services, contact field labels, and price quote. Priority: shortcode attribute -> page language (`<html lang>`) -> visitor's browser language.
 * Extended API requests to include locale data for services, contact fields, and price quote.
 
 = 1.4.7 =
@@ -240,8 +259,8 @@ This is useful when sending a registration link directly from a booking confirma
 * Fixed undefined array key warnings on fresh installations when visual settings have not been configured yet (`cal_date_size`, `cal_date_color`, `cal_lbl_size`, `cal_lbl_color`, `cal_h_size`, `cal_h_color`, `cal_h_align`, `frm_h_size`, `frm_h_color`).
 
 = 1.3.4 =
-* Added `title` attribute to `[vstrb_guest_registration]` shortcode Ä‚ËĂ˘â€šÂ¬Ă˘â‚¬ĹĄ allows setting a custom heading above the form. Defaults to the apartment name.
-* Added `language` attribute to `[vstrb_guest_registration]` shortcode Ä‚ËĂ˘â€šÂ¬Ă˘â‚¬ĹĄ renders all form labels in the specified locale (e.g. `cs_CZ`, `de_DE`). Uses `switch_to_locale()` / `restore_current_locale()` so the rest of the page is unaffected.
+* Added `title` attribute to `[vstrb_guest_registration]` shortcode - allows setting a custom heading above the form. Defaults to the apartment name.
+* Added `language` attribute to `[vstrb_guest_registration]` shortcode - renders all form labels in the specified locale (e.g. `cs_CZ`, `de_DE`). Uses `switch_to_locale()` / `restore_current_locale()` so the rest of the page is unaffected.
 * Updated Shortcode Guide in the Apartments admin list with documentation and an example for both new attributes.
 
 = 1.3.3 =
@@ -251,7 +270,7 @@ This is useful when sending a registration link directly from a booking confirma
 
 = 1.3.2 =
 * Extended guest registration form: added Booking Source dropdown (Booking.com, Airbnb, VRBO, Expedia, Direct, Other) and Booking Reference number field.
-* Form fields can be pre-filled via GET parameters (`date_from`, `date_to`, `first_name`, `last_name`, `source`, `booking_ref`) Ä‚ËĂ˘â€šÂ¬Ă˘â‚¬ĹĄ useful for linking directly from booking confirmation emails.
+* Form fields can be pre-filled via GET parameters (`date_from`, `date_to`, `first_name`, `last_name`, `source`, `booking_ref`) - useful for linking directly from booking confirmation emails.
 * Source and booking reference are stored in the database, shown in the admin Guest Registrations table, and included in admin notification emails.
 
 = 1.3.1 =
@@ -259,10 +278,10 @@ This is useful when sending a registration link directly from a booking confirma
 * Added full translations for guest registration feature in all 11 supported languages (cs_CZ, de_DE, es_ES, fr_FR, it_IT, ja, nl_NL, pl_PL, pt_PT, ru_RU, zh_CN).
 
 = 1.3.0 =
-* Added `[vstrb_guest_registration unit="ID"]` shortcode Ä‚ËĂ˘â€šÂ¬Ă˘â‚¬ĹĄ a standalone registration form for guests who book through external channels (e.g. Booking.com). No WordPress account required.
-* New database table `wp_vstrb_guest_registrations` stores: first name, last name, date of birth, permanent address, document type & number, nationality, accommodation dates, and email Ä‚ËĂ˘â€šÂ¬Ă˘â‚¬ĹĄ linked to a specific apartment.
+* Added `[vstrb_guest_registration unit="ID"]` shortcode - a standalone registration form for guests who book through external channels (e.g. Booking.com). No WordPress account required.
+* New database table `wp_vstrb_guest_registrations` stores: first name, last name, date of birth, permanent address, document type & number, nationality, accommodation dates, and email - linked to a specific apartment.
 * Submitted registrations trigger automatic email notifications to both the admin and the guest.
-* New admin page **Bookings Ä‚ËĂ˘â‚¬Â Ă˘â‚¬â„˘ Guest Registrations** with a filterable table overview and per-record delete action.
+* New admin page **Bookings -> Guest Registrations** with a filterable table overview and per-record delete action.
 
 = 1.2.2 =
 * Added `Available Languages` setting in General Settings (comma-separated language codes).
@@ -274,7 +293,7 @@ This is useful when sending a registration link directly from a booking confirma
 * Added a `Single Night Only` rule so you can target one-night stays precisely.
 * Extended live price breakdown with a dedicated surcharge line.
 * Improved live price breakdown for services: each selected service is now shown on its own line with quantity, unit price, and line total.
-* Added support for unlimited validity on rates and discounts with a new Ä‚ËĂ˘â€šÂ¬Äąâ€şNo end dateÄ‚ËĂ˘â€šÂ¬ÄąÄ„ option.
+* Added support for unlimited validity on rates and discounts with a new No end date option.
 
 = 1.2.0 =
 * Added minimum-stay discount tiers (e.g., weekly discounts), with longer stays taking precedence.
@@ -290,3 +309,5 @@ This is useful when sending a registration link directly from a booking confirma
 
 = 1.1.0 =
 * Initial release on WordPress.org.
+
+
