@@ -954,7 +954,7 @@ class VSTRB_REST {
 		]);
 
 		register_rest_route('vstrb/v1', '/payment/mollie/webhook', [
-			'methods' => 'POST',
+			'methods' => ['GET', 'POST'],
 			'callback' => [__CLASS__, 'mollie_webhook'],
 			'permission_callback' => '__return_true',
 		]);
@@ -2635,6 +2635,14 @@ class VSTRB_REST {
 	}
 
 	public static function mollie_webhook($req) {
+		if (strtoupper((string) $req->get_method()) !== 'POST') {
+			return new WP_REST_Response([
+				'ok' => true,
+				'endpoint' => 'mollie_webhook',
+				'message' => 'Mollie webhook endpoint is registered. Use POST requests for payment updates.',
+			], 200);
+		}
+
 		$data = $req->get_body_params();
 		if (!is_array($data) || empty($data['id'])) {
 			$data = self::request_json_array($req);
@@ -2954,5 +2962,4 @@ class VSTRB_REST {
 	// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value, PluginCheck.Security.DirectDB.UnescapedDBParameter
 }
 
-add_action('rest_api_init', ['VSTRB_REST', 'register']);
 add_filter('rest_pre_serve_request', ['VSTRB_REST', 'serve_raw_ical_export'], 10, 4);
