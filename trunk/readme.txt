@@ -1,0 +1,339 @@
+﻿=== Vachr Short-Term Rental Reservations ===
+Contributors: chuckumi
+Tags: booking, rental, calendar, ical, reservation
+Requires at least: 5.0
+Tested up to: 6.9
+Requires PHP: 7.2
+Stable tag: 1.7.9
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+A professional short-term rental booking engine for WordPress with two-way iCal synchronization.
+
+== Description ==
+
+The **Vachr Short-Term Rental Reservations** is the ultimate, all-in-one booking and management solution for WordPress, designed specifically for property owners and managers who need full control without complexity. It transforms your WordPress site into a professional rental platform for apartments, vacation homes, or rooms, offering everything you need for effortless property management in one place.
+
+[youtube https://www.youtube.com/watch?v=ss2JD-JexpM]
+Video tutorial: https://www.youtube.com/watch?v=ss2JD-JexpM
+*Watch this video to see how to manage and use the system.*
+
+This plugin is a complete powerhouse that handles everything from initial booking to guest registration. It features a highly flexible pricing engine for creating complex discounts and seasonal rates, fully customizable registration forms with custom fields, and the ability to offer additional services with their own pricing. The entire system is translatable and allows you to tailor the visual appearance of your forms to perfectly match your website's brand.
+
+This plugin is completely free to use. However, if you find it helpful and would like to support its further development, any small donation (even just a few Euros) is greatly appreciated. Your support will help me implement upcoming features like automated arrival reminders and many others. You can manage an unlimited number of apartments, everything is fully translatable, and it offers all the essential tools without limitations. I use it myself and can personally vouch for its reliability and effectiveness.
+
+Need help with setup? I offer one-time WordPress setup for short-term rentals, including connection to Booking.com, Airbnb, and more for 100 EUR, plus optional yearly light support for 20 EUR.
+
+= Key Advantages =
+* **Ultimate All-in-One Tool:** Manage everything from bookings and pricing to guest registration and custom services in one intuitive interface.
+* **Flexible Discounts & Pricing:** Create advanced seasonal pricing, weekend rates, and dynamic discounts based on stay duration or specific conditions.
+* **Rental Season Control:** Close apartments for exact date ranges, recurring months, or recurring day ranges when the property is not available.
+* **Stripe Payments & Flexible Checkout:** Accept online card payments via Stripe, and optionally enable bank transfer or cash payment methods.
+* **Custom Registration Forms:** Build your own registration forms with custom fields to collect exactly the guest data you need.
+* **Custom Services with Pricing:** Offer and manage additional services (like cleaning, breakfast, or bike rentals) with their own configurable prices.
+* **Total Visual Control:** Easily customize the look and feel of your booking calendars and forms to match your site's design.
+* **Two-Way iCal Integration:** Automatic synchronization with major travel agencies (Airbnb, Booking.com, VRBO) to eliminate the risk of overbooking.
+* **Fully Translatable:** Ready for international guests with multi-language support and easy translation management.
+* **Lightweight & Fast:** Optimized for performance to ensure your site remains quick for visitors.
+
+== Screenshots ==
+
+1. Frontend availability calendar.
+2. Booking form - guest contact information.
+3. Booking form - services and price overview.
+4. Admin - Unit management and settings.
+5. Admin - Rates and pricing engine configuration.
+6. Admin - Apartment-specific services configuration.
+7. Admin - Bookings overview from website and external channels (Booking.com, Airbnb, etc.).
+8. Admin - Customizing the visual appearance of the calendar and forms.
+9. Admin - Guest registration management for tourist tax records.
+10. Admin - Advanced discounts and seasonal pricing rules.
+11. Admin - Two-way iCal synchronization settings for external OTAs.
+12. Admin - Global services and amenities management.
+13. Public guest registration form for collecting tourist tax data.
+14. Admin - Payment methods configuration.
+15. Admin - Invoice management.
+16. Booking form - payment form.
+17. Payment page via Stripe.
+
+== Installation ==
+
+[youtube https://www.youtube.com/watch?v=ss2JD-JexpM]
+Video tutorial: https://www.youtube.com/watch?v=ss2JD-JexpM
+*Watch this video to see how to manage and use the system.*
+
+1. Upload the plugin files to the `/wp-content/plugins/vachr-short-term-rental-reservations` directory, or install the plugin through the WordPress plugins screen directly.
+2. Activate the plugin through the 'Plugins' screen in WordPress.
+3. Go to the 'Apartments' menu to create your first rental unit.
+4. Use the provided shortcodes to display the booking form or calendar on your pages.
+
+== Frequently Asked Questions ==
+
+= How do I display the booking form? =
+Use the shortcode `[vstrb_booking_form unit="YOUR_ID"]`.
+
+Optional parameters:
+
+* `months="N"` - number of calendar months to display (default: `1`).
+* `grid="N"` - number of month columns in the calendar grid (default: `1`).
+* `currency="CODE"` - currency code used in the price breakdown (default: `EUR`).
+* `language="CODE"` - two-letter language code (e.g. `cs`, `de`, `en`) used for services, contact field labels, and the price quote. If omitted, the language of the current page (reflected in the `<html lang>` attribute, set automatically by multilingual plugins) is used; the visitor's browser language serves as a last resort fallback.
+
+Example: `[vstrb_booking_form unit="YOUR_ID" language="de"]`
+
+= How do I display the availability calendar? =
+Use the shortcode `[vstrb_availability_calendar unit="YOUR_ID" months="3"]`.
+
+= How do I collect guest registration data (e.g. from Booking.com guests)? =
+Use the shortcode `[vstrb_guest_registration unit="YOUR_ID"]` on any page. Share the link with your guest - they fill in their personal details without needing to register. Submitted data is saved to the database and sent by email to both the admin and the guest. You can review all registrations under **Bookings -> Guest Registrations** in the admin panel.
+
+Optional parameters:
+
+* `title="TEXT"` - custom heading displayed above the form. If omitted, the apartment name is used as the heading.
+* `language="LOCALE"` - locale code (e.g. `cs_CZ`, `de_DE`, `en_US`) to render the form labels in a specific language. If omitted, the current site language is used.
+
+Example: `[vstrb_guest_registration unit="YOUR_ID" title="Apartment Modry Dum" language="cs_CZ"]`
+
+= Can I pre-fill the guest registration form from a URL? =
+Yes. The `[vstrb_guest_registration]` shortcode reads the following GET parameters and pre-fills the corresponding form fields:
+
+* `date_from` - check-in date (format: `YYYY-MM-DD`)
+* `date_to` - check-out date (format: `YYYY-MM-DD`)
+* `first_name` - guest's first name (pre-fills the first guest block)
+* `last_name` - guest's last name (pre-fills the first guest block)
+* `source` - booking source; accepted values: `booking_com`, `airbnb`, `vrbo`, `expedia`, `direct`, `other`
+* `booking_ref` - booking reference number
+
+Example URL:
+`https://bayernrelax.eu/en/accommodation-registration-tourist-tax/?date_from=2026-07-01&date_to=2026-07-07&first_name=John&last_name=Doe&source=booking_com&booking_ref=1234567890`
+
+This is useful when sending a registration link directly from a booking confirmation email.
+
+== Changelog ==
+
+= 1.7.9 =
+* Fixed Mollie webhook handling for webhook test events such as `hook.ping`, returning HTTP 200 instead of treating event IDs as payment IDs.
+
+= 1.7.8 =
+* Fixed Mollie webhook route diagnostics by allowing GET checks on the webhook URL while keeping POST as the payment update handler.
+* Removed duplicate REST route registration hook from the REST include file.
+
+= 1.7.7 =
+* Added weekday-based Rates & Discounts validity so prices, discounts, and surcharges can apply on selected days of the week.
+* Added annual date/range validity for Rates & Discounts using yearless dates such as `1.5.`, `8.5.`, or `24.12.-26.12.` that repeat every year.
+
+= 1.7.6 =
+* Fixed weekend pricing rules so weekend discounts and surcharges apply only to Friday-to-Saturday and Saturday-to-Sunday nights, not Sunday-to-Monday.
+* Updated the Rates & Discounts admin label to clarify that weekend pricing means weekend nights only.
+
+= 1.7.5 =
+* Fixed closed days to display as Closed/Zavřeno instead of Occupied/Obsazeno in the frontend calendar.
+* Fixed closed-period calendar selection so closed days cannot be selected in the booking calendar.
+* Added apartment closed-period rules for exact date ranges, recurring closed months, and recurring day ranges.
+* Closed periods now appear as unavailable in the frontend calendar and block quote/booking submissions.
+
+= 1.7.4 =
+* Added global Rates & Discounts rules for all apartments, with apartment-specific matching rules taking precedence.
+* Added rate enable/disable controls, cloning for rate groups, and an Always validity option.
+
+= 1.7.3 =
+* Fixed Rates & Discounts editing so updating an existing rate no longer duplicates currency values or applies the same discount multiple times.
+* Added automatic cleanup for duplicate rate rows created by previous edits.
+* Added setting **Include Refundable Deposit in Online Payment** to control whether refundable deposit is charged during online card payment.
+* Improved stay adjustment flow and corrected refundable deposit placement in total calculations.
+* Updated and standardized translation strings/quote formatting across all bundled language files.
+
+= 1.7.2 =
+* Added detailed discount and surcharge breakdown in frontend price summary, including full i18n support.
+* Refactored pricing adjustment logic to clearly separate per-day and per-stay adjustments.
+* Improved rates engine support for fixed amount and percentage discounts/surcharges applied per stay.
+
+= 1.7.1 =
+* Added refundable deposit support to booking flow, REST responses, and frontend quote display.
+* Added/updated localization strings for refundable deposit labels across bundled language packs.
+
+= 1.7.0 =
+* Enhanced pricing calculations and discount breakdown handling in quote computation.
+
+= 1.6.2 =
+* Fixed months translations in admin rates.
+* Fixed sanitization/unslashing in Rates admin save handler for `apply_mode`, `months_of_year`, `day_of_year_from`, and `day_of_year_to`.
+* Fixed escaped output in Rates admin list (`date_scope`).
+* Normalized line endings in `includes/shortcodes.php` to avoid mixed line-ending warnings.
+
+= 1.6.1 =
+* Improved calendar month navigation usability: previous/next month names are now displayed next to left/right arrow buttons.
+* Fixed multi-month calendar navigation hint so the next arrow shows the month after the last visible month (e.g. with 3 visible months, the label points to month +4 from the first visible month).
+* Added new recurring temporal scope modes for Rates & Discounts: Specific dates, Selected months every year, and Day-of-year range every year (1-366, including wrap-around ranges).
+* Extended pricing engine matching to support month-based and day-of-year recurring rate application without yearly date reconfiguration.
+* Added admin validation for new recurring modes (at least one month required, valid day-of-year range inputs).
+* Fixed admin form validation issue (An invalid form control with name='date_to' is not focusable) when switching from date mode to recurring modes.
+* Added localization strings for all newly introduced Rates & Discounts UI/error labels across all bundled language files.
+* Fixed encoding inconsistencies in localization files that could display replacement characters in some editors/environments.
+* Corrected missing diacritics and accented characters in multiple language packs (including cs_CZ, de_DE, es_ES, fr_FR, pl_PL, and pt_PT).
+* Improved consistency of newly added payment and invoice translation strings across bundled .po files.
+
+= 1.6.0 =
+* Added online payments support with Stripe integration, including configurable Stripe keys, webhook secret, and optional success/cancel URLs.
+* Added configurable payment methods in booking form shortcode: card (Stripe), bank transfer, and cash.
+* Added payment return-state handling for successful/failed payment confirmations in the frontend booking flow.
+* Added new **Invoices & Transactions** admin page for managing invoice and payment records.
+* Added invoice editing tools in admin (status, number, amount, currency, paid timestamp, and billing fields).
+* Added payment/invoice filtering in admin by status, method, and booking ID.
+* Added one-click **Mark Paid** workflow with invoice matching and admin notices.
+* Added optional auto-confirm booking behavior after successful payment matching.
+* Extended settings with **Payments & Invoices** section, Stripe setup guide, bank transfer instructions, and callback token support.
+* Added and updated localization strings for payment and invoice features across bundled language files.
+
+= 1.5.5 =
+* Extended guest registration form with optional billing details section (`Add Billing Details` button).
+* Added billing fields storage for guest registration groups (`billing_name`, `company_id`, `vat_id`, billing address).
+* Added `Edit contact` action in **Bookings -> Guest Registrations** to update shared contact and billing data for a whole registration group.
+* Added `Edit guest` action in registration detail rows to update individual guest identity/document/address fields.
+* Added `Print invoice` action for registration groups with a one-click printable invoice page.
+* Extended Guest Registrations CSV export with billing columns.
+* Added translation keys for all newly introduced billing/invoice/edit labels across all bundled language files and recompiled `.mo` files.
+
+= 1.5.4 =
+* Add offering details for WordPress setup
+* Admin calendar booking form: CAPTCHA validation is now bypassed for users with `manage_options` to prevent `captcha_invalid` when creating bookings from wp-admin.
+* Admin calendar booking form: minimum stay restriction is no longer enforced for users with `manage_options`, so admins can create manual short stays (e.g. 1 night) even if the apartment has a higher minimum.
+
+= 1.5.3 =
+* added missing translations
+
+= 1.5.2 =
+* fixed ical
+* Fixed calendar nightly price preview to correctly use seasonal `replace` rates (for example `off_season`) instead of always falling back to apartment base price.
+* Fixed calendar price preview for seasonal rates with `Min Nights > 1` so the expected seasonal nightly price is still shown in day cells.
+* Improved rate calculation chaining: `replace` rate is now applied first and then matching discount/surcharge rate is applied on top (for example `1000` with `-10%` now shows `900`).
+* Moved calendar discount highlighting from a global setting to per-rate control (`Highlight in calendar`) in **Rates & Discounts**.
+* Added rates cache version invalidation on rate save/delete to ensure calendar reflects updated rate values immediately.
+* Fixed rule precedence for overlapping `replace` rates: explicit finite date-window overrides (e.g. September/Autumn) now correctly take precedence over broad seasonal windows like `off_season`.
+* Fixed calendar preview sorting when `Min Nights` is ignored: `min_nights` no longer incorrectly dominates rule ordering in day-cell price calculation.
+
+= 1.5.1 =
+* feat: Enhance iCal export functionality and improve price label localization
+* update: Optimize calendar day cell layout and styling
+* feat: Add `cal_only` mode for accurate surcharge and discount calculations
+* update: Simplify plugin references and add styling enhancements with external link
+
+= 1.5.0 =
+* Added optional per-night price display directly in calendar day cells. Configure in **General Settings -> Calendar Price Display** (global default) or override per apartment in the apartment editor (Details metabox). Three modes: hidden (default), show nightly price, or show discount/surcharge delta only. For per-person pricing modes, the nightly price is calculated using the apartment's configured capacity. Rates with a minimum stay requirement higher than 1 night are excluded from the calendar display.
+* Added minimum price support for calendars and new "from price" labels to clarify displayed pricing context.
+* Added configurable styling options for calendar price badges, including badge background/text colors, badge size, discount strip color, surcharge strip color, and price-mode label color/size/style.
+* Added bold and italic styling options for the calendar price-mode label.
+* Added support for distinguishing discount and surcharge badges in calendar rendering.
+* Improved diff price display in calendar and enhanced badge visibility/readability.
+* Added localization strings for calendar price display settings.
+* Added localization strings for pricing labels across all bundled language files.
+
+= 1.4.9 =
+* Fixed service names displaying in wrong language when using a multilingual plugin (e.g. Polylang): REST endpoints now correctly switch locale using the full locale code resolved via the active multilingual plugin.
+* Replaced static CAPTCHA (`2 + 3`) with a server-signed dynamic math challenge (random addition or subtraction of small numbers). The correct answer is HMAC-signed with a 30-minute expiry - impossible to bypass by hardcoding the answer.
+
+= 1.4.8 =
+* Added `language` attribute to `[vstrb_booking_form]` shortcode - sets the locale for services, contact field labels, and price quote. Priority: shortcode attribute -> page language (`<html lang>`) -> visitor's browser language.
+* Extended API requests to include locale data for services, contact fields, and price quote.
+
+= 1.4.7 =
+* Added new youtube video tutorial
+
+= 1.4.6 =
+* Fixed multi-month calendar grid rendering in frontend booking form/calendar.
+* The `grid` shortcode attribute now consistently controls the number of month columns (e.g. `grid="1"` = one column).
+* Reworked calendar month container layout to CSS Grid for predictable month alignment across breakpoints.
+
+= 1.4.5 =
+* Added booking edit mode in **Bookings** admin list.
+* Internal bookings can now be edited fully (dates, guest/contact details, status, pricing fields, note, etc.).
+* Imported iCal bookings are now protected and allow editing only of the internal note.
+* Updating internal booking dates now safely rebuilds occupied-day locks and refreshes calendar cache.
+* Added registration-to-booking linking for guest document registrations.
+* Automatic booking pairing now runs on guest registration submit only when an exact 100% match is found.
+* Added manual pairing/unpairing UI for registration groups in **Guest Registrations**.
+
+= 1.4.4 =
+* Minor changes
+
+= 1.4.3 =
+* Minor changes
+
+= 1.4.2 =
+* Reworked JavaScript output to follow WordPress enqueue best practices: removed inline `<script>` tags from PHP templates and moved logic to `wp_add_inline_script()` attached to enqueued plugin handles.
+* Ensured admin assets are loaded not only on plugin submenu pages, but also on `vstrb_unit` edit/list screens (`edit.php`, `post.php`, `post-new.php`) where plugin JS is needed.
+* Removed unnecessary `load_plugin_textdomain()` call for WordPress.org-hosted translation loading.
+* Kept REST route `permission_callback` handling explicit and unchanged for intended public endpoints.
+* Improved Plugin Check compatibility by normalizing line endings in core plugin files (`includes/shortcodes.php`, `includes/db.php`, `includes/admin.php`, `includes/cpt.php`).
+* Refactored CPT POST array handling to use `filter_input()` helper access, reducing false-positive nonce warnings while keeping nonce validation in `save_meta()`.
+* Security hardening: replaced non-sanitizing request reads with explicit sanitization/validation in admin and CPT input helpers (`get_param_*`, `request_param_int`, `post_array`, checkbox handling, and meta save processing).
+* Security hardening: strengthened REST payload validation for JSON shape, dates (`YYYY-MM` / `YYYY-MM-DD`), currency codes, scalar text fields, and email addresses before processing or storage.
+* Security hardening: improved output escaping of generated markup in admin/shortcodes (`wp_kses()` with allowed markup map) and escaped conditional CSS class output in calendar rendering.
+* Security hardening: sanitized inline assets before enqueue (`wp_add_inline_script` / `wp_add_inline_style`) to prevent unsafe tag injection.
+* iCal export endpoint now returns a proper `WP_REST_Response` with calendar headers instead of direct `echo` output.
+* Email notification hardening: validate recipient addresses with `sanitize_email()` + `is_email()` and sanitize dynamic summary/meta text values.
+* Normalized line endings in additional files flagged by Plugin Check (`includes/emails.php`, `includes/ical.php`, `includes/rest.php`).
+* Synced `readme.txt` Stable tag with plugin version header (`1.4.2`).
+
+= 1.4.0 =
+* Project renamed from name Free Short-Term Rental Booking to Vachr Short-Term Rental Reservations 
+
+= 1.3.5 =
+* Guest Registrations admin table now groups multiple guests from the same stay into a single collapsible row. Click "Show guests" to expand and see individual guest details (name, date of birth, nationality, document, address).
+* Added "Delete group" action to remove all guests belonging to the same registration group at once.
+* If no booking reference is provided during guest registration, a unique internal reference is automatically generated (format: `VSTRB-{unit}-{date}-{random}`), ensuring guests submitted together are always correctly grouped.
+* Fixed undefined array key warnings on fresh installations when visual settings have not been configured yet (`cal_date_size`, `cal_date_color`, `cal_lbl_size`, `cal_lbl_color`, `cal_h_size`, `cal_h_color`, `cal_h_align`, `frm_h_size`, `frm_h_color`).
+
+= 1.3.4 =
+* Added `title` attribute to `[vstrb_guest_registration]` shortcode - allows setting a custom heading above the form. Defaults to the apartment name.
+* Added `language` attribute to `[vstrb_guest_registration]` shortcode - renders all form labels in the specified locale (e.g. `cs_CZ`, `de_DE`). Uses `switch_to_locale()` / `restore_current_locale()` so the rest of the page is unaffected.
+* Updated Shortcode Guide in the Apartments admin list with documentation and an example for both new attributes.
+
+= 1.3.3 =
+* Replaced single "Permanent Address" field in guest registration form with three separate fields: Street, City, and Country.
+* Added `street`, `city`, `state` columns to the guest registrations database table; existing installations are migrated automatically.
+* Updated admin Guest Registrations table, notification emails, and all 11 language translations accordingly.
+
+= 1.3.2 =
+* Extended guest registration form: added Booking Source dropdown (Booking.com, Airbnb, VRBO, Expedia, Direct, Other) and Booking Reference number field.
+* Form fields can be pre-filled via GET parameters (`date_from`, `date_to`, `first_name`, `last_name`, `source`, `booking_ref`) - useful for linking directly from booking confirmation emails.
+* Source and booking reference are stored in the database, shown in the admin Guest Registrations table, and included in admin notification emails.
+
+= 1.3.1 =
+* Fixed guest registration form layout: corrected CSS container class, added `vstrb-field` flex styles and notice colours to `frontend.css`.
+* Added full translations for guest registration feature in all 11 supported languages (cs_CZ, de_DE, es_ES, fr_FR, it_IT, ja, nl_NL, pl_PL, pt_PT, ru_RU, zh_CN).
+
+= 1.3.0 =
+* Added `[vstrb_guest_registration unit="ID"]` shortcode - a standalone registration form for guests who book through external channels (e.g. Booking.com). No WordPress account required.
+* New database table `wp_vstrb_guest_registrations` stores: first name, last name, date of birth, permanent address, document type & number, nationality, accommodation dates, and email - linked to a specific apartment.
+* Submitted registrations trigger automatic email notifications to both the admin and the guest.
+* New admin page **Bookings -> Guest Registrations** with a filterable table overview and per-record delete action.
+
+= 1.2.2 =
+* Added `Available Languages` setting in General Settings (comma-separated language codes).
+* Service translation fields and Contact Fields language selectors now use only languages configured in General Settings.
+* Improved language-list consistency between settings validation and admin forms.
+
+= 1.2.1 =
+* Added surcharge operations (`Surcharge %` and `Surcharge $`) in Rates & Discounts.
+* Added a `Single Night Only` rule so you can target one-night stays precisely.
+* Extended live price breakdown with a dedicated surcharge line.
+* Improved live price breakdown for services: each selected service is now shown on its own line with quantity, unit price, and line total.
+* Added support for unlimited validity on rates and discounts with a new No end date option.
+
+= 1.2.0 =
+* Added minimum-stay discount tiers (e.g., weekly discounts), with longer stays taking precedence.
+* Added a real-time price breakdown to the booking form so guests can see the final total before submitting.
+
+= 1.1.1 =
+* Fixed iCal date handling by properly applying time zones for DTSTART/DTEND and ensuring existing UID-matched imports update both booking ranges and occupied-day locks to prevent one-day discrepancies in the calendar.
+* Improved iCal sync cleanup to remove only stale future imported blocked reservations (including cancellations from source channels) while preserving historical bookings.
+* Fixed checkout/checkin design
+* Update nonce handling in admin forms for improved security
+* Set the backend bookings list to default Date From to today, include ongoing/future reservations (date_to >= today), and sort by start date ascending by default.
+* Fixed iCal provider normalization so Airbnb calendar URLs are consistently detected and stored as airbnb (not other), including automatic migration of legacy
+
+= 1.1.0 =
+* Initial release on WordPress.org.
+
+

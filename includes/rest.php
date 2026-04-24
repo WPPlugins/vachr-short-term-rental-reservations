@@ -2647,7 +2647,36 @@ class VSTRB_REST {
 		if (!is_array($data) || empty($data['id'])) {
 			$data = self::request_json_array($req);
 		}
+
+		$resource = self::sanitize_scalar_text($data['resource'] ?? '');
+		$type = self::sanitize_scalar_text($data['type'] ?? '');
 		$payment_id = self::sanitize_scalar_text($data['id'] ?? '');
+
+		if ($resource === 'event') {
+			if ($type === 'hook.ping') {
+				return new WP_REST_Response([
+					'ok' => true,
+					'event' => $type,
+					'ignored' => true,
+				], 200);
+			}
+
+			$entity_id = self::sanitize_scalar_text($data['entityId'] ?? '');
+			if ($entity_id === '' && isset($data['_embedded']['entity']['id'])) {
+				$entity_id = self::sanitize_scalar_text($data['_embedded']['entity']['id']);
+			}
+
+			if (strpos($entity_id, 'tr_') === 0) {
+				$payment_id = $entity_id;
+			} else {
+				return new WP_REST_Response([
+					'ok' => true,
+					'event' => ($type !== '' ? $type : 'unknown'),
+					'ignored' => true,
+				], 200);
+			}
+		}
+
 		if ($payment_id === '') {
 			return new WP_REST_Response(['error' => 'missing_payment_id'], 400);
 		}

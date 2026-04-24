@@ -1,0 +1,2450 @@
+﻿#
+msgid ""
+msgstr ""
+"Project-Id-Version: Vachr Short-Term Rental Reservations\n"
+"POT-Creation-Date: 2024-12-31 12:00+0100\n"
+"PO-Revision-Date: 2024-12-31 12:00+0100\n"
+"Last-Translator: Antigravity\n"
+"Language-Team: ja\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: POEdit\n"
+
+msgid "Bookings"
+msgstr "予約一覧"
+
+msgid "Calendar"
+msgstr "カレンダー"
+
+msgid "Rates"
+msgstr "料金"
+
+msgid "Services"
+msgstr "サービス"
+
+msgid "Styling"
+msgstr "スタイリング"
+
+msgid "iCal Imports"
+msgstr "iCal インポート"
+
+msgid "Booking confirmed."
+msgstr "予約が確定しました。"
+
+msgid "Booking deleted."
+msgstr "予約を削除しました。"
+
+msgid "Nonce verification failed."
+msgstr "Nonce の検証に失敗しました。"
+
+msgid "Filters"
+msgstr "フィルター"
+
+msgid "Unit"
+msgstr "ユニット"
+
+msgid "All Units"
+msgstr "すべてのユニット"
+
+msgid "Status"
+msgstr "ステータス"
+
+msgid "All Statuses"
+msgstr "すべてのステータス"
+
+msgid "Pending"
+msgstr "保留中"
+
+msgid "Confirmed"
+msgstr "確定済み"
+
+msgid "Cancelled"
+msgstr "キャンセル済み"
+
+msgid "Blocked"
+msgstr "ブロック中"
+
+msgid "Source"
+msgstr "ソース"
+
+msgid "All Sources"
+msgstr "すべてのソース"
+
+msgid "Direct"
+msgstr "直接"
+
+msgid "Admin"
+msgstr "管理者"
+
+msgid "Date From"
+msgstr "開始日"
+
+msgid "Date To"
+msgstr "終了日"
+
+msgid "Guest Name"
+msgstr "宿泊者名"
+
+msgid "Search..."
+msgstr "検索..."
+
+msgid "Booking/Reservation ID"
+msgstr "予約ID"
+
+msgid "ID or Reservation #"
+msgstr "IDまたは予約番号"
+
+msgid "Apply Filters"
+msgstr "フィルターを適用"
+
+msgid "Clear Filters"
+msgstr "フィルターをクリア"
+
+msgid "Showing %d-%d of %d bookings"
+msgstr "%d-%d / %d 枚を表示中"
+
+msgid "From"
+msgstr "から"
+
+msgid "To"
+msgstr "まで"
+
+msgid "Guest"
+msgstr "宿泊者"
+
+msgid "Contact"
+msgstr "連絡先"
+
+msgid "Reservation #"
+msgstr "予約番号"
+
+msgid "Total"
+msgstr "合計"
+
+msgid "Created"
+msgstr "作成日時"
+
+msgid "Actions"
+msgstr "操作"
+
+msgid "Show details"
+msgstr "詳細を表示"
+
+msgid "Confirm"
+msgstr "確定"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "Delete this booking?"
+msgstr "この予約を削除しますか？"
+
+msgid "iCal Details:"
+msgstr "iCal 詳細："
+
+msgid "Summary:"
+msgstr "件名："
+
+msgid "Description:"
+msgstr "内容："
+
+msgid "No bookings found."
+msgstr "予約が見つかりませんでした。"
+
+msgid "%s items"
+msgstr "%s 件"
+
+msgid "Items per page:"
+msgstr "ページあたりの表示件数："
+
+msgid "Hide details"
+msgstr "詳細を隠す"
+
+msgid "select unit"
+msgstr "ユニットを選択"
+
+msgid "Show"
+msgstr "表示"
+
+msgid "Service deleted."
+msgstr "サービスを削除しました。"
+
+msgid "Updated."
+msgstr "更新しました。"
+
+msgid "Saved."
+msgstr "保存しました。"
+
+msgid "Quick Add:"
+msgstr "クイック追加："
+
+msgid "Cleaning"
+msgstr "清掃"
+
+msgid "Bed Linen"
+msgstr "リネン"
+
+msgid "Towels"
+msgstr "タオル"
+
+msgid "Parking"
+msgstr "駐車場"
+
+msgid "Garage"
+msgstr "ガレージ"
+
+msgid "Breakfast"
+msgstr "朝食"
+
+msgid "Sauna"
+msgstr "サウナ"
+
+msgid "Pool"
+msgstr "プール"
+
+msgid "Late Check-out"
+msgstr "レイトチェックアウト"
+
+msgid "Pet Fee"
+msgstr "ペット料金"
+
+msgid "Edit Service"
+msgstr "サービスを編集"
+
+msgid "Add Service"
+msgstr "サービスを追加"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Add"
+msgstr "追加"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Code"
+msgstr "コード"
+
+msgid "Type"
+msgstr "タイプ"
+
+msgid "per stay"
+msgstr "1滞在あたり"
+
+msgid "per night"
+msgstr "1泊あたり"
+
+msgid "per person"
+msgstr "1名あたり"
+
+msgid "per person/night"
+msgstr "1名1泊あたり"
+
+msgid "free"
+msgstr "無料"
+
+msgid "Price"
+msgstr "価格"
+
+msgid "Description"
+msgstr "説明"
+
+msgid "All (Global)"
+msgstr "すべて（グローバル）"
+
+msgid "Metadata (Key-Value)"
+msgstr "メタデータ (Key-Value)"
+
+msgid "+ Add Meta"
+msgstr "+ メタデータを追加"
+
+msgid "All"
+msgstr "すべて"
+
+msgid "active"
+msgstr "有効"
+
+msgid "List"
+msgstr "リスト"
+
+msgid "Active"
+msgstr "有効"
+
+msgid "yes"
+msgstr "はい"
+
+msgid "no"
+msgstr "いいえ"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "Are you sure?"
+msgstr "よろしいですか？"
+
+msgid "Rates (Seasonal)"
+msgstr "料金（季節別）"
+
+msgid "Add Rate"
+msgstr "料金を追加"
+
+msgid "Rule"
+msgstr "ルール"
+
+msgid "per unit/night"
+msgstr "1ユニット1泊あたり"
+
+msgid "weekend (MVP)"
+msgstr "週末 (MVP)"
+
+msgid "fixed (MVP)"
+msgstr "固定 (MVP)"
+
+msgid "Priority"
+msgstr "優先順位"
+
+msgid "List (last 200)"
+msgstr "リスト（直近200件）"
+
+msgid "Short Form Styling"
+msgstr "フォームのスタイリング"
+
+msgid "Settings saved."
+msgstr "設定を保存しました。"
+
+msgid "Styling Mode"
+msgstr "スタイリングモード"
+
+msgid "Default (Theme/Plugin CSS)"
+msgstr "デフォルト (テーマ/プラグイン CSS)"
+
+msgid "Custom CSS URL"
+msgstr "カスタム CSS URL"
+
+msgid "Visual Settings"
+msgstr "ビジュアル設定"
+
+msgid "Custom CSS"
+msgstr "カスタム CSS"
+
+msgid "CSS File URL"
+msgstr "CSS ファイル URL"
+
+msgid "Font Family"
+msgstr "フォントファミリー"
+
+msgid "Enter font stack, e.g. 'Open Sans', sans-serif"
+msgstr "フォントスタックを入力してください（例: 'Open Sans', sans-serif）"
+
+msgid "Form Background"
+msgstr "フォームの背景"
+
+msgid "Background of the booking dialog/form"
+msgstr "予約ダイアログ/フォームの背景"
+
+msgid "Calendar Background"
+msgstr "カレンダーの背景"
+
+msgid "Calendar Text Color"
+msgstr "カレンダーのテキスト色"
+
+msgid "Calendar Active/Selection"
+msgstr "カレンダーのアクティブ/選択"
+
+msgid "Calendar Occupied Color"
+msgstr "カレンダーの予約済み色"
+
+msgid "Max Width"
+msgstr "最大幅"
+
+msgid "Base Font Size (px)"
+msgstr "基本フォントサイズ (px)"
+
+msgid "Services & Metadata"
+msgstr "サービスとメタデータ"
+
+msgid "Services Header Label"
+msgstr "サービスヘッダーラベル"
+
+msgid "Optional Services"
+msgstr "オプションサービス"
+
+msgid "Metadata Style"
+msgstr "メタデータのスタイル"
+
+msgid "List (Default)"
+msgstr "リスト（デフォルト）"
+
+msgid "Inline (Key Bold)"
+msgstr "インライン（キーを太字）"
+
+msgid "Inline (Normal)"
+msgstr "インライン（通常）"
+
+msgid "Metadata Separator"
+msgstr "メタデータのセパレーター"
+
+msgid "Symbol to separate inline metadata items"
+msgstr "インラインメタデータ項目を区切る記号"
+
+msgid "Save Changes"
+msgstr "変更を保存"
+
+msgid "Available"
+msgstr "空室"
+
+msgid "Occupied"
+msgstr "予約済み"
+
+msgid "Selection"
+msgstr "選択"
+
+msgid "Unit missing."
+msgstr "ユニットがありません。"
+
+msgid "This apartment is temporarily unavailable for booking."
+msgstr "このアパートメントは現在予約を受け付けておりません。"
+
+msgid "Guests"
+msgstr "人数"
+
+msgid "Total price with selected services"
+msgstr "選択したサービスを含む合計金額"
+
+msgid "First Name"
+msgstr "名"
+
+msgid "Last Name"
+msgstr "姓"
+
+msgid "Gender"
+msgstr "性別"
+
+msgid "Male"
+msgstr "男性"
+
+msgid "Female"
+msgstr "女性"
+
+msgid "Other"
+msgstr "その他"
+
+msgid "Email"
+msgstr "メールアドレス"
+
+msgid "Phone"
+msgstr "電話番号"
+
+msgid "Note"
+msgstr "備考"
+
+#. translators: 1: first number, 2: operator (+ or -), 3: second number
+msgid "Security check: %1$d %2$s %3$d = ?"
+msgstr "セキュリティチェック: %1$d %2$s %3$d = ?"
+
+msgid "Send Booking"
+msgstr "予約を送信"
+
+msgid "Vachr Short-Term Rental Reservations"
+msgstr "Vachr Short-Term Rental Reservations"
+
+msgid ""
+"We have received your booking request. We are looking forward to your visit "
+"and will contact you shortly."
+msgstr "予約リクエストを受け付けました。ご来訪を楽しみにしております。追ってご連絡いたします。"
+
+msgid "Temporarily unavailable."
+msgstr "一時的に利用不可。"
+
+msgid "Select dates"
+msgstr "日付を選択"
+
+msgid "Loading…"
+msgstr "読み込み中…"
+
+msgid "nights"
+msgstr "泊"
+
+msgid "Booking sent successfully!"
+msgstr "予約が正常に送信されました！"
+
+msgid "Error sending booking."
+msgstr "予約の送信中にエラーが発生しました。"
+
+msgid "No services."
+msgstr "サービスなし"
+
+msgid "Error loading services."
+msgstr "サービスの読み込み中にエラーが発生しました。"
+
+msgid "Fill in all required fields (indicated by *)."
+msgstr "必須項目（*印付き）をすべて入力してください。"
+
+msgid "Check-out"
+msgstr "チェックアウト"
+
+msgid "Transition"
+msgstr "切り替え"
+
+msgid "Minimum stay is %d nights."
+msgstr "最短宿泊日数は %d 泊です。"
+
+msgid "Maximum stay is %d nights."
+msgstr "最長宿泊日数は %d 泊です。"
+
+msgid "Please answer the security question correctly."
+msgstr "セキュリティ質問に正しく答えてください。"
+
+msgid "Robots are not allowed!"
+msgstr "ロボットは許可されていません！"
+
+msgid "Apartments"
+msgstr "アパートメント"
+
+msgid "Apartment"
+msgstr "アパートメント"
+
+msgid "Add Apartment"
+msgstr "アパートメントを追加"
+
+msgid "Edit Apartment"
+msgstr "アパートメントを編集"
+
+msgid "Amenities"
+msgstr "アメニティ"
+
+msgid "Amenity"
+msgstr "アメニティ"
+
+msgid "Apartment Details"
+msgstr "アパートメント詳細"
+
+msgid "Pricing (Base)"
+msgstr "料金（基本）"
+
+msgid "iCal Sync"
+msgstr "iCal 同期"
+
+msgid "Pause Apartment"
+msgstr "アパートメントを休止"
+
+msgid "Temporarily stop new bookings"
+msgstr "新規予約を一時停止"
+
+msgid "Check-in time"
+msgstr "チェックイン時間"
+
+msgid "Check-out time"
+msgstr "チェックアウト時間"
+
+msgid "Capacity (guests)"
+msgstr "最大人数"
+
+msgid "Minimum stay (days)"
+msgstr "最短宿泊日数"
+
+msgid "Maximum stay (days)"
+msgstr "最长宿泊日数"
+
+msgid "Booking Instructions"
+msgstr "予約手順"
+
+msgid "Set amenities in the 'Amenities' box on the right (tags)."
+msgstr "右側の「アメニティ」ボックスでアメニティを設定してください（タグ）。"
+
+msgid "Currency"
+msgstr "通貨"
+
+msgid "Price mode"
+msgstr "料金モード"
+
+msgid "Price per unit / night"
+msgstr "1ユニット1泊あたりの料金"
+
+msgid "Price per person / night"
+msgstr "1名1泊あたりの料金"
+
+msgid "Price per stay (one-time)"
+msgstr "1滞在あたりの料金（1回限り）"
+
+msgid "Price per night"
+msgstr "1泊あたりの料金"
+
+msgid "Price per person (one-time)"
+msgstr "1名あたりの料金（1回限り）"
+
+msgid ""
+"Seasonal prices (Christmas, New Year, weekend...) can be set in the "
+"'Apartments → Rates' menu. (MVP: basic UI is simple.)"
+msgstr "季節ごとの料金は「アパートメント → 料金」メニューで設定できます。"
+
+msgid ""
+"Select services available for this unit. You can override price or make them"
+" mandatory."
+msgstr "このユニットで利用可能なサービスを選択してください。料金の上書きや、必須項目への設定が可能です。"
+
+msgid "No active services defined."
+msgstr "有効なサービスが定義されていません。"
+
+msgid "Add Services"
+msgstr "サービスを追加"
+
+msgid "Service"
+msgstr "サービス"
+
+msgid "Default Price"
+msgstr "デフォルト料金"
+
+msgid "Custom Price"
+msgstr "カスタム料金"
+
+msgid "Pricing Type"
+msgstr "料金タイプ"
+
+msgid "Mode"
+msgstr "モード"
+
+msgid "Default"
+msgstr "デフォルト"
+
+msgid "Optional (Customer choice)"
+msgstr "オプション（お客様が選択）"
+
+msgid "Mandatory (Always added)"
+msgstr "必須（常に追加）"
+
+msgid "iCal Export URL"
+msgstr "iCal エクスポート URL"
+
+msgid "Paste this URL into Airbnb/Booking as a calendar import."
+msgstr "この URL を Airbnb/Booking のカレンダーインポートに貼り付けてください。"
+
+msgid "Configure Imports"
+msgstr "インポート設定"
+
+msgid "New Booking: %s"
+msgstr "新規予約: %s"
+
+msgid "New booking received for %s"
+msgstr "%s の新規予約を受け付けました"
+
+msgid "ID:"
+msgstr "ID:"
+
+msgid "Customer:"
+msgstr "お客様:"
+
+msgid "Email:"
+msgstr "メールアドレス:"
+
+msgid "Phone:"
+msgstr "電話番号:"
+
+msgid "Dates:"
+msgstr "日程:"
+
+msgid "Total:"
+msgstr "合計:"
+
+msgid "Note:"
+msgstr "備考:"
+
+msgid "Manage bookings:"
+msgstr "予約管理："
+
+msgid "Booking Confirmed: %s"
+msgstr "予約確定: %s"
+
+msgid "Hello %s,"
+msgstr "%s 様、こんにちは"
+
+msgid "Your booking has been confirmed."
+msgstr "予約が確定しました。"
+
+msgid "Details:"
+msgstr "詳細："
+
+msgid "Unit:"
+msgstr "ユニット："
+
+msgid "Total Price:"
+msgstr "合計金額："
+
+msgid "Thank you!"
+msgstr "ありがとうございました！"
+
+msgid "Mo"
+msgstr "月"
+
+msgid "Tu"
+msgstr "火"
+
+msgid "We"
+msgstr "水"
+
+msgid "Th"
+msgstr "木"
+
+msgid "Fr"
+msgstr "金"
+
+msgid "Sa"
+msgstr "土"
+
+msgid "Su"
+msgstr "日"
+
+msgid "Prices in %s"
+msgstr "価格（%s）"
+
+msgid "General"
+msgstr "全般"
+
+msgid "Shortcodes"
+msgstr "ショートコード"
+
+msgid "Show more"
+msgstr "もっと見る"
+
+msgid "Shortcode Guide & Examples"
+msgstr "ショートコードガイドと例"
+
+msgid ""
+"You can customize the calendar/form using these parameters in the shortcode:"
+msgstr "ショートコード内で以下のパラメーターを使用して、カレンダーやフォームをカスタマイズできます。"
+
+msgid "Number of months to display (e.g. 1, 3, 6, 12). Default is 1."
+msgstr "表示する月数（例：1、3、6、12）。デフォルトは1です。"
+
+msgid ""
+"How many months to show per row (grid layout). Useful for multi-month views."
+msgstr "1行に表示する月数（グリッドレイアウト）。複数月表示に便利です。"
+
+msgid ""
+"Currency to use for prices (e.g. EUR, USD, CZK). Must be one of the defined "
+"active currencies."
+msgstr "価格に使用する通貨（例：EUR、USD、CZK）。定義されている有効な通貨のいずれかである必要があります。"
+
+msgid "Examples:"
+msgstr "例："
+
+msgid "Shows a 3-month availability calendar in a single row."
+msgstr "3ヶ月分の空室カレンダーを1行で表示します。"
+
+msgid "Shows a full year calendar, 4 months per row."
+msgstr "年間カレンダーを1行4ヶ月で表示します。"
+
+msgid "Shows the booking form with prices in USD."
+msgstr "価格を米ドルで表示した予約フォームを表示します。"
+
+msgid ""
+"Select custom contact fields to be displayed in the booking form for this "
+"apartment."
+msgstr "このアパートの予約フォームに表示するカスタム連絡先フィールドを選択します。"
+
+msgid "No active contact fields defined."
+msgstr "有効な連絡先フィールドが定義されていません。"
+
+msgid "Add Fields"
+msgstr "フィールドを追加"
+
+msgid "Optional"
+msgstr "任意"
+
+msgid "Mandatory"
+msgstr "必須"
+
+msgid "No optional services."
+msgstr "オプションサービスはありません。"
+
+msgid "Discount"
+msgstr "割引"
+
+msgid "General Settings"
+msgstr "全般設定"
+
+msgid "Available Currencies"
+msgstr "利用可能な通貨"
+
+msgid "Comma separated list, e.g. EUR,CZK"
+msgstr "カンマ区切りのリスト（例：EUR,CZK）"
+
+msgid "Rates & Discounts (Seasonal)"
+msgstr "料金と割引（季節設定）"
+
+msgid "Rate group deleted."
+msgstr "料金グループが削除されました。"
+
+msgid "Edit Rate"
+msgstr "料金を編集"
+
+msgid "Add Rate/Discount"
+msgstr "料金/割引を追加"
+
+msgid "Update All Currencies"
+msgstr "すべての通貨を更新"
+
+msgid "Type & Value"
+msgstr "タイプと値"
+
+msgid "Operation"
+msgstr "操作"
+
+msgid "Price Override (Standard)"
+msgstr "価格の上書き（標準）"
+
+msgid "Discount (%)"
+msgstr "割引（%）"
+
+msgid "Discount (Fixed Amount)"
+msgstr "割引（固定額）"
+
+msgid "Values per Currency:"
+msgstr "通貨ごとの値："
+
+msgid "Application Rule"
+msgstr "適用ルール"
+
+msgid "Most discounts should use %s or %s"
+msgstr "ほとんどの割引は %s または %s を使用する必要があります"
+
+msgid "Every Night (per unit)"
+msgstr "毎晩（1ユニットあたり）"
+
+msgid "Every Night (per person)"
+msgstr "毎晩（1人あたり）"
+
+msgid "Weekend nights only (Fri-Sat, Sat-Sun)"
+msgstr "週末の夜のみ（金-土、土-日）"
+
+msgid "Workdays Only (Mon-Thu)"
+msgstr "平日のみ（月～木）"
+
+msgid "Christmas (Dec 24-26)"
+msgstr "クリスマス（12月24日～26日）"
+
+msgid "New Year (Dec 31)"
+msgstr "大晦日（12月31日）"
+
+msgid "Winter Season (Dec-Mar)"
+msgstr "冬期（12月～3月）"
+
+msgid "Summer Season (Jul-Aug)"
+msgstr "夏期（7月～8月）"
+
+msgid "Off-season (Apr-Jun, Sep-Nov)"
+msgstr "オフシーズン（4月～6月、9月～11月）"
+
+msgid "One-time Fixed (legacy)"
+msgstr "1回限りの固定額（レガシー）"
+
+msgid "(Lower = applied first)"
+msgstr "（值が小さいほど先に適用されます）"
+
+msgid "Dates"
+msgstr "日付"
+
+msgid "Values"
+msgstr "値"
+
+msgid "Prio"
+msgstr "優先度"
+
+msgid "Override"
+msgstr "上書き"
+
+msgid "Discount %"
+msgstr "割引 %"
+
+msgid "Discount $"
+msgstr "割引額"
+
+msgid "Delete group?"
+msgstr "グループを削除しますか？"
+
+msgid "%d custom fields"
+msgstr "%d 個のカスタムフィールド"
+
+msgid "Custom Contact Fields:"
+msgstr "カスタム連絡先フィールド："
+
+msgid "Field deleted."
+msgstr "フィールドが削除されました。"
+
+msgid "Edit Field"
+msgstr "フィールドを編集"
+
+msgid "Add Field"
+msgstr "フィールドを追加"
+
+msgid "Unique Key"
+msgstr "一意のキー"
+
+msgid "Sort Order"
+msgstr "並べ替え順序"
+
+msgid "Labels (per Language)"
+msgstr "ラベル（言語別）"
+
+msgid "Label text..."
+msgstr "ラベルテキスト..."
+
+msgid "+ Add Label"
+msgstr "+ ラベルを追加"
+
+msgid "Available Contact Fields"
+msgstr "利用可能な連絡先フィールド"
+
+msgid "Key"
+msgstr "キー"
+
+msgid "Labels"
+msgstr "ラベル"
+
+msgid "Price (%s)"
+msgstr "価格（%s）"
+
+msgid "Order"
+msgstr "順序"
+
+msgid "Optional (default)"
+msgstr "任意（デフォルト）"
+
+msgid "Half Board"
+msgstr "1泊2食付（ハーフボード）"
+
+msgid "All Inclusive"
+msgstr "オールインクルーシブ"
+
+msgid "Netflix / Streaming"
+msgstr "Netflix / ストリーミング"
+
+msgid "Game Console"
+msgstr "ゲーム機"
+
+msgid "Wellness / Spa"
+msgstr "ウェルネス / スパ"
+
+msgid "Bike Rental"
+msgstr "レンタサイクル"
+
+msgid "EV Charging"
+msgstr "電気自動車充電"
+
+msgid "Wood for Fireplace"
+msgstr "暖炉用の薪"
+
+msgid "Airport Shuttle"
+msgstr "空港シャトル"
+
+msgid "Extra Bed"
+msgstr "エキストラベッド"
+
+msgid "Tourist Tax"
+msgstr "宿泊税"
+
+msgid "Air Conditioning"
+msgstr "エアコン"
+
+msgid "TV"
+msgstr "テレビ"
+
+msgid "WIFI"
+msgstr "WIFI"
+
+msgid "Boat Rental"
+msgstr "ボートレンタル"
+
+msgid "Paddleboard Rental"
+msgstr "パドルボードレンタル"
+
+msgid "Beach Access"
+msgstr "ビーチアクセス"
+
+msgid "Sunbed & Umbrella"
+msgstr "サンベッド＆パラソル"
+
+msgid "Energy"
+msgstr "エネルギー"
+
+msgid "Car Rental"
+msgstr "レンタカー"
+
+msgid "Motorcycle Rental"
+msgstr "バイクレンタル"
+
+msgid "free (service)"
+msgstr "無料"
+
+msgid "Select All / Deselect All"
+msgstr "すべて選択 / すべて解除"
+
+msgid "Occupied Text Color"
+msgstr "予約済みテキストの色"
+
+msgid "Selected Text Color"
+msgstr "選択済みテキストの色"
+
+msgid "Calendar Text Outline"
+msgstr "カレンダーテキストの縁取り"
+
+msgid "Creates a slight shadow/outline for readability"
+msgstr "読みやすさのためにわずかな影/縁取りを作成します"
+
+msgid "Calendar Text Shadow"
+msgstr "カレンダーテキストの影"
+
+msgid "Color"
+msgstr "色"
+
+msgid "X Offset"
+msgstr "Xオフセット"
+
+msgid "Y Offset"
+msgstr "Yオフセット"
+
+msgid "Blur"
+msgstr "ぼかし"
+
+msgid "Spread (Note: Text shadow might not support spread in all browsers)"
+msgstr "スプレッド (注: テキストシャドウは一部のブラウザでスプレッドをサポートしていない場合があります)"
+
+msgid "Applies a shadow to the numbers (dates) inside the calendar."
+msgstr "カレンダー内の数字（日付）に影を適用します。"
+
+msgid "Calendar Dates Font"
+msgstr "カレンダーの日付フォント"
+
+msgid "Font Size"
+msgstr "フォントサイズ"
+
+msgid "Bold"
+msgstr "太字"
+
+msgid "Styling for the day numbers in the calendar grid."
+msgstr "カレンダーグリッド内の日付数字のスタイリング。"
+
+msgid "Calendar Labels Font"
+msgstr "カレンダーラベルのフォント"
+
+msgid "Styling for the 'Available', 'Occupied', etc. labels below the calendar."
+msgstr "カレンダーの下にある「予約可能」、「予約済み」などのラベルのスタイリング。"
+
+msgid "Section Headings"
+msgstr "セクションの見出し"
+
+msgid "Calendar Heading"
+msgstr "カレンダーの見出し"
+
+msgid "Availability Calendar"
+msgstr "空室状況カレンダー"
+
+msgid "Alignment"
+msgstr "配置"
+
+msgid "Left"
+msgstr "左詰め"
+
+msgid "Center"
+msgstr "中央揃え"
+
+msgid "Right"
+msgstr "右詰め"
+
+msgid "Booking Form Heading"
+msgstr "予約フォームの見出し"
+
+msgid "Booking Button"
+msgstr "予約ボタン"
+
+msgid "Button Label"
+msgstr "ボタンのラベル"
+
+msgid "Typography"
+msgstr "タイポグラフィ"
+
+msgid "Visuals"
+msgstr "ビジュアル"
+
+msgid "Background Color"
+msgstr "背景色"
+
+msgid "Text Color"
+msgstr "文字色"
+
+msgid "Border Radius"
+msgstr "枠線の半径"
+
+msgid "Booking Received: %s"
+msgstr "予約を受け付けました: %s"
+
+msgid ""
+"We received your booking request. We look forward to your visit and will "
+"contact you soon."
+msgstr "予約リクエストを受け付けました。ご滞在を楽しみにしており、近日中にご連絡いたします。"
+
+msgid "iCal Export Link"
+msgstr "iCalエクスポートリンク"
+
+msgid ""
+"Use this link to sync THIS apartment to other channels (Airbnb, Booking.com,"
+" etc):"
+msgstr "このリンクを使用して、このアパートメントを他のチャネル（Airbnb、Booking.comなど）と同期します："
+
+msgid "iCal feed deleted."
+msgstr "iCalフィードが削除されました。"
+
+msgid "Feed saved."
+msgstr "フィードが保存されました。"
+
+msgid "Provider / Name"
+msgstr "プロバイダー / 名前"
+
+msgid "e.g. Airbnb, My Channel..."
+msgstr "例: Airbnb, マイチャンネル..."
+
+msgid "Add Import URL"
+msgstr "インポートURLを追加"
+
+msgid "Imports"
+msgstr "インポート"
+
+msgid "Last Import"
+msgstr "最終インポート"
+
+msgid "Error"
+msgstr "エラー"
+
+msgid "Delete this iCal feed?"
+msgstr "このiCalフィードを削除しますか？"
+
+msgid "Run Import Now"
+msgstr "今すぐインポートを実行"
+
+msgid "Import:"
+msgstr "インポート："
+
+msgid "Support Developer"
+msgstr "開発者を支援する"
+
+msgid ""
+"If you like this plugin and find it useful, please consider a small donation"
+" to support further development and maintenance. Help me keep it free!"
+msgstr "このプラグインを気に入っていただけたら、さらなる開発とメンテナンスのために少額の寄付をご検討ください。無料で維持するのにご協力ください！"
+
+msgid ""
+"Need help with setup? I offer one-time WordPress setup for short-term "
+"rentals, including connection to Booking.com, Airbnb, and more for 100 EUR, "
+"plus optional yearly light support for 20 EUR."
+msgstr ""
+"設定でお困りですか？ Booking.com、Airbnb などとの連携を含む短期賃貸向け WordPress の初期設定を 100 EUR "
+"で承ります。さらに、年間の軽微なサポートを 20 EUR で任意でご提供します。"
+
+msgid "Buy me a coffee"
+msgstr "コーヒーをおごる"
+
+msgid "Contact Fields"
+msgstr "連絡先フィールド"
+
+msgid "No custom fields defined."
+msgstr "カスタムフィールドが定義されていません。"
+
+msgid "Minimum Stay (nights)"
+msgstr "最低宿泊数（泊）"
+
+msgid "(Leave empty = applies to any stay length)"
+msgstr "（空欄 = すべての宿泊日数に適用）"
+
+msgid "(Lower = applied first when Min Nights is the same)"
+msgstr "（小さい値 = 最低宿泊数が同じ場合に先に適用）"
+
+msgid "Min Nights"
+msgstr "最低宿泊数"
+
+msgid "Nights"
+msgstr "泊"
+
+msgid "Accommodation"
+msgstr "宿泊料金"
+
+msgid "Final total"
+msgstr "最終合計"
+
+msgid "Surcharge"
+msgstr "追加料金"
+
+msgid "Surcharge $"
+msgstr "追加料金 $"
+
+msgid "Surcharge (Fixed Amount)"
+msgstr "追加料金（固定額）"
+
+msgid "Surcharge %"
+msgstr "追加料金 %"
+
+msgid "Single Night Only"
+msgstr "1泊のみ"
+
+msgid "Surcharge (%)"
+msgstr "追加料金（％）"
+
+msgid "No end date (valid indefinitely)"
+msgstr "終了日なし（無期限で有効）"
+
+msgid "Base Currency"
+msgstr "基準通貨"
+
+msgid "Reference currency used for automatic conversion."
+msgstr "自動換算に使用する基準通貨です。"
+
+msgid "Currency Rates"
+msgstr "為替レート"
+
+msgid ""
+"Format: EUR=1,USD=1.08,CZK=24.50. Values are relative to base currency."
+msgstr "形式: EUR=1,USD=1.08,CZK=24.50。値は基準通貨に対する比率です。"
+
+msgid "Pricing (Standard Fields)"
+msgstr "料金（標準フィールド）"
+
+msgid ""
+"Set base price once and optionally auto-calculate currency prices using "
+"rates from General settings."
+msgstr "基本価格を一度設定し、必要に応じて一般設定のレートを使って通貨別価格を自動計算します。"
+
+msgid "Auto convert prices from base currency"
+msgstr "基準通貨から価格を自動換算"
+
+msgid "Base Price"
+msgstr "基本価格"
+
+msgid "auto"
+msgstr "自動"
+
+msgid "Translations (Standard Fields)"
+msgstr "翻訳（標準フィールド）"
+
+msgid ""
+"Global Name and Description are above. Fill locale-specific translations "
+"below if needed."
+msgstr "グローバルな名前と説明は上部にあります。必要に応じて、下でロケール別の翻訳を入力してください。"
+
+msgid "Locale"
+msgstr "ロケール"
+
+msgid "Name Translation"
+msgstr "名前の翻訳"
+
+msgid "Description Translation"
+msgstr "説明の翻訳"
+
+msgid "optional"
+msgstr "任意"
+
+msgid "Additional Metadata (Advanced)"
+msgstr "追加メタデータ（詳細）"
+
+msgid "Guest Registrations"
+msgstr "ゲスト登録"
+
+msgid "View guest registrations"
+msgstr "ゲスト登録を表示"
+
+msgctxt "Abbreviation for Registrations button"
+msgid "R"
+msgstr "登"
+
+msgid "Registration deleted."
+msgstr "登録が削除されました。"
+
+msgid "No registrations found."
+msgstr "登録が見つかりません。"
+
+msgid "— All Apartments —"
+msgstr "— すべてのアパート —"
+
+msgid "Date of Birth"
+msgstr "生年月日"
+
+msgid "Nationality"
+msgstr "国籍"
+
+msgid "Document Type"
+msgstr "書類の種類"
+
+msgid "— select —"
+msgstr "— 選択してください —"
+
+msgid "Passport"
+msgstr "パスポート"
+
+msgid "ID Card"
+msgstr "身分証明書"
+
+msgid "Driving License"
+msgstr "運転免許証"
+
+msgid "Document Number"
+msgstr "書類番号"
+
+msgid "Check-in Date"
+msgstr "チェックイン日"
+
+msgid "Check-out Date"
+msgstr "チェックアウト日"
+
+msgid "Your registration has been submitted. Thank you!"
+msgstr "登録が送信されました。ありがとうございます！"
+
+msgid "Please fill in all required fields."
+msgstr "すべての必須フィールドに入力してください。"
+
+msgid "Check-out must be after check-in."
+msgstr "チェックアウト日はチェックイン日より後でなければなりません。"
+
+msgid "An error occurred. Please try again."
+msgstr "エラーが発生しました。もう一度お試しください。"
+
+msgid "Invalid or missing apartment."
+msgstr "無効または存在しないアパートです。"
+
+msgid "New Guest Registration: %s"
+msgstr "新しいゲスト登録: %s"
+
+msgid "New guest registration received for %s"
+msgstr "%s の新しいゲスト登録を受け付けました"
+
+msgid "Date of Birth:"
+msgstr "生年月日:"
+
+msgid "Document Type:"
+msgstr "書類の種類:"
+
+msgid "Document Number:"
+msgstr "書類番号:"
+
+msgid "Nationality:"
+msgstr "国籍:"
+
+msgid "Stay:"
+msgstr "滞在期間:"
+
+msgid "View registrations:"
+msgstr "登録を表示:"
+
+msgid "Registration Received: %s"
+msgstr "登録受付: %s"
+
+msgid "Your registration details have been received. Thank you!"
+msgstr "登録情報を受け付けました。ありがとうございます！"
+
+msgid "Delete this registration?"
+msgstr "この登録を削除しますか？"
+
+msgid "Guest %d"
+msgstr "ゲスト %d"
+
+msgid "Add Guest"
+msgstr "ゲストを追加"
+
+msgid "Remove"
+msgstr "削除"
+
+msgid "Hello,"
+msgstr "こんにちは、"
+
+msgid "New guest registration received for %2$s (%1$d guest)"
+msgstr "%2$s の新しいゲスト登録を受け付けました（%1$d 名）"
+
+msgid "New guest registration received for %2$s (%1$d guests)"
+msgstr "%2$s の新しいゲスト登録を受け付けました（%1$d 名）"
+
+msgid "Booking Source"
+msgstr "予約元"
+
+msgid "Booking Reference"
+msgstr "予約番号"
+
+msgid "Submit Form"
+msgstr "フォームを送信"
+
+msgid "Street"
+msgstr "番地"
+
+msgid "City"
+msgstr "市区町村"
+
+msgid "Country"
+msgstr "国"
+
+msgid "Street:"
+msgstr "番地："
+
+msgid "City:"
+msgstr "市区町村："
+
+msgid "Country:"
+msgstr "国："
+
+msgid "Thank You!"
+msgstr "ありがとうございます！"
+
+msgid ""
+"Your registration has been submitted successfully. We look forward to your "
+"stay!"
+msgstr "登録が正常に送信されました。ご滞在を楽しみにしております！"
+
+msgid "Show guests"
+msgstr "ゲストを表示"
+
+msgid "Hide guests"
+msgstr "ゲストを非表示"
+
+msgid "Delete group"
+msgstr "グループを削除"
+
+msgid "Delete entire group?"
+msgstr "グループ全体を削除しますか？"
+
+msgid "Group deleted."
+msgstr "グループを削除しました。"
+
+msgid "from %s / night"
+msgstr "%s から / 泊"
+
+msgid "from %s / stay"
+msgstr "%s から / 滞在"
+
+msgid "from %s / person"
+msgstr "%s から / 人"
+
+msgid "per unit / night"
+msgstr "1部屋 / 泊"
+
+msgid "per person / night"
+msgstr "1人 / 泊"
+
+msgid "Calendar Price Display"
+msgstr "カレンダーの価格表示"
+
+msgid "Hidden (default)"
+msgstr "非表示（デフォルト）"
+
+msgid "Show nightly price"
+msgstr "1泊の価格を表示"
+
+msgid "Show discount / surcharge only"
+msgstr "割引/追加料金のみ表示"
+
+msgid ""
+"Controls what is shown in each calendar day cell. Per-apartment override is "
+"available in the apartment editor."
+msgstr "各カレンダーセルに表示される内容を制御します。アパートごとの上書きはアパート編集画面で設定できます。"
+
+msgid "Calendar Price Badge"
+msgstr "カレンダー価格バッジ"
+
+msgid "Badge Background Color"
+msgstr "バッジ背景色"
+
+msgid "Badge Text Color"
+msgstr "バッジテキスト色"
+
+msgid "Badge Font Size (px)"
+msgstr "バッジフォントサイズ（px）"
+
+msgid "Discount Strip Color"
+msgstr "割引ストライプ色"
+
+msgid "Surcharge Strip Color"
+msgstr "追加料金ストライプ色"
+
+msgid "Price Mode Label Color"
+msgstr "価格モードラベル色"
+
+msgid "Price Mode Label Size (px)"
+msgstr "価格モードラベルサイズ（px）"
+
+msgid "Price Mode Label Style"
+msgstr "価格モードラベルスタイル"
+
+msgid "Italic"
+msgstr "イタリック"
+
+msgid "Global default"
+msgstr "グローバルデフォルト"
+
+#: includes/admin.php:1989
+msgid "Highlight"
+msgstr "ハイライト"
+
+#: includes/admin.php:1910
+msgid "Highlight in calendar"
+msgstr "カレンダーのハイライト"
+
+#: includes/admin.php:1256
+msgid "Show nightly price (default)"
+msgstr "1 泊あたりの料金を表示 (デフォルト)"
+
+#: includes/admin.php:1255 includes/cpt.php:199
+msgid "Hidden"
+msgstr "隠れた"
+
+#: includes/admin.php:3154
+msgid "Pair"
+msgstr "ペア"
+
+#: includes/admin.php:3134
+msgid "- Unpair / no booking -"
+msgstr "- ペアリング解除 / 予約なし -"
+
+#: includes/admin.php:3126
+msgid "Not linked"
+msgstr "リンクされていません"
+
+#: includes/admin.php:3124
+msgid "Mixed group (different links)"
+msgstr "混合グループ (異なるリンク)"
+
+#: includes/admin.php:3068
+msgid "Linked Booking"
+msgstr "リンクされた予約"
+
+#: includes/admin.php:2982
+msgid "Pairing removed."
+msgstr "ペアリングが解除されました。"
+
+#: includes/admin.php:2980
+msgid "Registration group paired with booking."
+msgstr "予約とペアになった登録グループ。"
+
+#: includes/admin.php:2977
+msgid "Unable to update pairing."
+msgstr "ペアリングを更新できません。"
+
+#: includes/admin.php:2959
+msgid "Selected booking is not compatible with this registration group."
+msgstr "選択した予約はこの登録グループと互換性がありません。"
+
+#: includes/admin.php:2938 includes/admin.php:2942
+msgid "Registration group not found."
+msgstr "登録グループが見つかりません。"
+
+#: includes/admin.php:947
+msgid "Edit note"
+msgstr "メモを編集する"
+
+#: includes/admin.php:494
+msgid "Imported reservations can only edit note."
+msgstr "インポートされた予約はメモのみを編集できます。"
+
+#: includes/admin.php:491
+msgid "Edit booking"
+msgstr "予約を編集する"
+
+#: includes/admin.php:491
+msgid "Edit imported booking note"
+msgstr "インポートされた予約メモを編集する"
+
+#: includes/admin.php:460
+msgid "Booking updated."
+msgstr "予約を更新しました。"
+
+#: includes/admin.php:453
+msgid ""
+"Unable to save changes. The selected dates may conflict with another "
+"booking."
+msgstr "変更を保存できません。選択した日付は別の予約と競合する可能性があります。"
+
+#: includes/admin.php:394
+msgid "Invalid date range."
+msgstr "日付範囲が無効です。"
+
+#: includes/admin.php:390
+msgid "Invalid unit selected."
+msgstr "無効なユニットが選択されました。"
+
+#: includes/admin.php:359
+msgid "Note updated."
+msgstr "ノートが更新されました。"
+
+#: includes/admin.php:357
+msgid "Unable to save changes."
+msgstr "変更を保存できません。"
+
+#: includes/admin.php:344 includes/admin.php:348 includes/admin.php:477
+msgid "Booking not found."
+msgstr "予約が見つかりませんでした。"
+
+#: includes/shortcodes.php:821
+msgid "Direct booking"
+msgstr "直接予約"
+
+#: includes/shortcodes.php:764 includes/shortcodes.php:854
+msgid "- select -"
+msgstr "- 選択 -"
+
+#. translators: %d: number of nights
+#: includes/shortcodes.php:678
+msgid "Maximum stay is %1$d nights."
+msgstr "最大宿泊日数は%1$d泊です。"
+
+#. translators: %d: number of nights
+#: includes/shortcodes.php:676
+msgid "Minimum stay is %1$d nights."
+msgstr "最低宿泊日数は%1$d泊です。"
+
+#: includes/shortcodes.php:659
+msgid "Loading..."
+msgstr "読み込み中..."
+
+#. translators: %d: number of imported or updated blocks
+#: includes/ical.php:173
+msgid "Done. Imported/updated blocks: %d"
+msgstr "終わり。インポート/更新されたブロック: %d"
+
+#: includes/emails.php:348
+msgid "Address:"
+msgstr "住所："
+
+#: includes/emails.php:346
+msgid "Name:"
+msgstr "名前："
+
+#: includes/emails.php:276
+msgid "Booking Reference:"
+msgstr "予約番号:"
+
+#: includes/emails.php:273
+msgid "Booking Source:"
+msgstr "予約元:"
+
+#. translators: 1: count, 2: apartment title
+#: includes/emails.php:269
+msgid "New guest registration received for %2$s (%1$d guest)"
+msgid_plural "New guest registration received for %2$s (%1$d guests)"
+msgstr[0] "%2$s (%1$d ゲスト) の新規ゲスト登録を受け取りました"
+msgstr[1] "%2$s 件の新規ゲスト登録を受け取りました (%1$d 件のゲスト)"
+
+#: includes/cpt.php:260
+msgid ""
+"Seasonal prices (Christmas, New Year, weekend...) can be set in the "
+"'Apartments -> Rates' menu."
+msgstr "季節料金（クリスマス、新年、週末など）は、「アパートメント -> 料金」メニューで設定できます。"
+
+#: includes/cpt.php:128
+msgid "Guest registration form with a custom heading in English."
+msgstr "英語のカスタム見出しが付いたゲスト登録フォーム。"
+
+#: includes/cpt.php:121
+msgid ""
+"Locale code for the form language (e.g. cs_CZ, de_DE, en_US). If omitted, "
+"the site language is used."
+msgstr "フォーム言語のロケール コード (例: cs_CZ、de_DE、en_US)。省略した場合は、サイトの言語が使用されます。"
+
+#: includes/cpt.php:120
+msgid ""
+"Custom heading shown above the form. If omitted, the apartment name is used."
+msgstr "フォームの上に表示されるカスタム見出し。省略した場合はアパートメント名が使用されます。"
+
+#: includes/cpt.php:118
+msgid "vstrb_guest_registration"
+msgstr "vstrb_guest_registration"
+
+#: includes/cpt.php:112
+msgid "vstrb_booking_form / vstrb_availability_calendar"
+msgstr "vstrb_booking_form / vstrb_availability_calendar"
+
+#: includes/admin.php:3171
+msgid "Document"
+msgstr "書類"
+
+#: includes/admin.php:3167
+msgid "ID"
+msgstr "ID"
+
+#: includes/admin.php:3067
+msgid "Submitted"
+msgstr "提出済み"
+
+#: includes/admin.php:3062
+msgid "Stay"
+msgstr "滞在する"
+
+#: includes/admin.php:3052
+msgid "Filter"
+msgstr "フィルター"
+
+#: includes/admin.php:3045
+msgid "- All Apartments -"
+msgstr "- すべてのアパートメント -"
+
+#: includes/admin.php:2621
+msgid "Security check failed."
+msgstr "セキュリティチェックに失敗しました。"
+
+#: includes/admin.php:2561 includes/admin.php:2586
+msgid "URL"
+msgstr "URL"
+
+#: includes/admin.php:2537
+msgid "iCal feed not found."
+msgstr "iCal フィードが見つかりません。"
+
+#. translators: %d: number of removed future iCal blocks
+#: includes/admin.php:2530
+msgid "iCal feed deleted. Removed future imported blocks: %d"
+msgstr "iCal フィードが削除されました。今後インポートされるブロックを削除しました: %d"
+
+#: includes/admin.php:2254
+msgid "Spread"
+msgstr "広める"
+
+#: includes/admin.php:1929
+msgid "weekend"
+msgstr "週末"
+
+#. translators: 1: per unit/night rule, 2: weekend rule
+#: includes/admin.php:1927
+msgid "Most discounts should use %1$s or %2$s"
+msgstr "ほとんどの割引では %1$s または %2$s を使用する必要があります。"
+
+#: includes/admin.php:1891
+msgid "(e.g. Summer Season, Long Stay Discount)"
+msgstr "（例：サマーシーズン、長期滞在割引）"
+
+#: includes/admin.php:1228
+msgid "Comma separated 2-letter language codes, e.g. cs,en,de,pl."
+msgstr "カンマ区切りの 2 文字の言語コード。例: cs、en、de、pl。"
+
+#: includes/admin.php:1225
+msgid "Available Languages"
+msgstr "利用可能な言語"
+
+#: includes/admin.php:979 includes/emails.php:134
+msgid "Selected Services:"
+msgstr "選択されたサービス:"
+
+#: includes/admin.php:945
+msgid "Set to Pending"
+msgstr "保留に設定"
+
+#. translators: %d: number of selected services
+#: includes/admin.php:927
+msgid "%d selected services"
+msgstr "%d の選択されたサービス"
+
+#. translators: 1: start index, 2: end index, 3: total count
+#: includes/admin.php:830
+msgid "Showing %1$d-%2$d of %3$d bookings"
+msgstr "%3$d件中%1$d-%2$d件の予約を表示しています"
+
+#: includes/admin.php:325
+msgid "Booking set to pending."
+msgstr "予約は保留に設定されています。"
+
+#. Author URI of the plugin
+#: vachr-short-term-rental-reservations.php
+msgid "https://vachr.cz"
+msgstr "https://vachr.cz"
+
+#. Author of the plugin
+#: vachr-short-term-rental-reservations.php
+msgid "Radomir Vachr"
+msgstr "ラドミール・ヴァクル"
+
+#. Description of the plugin
+#: vachr-short-term-rental-reservations.php
+msgid ""
+"A professional short-term rental booking engine for WordPress. Includes "
+"advanced seasonal pricing (Summer, Winter, Holidays), dynamic discounts, and"
+" multi-currency support. Sync effortlessly with Airbnb, Booking.com, and "
+"more via two-way iCal integration. Features a responsive frontend calendar, "
+"customizable contact fields, additional services (cleaning, parking, etc.), "
+"and automated email notifications. Lightweight, collision-protected, and "
+"fully translatable."
+msgstr ""
+"WordPress 用のプロフェッショナルな短期レンタル予約エンジン。高度な季節料金 "
+"(夏期、冬期、祝日)、動的割引、および複数通貨のサポートが含まれます。双方向の iCal 統合により、Airbnb、Booking.com "
+"などと簡単に同期できます。応答性の高いフロントエンド カレンダー、カスタマイズ可能な連絡先フィールド、追加サービス "
+"(清掃、駐車場など)、および自動電子メール通知が特徴です。軽量で、衝突から保護され、完全に移動可能です。"
+
+msgid "Add Billing Details"
+msgstr "Add Billing Details"
+
+msgid "Remove Billing Details"
+msgstr "Remove Billing Details"
+
+msgid "Billing Name"
+msgstr "Billing Name"
+
+msgid "Company ID"
+msgstr "Company ID"
+
+msgid "VAT ID"
+msgstr "VAT ID"
+
+msgid "Billing Street"
+msgstr "Billing Street"
+
+msgid "Billing City"
+msgstr "Billing City"
+
+msgid "ZIP Code"
+msgstr "ZIP Code"
+
+msgid "Billing Country"
+msgstr "Billing Country"
+
+msgid "Billing enabled"
+msgstr "Billing enabled"
+
+msgid "Billing Enabled"
+msgstr "Billing Enabled"
+
+msgid "Billing ZIP"
+msgstr "Billing ZIP"
+
+msgid "Print Invoice"
+msgstr "Print Invoice"
+
+msgid "Print invoice"
+msgstr "Print invoice"
+
+msgid "Invoice"
+msgstr "Invoice"
+
+msgid "Supplier"
+msgstr "Supplier"
+
+msgid "Customer"
+msgstr "Customer"
+
+msgid "Issue Date"
+msgstr "Issue Date"
+
+msgid "Quantity"
+msgstr "Quantity"
+
+msgid "Unit Price"
+msgstr "Unit Price"
+
+msgid "Close"
+msgstr "Close"
+
+msgid ""
+"Price not available. Link this registration group to a booking with total "
+"price to print a complete invoice."
+msgstr ""
+"Price not available. Link this registration group to a booking with total "
+"price to print a complete invoice."
+
+msgid "Please provide a valid email and stay dates."
+msgstr "Please provide a valid email and stay dates."
+
+msgid "Unable to update contact details."
+msgstr "Unable to update contact details."
+
+msgid "Contact details updated."
+msgstr "Contact details updated."
+
+msgid "Edit contact"
+msgstr "Edit contact"
+
+msgid "Save Contact"
+msgstr "Save Contact"
+
+msgid "Registration not found."
+msgstr "Registration not found."
+
+msgid "Please fill in all required guest fields."
+msgstr "Please fill in all required guest fields."
+
+msgid "Unable to update guest details."
+msgstr "Unable to update guest details."
+
+msgid "Guest details updated."
+msgstr "Guest details updated."
+
+msgid "Edit guest"
+msgstr "Edit guest"
+
+msgid "Save guest"
+msgstr "Save guest"
+
+msgid "Actions"
+msgstr "アクション"
+
+msgid "All methods"
+msgstr "すべてのメソッド"
+
+msgid "All statuses"
+msgstr "すべてのステータス"
+
+msgid "Apply Filters"
+msgstr "フィルターを適用する"
+
+msgid "Auto-confirm Booking After Payment"
+msgstr "支払い後の予約の自動確認"
+
+msgid "Automatically set booking status to confirmed when payment is matched."
+msgstr "支払いが一致すると、予約ステータスが自動的に確認済みに設定されます。"
+
+msgid "Bank Notify URL"
+msgstr "銀行通知 URL"
+
+msgid "Bank transfer"
+msgstr "銀行振込"
+
+msgid "Bank Transfer"
+msgstr "銀行振込"
+
+msgid "Bank Transfer Instructions"
+msgstr "銀行振込のご案内"
+
+msgid "Bank Webhook Token"
+msgstr "銀行 Webhook トークン"
+
+msgid "Billing City"
+msgstr "請求市"
+
+msgid "Billing Country"
+msgstr "請求先の国"
+
+msgid "Billing Details"
+msgstr "請求の詳細"
+
+msgid "Billing enabled"
+msgstr "課金が有効になっています"
+
+msgid "Billing Name"
+msgstr "請求先名"
+
+msgid "Billing Street"
+msgstr "ビリングストリート"
+
+msgid "Booking"
+msgstr "予約"
+
+msgid "Booking Behavior"
+msgstr "予約行動"
+
+msgid "Booking Form Payment Shortcode"
+msgstr "予約フォーム支払いショートコード"
+
+msgid "Booking ID"
+msgstr "予約ID"
+
+msgid "Calendar"
+msgstr "カレンダー"
+
+msgid "Cash"
+msgstr "現金"
+
+msgid "Clear Filters"
+msgstr "フィルターをクリアする"
+
+msgid "Company ID"
+msgstr "会社ID"
+
+msgid ""
+"Copy Signing secret (whsec_...) from Stripe webhook details and paste it "
+"below."
+msgstr "Stripe Webhook の詳細から署名シークレット (whsec_...) をコピーし、下に貼り付けます。"
+
+msgid "Currency"
+msgstr "通貨"
+
+msgid "Customer"
+msgstr "お客様"
+
+msgid "Edit Invoice"
+msgstr "請求書の編集"
+
+msgid "Endpoint URL:"
+msgstr "エンドポイント URL:"
+
+msgid "Fill in billing details for selected payment method."
+msgstr "選択した支払い方法の請求詳細を入力します。"
+
+msgid "Filters"
+msgstr "フィルター"
+
+msgid "Guest Registrations"
+msgstr "ゲスト登録"
+
+msgid "iCal Imports"
+msgstr "iCal インポート"
+
+msgid "Invoice"
+msgstr "請求書"
+
+msgid "Invoice not found."
+msgstr "請求書が見つかりません。"
+
+msgid "Invoice Number"
+msgstr "請求書番号"
+
+msgid "Invoice Status"
+msgstr "請求書のステータス"
+
+msgid "Invoice Total"
+msgstr "請求書の合計"
+
+msgid "Invoice updated."
+msgstr "請求書が更新されました。"
+
+msgid "Invoice/payment tables are not available."
+msgstr "請求書/支払表は利用できません。"
+
+msgid "Invoices & Transactions"
+msgstr "請求書と取引"
+
+msgid "Invoicing"
+msgstr "請求書発行"
+
+msgid "Localization & Currency"
+msgstr "ローカリゼーションと通貨"
+
+msgid "Mark Paid"
+msgstr "支払い済みとしてマークする"
+
+msgid "No bookings found."
+msgstr "予約が見つかりませんでした。"
+
+msgid "No invoices or payments found."
+msgstr "請求書または支払いが見つかりません。"
+
+msgid ""
+"Open Stripe Dashboard -> Developers -> API keys and copy Publishable key "
+"(pk_...) and Secret key (sk_...)."
+msgstr ""
+"Stripe ダッシュボード -> 開発者 -> API キーを開き、公開可能キー (pk_...) と秘密キー (sk_...) をコピーします。"
+
+msgid "Open Stripe Dashboard -> Developers -> Webhooks -> Add endpoint."
+msgstr "Stripe ダッシュボード -> 開発者 -> Webhook -> エンドポイントの追加を開きます。"
+
+msgid "Optional. Leave empty to use current booking page URL."
+msgstr "オプション。現在の予約ページの URL を使用するには、空白のままにします。"
+
+msgid "Paid At"
+msgstr "支払い先"
+
+msgid "Paste keys below and save this page."
+msgstr "以下のキーを貼り付けて、このページを保存します。"
+
+msgid "Payment"
+msgstr "支払い"
+
+msgid "Payment card (Stripe)"
+msgstr "決済カード（ストライプ）"
+
+msgid "Payment has been successfully completed. Thank you!"
+msgstr "支払いは正常に完了しました。ありがとう！"
+
+msgid "Payment marked as paid and invoice matched."
+msgstr "支払いは支払い済みとしてマークされ、請求書は一致しました。"
+
+msgid "Payment Method"
+msgstr "支払方法"
+
+msgid "Payment Status"
+msgstr "支払い状況"
+
+msgid "Payments & Invoices"
+msgstr "支払いと請求書"
+
+msgid "Public key from Stripe (pk_...)."
+msgstr "Stripe からの公開キー (pk_...)。"
+
+msgid "Redirecting to payment gateway..."
+msgstr "支払いゲートウェイにリダイレクトしています..."
+
+msgid "Save Invoice"
+msgstr "請求書の保存"
+
+msgid "Secret key from Stripe (sk_...)."
+msgstr "Stripe からの秘密キー (sk_...)。"
+
+msgid "Select event: checkout.session.completed"
+msgstr "イベントを選択: checkout.session.completed"
+
+msgid "Services"
+msgstr "サービス"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Shared secret token for bank callback endpoint."
+msgstr "銀行コールバック エンドポイントの共有秘密トークン。"
+
+msgid ""
+"Shown after bank transfer booking submission (IBAN, variable symbol, due "
+"date, etc.)."
+msgstr "銀行振込予約の送信後に表示されます（IBAN、可変記号、期限など）。"
+
+msgid "Signing secret from Stripe webhook endpoint (whsec_...)."
+msgstr "Stripe Webhook エンドポイント (whsec_...) からの署名シークレット。"
+
+msgid "Status"
+msgstr "状態"
+
+msgid "Stripe Cancel URL"
+msgstr "ストライプキャンセルURL"
+
+msgid "Stripe Gateway"
+msgstr "ストライプゲートウェイ"
+
+msgid "Stripe Publishable Key"
+msgstr "ストライプ公開可能キー"
+
+msgid "Stripe Secret Key"
+msgstr "ストライプ秘密鍵"
+
+msgid "Stripe Setup Guide"
+msgstr "ストライプセットアップガイド"
+
+msgid "Stripe Success URL"
+msgstr "ストライプの成功 URL"
+
+msgid "Stripe Webhook Secret"
+msgstr "Stripe Webhook シークレット"
+
+msgid "Styling"
+msgstr "スタイリング"
+
+msgid ""
+"There was a problem with payment confirmation. Please try again or contact "
+"us."
+msgstr "支払い確認に問題が発生しました。もう一度お試しいただくか、お問い合わせください。"
+
+msgid "Total Amount"
+msgstr "合計金額"
+
+msgid "Unable to mark payment as paid."
+msgstr "支払いを支払い済みとしてマークできません。"
+
+msgid "Unable to save invoice."
+msgstr "請求書を保存できません。"
+
+msgid "Unit"
+msgstr "ユニット"
+
+msgid "Use shortcode attributes to enable/disable payment methods per form."
+msgstr "ショートコード属性を使用して、フォームごとに支払い方法を有効/無効にします。"
+
+msgid "VAT ID"
+msgstr "VAT番号"
+
+msgid "Webhook URL"
+msgstr "WebhookのURL"
+
+msgid "ZIP Code"
+msgstr "郵便番号"
+
+msgid "Enable credit card payments via Stripe."
+msgstr "Stripe 経由でのクレジット カード支払いを有効にします。"
+
+msgid "Enable bank transfer payments."
+msgstr "銀行振込による支払いを有効にします。"
+
+msgid "Enable cash payments."
+msgstr "現金支払いを有効にします。"
+
+msgid ""
+"Shows the booking form in USD with credit card (Stripe), bank transfer, and "
+"cash payments enabled, displayed as a one-column grid for 3 months."
+msgstr ""
+"クレジット カード (Stripe)、銀行振込、現金支払いが有効になっている予約フォームを USD で表示し、3 か月間 1 "
+"列のグリッドとして表示します。"
+
+msgid "When should this apply?"
+msgstr "いつ適用しますか？"
+
+msgid "Specific dates"
+msgstr "特定の日付"
+
+msgid "Selected months every year"
+msgstr "毎年の選択した月"
+
+msgid "Day-of-year range every year"
+msgstr "毎年の年内日範囲"
+
+msgid "Months in year"
+msgstr "年内の月"
+
+msgid "Day from (1-366)"
+msgstr "開始日（1-366）"
+
+msgid "Day to (1-366)"
+msgstr "終了日（1-366）"
+
+msgid "Supports wrap-around ranges, e.g. 350 to 20."
+msgstr "年末をまたぐ範囲に対応（例: 350 から 20）。"
+
+msgid "Please fill a valid 'From' date."
+msgstr "有効な「開始日」を入力してください。"
+
+msgid "Please fill a valid 'To' date later than 'From'."
+msgstr "「開始日」より後の有効な「終了日」を入力してください。"
+
+msgid "Select at least one month."
+msgstr "少なくとも1つの月を選択してください。"
+
+msgid "Fill valid day-of-year values (1-366)."
+msgstr "有効な年内日（1-366）を入力してください。"
+
+msgid "Months:"
+msgstr "月:"
+
+msgid "Days in year:"
+msgstr "年内日:"
+
+msgid "Jan"
+msgstr "1月"
+
+msgid "Feb"
+msgstr "2月"
+
+msgid "Mar"
+msgstr "3月"
+
+msgid "Apr"
+msgstr "4月"
+
+msgid "May"
+msgstr "5月"
+
+msgid "Jun"
+msgstr "6月"
+
+msgid "Jul"
+msgstr "7月"
+
+msgid "Aug"
+msgstr "8月"
+
+msgid "Sep"
+msgstr "9月"
+
+msgid "Oct"
+msgstr "10月"
+
+msgid "Nov"
+msgstr "11月"
+
+msgid "Dec"
+msgstr "12月"
+
+msgid "Refundable deposit"
+msgstr "返金可能な保証金"
+
+msgid "Refundable deposit (per stay)"
+msgstr "返金可能な保証金（滞在ごと）"
+
+msgid "Discount (Fixed Amount per Stay)"
+msgstr "????????????"
+
+msgid "Surcharge (Fixed Amount per Stay)"
+msgstr "??????????????"
+
+msgid "Discount (% per Stay)"
+msgstr "??????????"
+
+msgid "Surcharge (% per Stay)"
+msgstr "????????????"
+
+msgid "Discount $ (per stay)"
+msgstr "?? $??????"
+
+msgid "Surcharge $ (per stay)"
+msgstr "???? $??????"
+
+msgid "Discount % (per stay)"
+msgstr "?? %??????"
+
+msgid "Surcharge % (per stay)"
+msgstr "???? %??????"
+
+msgid "Show this rate name in calculator breakdown"
+msgstr "???????????????"
+
+msgid "Rate name translations for calculator"
+msgstr "??????????"
+
+msgid ""
+"Used only when 'Show this rate name in calculator breakdown' is enabled. "
+"Empty value = fallback to Name."
+msgstr "???????????????????????????????????????????????"
+
+msgid "Translated Name"
+msgstr "翻訳名"
+
+msgid "Language"
+msgstr "言語"
+
+#: includes/admin.php
+msgid "Include Refundable Deposit in Online Payment"
+msgstr "オンライン決済に返金可能なデポジットを含める"
+
+#: includes/admin.php
+msgid "When enabled, card and bank transfer payments are charged including refundable deposit."
+msgstr "有効にすると、カード決済と銀行振込の請求額に返金可能なデポジットが含まれます。"
+
+#: includes/admin.php
+msgid "All apartments (global)"
+msgstr "すべてのアパートメント（グローバル）"
+
+#: includes/admin.php
+msgid "Choose All apartments to create a global rate. Apartment-specific matching rates override global rates."
+msgstr "すべてのアパートメントを選択すると、グローバル料金を作成できます。一致するアパートメント固有のルールは、グローバルルールより優先されます。"
+
+#: includes/admin.php
+msgid "All apartments"
+msgstr "すべてのアパートメント"
+
+#: includes/admin.php
+msgid "Enabled"
+msgstr "有効"
+
+#: includes/admin.php
+msgid "Disabled"
+msgstr "無効"
+
+#: includes/admin.php
+msgid "Disable to pause this rate without deleting it."
+msgstr "削除せずにこの料金を一時停止するには無効にします。"
+
+#: includes/admin.php
+msgid "Always"
+msgstr "常時"
+
+#: includes/admin.php
+msgid "Clone"
+msgstr "複製"
+
+#: includes/admin.php
+msgid "Disable"
+msgstr "無効化"
+
+#: includes/admin.php
+msgid "Enable"
+msgstr "有効化"
+
+#: includes/admin.php
+msgid "Rate group enabled."
+msgstr "料金グループを有効にしました。"
+
+#: includes/admin.php
+msgid "Rate group disabled."
+msgstr "料金グループを無効にしました。"
+
+#: includes/admin.php
+msgid "Rate group cloned as disabled. Edit it and enable it when ready."
+msgstr "料金グループを無効状態で複製しました。編集して、準備ができたら有効にしてください。"
+
+#: includes/admin.php
+msgid "copy"
+msgstr "コピー"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Closed / Not Available Periods"
+msgstr "休業 / 利用不可期間"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Use these rules for seasons when the apartment cannot be rented, for example winter closure."
+msgstr "冬季休業など、アパートを貸し出せない期間にこれらのルールを使用します。"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Specific date ranges"
+msgstr "特定の日付範囲"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Closed months every year"
+msgstr "毎年休業する月"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Recurring day ranges every year"
+msgstr "毎年繰り返す日付範囲"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Enter month and day as MM-DD, for example 12-20 to 03-15. Ranges may cross New Year."
+msgstr "月日を MM-DD 形式で入力します。例: 12-20 から 03-15。範囲は年をまたぐことができます。"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Closed"
+msgstr "休業"
+
+#: includes/admin.php
+msgid "Select at least one weekday."
+msgstr "曜日を少なくとも1つ選択してください。"
+
+#: includes/admin.php
+msgid "Fill at least one valid annual date or date range."
+msgstr "有効な毎年の日付または日付範囲を少なくとも1つ入力してください。"
+
+#: includes/admin.php
+msgid "Selected weekdays"
+msgstr "選択した曜日"
+
+#: includes/admin.php
+msgid "Annual dates or ranges"
+msgstr "毎年の日付または範囲"
+
+#: includes/admin.php
+msgid "Weekdays"
+msgstr "曜日"
+
+#: includes/admin.php
+msgid "Mon"
+msgstr "月"
+
+#: includes/admin.php
+msgid "Tue"
+msgstr "火"
+
+#: includes/admin.php
+msgid "Wed"
+msgstr "水"
+
+#: includes/admin.php
+msgid "Thu"
+msgstr "木"
+
+#: includes/admin.php
+msgid "Fri"
+msgstr "金"
+
+#: includes/admin.php
+msgid "Sat"
+msgstr "土"
+
+#: includes/admin.php
+msgid "Sun"
+msgstr "日"
+
+#: includes/admin.php
+msgid "Applies by the start date of each billed night."
+msgstr "請求対象となる各宿泊日の開始日に基づいて適用されます。"
+
+#: includes/admin.php
+msgid "1.5., 8.5., 24.12.-26.12."
+msgstr "1.5., 8.5., 24.12.-26.12."
+
+#: includes/admin.php
+msgid "Use day.month dates without a year. Separate multiple dates or ranges with commas or new lines."
+msgstr "年なしの日.月形式の日付を使用してください。複数の日付または範囲はカンマまたは改行で区切ってください。"
+
+#: includes/admin.php
+msgid "Weekdays:"
+msgstr "曜日:"
+
+#: includes/admin.php
+msgid "Annual dates:"
+msgstr "毎年の日付:"

@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.7.8
+Stable tag: 1.7.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,6 +110,9 @@ Example URL:
 This is useful when sending a registration link directly from a booking confirmation email.
 
 == Changelog ==
+
+= 1.7.9 =
+* Fixed Mollie webhook handling for webhook test events such as `hook.ping`, returning HTTP 200 instead of treating event IDs as payment IDs.
 
 = 1.7.8 =
 * Fixed Mollie webhook route diagnostics by allowing GET checks on the webhook URL while keeping POST as the payment update handler.
