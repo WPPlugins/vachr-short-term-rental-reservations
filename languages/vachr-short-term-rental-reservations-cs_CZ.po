@@ -1,4 +1,4 @@
-#
+﻿#
 msgid ""
 msgstr ""
 "Project-Id-Version: Vachr Short-Term Rental Reservations\n"
@@ -837,8 +837,8 @@ msgstr "Každou noc (za jednotku)"
 msgid "Every Night (per person)"
 msgstr "Každou noc (na osobu)"
 
-msgid "Weekends Only (Fri/Sat/Sun)"
-msgstr "Pouze víkendy (Pá/So/Ne)"
+msgid "Weekend nights only (Fri-Sat, Sat-Sun)"
+msgstr "Pouze víkendové noci (Pá-So, So-Ne)"
 
 msgid "Workdays Only (Mon-Thu)"
 msgstr "Pouze pracovní dny (Po-Čt)"
@@ -2376,3 +2376,154 @@ msgstr "Zahrnout vratnou zálohu do online platby"
 msgid "When enabled, card and bank transfer payments are charged including refundable deposit."
 msgstr "Pokud je zapnuto, platba kartou a bankovním převodem se účtuje včetně vratné zálohy."
 
+#: includes/admin.php
+msgid "All apartments (global)"
+msgstr "Všechny apartmány (globální)"
+
+#: includes/admin.php
+msgid "Choose All apartments to create a global rate. Apartment-specific matching rates override global rates."
+msgstr "Zvolte Všechny apartmány pro vytvoření globálního ceníku. Pravidla konkrétního apartmánu mají přednost před globálními pravidly."
+
+#: includes/admin.php
+msgid "All apartments"
+msgstr "Všechny apartmány"
+
+#: includes/admin.php
+msgid "Enabled"
+msgstr "Zapnuto"
+
+#: includes/admin.php
+msgid "Disabled"
+msgstr "Vypnuto"
+
+#: includes/admin.php
+msgid "Disable to pause this rate without deleting it."
+msgstr "Vypněte pro pozastavení tohoto ceníku bez jeho odstranění."
+
+#: includes/admin.php
+msgid "Always"
+msgstr "Vždy"
+
+#: includes/admin.php
+msgid "Clone"
+msgstr "Klonovat"
+
+#: includes/admin.php
+msgid "Disable"
+msgstr "Vypnout"
+
+#: includes/admin.php
+msgid "Enable"
+msgstr "Zapnout"
+
+#: includes/admin.php
+msgid "Rate group enabled."
+msgstr "Skupina ceníku byla zapnuta."
+
+#: includes/admin.php
+msgid "Rate group disabled."
+msgstr "Skupina ceníku byla vypnuta."
+
+#: includes/admin.php
+msgid "Rate group cloned as disabled. Edit it and enable it when ready."
+msgstr "Skupina ceníku byla naklonována jako vypnutá. Upravte ji a zapněte, až bude připravena."
+
+#: includes/admin.php
+msgid "copy"
+msgstr "kopie"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Closed / Not Available Periods"
+msgstr "Uzavřené / nedostupné období"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Use these rules for seasons when the apartment cannot be rented, for example winter closure."
+msgstr "Tato pravidla použijte pro období, kdy apartmán nelze pronajmout, například zimní uzavírka."
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Specific date ranges"
+msgstr "Konkrétní rozsahy dat"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Closed months every year"
+msgstr "Uzavřené měsíce každý rok"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Recurring day ranges every year"
+msgstr "Opakované rozsahy dnů každý rok"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Enter month and day as MM-DD, for example 12-20 to 03-15. Ranges may cross New Year."
+msgstr "Zadejte měsíc a den jako MM-DD, například 12-20 až 03-15. Rozsahy mohou přecházet přes Nový rok."
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Closed"
+msgstr "Zavřeno"
+
+#: includes/admin.php
+msgid "Select at least one weekday."
+msgstr "Vyberte alespoň jeden den v týdnu."
+
+#: includes/admin.php
+msgid "Fill at least one valid annual date or date range."
+msgstr "Zadejte alespoň jedno platné roční datum nebo rozsah dat."
+
+#: includes/admin.php
+msgid "Selected weekdays"
+msgstr "Vybrané dny v týdnu"
+
+#: includes/admin.php
+msgid "Annual dates or ranges"
+msgstr "Roční data nebo rozsahy"
+
+#: includes/admin.php
+msgid "Weekdays"
+msgstr "Dny v týdnu"
+
+#: includes/admin.php
+msgid "Mon"
+msgstr "Po"
+
+#: includes/admin.php
+msgid "Tue"
+msgstr "Út"
+
+#: includes/admin.php
+msgid "Wed"
+msgstr "St"
+
+#: includes/admin.php
+msgid "Thu"
+msgstr "Čt"
+
+#: includes/admin.php
+msgid "Fri"
+msgstr "Pá"
+
+#: includes/admin.php
+msgid "Sat"
+msgstr "So"
+
+#: includes/admin.php
+msgid "Sun"
+msgstr "Ne"
+
+#: includes/admin.php
+msgid "Applies by the start date of each billed night."
+msgstr "Použije se podle data začátku každé účtované noci."
+
+#: includes/admin.php
+msgid "1.5., 8.5., 24.12.-26.12."
+msgstr "1.5., 8.5., 24.12.-26.12."
+
+#: includes/admin.php
+msgid "Use day.month dates without a year. Separate multiple dates or ranges with commas or new lines."
+msgstr "Použijte data ve formátu den.měsíc bez roku. Více dat nebo rozsahů oddělte čárkami nebo novými řádky."
+
+#: includes/admin.php
+msgid "Weekdays:"
+msgstr "Dny v týdnu:"
+
+#: includes/admin.php
+msgid "Annual dates:"
+msgstr "Roční data:"

@@ -1,4 +1,4 @@
-#
+﻿#
 msgid ""
 msgstr ""
 "Project-Id-Version: Vachr Short-Term Rental Reservations\n"
@@ -832,8 +832,8 @@ msgstr "Каждую ночь (за объект)"
 msgid "Every Night (per person)"
 msgstr "Каждую ночь (за человека)"
 
-msgid "Weekends Only (Fri/Sat/Sun)"
-msgstr "Только выходные (Пт/Сб/Вс)"
+msgid "Weekend nights only (Fri-Sat, Sat-Sun)"
+msgstr "Только ночи выходных (Пт-Сб, Сб-Вс)"
 
 msgid "Workdays Only (Mon-Thu)"
 msgstr "Только будни (Пн-Чт)"
@@ -2361,3 +2361,154 @@ msgstr "Включать возвратный депозит в онлайн-о�
 msgid "When enabled, card and bank transfer payments are charged including refundable deposit."
 msgstr "Если включено, при оплате картой и банковским переводом взимается сумма с учётом возвратного депозита."
 
+#: includes/admin.php
+msgid "All apartments (global)"
+msgstr "Все апартаменты (глобально)"
+
+#: includes/admin.php
+msgid "Choose All apartments to create a global rate. Apartment-specific matching rates override global rates."
+msgstr "Выберите Все апартаменты, чтобы создать глобальный тариф. Совпадающие правила для конкретных апартаментов имеют приоритет над глобальными правилами."
+
+#: includes/admin.php
+msgid "All apartments"
+msgstr "Все апартаменты"
+
+#: includes/admin.php
+msgid "Enabled"
+msgstr "Включено"
+
+#: includes/admin.php
+msgid "Disabled"
+msgstr "Отключено"
+
+#: includes/admin.php
+msgid "Disable to pause this rate without deleting it."
+msgstr "Отключите, чтобы приостановить этот тариф без удаления."
+
+#: includes/admin.php
+msgid "Always"
+msgstr "Всегда"
+
+#: includes/admin.php
+msgid "Clone"
+msgstr "Клонировать"
+
+#: includes/admin.php
+msgid "Disable"
+msgstr "Отключить"
+
+#: includes/admin.php
+msgid "Enable"
+msgstr "Включить"
+
+#: includes/admin.php
+msgid "Rate group enabled."
+msgstr "Группа тарифов включена."
+
+#: includes/admin.php
+msgid "Rate group disabled."
+msgstr "Группа тарифов отключена."
+
+#: includes/admin.php
+msgid "Rate group cloned as disabled. Edit it and enable it when ready."
+msgstr "Группа тарифов клонирована как отключенная. Отредактируйте ее и включите, когда она будет готова."
+
+#: includes/admin.php
+msgid "copy"
+msgstr "копия"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Closed / Not Available Periods"
+msgstr "Закрытые / недоступные периоды"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Use these rules for seasons when the apartment cannot be rented, for example winter closure."
+msgstr "Используйте эти правила для периодов, когда апартаменты нельзя сдавать, например для зимнего закрытия."
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Specific date ranges"
+msgstr "Конкретные диапазоны дат"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Closed months every year"
+msgstr "Месяцы закрытия каждый год"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Recurring day ranges every year"
+msgstr "Ежегодно повторяющиеся диапазоны дней"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Enter month and day as MM-DD, for example 12-20 to 03-15. Ranges may cross New Year."
+msgstr "Введите месяц и день в формате MM-DD, например с 12-20 по 03-15. Диапазоны могут переходить через Новый год."
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Closed"
+msgstr "Закрыто"
+
+#: includes/admin.php
+msgid "Select at least one weekday."
+msgstr "Выберите хотя бы один день недели."
+
+#: includes/admin.php
+msgid "Fill at least one valid annual date or date range."
+msgstr "Укажите хотя бы одну действительную ежегодную дату или диапазон дат."
+
+#: includes/admin.php
+msgid "Selected weekdays"
+msgstr "Выбранные дни недели"
+
+#: includes/admin.php
+msgid "Annual dates or ranges"
+msgstr "Ежегодные даты или диапазоны"
+
+#: includes/admin.php
+msgid "Weekdays"
+msgstr "Дни недели"
+
+#: includes/admin.php
+msgid "Mon"
+msgstr "Пн"
+
+#: includes/admin.php
+msgid "Tue"
+msgstr "Вт"
+
+#: includes/admin.php
+msgid "Wed"
+msgstr "Ср"
+
+#: includes/admin.php
+msgid "Thu"
+msgstr "Чт"
+
+#: includes/admin.php
+msgid "Fri"
+msgstr "Пт"
+
+#: includes/admin.php
+msgid "Sat"
+msgstr "Сб"
+
+#: includes/admin.php
+msgid "Sun"
+msgstr "Вс"
+
+#: includes/admin.php
+msgid "Applies by the start date of each billed night."
+msgstr "Применяется по дате начала каждой оплачиваемой ночи."
+
+#: includes/admin.php
+msgid "1.5., 8.5., 24.12.-26.12."
+msgstr "1.5., 8.5., 24.12.-26.12."
+
+#: includes/admin.php
+msgid "Use day.month dates without a year. Separate multiple dates or ranges with commas or new lines."
+msgstr "Используйте даты в формате день.месяц без года. Разделяйте несколько дат или диапазонов запятыми или новыми строками."
+
+#: includes/admin.php
+msgid "Weekdays:"
+msgstr "Дни недели:"
+
+#: includes/admin.php
+msgid "Annual dates:"
+msgstr "Ежегодные даты:"

@@ -1,4 +1,4 @@
-#
+﻿#
 msgid ""
 msgstr ""
 "Project-Id-Version: Vachr Short-Term Rental Reservations\n"
@@ -820,8 +820,8 @@ msgstr "每晚（按每套）"
 msgid "Every Night (per person)"
 msgstr "每晚（按每人）"
 
-msgid "Weekends Only (Fri/Sat/Sun)"
-msgstr "仅周五/周六/周日"
+msgid "Weekend nights only (Fri-Sat, Sat-Sun)"
+msgstr "仅周末夜晚（周五-周六，周六-周日）"
 
 msgid "Workdays Only (Mon-Thu)"
 msgstr "仅工作日（周一至周四）"
@@ -2294,3 +2294,154 @@ msgstr "在在线支付中包含可退还押金"
 msgid "When enabled, card and bank transfer payments are charged including refundable deposit."
 msgstr "启用后，银行卡和银行转账支付将按包含可退还押金的金额收取。"
 
+#: includes/admin.php
+msgid "All apartments (global)"
+msgstr "所有公寓（全局）"
+
+#: includes/admin.php
+msgid "Choose All apartments to create a global rate. Apartment-specific matching rates override global rates."
+msgstr "选择“所有公寓”以创建全局价格规则。匹配的公寓专属规则优先于全局规则。"
+
+#: includes/admin.php
+msgid "All apartments"
+msgstr "所有公寓"
+
+#: includes/admin.php
+msgid "Enabled"
+msgstr "已启用"
+
+#: includes/admin.php
+msgid "Disabled"
+msgstr "已禁用"
+
+#: includes/admin.php
+msgid "Disable to pause this rate without deleting it."
+msgstr "禁用可暂停此价格规则而不删除它。"
+
+#: includes/admin.php
+msgid "Always"
+msgstr "始终"
+
+#: includes/admin.php
+msgid "Clone"
+msgstr "克隆"
+
+#: includes/admin.php
+msgid "Disable"
+msgstr "禁用"
+
+#: includes/admin.php
+msgid "Enable"
+msgstr "启用"
+
+#: includes/admin.php
+msgid "Rate group enabled."
+msgstr "价格规则组已启用。"
+
+#: includes/admin.php
+msgid "Rate group disabled."
+msgstr "价格规则组已禁用。"
+
+#: includes/admin.php
+msgid "Rate group cloned as disabled. Edit it and enable it when ready."
+msgstr "价格规则组已克隆为禁用状态。编辑完成后再启用。"
+
+#: includes/admin.php
+msgid "copy"
+msgstr "副本"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Closed / Not Available Periods"
+msgstr "关闭 / 不可用期间"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Use these rules for seasons when the apartment cannot be rented, for example winter closure."
+msgstr "在公寓无法出租的季节使用这些规则，例如冬季关闭。"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Specific date ranges"
+msgstr "特定日期范围"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Closed months every year"
+msgstr "每年关闭的月份"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Recurring day ranges every year"
+msgstr "每年重复的日期范围"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Enter month and day as MM-DD, for example 12-20 to 03-15. Ranges may cross New Year."
+msgstr "以 MM-DD 格式输入月和日，例如 12-20 到 03-15。范围可以跨越新年。"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Closed"
+msgstr "关闭"
+
+#: includes/admin.php
+msgid "Select at least one weekday."
+msgstr "请至少选择一个星期几。"
+
+#: includes/admin.php
+msgid "Fill at least one valid annual date or date range."
+msgstr "请填写至少一个有效的年度日期或日期范围。"
+
+#: includes/admin.php
+msgid "Selected weekdays"
+msgstr "已选择的星期几"
+
+#: includes/admin.php
+msgid "Annual dates or ranges"
+msgstr "年度日期或范围"
+
+#: includes/admin.php
+msgid "Weekdays"
+msgstr "星期几"
+
+#: includes/admin.php
+msgid "Mon"
+msgstr "周一"
+
+#: includes/admin.php
+msgid "Tue"
+msgstr "周二"
+
+#: includes/admin.php
+msgid "Wed"
+msgstr "周三"
+
+#: includes/admin.php
+msgid "Thu"
+msgstr "周四"
+
+#: includes/admin.php
+msgid "Fri"
+msgstr "周五"
+
+#: includes/admin.php
+msgid "Sat"
+msgstr "周六"
+
+#: includes/admin.php
+msgid "Sun"
+msgstr "周日"
+
+#: includes/admin.php
+msgid "Applies by the start date of each billed night."
+msgstr "按每个计费夜晚的开始日期应用。"
+
+#: includes/admin.php
+msgid "1.5., 8.5., 24.12.-26.12."
+msgstr "1.5., 8.5., 24.12.-26.12."
+
+#: includes/admin.php
+msgid "Use day.month dates without a year. Separate multiple dates or ranges with commas or new lines."
+msgstr "使用不含年份的日.月日期。多个日期或范围请用逗号或换行分隔。"
+
+#: includes/admin.php
+msgid "Weekdays:"
+msgstr "星期几："
+
+#: includes/admin.php
+msgid "Annual dates:"
+msgstr "年度日期："

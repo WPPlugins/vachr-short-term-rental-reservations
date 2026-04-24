@@ -345,13 +345,21 @@
     user-select: none;
 }
 
-.vstrb-cal-day:hover:not(.past):not(.occ):not(.vstrb-checkin):not(.vstrb-checkout):not(.vstrb-checkout-checkin) {
+.vstrb-cal-day:hover:not(.past):not(.occ):not(.vstrb-closed):not(.vstrb-checkin):not(.vstrb-checkout):not(.vstrb-checkout-checkin) {
     border-color: var(--vstrb-current-primary, #111);
     transform: translateY(-1px);
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
 
 .vstrb-cal-day.occ {
+    background: #f9fafb;
+    border-color: var(--vstrb-current-border, #f3f4f6);
+    cursor: not-allowed;
+    color: var(--vstrb-current-text, #9ca3af);
+    opacity: 0.8;
+}
+
+.vstrb-cal-day.vstrb-closed {
     background: #f9fafb;
     border-color: var(--vstrb-current-border, #f3f4f6);
     cursor: not-allowed;

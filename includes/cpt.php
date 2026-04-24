@@ -114,7 +114,8 @@ class VSTRB_CPT {
 				<li><code>months="NUMBER"</code> - <?php esc_html_e('Number of months to display (e.g. 1, 3, 6, 12). Default is 1.', 'vachr-short-term-rental-reservations'); ?></li>
 				<li><code>grid="NUMBER"</code> - <?php esc_html_e('How many months to show per row (grid layout). Useful for multi-month views.', 'vachr-short-term-rental-reservations'); ?></li>
 				<li><code>currency="CODE"</code> - <?php esc_html_e('Currency to use for prices (e.g. EUR, USD, CZK). Must be one of the defined active currencies.', 'vachr-short-term-rental-reservations'); ?></li>
-                <li><code>enable_card="1"</code> - <?php esc_html_e('Enable credit card payments via Stripe.', 'vachr-short-term-rental-reservations'); ?></li>
+                <li><code>enable_stripe="1"</code> - <?php esc_html_e('Enable credit card payments via Stripe.', 'vachr-short-term-rental-reservations'); ?></li>
+                <li><code>enable_mollie="1"</code> - <?php esc_html_e('Enable credit card payments via Mollie.', 'vachr-short-term-rental-reservations'); ?></li>
                 <li><code>enable_bank_transfer="1"</code> - <?php esc_html_e('Enable bank transfer payments.', 'vachr-short-term-rental-reservations'); ?></li>
                 <li><code>enable_cash="1"</code> - <?php esc_html_e('Enable cash payments.', 'vachr-short-term-rental-reservations'); ?></li>
 			</ul>
@@ -125,7 +126,7 @@ class VSTRB_CPT {
 			</ul>
 			<strong><?php esc_html_e('Examples:', 'vachr-short-term-rental-reservations'); ?></strong><br>
 			<div style="background:#f0f0f1;padding:10px;margin-top:5px;border:1px solid #ddd">
-                <code>[vstrb_booking_form unit="123" currency="USD" months="3" grid="1" enable_card="1" enable_bank_transfer="1" enable_cash="1"]</code> <span style="color:#666"> - <?php esc_html_e('Shows the booking form in USD with credit card (Stripe), bank transfer, and cash payments enabled, displayed as a one-column grid for 3 months.', 'vachr-short-term-rental-reservations'); ?></span><br>
+                <code>[vstrb_booking_form unit="123" currency="USD" months="3" grid="1" enable_stripe="1" enable_mollie="1" enable_bank_transfer="1" enable_cash="1"]</code> <span style="color:#666"> - <?php esc_html_e('Shows the booking form in USD with Stripe, Mollie, bank transfer, and cash payments enabled, displayed as a one-column grid for 3 months.', 'vachr-short-term-rental-reservations'); ?></span><br>
 				<code>[vstrb_availability_calendar unit="123" months="3" grid="3"]</code> <span style="color:#666"> - <?php esc_html_e('Shows a 3-month availability calendar in a single row.', 'vachr-short-term-rental-reservations'); ?></span><br>
 				<code>[vstrb_availability_calendar unit="123" months="12" grid="4"]</code> <span style="color:#666"> - <?php esc_html_e('Shows a full year calendar, 4 months per row.', 'vachr-short-term-rental-reservations'); ?></span><br>
 				<code>[vstrb_guest_registration unit="123" title="Apartment Blue House" language="en_US"]</code> <span style="color:#666"> - <?php esc_html_e('Guest registration form with a custom heading in English.', 'vachr-short-term-rental-reservations'); ?></span>
@@ -171,6 +172,68 @@ class VSTRB_CPT {
 		];
 	}
 
+	private static function sanitize_closed_periods_from_post() {
+		$periods = [];
+
+		$date_ranges = self::post_array('vstrb_closed_date_ranges');
+		foreach ($date_ranges as $row) {
+			if (!is_array($row)) {
+				continue;
+			}
+			$date_from = sanitize_text_field($row['from'] ?? '');
+			$date_to = sanitize_text_field($row['to'] ?? '');
+			if (
+				preg_match('/^\d{4}-\d{2}-\d{2}$/', $date_from) &&
+				preg_match('/^\d{4}-\d{2}-\d{2}$/', $date_to) &&
+				strtotime($date_to) >= strtotime($date_from)
+			) {
+				$periods[] = [
+					'type' => 'date_range',
+					'from' => $date_from,
+					'to' => $date_to,
+				];
+			}
+		}
+
+		$closed_months = self::post_array('vstrb_closed_months');
+		$months = [];
+		foreach ($closed_months as $month) {
+			$m = (int) sanitize_text_field((string) $month);
+			if ($m >= 1 && $m <= 12 && !in_array($m, $months, true)) {
+				$months[] = $m;
+			}
+		}
+		sort($months, SORT_NUMERIC);
+		if ($months) {
+			$periods[] = [
+				'type' => 'months',
+				'months' => $months,
+			];
+		}
+
+		$day_ranges = self::post_array('vstrb_closed_day_ranges');
+		foreach ($day_ranges as $row) {
+			if (!is_array($row)) {
+				continue;
+			}
+			$from = sanitize_text_field($row['from'] ?? '');
+			$to = sanitize_text_field($row['to'] ?? '');
+			if (preg_match('/^\d{2}-\d{2}$/', $from) && preg_match('/^\d{2}-\d{2}$/', $to)) {
+				$from_dt = DateTime::createFromFormat('!Y-m-d', '2000-' . $from);
+				$to_dt = DateTime::createFromFormat('!Y-m-d', '2000-' . $to);
+				if ($from_dt && $from_dt->format('m-d') === $from && $to_dt && $to_dt->format('m-d') === $to) {
+					$periods[] = [
+						'type' => 'days_of_year',
+						'from' => $from,
+						'to' => $to,
+					];
+				}
+			}
+		}
+
+		return $periods;
+	}
+
 	public static function render_details($post) {
 		wp_nonce_field('vstrb_unit_meta', 'vstrb_unit_meta_nonce');
 		$checkin  = get_post_meta($post->ID, '_vstrb_checkin', true);
@@ -181,9 +244,48 @@ class VSTRB_CPT {
 		$max_stay = get_post_meta($post->ID, '_vstrb_max_stay', true);
 
 		$is_paused = get_post_meta($post->ID, '_vstrb_is_paused', true);
+		$closed_periods = get_post_meta($post->ID, '_vstrb_closed_periods', true);
+		$closed_periods = is_array($closed_periods) ? $closed_periods : [];
+		$closed_date_ranges = array_values(array_filter($closed_periods, function($row) {
+			return is_array($row) && ($row['type'] ?? '') === 'date_range';
+		}));
+		$closed_month_period = array_values(array_filter($closed_periods, function($row) {
+			return is_array($row) && ($row['type'] ?? '') === 'months';
+		}));
+		$closed_months = isset($closed_month_period[0]['months']) && is_array($closed_month_period[0]['months']) ? array_map('intval', $closed_month_period[0]['months']) : [];
+		$closed_day_ranges = array_values(array_filter($closed_periods, function($row) {
+			return is_array($row) && ($row['type'] ?? '') === 'days_of_year';
+		}));
 
 		echo '<p><label><strong>'.esc_html__('Pause Apartment', 'vachr-short-term-rental-reservations').'</strong></label><br/>'.
 			 '<label><input type="checkbox" name="_vstrb_is_paused" value="1" '.checked($is_paused, 1, false).' /> '.esc_html__('Temporarily stop new bookings', 'vachr-short-term-rental-reservations').'</label></p>';
+
+		echo '<hr/><p><label><strong>'.esc_html__('Closed / Not Available Periods', 'vachr-short-term-rental-reservations').'</strong></label><br/>';
+		echo '<span style="color:#666">'.esc_html__('Use these rules for seasons when the apartment cannot be rented, for example winter closure.', 'vachr-short-term-rental-reservations').'</span></p>';
+		echo '<p><strong>'.esc_html__('Specific date ranges', 'vachr-short-term-rental-reservations').'</strong></p>';
+		for ($i = 0; $i < 3; $i++) {
+			$row = $closed_date_ranges[$i] ?? [];
+			echo '<p style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px">';
+			echo '<label>'.esc_html__('From', 'vachr-short-term-rental-reservations').'<br><input style="width:100%" type="date" name="vstrb_closed_date_ranges['.(int)$i.'][from]" value="'.esc_attr($row['from'] ?? '').'"></label>';
+			echo '<label>'.esc_html__('To', 'vachr-short-term-rental-reservations').'<br><input style="width:100%" type="date" name="vstrb_closed_date_ranges['.(int)$i.'][to]" value="'.esc_attr($row['to'] ?? '').'"></label>';
+			echo '</p>';
+		}
+		echo '<p><strong>'.esc_html__('Closed months every year', 'vachr-short-term-rental-reservations').'</strong></p>';
+		echo '<p style="display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:6px;max-width:760px">';
+		for ($m = 1; $m <= 12; $m++) {
+			$label = date_i18n('F', mktime(0, 0, 0, $m, 1));
+			echo '<label><input type="checkbox" name="vstrb_closed_months[]" value="'.(int)$m.'" '.checked(in_array($m, $closed_months, true), true, false).'> '.esc_html($label).'</label>';
+		}
+		echo '</p>';
+		echo '<p><strong>'.esc_html__('Recurring day ranges every year', 'vachr-short-term-rental-reservations').'</strong></p>';
+		echo '<p style="color:#666">'.esc_html__('Enter month and day as MM-DD, for example 12-20 to 03-15. Ranges may cross New Year.', 'vachr-short-term-rental-reservations').'</p>';
+		for ($i = 0; $i < 3; $i++) {
+			$row = $closed_day_ranges[$i] ?? [];
+			echo '<p style="display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:520px">';
+			echo '<label>'.esc_html__('From', 'vachr-short-term-rental-reservations').'<br><input style="width:100%" type="text" name="vstrb_closed_day_ranges['.(int)$i.'][from]" value="'.esc_attr($row['from'] ?? '').'" placeholder="12-20"></label>';
+			echo '<label>'.esc_html__('To', 'vachr-short-term-rental-reservations').'<br><input style="width:100%" type="text" name="vstrb_closed_day_ranges['.(int)$i.'][to]" value="'.esc_attr($row['to'] ?? '').'" placeholder="03-15"></label>';
+			echo '</p>';
+		}
 
 		echo '<p><label><strong>'.esc_html__('Check-in time', 'vachr-short-term-rental-reservations').'</strong></label><br/>'.
 			 wp_kses(self::field('_vstrb_checkin', $checkin, 'text', 'e.g. 15:00'), self::allowed_input_html()).'</p>';
@@ -463,6 +565,13 @@ class VSTRB_CPT {
 		// Save Pause status
 		$is_paused = (isset($_POST['_vstrb_is_paused']) && '1' === sanitize_text_field(wp_unslash($_POST['_vstrb_is_paused']))) ? 1 : 0;
 		update_post_meta($post_id, '_vstrb_is_paused', $is_paused);
+		update_post_meta($post_id, '_vstrb_closed_periods', self::sanitize_closed_periods_from_post());
+		$v = wp_cache_get('vstrb_v_' . $post_id, 'vstrb_calendar');
+		if (false === $v) {
+			wp_cache_set('vstrb_v_' . $post_id, 2, 'vstrb_calendar', 3600);
+		} else {
+			wp_cache_incr('vstrb_v_' . $post_id, 1, 'vstrb_calendar');
+		}
 
 		// Save Services
 		global $wpdb;

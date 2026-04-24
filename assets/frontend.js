@@ -104,7 +104,7 @@
   }
 
   function paymentNeedsBilling(method) {
-    return method === 'card' || method === 'bank_transfer';
+    return method === 'card' || method === 'card_stripe' || method === 'card_mollie' || method === 'bank_transfer';
   }
 
   function toggleBookingBillingBox(root) {
@@ -414,6 +414,7 @@
     } catch (e) {
       if (e?.data?.error === 'min_stay_violation') resetQuote(root, (window.VSTRB?.i18n?.minStay || 'Minimum stay is %d nights.').replace('%d', e.data.limit));
       else if (e?.data?.error === 'max_stay_violation') resetQuote(root, (window.VSTRB?.i18n?.maxStay || 'Maximum stay is %d nights.').replace('%d', e.data.limit));
+      else if (e?.data?.error === 'unit_closed') resetQuote(root, window.VSTRB?.i18n?.occupied || 'Dates are already occupied.');
       else resetQuote(root);
     }
   }
@@ -506,7 +507,7 @@
         msg.textContent = `${window.VSTRB?.i18n?.success || 'Done.'} #${res.booking_id} (${res.status}).`;
       }
     } catch (e) {
-      if (e?.data?.error === 'date_conflict') msg.textContent = window.VSTRB?.i18n?.occupied || 'Dates are already occupied.';
+      if (e?.data?.error === 'date_conflict' || e?.data?.error === 'unit_closed') msg.textContent = window.VSTRB?.i18n?.occupied || 'Dates are already occupied.';
       else if (e?.data?.error === 'missing_contact') msg.textContent = window.VSTRB?.i18n?.missingContact || 'Provide name and email.';
       else if (e?.data?.error === 'min_stay_violation') msg.textContent = (window.VSTRB?.i18n?.minStay || 'Minimum stay is %d nights.').replace('%d', e.data.limit);
       else if (e?.data?.error === 'max_stay_violation') msg.textContent = (window.VSTRB?.i18n?.maxStay || 'Maximum stay is %d nights.').replace('%d', e.data.limit);
@@ -516,7 +517,7 @@
       else msg.textContent = window.VSTRB?.i18n?.error || 'Error sending.';
 
       // Append detailed error if available and not one of the above known ones for better UX/Debugging
-      if (e?.data?.error && !['date_conflict', 'missing_contact', 'missing_billing', 'min_stay_violation', 'max_stay_violation', 'captcha_invalid', 'robot_detected'].includes(e.data.error)) {
+      if (e?.data?.error && !['date_conflict', 'unit_closed', 'missing_contact', 'missing_billing', 'min_stay_violation', 'max_stay_violation', 'captcha_invalid', 'robot_detected'].includes(e.data.error)) {
         msg.textContent += ' (' + e.data.error + ')';
       }
     }
@@ -568,7 +569,7 @@
     });
   }
 
-  function buildMonthGrid(container, month, occupiedSet, ranges = [], dayPrices = {}, calPriceMode = 'off', calCurrency = '', dayPriceKinds = {}) {
+  function buildMonthGrid(container, month, occupiedSet, ranges = [], dayPrices = {}, calPriceMode = 'off', calCurrency = '', dayPriceKinds = {}, closedSet = new Set()) {
     const [y, m] = month.split('-').map(n => parseInt(n, 10));
     const first = new Date(y, m - 1, 1);
     const startDow = (first.getDay() + 6) % 7; // 0=Mon
@@ -602,6 +603,7 @@
     for (let d = 1; d <= daysInMonth; d++) {
       const day = `${month}-${String(d).padStart(2, '0')}`;
       const occ = occupiedSet.has(day);
+      const closed = closedSet.has(day);
       const isCheckin = ranges.some(r => r.date_from === day);
       const isCheckout = ranges.some(r => r.date_to === day);
 
@@ -611,20 +613,22 @@
 
       let cls = 'vstrb-cal-day';
       if (occ) cls += ' occ';
+      if (closed) cls += ' vstrb-closed';
       if (isPast) cls += ' past';
 
       if (isCheckin && isCheckout) cls += ' vstrb-checkout-checkin';
       else if (isCheckin) cls += ' vstrb-checkin';
       else if (isCheckout) cls += ' vstrb-checkout';
 
-      if (!occ && !isPast) cls += ' free';
+      if (!occ && !closed && !isPast) cls += ' free';
 
       let tag = occ ? (window.VSTRB?.i18n?.occupied || 'occupied') : (isPast ? '' : (window.VSTRB?.i18n?.free || 'available'));
       if (isCheckout && !occ && !isPast) tag = window.VSTRB?.i18n?.checkout || 'checkout';
       if (isCheckin && isCheckout) tag = window.VSTRB?.i18n?.transition || 'transition';
+      if (closed) tag = window.VSTRB?.i18n?.closed || 'Closed';
 
       let priceHtml = '';
-      if (calPriceMode !== 'off' && !occ && !isPast && dayPrices[day] !== undefined) {
+      if (calPriceMode !== 'off' && !occ && !closed && !isPast && dayPrices[day] !== undefined) {
         const val = dayPrices[day];
         if (calPriceMode === 'price') {
           const kindCls = dayPriceKinds[day] === 'disc' ? ' has-disc' : (dayPriceKinds[day] === 'surch' ? ' has-surch' : '');
@@ -697,6 +701,7 @@
         const currencyParam = calCurrency ? `&currency=${encodeURIComponent(calCurrency)}` : '';
         const res = await api({ path: `/vstrb/v1/calendar?unit_id=${unitId}&month=${startMonth}&months=${monthsCount}${currencyParam}` });
         const occupied = new Set(res.occupiedDays || []);
+        const closed = new Set(res.closedDays || []);
         const ranges = res.ranges || [];
         const dayPrices = res.dayPrices || {};
         const dayPriceKinds = res.dayPriceKinds || {};
@@ -710,7 +715,7 @@
         for (let i = 0; i < monthsCount; i++) {
           const mDate = new Date(cur.getFullYear(), cur.getMonth() + i, 1);
           const monthStr = `${mDate.getFullYear()}-${String(mDate.getMonth() + 1).padStart(2, '0')}`;
-          buildMonthGrid(gridContainer, monthStr, occupied, ranges, dayPrices, calPriceMode, resCurrency, dayPriceKinds);
+          buildMonthGrid(gridContainer, monthStr, occupied, ranges, dayPrices, calPriceMode, resCurrency, dayPriceKinds, closed);
         }
 
         // Hide main header title if multi-month
@@ -782,9 +787,14 @@
           if (!cell || cell.classList.contains('past')) return;
 
           const isOcc = cell.classList.contains('occ');
+          const isClosed = cell.classList.contains('vstrb-closed');
           const isCheckin = cell.classList.contains('vstrb-checkin') || cell.classList.contains('vstrb-checkout-checkin');
           const isCheckout = cell.classList.contains('vstrb-checkout') || cell.classList.contains('vstrb-checkout-checkin');
           const day = cell.dataset.day;
+          if (isClosed) {
+            if (window.VSTRB?.i18n?.occupied) alert(window.VSTRB.i18n.occupied);
+            return;
+          }
 
           // If selecting start date (or reset)
           if (!selFrom || (selFrom && selTo)) {
@@ -813,7 +823,7 @@
             days.push(s);
             d.setDate(d.getDate() + 1);
           }
-          const conflict = days.some(x => occupied.has(x));
+          const conflict = days.some(x => occupied.has(x) || closed.has(x));
           if (conflict) {
             if (window.VSTRB?.i18n?.occupied) alert(window.VSTRB.i18n.occupied);
             selFrom = null; selTo = null; clearSel(); selectedLabel.textContent = ''; return;

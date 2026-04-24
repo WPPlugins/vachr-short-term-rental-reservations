@@ -100,7 +100,7 @@ class VSTRB_REST {
 
 	private static function sanitize_rate_apply_mode($value) {
 		$mode = self::sanitize_scalar_text($value, 'date_range');
-		$allowed = ['date_range', 'months_of_year', 'days_of_year'];
+		$allowed = ['always', 'date_range', 'months_of_year', 'weekdays', 'annual_dates', 'days_of_year'];
 		return in_array($mode, $allowed, true) ? $mode : 'date_range';
 	}
 
@@ -120,6 +120,49 @@ class VSTRB_REST {
 		return $out;
 	}
 
+	private static function parse_rate_weekdays_mask($mask) {
+		$out = [];
+		$mask = self::sanitize_scalar_text($mask, '');
+		if ($mask === '') {
+			return $out;
+		}
+		foreach (explode(',', $mask) as $weekday) {
+			$d = (int) trim((string) $weekday);
+			if ($d >= 1 && $d <= 7 && !in_array($d, $out, true)) {
+				$out[] = $d;
+			}
+		}
+		sort($out, SORT_NUMERIC);
+		return $out;
+	}
+
+	private static function parse_rate_annual_dates_mask($mask) {
+		$out = [];
+		$mask = self::sanitize_scalar_text($mask, '');
+		if ($mask === '') {
+			return $out;
+		}
+		foreach (explode(',', $mask) as $part) {
+			$part = trim((string) $part);
+			if (preg_match('/^\d{2}-\d{2}$/', $part)) {
+				$out[] = ['from' => $part, 'to' => $part];
+			} elseif (preg_match('/^(\d{2}-\d{2}):(\d{2}-\d{2})$/', $part, $m)) {
+				$out[] = ['from' => $m[1], 'to' => $m[2]];
+			}
+		}
+		return $out;
+	}
+
+	private static function annual_mmdd_matches_range($current, $from, $to) {
+		if (!preg_match('/^\d{2}-\d{2}$/', (string) $current) || !preg_match('/^\d{2}-\d{2}$/', (string) $from) || !preg_match('/^\d{2}-\d{2}$/', (string) $to)) {
+			return false;
+		}
+		if ($from <= $to) {
+			return ($current >= $from && $current <= $to);
+		}
+		return ($current >= $from || $current <= $to);
+	}
+
 	private static function day_of_year_matches_range($current_day, $from_day, $to_day) {
 		$day = (int) $current_day;
 		$from = (int) $from_day;
@@ -136,6 +179,9 @@ class VSTRB_REST {
 
 	private static function rate_matches_temporal_scope($day, $rate) {
 		$apply_mode = self::sanitize_rate_apply_mode($rate['apply_mode'] ?? 'date_range');
+		if ($apply_mode === 'always') {
+			return true;
+		}
 		if ($apply_mode === 'months_of_year') {
 			$months = self::parse_rate_months_mask($rate['months_mask'] ?? '');
 			if (!$months) {
@@ -143,6 +189,27 @@ class VSTRB_REST {
 			}
 			$month = (int) (new DateTime($day))->format('n');
 			return in_array($month, $months, true);
+		}
+		if ($apply_mode === 'weekdays') {
+			$weekdays = self::parse_rate_weekdays_mask($rate['months_mask'] ?? '');
+			if (!$weekdays) {
+				return false;
+			}
+			$dow = (int) (new DateTime($day))->format('N');
+			return in_array($dow, $weekdays, true);
+		}
+		if ($apply_mode === 'annual_dates') {
+			$patterns = self::parse_rate_annual_dates_mask($rate['months_mask'] ?? '');
+			if (!$patterns) {
+				return false;
+			}
+			$md = (new DateTime($day))->format('m-d');
+			foreach ($patterns as $pattern) {
+				if (self::annual_mmdd_matches_range($md, $pattern['from'], $pattern['to'])) {
+					return true;
+				}
+			}
+			return false;
 		}
 		if ($apply_mode === 'days_of_year') {
 			$current_day = (int) (new DateTime($day))->format('z') + 1;
@@ -162,6 +229,29 @@ class VSTRB_REST {
 		$method = strtolower(self::sanitize_scalar_text($value, $default));
 		$allowed = ['card', 'bank_transfer', 'cash', 'manual'];
 		return in_array($method, $allowed, true) ? $method : $default;
+	}
+
+	private static function parse_booking_payment_choice($value) {
+		$choice = strtolower(self::sanitize_scalar_text($value, 'cash'));
+		$choice = str_replace('-', '_', $choice);
+		$out = [
+			'method' => 'cash',
+			'provider' => '',
+		];
+		if (in_array($choice, ['card', 'card_stripe', 'stripe'], true)) {
+			$out['method'] = 'card';
+			$out['provider'] = 'stripe';
+		} elseif (in_array($choice, ['card_mollie', 'mollie'], true)) {
+			$out['method'] = 'card';
+			$out['provider'] = 'mollie';
+		} elseif ($choice === 'bank_transfer') {
+			$out['method'] = 'bank_transfer';
+			$out['provider'] = 'bank_transfer';
+		} elseif ($choice === 'manual') {
+			$out['method'] = 'manual';
+			$out['provider'] = 'manual';
+		}
+		return $out;
 	}
 
 	private static function sanitize_invoice_prefix($prefix) {
@@ -444,7 +534,7 @@ class VSTRB_REST {
 		self::payment_upsert_for_booking(
 			$booking_id,
 			$invoice_id,
-			(self::sanitize_payment_method($provider === 'stripe' ? 'card' : ($provider === 'bank_transfer' ? 'bank_transfer' : ($provider === 'cash' ? 'cash' : 'manual')))),
+			(self::sanitize_payment_method(in_array($provider, ['stripe', 'mollie'], true) ? 'card' : ($provider === 'bank_transfer' ? 'bank_transfer' : ($provider === 'cash' ? 'cash' : 'manual')))),
 			$provider,
 			'paid',
 			$amount_value,
@@ -569,6 +659,96 @@ class VSTRB_REST {
 			'id' => self::sanitize_scalar_text($parsed['id'] ?? ''),
 			'url' => esc_url_raw((string) ($parsed['url'] ?? '')),
 		];
+	}
+
+	private static function mollie_api_request($method, $endpoint, $body = null) {
+		$api_key = trim((string) get_option('vstrb_payment_mollie_api_key', ''));
+		if ($api_key === '') {
+			return ['error' => 'mollie_not_configured'];
+		}
+
+		$url = 'https://api.mollie.com/v2/' . ltrim((string) $endpoint, '/');
+		$args = [
+			'timeout' => 20,
+			'headers' => [
+				'Authorization' => 'Bearer ' . $api_key,
+				'Accept' => 'application/json',
+			],
+			'method' => strtoupper((string) $method),
+		];
+		if ($body !== null) {
+			$args['headers']['Content-Type'] = 'application/json';
+			$args['body'] = wp_json_encode($body);
+		}
+
+		$response = wp_remote_request($url, $args);
+		if (is_wp_error($response)) {
+			return ['error' => 'mollie_request_failed'];
+		}
+		$code = (int) wp_remote_retrieve_response_code($response);
+		$raw_body = wp_remote_retrieve_body($response);
+		$parsed = json_decode((string) $raw_body, true);
+		if (!is_array($parsed)) {
+			$parsed = [];
+		}
+		if ($code < 200 || $code >= 300) {
+			return [
+				'error' => 'mollie_error',
+				'status' => $code,
+				'detail' => self::sanitize_scalar_text($parsed['detail'] ?? ($parsed['title'] ?? '')),
+			];
+		}
+		return $parsed;
+	}
+
+	private static function mollie_create_payment($args) {
+		$booking_id = (int) ($args['booking_id'] ?? 0);
+		$invoice_number = self::sanitize_scalar_text($args['invoice_number'] ?? '');
+		$amount = self::parse_decimal_input($args['amount'] ?? null, null);
+		$currency = self::sanitize_currency_code($args['currency'] ?? 'EUR');
+		$redirect_url = esc_url_raw((string) ($args['redirect_url'] ?? ''));
+		$webhook_url = esc_url_raw((string) ($args['webhook_url'] ?? ''));
+
+		if ($booking_id <= 0 || $amount === null || $amount <= 0 || $redirect_url === '' || $webhook_url === '') {
+			return ['error' => 'invalid_mollie_args'];
+		}
+
+		$payment = self::mollie_api_request('POST', 'payments', [
+			'amount' => [
+				'currency' => $currency,
+				'value' => number_format((float) $amount, 2, '.', ''),
+			],
+			'description' => 'Booking #' . $booking_id,
+			'redirectUrl' => $redirect_url,
+			'webhookUrl' => $webhook_url,
+			'metadata' => [
+				'booking_id' => (string) $booking_id,
+				'invoice_number' => $invoice_number,
+			],
+		]);
+
+		if (!empty($payment['error'])) {
+			return $payment;
+		}
+		return [
+			'id' => self::sanitize_scalar_text($payment['id'] ?? ''),
+			'url' => esc_url_raw((string) ($payment['_links']['checkout']['href'] ?? '')),
+			'status' => self::sanitize_scalar_text($payment['status'] ?? ''),
+		];
+	}
+
+	private static function booking_id_by_gateway_reference($reference) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+		$reference = self::sanitize_scalar_text($reference);
+		if ($reference === '' || empty($t['payments'])) {
+			return 0;
+		}
+		return (int) $wpdb->get_var($wpdb->prepare(
+			"SELECT booking_id FROM {$t['payments']} WHERE provider_reference=%s OR gateway_session_id=%s ORDER BY id DESC LIMIT 1",
+			$reference,
+			$reference
+		));
 	}
 
 	private static function get_currency_rates_map($base_currency = 'EUR') {
@@ -773,6 +953,12 @@ class VSTRB_REST {
 			'permission_callback' => '__return_true',
 		]);
 
+		register_rest_route('vstrb/v1', '/payment/mollie/webhook', [
+			'methods' => 'POST',
+			'callback' => [__CLASS__, 'mollie_webhook'],
+			'permission_callback' => '__return_true',
+		]);
+
 		register_rest_route('vstrb/v1', '/payment/mark-paid', [
 			'methods' => 'POST',
 			'callback' => [__CLASS__, 'mark_paid'],
@@ -870,6 +1056,8 @@ class VSTRB_REST {
 		foreach ($rows as $r) {
 			$occupied[$r['day']] = (int)$r['booking_id'];
 		}
+		$closed_days = self::get_closed_days($unit_id, $from, $to);
+		$closed_lookup = array_fill_keys($closed_days, true);
 
 		// For nicer UI: get booking ranges overlapping this month
 		$cache_key_ranges = 'vstrb_ranges_' . $v . '_' . md5($unit_id . $from . $to);
@@ -909,7 +1097,7 @@ class VSTRB_REST {
 				$dt_end_iter = new DateTime($to);
 				while ($dt_iter < $dt_end_iter) {
 					$day_str = $dt_iter->format('Y-m-d');
-					if (!isset($occupied[$day_str])) {
+					if (!isset($occupied[$day_str]) && empty($closed_lookup[$day_str])) {
 						// For calendar price preview, ignore min_nights so seasonal override prices are visible per-day.
 						$info = self::day_price($unit_id, $day_str, $guests_for_price, $cal_currency, false, true);
 						$info_cal = self::day_price($unit_id, $day_str, $guests_for_price, $cal_currency, true);
@@ -964,6 +1152,7 @@ class VSTRB_REST {
 			'from' => $from,
 			'to' => $to,
 			'occupiedDays' => array_keys($occupied),
+			'closedDays' => $closed_days,
 			'ranges' => $ranges,
 			'calPriceMode' => $cal_price_mode,
 			'dayPrices' => $day_prices,
@@ -1291,6 +1480,77 @@ class VSTRB_REST {
 		return $days;
 	}
 
+	private static function mmdd_matches_range($mmdd, $from, $to) {
+		if (!preg_match('/^\d{2}-\d{2}$/', (string) $mmdd) || !preg_match('/^\d{2}-\d{2}$/', (string) $from) || !preg_match('/^\d{2}-\d{2}$/', (string) $to)) {
+			return false;
+		}
+		if ($from <= $to) {
+			return $mmdd >= $from && $mmdd <= $to;
+		}
+		return $mmdd >= $from || $mmdd <= $to;
+	}
+
+	private static function get_closed_days($unit_id, $date_from, $date_to) {
+		$periods = get_post_meta((int) $unit_id, '_vstrb_closed_periods', true);
+		if (!is_array($periods) || empty($periods) || !self::is_valid_ymd($date_from) || !self::is_valid_ymd($date_to)) {
+			return [];
+		}
+
+		$closed = [];
+		$d1 = new DateTime($date_from);
+		$d2 = new DateTime($date_to);
+		while ($d1 < $d2) {
+			$day = $d1->format('Y-m-d');
+			$month = (int) $d1->format('n');
+			$mmdd = $d1->format('m-d');
+
+			foreach ($periods as $period) {
+				if (!is_array($period)) {
+					continue;
+				}
+				$type = (string) ($period['type'] ?? '');
+				if ($type === 'date_range') {
+					$from = (string) ($period['from'] ?? '');
+					$to = (string) ($period['to'] ?? '');
+					if (self::is_valid_ymd($from) && self::is_valid_ymd($to) && $day >= $from && $day <= $to) {
+						$closed[$day] = true;
+						break;
+					}
+				} elseif ($type === 'months') {
+					$months = isset($period['months']) && is_array($period['months']) ? array_map('intval', $period['months']) : [];
+					if (in_array($month, $months, true)) {
+						$closed[$day] = true;
+						break;
+					}
+				} elseif ($type === 'days_of_year') {
+					$from = (string) ($period['from'] ?? '');
+					$to = (string) ($period['to'] ?? '');
+					if (self::mmdd_matches_range($mmdd, $from, $to)) {
+						$closed[$day] = true;
+						break;
+					}
+				}
+			}
+
+			$d1->modify('+1 day');
+		}
+
+		return array_keys($closed);
+	}
+
+	private static function has_closed_day($unit_id, $date_from, $date_to) {
+		return !empty(self::get_closed_days($unit_id, $date_from, $date_to));
+	}
+
+	private static function has_closed_calendar_date($unit_id, $date_from, $date_to) {
+		if (!self::is_valid_ymd($date_from) || !self::is_valid_ymd($date_to)) {
+			return false;
+		}
+		$inclusive_to = new DateTime($date_to);
+		$inclusive_to->modify('+1 day');
+		return self::has_closed_day($unit_id, $date_from, $inclusive_to->format('Y-m-d'));
+	}
+
 	private static function rate_rule_specificity_weight($rate) {
 		$rule = (string) ($rate['rule'] ?? '');
 		$date_from = (string) ($rate['date_from'] ?? '');
@@ -1372,6 +1632,39 @@ class VSTRB_REST {
 		return (int) $v;
 	}
 
+	private static function rate_matches_rule_for_day($rate, $day, $nights) {
+		$dt_obj = new DateTime($day);
+		$dow = (int) $dt_obj->format('N');
+		$month = (int) $dt_obj->format('n');
+		$md = $dt_obj->format('m-d');
+
+		switch ((string) ($rate['rule'] ?? '')) {
+			case 'per_person_night':
+			case 'per_unit_night':
+			case 'fixed':
+				return true;
+			case 'weekend':
+				// $day is the start date of the billed night: Fri->Sat or Sat->Sun only.
+				return in_array($dow, [5, 6], true);
+			case 'workday':
+				return $dow < 5;
+			case 'christmas':
+				return in_array($md, ['12-24', '12-25', '12-26'], true);
+			case 'new_year':
+				return $md === '12-31';
+			case 'winter':
+				return in_array($month, [12, 1, 2, 3], true);
+			case 'summer':
+				return in_array($month, [7, 8], true);
+			case 'off_season':
+				return in_array($month, [4, 5, 6, 9, 10, 11], true);
+			case 'single_night':
+				return (int) $nights === 1;
+		}
+
+		return false;
+	}
+
 	private static function base_price($unit_id, $date_from, $date_to, $guests, $currency = 'EUR', $cal_only = false, $ignore_min_nights = false, $locale = '') {
 		// MVP pricing:
 		// - base mode from post meta
@@ -1431,7 +1724,7 @@ class VSTRB_REST {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$rates = $wpdb->get_results($wpdb->prepare(
 				"SELECT * FROM {$t['rates']}
-				 WHERE unit_id=%d AND currency=%s AND NOT (date_to < %s OR date_from > %s)
+				 WHERE unit_id IN (0, %d) AND currency=%s AND is_active=1 AND NOT (date_to < %s OR date_from > %s)
 				 ORDER BY COALESCE(min_nights, 0) DESC, priority ASC, id ASC",
 				$unit_id, $currency, $date_from, $date_to
 			), ARRAY_A);
@@ -1525,49 +1818,26 @@ class VSTRB_REST {
 
 			$matched_replace = null;
 			$matched_adjust_day = null;
+			$day_rates = [];
+			$has_unit_specific_day_rate = false;
 
 			foreach ($eligible_rates as $r) {
 				if (!self::rate_matches_temporal_scope($day, $r)) continue;
+				if (!self::rate_matches_rule_for_day($r, $day, $nights)) continue;
 
-				$dt_obj = new DateTime($day);
-				$dow = (int)$dt_obj->format('N');
-				$month = (int)$dt_obj->format('n');
-				$md = $dt_obj->format('m-d');
-
-				$matches_rule = false;
-				switch ($r['rule']) {
-					case 'per_person_night': 
-					case 'per_unit_night':
-					case 'fixed':
-						$matches_rule = true; 
-						break;
-					case 'weekend':
-						if ($dow >= 5) $matches_rule = true;
-						break;
-					case 'workday':
-						if ($dow < 5) $matches_rule = true;
-						break;
-					case 'christmas':
-						if (in_array($md, ['12-24','12-25','12-26'])) $matches_rule = true;
-						break;
-					case 'new_year':
-						if ($md === '12-31') $matches_rule = true;
-						break;
-					case 'winter':
-						if (in_array($month, [12,1,2,3])) $matches_rule = true;
-						break;
-					case 'summer':
-						if (in_array($month, [7,8])) $matches_rule = true;
-						break;
-					case 'off_season':
-						if (in_array($month, [4,5,6,9,10,11])) $matches_rule = true;
-						break;
-					case 'single_night':
-						if ($nights === 1) $matches_rule = true;
-						break;
+				$day_rates[] = $r;
+				if ((int) ($r['unit_id'] ?? 0) === (int) $unit_id) {
+					$has_unit_specific_day_rate = true;
 				}
+			}
 
-				if (!$matches_rule) continue;
+			if ($has_unit_specific_day_rate) {
+				$day_rates = array_values(array_filter($day_rates, static function ($rate) use ($unit_id) {
+					return (int) ($rate['unit_id'] ?? 0) === (int) $unit_id;
+				}));
+			}
+
+			foreach ($day_rates as $r) {
 				$r_op = (string) ($r['operation'] ?? 'replace');
 				$is_stay_adjust = in_array($r_op, ['discount_amount_stay', 'discount_percent_stay', 'surcharge_amount_stay', 'surcharge_percent_stay'], true);
 				if ($r_op === 'replace' && $matched_replace === null) {
@@ -1907,6 +2177,9 @@ class VSTRB_REST {
 			return new WP_REST_Response(['error'=>'invalid_dates'], 400);
 		}
 		if (strtotime($date_to) <= strtotime($date_from)) return new WP_REST_Response(['error'=>'invalid_range'], 400);
+		if (self::has_closed_calendar_date($unit_id, $date_from, $date_to)) {
+			return new WP_REST_Response(['error'=>'unit_closed'], 409);
+		}
 
 		[$base, $nights, $discount_total, $surcharge_total, , $discount_breakdown, $discount_lines, $surcharge_lines] = self::base_price($unit_id, $date_from, $date_to, $guests, $currency, false, false, $locale);
 		$display_base = $base + $discount_total - $surcharge_total;
@@ -1966,7 +2239,9 @@ class VSTRB_REST {
 		$captcha        = trim(self::sanitize_scalar_text($data['captcha'] ?? ''));
 		$captcha_token  = trim(self::sanitize_scalar_text($data['captcha_token'] ?? ''));
 		$custom_fields  = isset($data['custom_fields']) && is_array($data['custom_fields']) ? $data['custom_fields'] : [];
-		$payment_method = self::sanitize_payment_method($data['payment_method'] ?? 'cash', 'cash');
+		$payment_choice = self::parse_booking_payment_choice($data['payment_method'] ?? 'cash');
+		$payment_method = self::sanitize_payment_method($payment_choice['method'], 'cash');
+		$payment_provider = self::sanitize_scalar_text($payment_choice['provider']);
 		$billing_raw = (isset($data['billing']) && is_array($data['billing'])) ? $data['billing'] : [];
 		$billing_enabled = !empty($billing_raw['enabled']) ? 1 : 0;
 		$billing = [
@@ -1999,6 +2274,9 @@ class VSTRB_REST {
 		}
 		if (strtotime($date_to) <= strtotime($date_from)) {
 			return new WP_REST_Response(['error'=>'invalid_range'], 400);
+		}
+		if (self::has_closed_calendar_date($unit_id, $date_from, $date_to)) {
+			return new WP_REST_Response(['error'=>'unit_closed'], 409);
 		}
 		if (!$name || !$lastname || !$email || !$phone) {
 			return new WP_REST_Response(['error'=>'missing_contact'], 400);
@@ -2048,13 +2326,16 @@ class VSTRB_REST {
 		$invoice_number = '';
 		$invoice_id = 0;
 		$payment_status = 'pending_cash';
-		$payment_provider = '';
 		if ($payment_method === 'card') {
 			$payment_status = 'pending_gateway';
-			$payment_provider = 'stripe';
+			if (!in_array($payment_provider, ['stripe', 'mollie'], true)) {
+				$payment_provider = 'stripe';
+			}
 		} elseif ($payment_method === 'bank_transfer') {
 			$payment_status = 'pending_bank';
 			$payment_provider = 'bank_transfer';
+		} elseif ($payment_method === 'cash') {
+			$payment_provider = 'cash';
 		}
 		$should_issue_invoice = in_array($payment_method, ['card', 'bank_transfer'], true) || !empty($billing['billing_enabled']);
 
@@ -2179,6 +2460,7 @@ class VSTRB_REST {
 		self::booking_meta_upsert($booking_id, 'payment_status', $payment_status);
 		if ($payment_provider !== '') {
 			self::booking_meta_upsert($booking_id, 'payment_provider', $payment_provider);
+			self::booking_meta_upsert($booking_id, 'payment_gateway', $payment_provider);
 		}
 		self::booking_meta_upsert($booking_id, 'payment_amount_due', number_format((float) $payment_amount_due, 2, '.', ''));
 		self::booking_meta_upsert($booking_id, 'payment_currency', $currency);
@@ -2219,7 +2501,7 @@ class VSTRB_REST {
 
 		$payment_redirect_url = '';
 		$payment_instructions = '';
-		if ($payment_method === 'card') {
+		if ($payment_method === 'card' && $payment_provider === 'stripe') {
 			$referer_url = self::get_request_referer_url($req);
 			$success_url = (string) get_option('vstrb_payment_stripe_success_url', '');
 			$cancel_url = (string) get_option('vstrb_payment_stripe_cancel_url', '');
@@ -2244,6 +2526,39 @@ class VSTRB_REST {
 				$payment_redirect_url = esc_url_raw((string) $stripe_session['url']);
 			} else {
 				self::booking_meta_upsert($booking_id, 'payment_gateway_error', self::sanitize_scalar_text($stripe_session['error'] ?? 'stripe_session_failed'));
+			}
+		} elseif ($payment_method === 'card' && $payment_provider === 'mollie') {
+			$referer_url = self::get_request_referer_url($req);
+			$success_url = (string) get_option('vstrb_payment_mollie_success_url', '');
+			if ($success_url === '') {
+				$success_url = add_query_arg(['vstrb_payment' => 'success', 'booking_id' => $booking_id], $referer_url);
+			}
+			$mollie_payment = self::mollie_create_payment([
+				'booking_id' => $booking_id,
+				'invoice_number' => $invoice_number,
+				'amount' => $payment_amount_due,
+				'currency' => $currency,
+				'redirect_url' => $success_url,
+				'webhook_url' => rest_url('vstrb/v1/payment/mollie/webhook'),
+			]);
+			if (!empty($mollie_payment['id']) && !empty($mollie_payment['url'])) {
+				$mollie_id = self::sanitize_scalar_text($mollie_payment['id']);
+				self::booking_meta_upsert($booking_id, 'payment_gateway_session_id', $mollie_id);
+				self::booking_meta_upsert($booking_id, 'payment_gateway_intent_id', $mollie_id);
+				self::payment_upsert_for_booking(
+					$booking_id,
+					$invoice_id,
+					'card',
+					'mollie',
+					'pending',
+					$payment_amount_due,
+					$currency,
+					$mollie_id,
+					$mollie_id
+				);
+				$payment_redirect_url = esc_url_raw((string) $mollie_payment['url']);
+			} else {
+				self::booking_meta_upsert($booking_id, 'payment_gateway_error', self::sanitize_scalar_text($mollie_payment['error'] ?? 'mollie_payment_failed'));
 			}
 		} elseif ($payment_method === 'bank_transfer') {
 			$payment_instructions = (string) get_option('vstrb_payment_bank_details', '');
@@ -2316,6 +2631,66 @@ class VSTRB_REST {
 		return new WP_REST_Response([
 			'ok' => true,
 			'booking_id' => $booking_id,
+		], 200);
+	}
+
+	public static function mollie_webhook($req) {
+		$data = $req->get_body_params();
+		if (!is_array($data) || empty($data['id'])) {
+			$data = self::request_json_array($req);
+		}
+		$payment_id = self::sanitize_scalar_text($data['id'] ?? '');
+		if ($payment_id === '') {
+			return new WP_REST_Response(['error' => 'missing_payment_id'], 400);
+		}
+
+		$payment = self::mollie_api_request('GET', 'payments/' . rawurlencode($payment_id));
+		if (!empty($payment['error'])) {
+			return new WP_REST_Response(['error' => $payment['error']], 400);
+		}
+
+		$metadata = (isset($payment['metadata']) && is_array($payment['metadata'])) ? $payment['metadata'] : [];
+		$booking_id = (int) ($metadata['booking_id'] ?? 0);
+		if ($booking_id <= 0) {
+			$invoice_no = self::sanitize_scalar_text($metadata['invoice_number'] ?? '');
+			$booking_id = self::booking_id_by_invoice_number($invoice_no);
+		}
+		if ($booking_id <= 0) {
+			$booking_id = self::booking_id_by_gateway_reference($payment_id);
+		}
+		if ($booking_id <= 0) {
+			return new WP_REST_Response(['error' => 'booking_not_found'], 404);
+		}
+
+		$status = self::sanitize_scalar_text($payment['status'] ?? '');
+		$currency = self::sanitize_currency_code($payment['amount']['currency'] ?? 'EUR');
+		$amount = self::parse_decimal_input($payment['amount']['value'] ?? null, null);
+
+		if ($status === 'paid') {
+			self::mark_booking_as_paid($booking_id, 'mollie', $payment_id, $amount, $currency);
+		} elseif (in_array($status, ['failed', 'expired', 'canceled', 'cancelled'], true)) {
+			self::payment_upsert_for_booking(
+				$booking_id,
+				0,
+				'card',
+				'mollie',
+				($status === 'expired' ? 'failed' : ($status === 'canceled' ? 'cancelled' : $status)),
+				$amount,
+				$currency,
+				$payment_id,
+				$payment_id
+			);
+			self::booking_meta_upsert($booking_id, 'payment_status', 'failed');
+			self::booking_meta_upsert($booking_id, 'payment_provider', 'mollie');
+		}
+
+		self::booking_meta_upsert($booking_id, 'payment_gateway_session_id', $payment_id);
+		self::booking_meta_upsert($booking_id, 'payment_gateway_intent_id', $payment_id);
+
+		return new WP_REST_Response([
+			'ok' => true,
+			'booking_id' => $booking_id,
+			'status' => $status,
 		], 200);
 	}
 

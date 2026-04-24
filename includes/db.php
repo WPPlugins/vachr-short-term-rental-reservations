@@ -139,8 +139,8 @@ class VSTRB_DB {
 			name VARCHAR(190) NOT NULL,
 			date_from DATE NOT NULL,
 			date_to DATE NOT NULL,
-			apply_mode ENUM('date_range','months_of_year','days_of_year') NOT NULL DEFAULT 'date_range',
-			months_mask VARCHAR(64) NOT NULL DEFAULT '',
+			apply_mode ENUM('always','date_range','months_of_year','weekdays','annual_dates','days_of_year') NOT NULL DEFAULT 'date_range',
+			months_mask VARCHAR(255) NOT NULL DEFAULT '',
 			day_of_year_from SMALLINT UNSIGNED NULL,
 			day_of_year_to SMALLINT UNSIGNED NULL,
 			rule ENUM('per_person_night','per_unit_night','weekend','workday','christmas','new_year','winter','summer','off_season','fixed','single_night') NOT NULL DEFAULT 'per_unit_night',
@@ -150,6 +150,7 @@ class VSTRB_DB {
 			min_nights INT NULL,
 			priority INT NOT NULL DEFAULT 100,
 			highlight_in_calendar TINYINT(1) NOT NULL DEFAULT 0,
+			is_active TINYINT(1) NOT NULL DEFAULT 1,
 			show_name_in_breakdown TINYINT(1) NOT NULL DEFAULT 0,
 			breakdown_label_i18n LONGTEXT NULL,
 			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -397,10 +398,13 @@ class VSTRB_DB {
 		$wpdb->query("ALTER TABLE {$t['rates']} MODIFY rule ENUM('per_person_night','per_unit_night','weekend','workday','christmas','new_year','winter','summer','off_season','fixed','single_night') NOT NULL DEFAULT 'per_unit_night'");
 		$wpdb->query("ALTER TABLE {$t['rates']} MODIFY operation ENUM('replace','discount_percent','discount_amount','discount_amount_stay','discount_percent_stay','surcharge_percent','surcharge_amount','surcharge_amount_stay','surcharge_percent_stay') NOT NULL DEFAULT 'replace'");
 		$wpdb->query("ALTER TABLE {$t['rates']} ADD COLUMN IF NOT EXISTS apply_mode ENUM('date_range','months_of_year','days_of_year') NOT NULL DEFAULT 'date_range'");
-		$wpdb->query("ALTER TABLE {$t['rates']} ADD COLUMN IF NOT EXISTS months_mask VARCHAR(64) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['rates']} MODIFY apply_mode ENUM('always','date_range','months_of_year','weekdays','annual_dates','days_of_year') NOT NULL DEFAULT 'date_range'");
+		$wpdb->query("ALTER TABLE {$t['rates']} ADD COLUMN IF NOT EXISTS months_mask VARCHAR(255) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['rates']} MODIFY months_mask VARCHAR(255) NOT NULL DEFAULT ''");
 		$wpdb->query("ALTER TABLE {$t['rates']} ADD COLUMN IF NOT EXISTS day_of_year_from SMALLINT UNSIGNED NULL");
 		$wpdb->query("ALTER TABLE {$t['rates']} ADD COLUMN IF NOT EXISTS day_of_year_to SMALLINT UNSIGNED NULL");
 		$wpdb->query("ALTER TABLE {$t['rates']} ADD COLUMN IF NOT EXISTS highlight_in_calendar TINYINT(1) NOT NULL DEFAULT 0");
+		$wpdb->query("ALTER TABLE {$t['rates']} ADD COLUMN IF NOT EXISTS is_active TINYINT(1) NOT NULL DEFAULT 1");
 		$wpdb->query("ALTER TABLE {$t['rates']} ADD COLUMN IF NOT EXISTS show_name_in_breakdown TINYINT(1) NOT NULL DEFAULT 0");
 		$wpdb->query("ALTER TABLE {$t['rates']} ADD COLUMN IF NOT EXISTS breakdown_label_i18n LONGTEXT NULL");
 

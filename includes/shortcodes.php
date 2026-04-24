@@ -494,7 +494,7 @@ class VSTRB_Shortcodes {
 			}
 		}
 
-	private static function render_calendar($unit_id, $is_booking = false, $months = 1, $grid = null) {
+	private static function render_calendar($unit_id, $is_booking = false, $months = 1, $grid = null, $currency = '') {
 		$grid = $grid !== null ? (int)$grid : (int)$months;
 		$vis = get_option('vstrb_visual_settings', []);
 		ob_start();
@@ -507,7 +507,7 @@ class VSTRB_Shortcodes {
 			 data-unit="<?php echo esc_attr($unit_id); ?>" 
 			 data-months="<?php echo (int)$months; ?>"
 			 data-grid="<?php echo (int)$grid; ?>"
-			 data-currency="<?php echo esc_attr($atts['currency'] ?? ''); ?>">
+			 data-currency="<?php echo esc_attr($currency); ?>">
 		  <div class="vstrb-cal-head">
             <button class="vstrb-btn vstrb-prev" type="button">
 				<span class="vstrb-nav-arrow" aria-hidden="true">&lsaquo;</span>
@@ -543,7 +543,8 @@ class VSTRB_Shortcodes {
 				'grid'=>'1',
 				'currency'=>'EUR',
 				'language'=>'',
-				'enable_card' => '0',
+				'enable_stripe' => '0',
+				'enable_mollie' => '0',
 				'enable_bank_transfer' => '0',
 				'enable_cash' => '0',
 			],
@@ -561,12 +562,16 @@ class VSTRB_Shortcodes {
 
 		$currency = $atts['currency'];
 		$language = sanitize_text_field($atts['language']);
-		$enable_card = self::parse_bool_shortcode_att($atts['enable_card'], false);
+		$enable_stripe = self::parse_bool_shortcode_att($atts['enable_stripe'], false);
+		$enable_mollie = self::parse_bool_shortcode_att($atts['enable_mollie'], false);
 		$enable_bank_transfer = self::parse_bool_shortcode_att($atts['enable_bank_transfer'], false);
 		$enable_cash = self::parse_bool_shortcode_att($atts['enable_cash'], false);
 		$payment_methods = [];
-		if ($enable_card) {
-			$payment_methods['card'] = __('Payment card (Stripe)', 'vachr-short-term-rental-reservations');
+		if ($enable_stripe) {
+			$payment_methods['card_stripe'] = __('Payment card (Stripe)', 'vachr-short-term-rental-reservations');
+		}
+		if ($enable_mollie) {
+			$payment_methods['card_mollie'] = __('Payment card (Mollie)', 'vachr-short-term-rental-reservations');
 		}
 		if ($enable_bank_transfer) {
 			$payment_methods['bank_transfer'] = __('Bank transfer', 'vachr-short-term-rental-reservations');
@@ -588,7 +593,7 @@ class VSTRB_Shortcodes {
 			<?php if (!empty($vis['cal_h_text_en'])): ?>
 			<label class="vstrb-label-block"><?php echo esc_html(!empty($vis['cal_h_text']) ? $vis['cal_h_text'] : esc_html__('Availability Calendar', 'vachr-short-term-rental-reservations')); ?></label>
 			<?php endif; ?>
-			<?php echo wp_kses(self::render_calendar($unit_id, true, $atts['months'], $atts['grid']), self::get_allowed_markup()); ?>
+			<?php echo wp_kses(self::render_calendar($unit_id, true, $atts['months'], $atts['grid'], $currency), self::get_allowed_markup()); ?>
 			<input type="hidden" class="vstrb-date-from" />
 			<input type="hidden" class="vstrb-date-to" />
 		  </div>
@@ -760,7 +765,7 @@ class VSTRB_Shortcodes {
 
 		self::enqueue_frontend();
 
-		$html  = self::render_calendar($unit_id, false, $atts['months'], $atts['grid']);
+		$html  = self::render_calendar($unit_id, false, $atts['months'], $atts['grid'], $atts['currency']);
 		$html .= '<div style="text-align: right; font-size: 12px; color: #999999FF; margin-top: 8px; opacity: 0.8;">';
 		$html .= '<a href="https://wordpress.org/plugins/vachr-short-term-rental-reservations/" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">' . esc_html__('Vachr Short-Term Rental Reservations', 'vachr-short-term-rental-reservations') . '</a>';
 		$html .= '</div>';
@@ -776,6 +781,7 @@ class VSTRB_Shortcodes {
 				'selectDates' => esc_html__('Select dates', 'vachr-short-term-rental-reservations'),
 				'loading' => esc_html__('Loading...', 'vachr-short-term-rental-reservations'),
 				'occupied' => esc_html__('Occupied', 'vachr-short-term-rental-reservations'),
+				'closed' => esc_html__('Closed', 'vachr-short-term-rental-reservations'),
 				// Inject Pricing Types (includes 'free' => 'free (service)')
 				...VSTRB_CPT::get_service_pricing_types(),
 				// Override 'free' for calendar use (must be AFTER spread to override)
@@ -829,6 +835,7 @@ class VSTRB_Shortcodes {
 					'per_person'       => esc_html__('from %s / person', 'vachr-short-term-rental-reservations'),
 				],
 				'paymentCard' => esc_html__('Payment card (Stripe)', 'vachr-short-term-rental-reservations'),
+				'paymentCardMollie' => esc_html__('Payment card (Mollie)', 'vachr-short-term-rental-reservations'),
 				'paymentBank' => esc_html__('Bank transfer', 'vachr-short-term-rental-reservations'),
 				'paymentCash' => esc_html__('Cash', 'vachr-short-term-rental-reservations'),
 			],

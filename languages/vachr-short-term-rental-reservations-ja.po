@@ -1,4 +1,4 @@
-#
+﻿#
 msgid ""
 msgstr ""
 "Project-Id-Version: Vachr Short-Term Rental Reservations\n"
@@ -820,8 +820,8 @@ msgstr "毎晩（1ユニットあたり）"
 msgid "Every Night (per person)"
 msgstr "毎晩（1人あたり）"
 
-msgid "Weekends Only (Fri/Sat/Sun)"
-msgstr "週末のみ（金/土/日）"
+msgid "Weekend nights only (Fri-Sat, Sat-Sun)"
+msgstr "週末の夜のみ（金-土、土-日）"
 
 msgid "Workdays Only (Mon-Thu)"
 msgstr "平日のみ（月～木）"
@@ -2297,3 +2297,154 @@ msgstr "オンライン決済に返金可能なデポジットを含める"
 msgid "When enabled, card and bank transfer payments are charged including refundable deposit."
 msgstr "有効にすると、カード決済と銀行振込の請求額に返金可能なデポジットが含まれます。"
 
+#: includes/admin.php
+msgid "All apartments (global)"
+msgstr "すべてのアパートメント（グローバル）"
+
+#: includes/admin.php
+msgid "Choose All apartments to create a global rate. Apartment-specific matching rates override global rates."
+msgstr "すべてのアパートメントを選択すると、グローバル料金を作成できます。一致するアパートメント固有のルールは、グローバルルールより優先されます。"
+
+#: includes/admin.php
+msgid "All apartments"
+msgstr "すべてのアパートメント"
+
+#: includes/admin.php
+msgid "Enabled"
+msgstr "有効"
+
+#: includes/admin.php
+msgid "Disabled"
+msgstr "無効"
+
+#: includes/admin.php
+msgid "Disable to pause this rate without deleting it."
+msgstr "削除せずにこの料金を一時停止するには無効にします。"
+
+#: includes/admin.php
+msgid "Always"
+msgstr "常時"
+
+#: includes/admin.php
+msgid "Clone"
+msgstr "複製"
+
+#: includes/admin.php
+msgid "Disable"
+msgstr "無効化"
+
+#: includes/admin.php
+msgid "Enable"
+msgstr "有効化"
+
+#: includes/admin.php
+msgid "Rate group enabled."
+msgstr "料金グループを有効にしました。"
+
+#: includes/admin.php
+msgid "Rate group disabled."
+msgstr "料金グループを無効にしました。"
+
+#: includes/admin.php
+msgid "Rate group cloned as disabled. Edit it and enable it when ready."
+msgstr "料金グループを無効状態で複製しました。編集して、準備ができたら有効にしてください。"
+
+#: includes/admin.php
+msgid "copy"
+msgstr "コピー"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Closed / Not Available Periods"
+msgstr "休業 / 利用不可期間"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Use these rules for seasons when the apartment cannot be rented, for example winter closure."
+msgstr "冬季休業など、アパートを貸し出せない期間にこれらのルールを使用します。"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Specific date ranges"
+msgstr "特定の日付範囲"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Closed months every year"
+msgstr "毎年休業する月"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Recurring day ranges every year"
+msgstr "毎年繰り返す日付範囲"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Enter month and day as MM-DD, for example 12-20 to 03-15. Ranges may cross New Year."
+msgstr "月日を MM-DD 形式で入力します。例: 12-20 から 03-15。範囲は年をまたぐことができます。"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Closed"
+msgstr "休業"
+
+#: includes/admin.php
+msgid "Select at least one weekday."
+msgstr "曜日を少なくとも1つ選択してください。"
+
+#: includes/admin.php
+msgid "Fill at least one valid annual date or date range."
+msgstr "有効な毎年の日付または日付範囲を少なくとも1つ入力してください。"
+
+#: includes/admin.php
+msgid "Selected weekdays"
+msgstr "選択した曜日"
+
+#: includes/admin.php
+msgid "Annual dates or ranges"
+msgstr "毎年の日付または範囲"
+
+#: includes/admin.php
+msgid "Weekdays"
+msgstr "曜日"
+
+#: includes/admin.php
+msgid "Mon"
+msgstr "月"
+
+#: includes/admin.php
+msgid "Tue"
+msgstr "火"
+
+#: includes/admin.php
+msgid "Wed"
+msgstr "水"
+
+#: includes/admin.php
+msgid "Thu"
+msgstr "木"
+
+#: includes/admin.php
+msgid "Fri"
+msgstr "金"
+
+#: includes/admin.php
+msgid "Sat"
+msgstr "土"
+
+#: includes/admin.php
+msgid "Sun"
+msgstr "日"
+
+#: includes/admin.php
+msgid "Applies by the start date of each billed night."
+msgstr "請求対象となる各宿泊日の開始日に基づいて適用されます。"
+
+#: includes/admin.php
+msgid "1.5., 8.5., 24.12.-26.12."
+msgstr "1.5., 8.5., 24.12.-26.12."
+
+#: includes/admin.php
+msgid "Use day.month dates without a year. Separate multiple dates or ranges with commas or new lines."
+msgstr "年なしの日.月形式の日付を使用してください。複数の日付または範囲はカンマまたは改行で区切ってください。"
+
+#: includes/admin.php
+msgid "Weekdays:"
+msgstr "曜日:"
+
+#: includes/admin.php
+msgid "Annual dates:"
+msgstr "毎年の日付:"

@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.7.3
+Stable tag: 1.7.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -27,6 +27,7 @@ Need help with setup? I offer one-time WordPress setup for short-term rentals, i
 = Key Advantages =
 * **Ultimate All-in-One Tool:** Manage everything from bookings and pricing to guest registration and custom services in one intuitive interface.
 * **Flexible Discounts & Pricing:** Create advanced seasonal pricing, weekend rates, and dynamic discounts based on stay duration or specific conditions.
+* **Rental Season Control:** Close apartments for exact date ranges, recurring months, or recurring day ranges when the property is not available.
 * **Stripe Payments & Flexible Checkout:** Accept online card payments via Stripe, and optionally enable bank transfer or cash payment methods.
 * **Custom Registration Forms:** Build your own registration forms with custom fields to collect exactly the guest data you need.
 * **Custom Services with Pricing:** Offer and manage additional services (like cleaning, breakfast, or bike rentals) with their own configurable prices.
@@ -109,6 +110,24 @@ Example URL:
 This is useful when sending a registration link directly from a booking confirmation email.
 
 == Changelog ==
+
+= 1.7.7 =
+* Added weekday-based Rates & Discounts validity so prices, discounts, and surcharges can apply on selected days of the week.
+* Added annual date/range validity for Rates & Discounts using yearless dates such as `1.5.`, `8.5.`, or `24.12.-26.12.` that repeat every year.
+
+= 1.7.6 =
+* Fixed weekend pricing rules so weekend discounts and surcharges apply only to Friday-to-Saturday and Saturday-to-Sunday nights, not Sunday-to-Monday.
+* Updated the Rates & Discounts admin label to clarify that weekend pricing means weekend nights only.
+
+= 1.7.5 =
+* Fixed closed days to display as Closed/Zavřeno instead of Occupied/Obsazeno in the frontend calendar.
+* Fixed closed-period calendar selection so closed days cannot be selected in the booking calendar.
+* Added apartment closed-period rules for exact date ranges, recurring closed months, and recurring day ranges.
+* Closed periods now appear as unavailable in the frontend calendar and block quote/booking submissions.
+
+= 1.7.4 =
+* Added global Rates & Discounts rules for all apartments, with apartment-specific matching rules taking precedence.
+* Added rate enable/disable controls, cloning for rate groups, and an Always validity option.
 
 = 1.7.3 =
 * Fixed Rates & Discounts editing so updating an existing rate no longer duplicates currency values or applies the same discount multiple times.

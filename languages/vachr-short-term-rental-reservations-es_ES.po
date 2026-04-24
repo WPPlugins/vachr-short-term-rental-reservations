@@ -1,4 +1,4 @@
-#
+﻿#
 msgid ""
 msgstr ""
 "Project-Id-Version: Vachr Short-Term Rental Reservations\n"
@@ -837,8 +837,8 @@ msgstr "Cada noche (por unidad)"
 msgid "Every Night (per person)"
 msgstr "Cada noche (por persona)"
 
-msgid "Weekends Only (Fri/Sat/Sun)"
-msgstr "Solo fines de semana (Vie/Sáb/Dom)"
+msgid "Weekend nights only (Fri-Sat, Sat-Sun)"
+msgstr "Solo noches de fin de semana (Vie-Sáb, Sáb-Dom)"
 
 msgid "Workdays Only (Mon-Thu)"
 msgstr "Solo días laborables (Lun-Jue)"
@@ -2372,3 +2372,154 @@ msgstr "Incluir depósito reembolsable en el pago en línea"
 msgid "When enabled, card and bank transfer payments are charged including refundable deposit."
 msgstr "Cuando está activado, los pagos con tarjeta y transferencia bancaria se cobran incluyendo el depósito reembolsable."
 
+#: includes/admin.php
+msgid "All apartments (global)"
+msgstr "Todos los apartamentos (global)"
+
+#: includes/admin.php
+msgid "Choose All apartments to create a global rate. Apartment-specific matching rates override global rates."
+msgstr "Elige Todos los apartamentos para crear una tarifa global. Las reglas específicas del apartamento que coincidan tienen prioridad sobre las reglas globales."
+
+#: includes/admin.php
+msgid "All apartments"
+msgstr "Todos los apartamentos"
+
+#: includes/admin.php
+msgid "Enabled"
+msgstr "Activado"
+
+#: includes/admin.php
+msgid "Disabled"
+msgstr "Desactivado"
+
+#: includes/admin.php
+msgid "Disable to pause this rate without deleting it."
+msgstr "Desactívalo para pausar esta tarifa sin eliminarla."
+
+#: includes/admin.php
+msgid "Always"
+msgstr "Siempre"
+
+#: includes/admin.php
+msgid "Clone"
+msgstr "Clonar"
+
+#: includes/admin.php
+msgid "Disable"
+msgstr "Desactivar"
+
+#: includes/admin.php
+msgid "Enable"
+msgstr "Activar"
+
+#: includes/admin.php
+msgid "Rate group enabled."
+msgstr "Grupo de tarifas activado."
+
+#: includes/admin.php
+msgid "Rate group disabled."
+msgstr "Grupo de tarifas desactivado."
+
+#: includes/admin.php
+msgid "Rate group cloned as disabled. Edit it and enable it when ready."
+msgstr "Grupo de tarifas clonado como desactivado. Edítalo y actívalo cuando esté listo."
+
+#: includes/admin.php
+msgid "copy"
+msgstr "copia"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Closed / Not Available Periods"
+msgstr "Periodos cerrados / no disponibles"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Use these rules for seasons when the apartment cannot be rented, for example winter closure."
+msgstr "Use estas reglas para temporadas en las que el apartamento no se puede alquilar, por ejemplo el cierre de invierno."
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Specific date ranges"
+msgstr "Rangos de fechas específicos"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Closed months every year"
+msgstr "Meses cerrados cada año"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Recurring day ranges every year"
+msgstr "Rangos de días recurrentes cada año"
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Enter month and day as MM-DD, for example 12-20 to 03-15. Ranges may cross New Year."
+msgstr "Introduzca mes y día como MM-DD, por ejemplo 12-20 a 03-15. Los rangos pueden cruzar el Año Nuevo."
+
+#: includes/cpt.php includes/shortcodes.php
+msgid "Closed"
+msgstr "Cerrado"
+
+#: includes/admin.php
+msgid "Select at least one weekday."
+msgstr "Seleccione al menos un día de la semana."
+
+#: includes/admin.php
+msgid "Fill at least one valid annual date or date range."
+msgstr "Introduzca al menos una fecha anual o un rango de fechas válido."
+
+#: includes/admin.php
+msgid "Selected weekdays"
+msgstr "Días de la semana seleccionados"
+
+#: includes/admin.php
+msgid "Annual dates or ranges"
+msgstr "Fechas o rangos anuales"
+
+#: includes/admin.php
+msgid "Weekdays"
+msgstr "Días de la semana"
+
+#: includes/admin.php
+msgid "Mon"
+msgstr "Lun"
+
+#: includes/admin.php
+msgid "Tue"
+msgstr "Mar"
+
+#: includes/admin.php
+msgid "Wed"
+msgstr "Mié"
+
+#: includes/admin.php
+msgid "Thu"
+msgstr "Jue"
+
+#: includes/admin.php
+msgid "Fri"
+msgstr "Vie"
+
+#: includes/admin.php
+msgid "Sat"
+msgstr "Sáb"
+
+#: includes/admin.php
+msgid "Sun"
+msgstr "Dom"
+
+#: includes/admin.php
+msgid "Applies by the start date of each billed night."
+msgstr "Se aplica según la fecha de inicio de cada noche facturada."
+
+#: includes/admin.php
+msgid "1.5., 8.5., 24.12.-26.12."
+msgstr "1.5., 8.5., 24.12.-26.12."
+
+#: includes/admin.php
+msgid "Use day.month dates without a year. Separate multiple dates or ranges with commas or new lines."
+msgstr "Use fechas día.mes sin año. Separe varias fechas o rangos con comas o nuevas líneas."
+
+#: includes/admin.php
+msgid "Weekdays:"
+msgstr "Días de la semana:"
+
+#: includes/admin.php
+msgid "Annual dates:"
+msgstr "Fechas anuales:"
