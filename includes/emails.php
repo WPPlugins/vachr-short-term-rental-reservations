@@ -539,6 +539,7 @@ class VSTRB_Emails {
 			$unit_title = get_the_title((int) $booking->unit_id);
 			/* translators: %s: apartment title */
 			$subject = sprintf(__('New Booking: %s', 'vachr-short-term-rental-reservations'), $unit_title);
+			/* translators: %s: apartment title */
 			$message = sprintf(__('New booking received for %s', 'vachr-short-term-rental-reservations'), $unit_title) . "\n\n";
 			foreach (VSTRB_Staff_Access::booking_lines($booking, $rule) as $label => $value) {
 				$message .= $label . ': ' . $value . "\n";

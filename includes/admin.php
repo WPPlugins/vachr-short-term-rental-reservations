@@ -1750,7 +1750,8 @@ class VSTRB_Admin {
 			}
 			update_option('vstrb_cal_price_mode', $cal_price_mode_input);
 
-			$staff_notification_rules = VSTRB_Staff_Access::sanitize_rules_text(wp_unslash($_POST['vstrb_staff_notification_rules'] ?? ''));
+			$staff_notification_rules_input = sanitize_textarea_field(wp_unslash($_POST['vstrb_staff_notification_rules'] ?? ''));
+			$staff_notification_rules = VSTRB_Staff_Access::sanitize_rules_text($staff_notification_rules_input);
 			update_option('vstrb_staff_notification_rules', $staff_notification_rules);
 
 			$invoice_prefix_input = sanitize_text_field(wp_unslash($_POST['vstrb_invoice_prefix'] ?? 'INV-'));

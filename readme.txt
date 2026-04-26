@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.9.9
+Stable tag: 1.9.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -317,6 +317,9 @@ Optional shortcode parameters:
 * `status="all"` - include cancelled and blocked bookings too.
 
 == Changelog ==
+
+= 1.9.10 =
+* Improved WordPress.org Plugin Check compliance for staff booking shortcodes, translation comments, input sanitization, and plugin textdomain loading.
 
 = 1.9.9 =
 * Preserved URL query parameters after submitting a WordPress password-protected page password.

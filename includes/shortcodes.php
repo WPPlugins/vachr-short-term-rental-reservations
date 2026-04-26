@@ -8,6 +8,14 @@
 if (!defined('ABSPATH')) exit;
 
 class VSTRB_Shortcodes {
+	private static function safe_table_name($table_name) {
+		$table_name = (string) $table_name;
+		if ($table_name === '' || preg_match('/[^A-Za-z0-9_]/', $table_name)) {
+			return '';
+		}
+		return $table_name;
+	}
+
 	private static function parse_bool_shortcode_att($value, $default = false) {
 		if ($value === null || $value === '') {
 			return (bool) $default;
@@ -88,9 +96,12 @@ class VSTRB_Shortcodes {
 
 	private static function get_text_query_param($param) {
 		$param = preg_replace('/[^a-zA-Z0-9_\-]/', '', (string) $param);
+		// Public lookup shortcodes accept read-only query parameters, so no nonce is required.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		if ($param === '' || !isset($_GET[$param])) {
 			return '';
 		}
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Read-only public query parameter, sanitized after scalar normalization.
 		$value = wp_unslash($_GET[$param]);
 		if (is_array($value)) {
 			$value = reset($value);
@@ -156,6 +167,7 @@ class VSTRB_Shortcodes {
 			'posts_per_page' => 2,
 			'fields' => 'ids',
 			'no_found_rows' => true,
+			// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Public lookup code is stored as post meta.
 			'meta_query' => [
 				[
 					'key' => '_vstrb_public_lookup_code',
@@ -307,7 +319,7 @@ class VSTRB_Shortcodes {
 	}
 
 	private static function current_request_url_with_query() {
-		$request_uri = isset($_SERVER['REQUEST_URI']) ? (string) wp_unslash($_SERVER['REQUEST_URI']) : '';
+		$request_uri = isset($_SERVER['REQUEST_URI']) ? sanitize_url(wp_unslash($_SERVER['REQUEST_URI'])) : '';
 		if ($request_uri === '' || strpos($request_uri, '?') === false || preg_match('/[\r\n]/', $request_uri)) {
 			return '';
 		}
@@ -358,7 +370,9 @@ class VSTRB_Shortcodes {
 	}
 
 	public static function prepare_postpass_redirect() {
-		$redirect_to = isset($_REQUEST['redirect_to']) ? (string) wp_unslash($_REQUEST['redirect_to']) : '';
+		// WordPress' post password form does not include a plugin nonce; redirect_to is validated below.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$redirect_to = isset($_REQUEST['redirect_to']) ? sanitize_url(wp_unslash($_REQUEST['redirect_to'])) : '';
 		if ($redirect_to === '' || preg_match('/[\r\n]/', $redirect_to)) {
 			return;
 		}
@@ -415,6 +429,11 @@ class VSTRB_Shortcodes {
 		}
 
 		$t = VSTRB_DB::tables();
+		$bookings_table = self::safe_table_name($t['bookings'] ?? '');
+		$registrations_table = self::safe_table_name($t['guest_registrations'] ?? '');
+		if ($bookings_table === '' || $registrations_table === '') {
+			return '<p>' . esc_html__('No bookings found.', 'vachr-short-term-rental-reservations') . '</p>';
+		}
 		$unit_id = max(0, (int) $atts['unit']);
 		$days = max(1, min(365, (int) $atts['days']));
 		$limit = max(1, min(200, (int) $atts['limit']));
@@ -431,10 +450,13 @@ class VSTRB_Shortcodes {
 			$where[] = "status NOT IN ('cancelled','blocked')";
 		}
 		$where_sql = implode(' AND ', $where);
-		$bookings = $wpdb->get_results($wpdb->prepare(
-			"SELECT * FROM {$t['bookings']} WHERE {$where_sql} ORDER BY date_from ASC, id ASC LIMIT %d",
-			...array_merge($params, [$limit])
-		));
+		$bookings = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table query with validated table name.
+			$wpdb->prepare(
+				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table name is validated and WHERE fragments are static placeholders.
+				"SELECT * FROM {$bookings_table} WHERE {$where_sql} ORDER BY date_from ASC, id ASC LIMIT %d",
+				...array_merge($params, [$limit])
+			)
+		);
 
 		$include_registrations = self::parse_bool_shortcode_att($atts['include_registrations'], true);
 		$registration_groups = [];
@@ -445,10 +467,14 @@ class VSTRB_Shortcodes {
 				$reg_where[] = 'unit_id = %d';
 				$reg_params[] = $unit_id;
 			}
-			$reg_rows = $wpdb->get_results($wpdb->prepare(
-				"SELECT * FROM {$t['guest_registrations']} WHERE " . implode(' AND ', $reg_where) . " ORDER BY date_from ASC, unit_id ASC, id ASC LIMIT %d",
-				...array_merge($reg_params, [$limit * 5])
-			));
+			$reg_where_sql = implode(' AND ', $reg_where);
+			$reg_rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table query with validated table name.
+				$wpdb->prepare(
+					// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table name is validated and WHERE fragments are static placeholders.
+					"SELECT * FROM {$registrations_table} WHERE {$reg_where_sql} ORDER BY date_from ASC, unit_id ASC, id ASC LIMIT %d",
+					...array_merge($reg_params, [$limit * 5])
+				)
+			);
 			foreach ((array) $reg_rows as $row) {
 				$key = !empty($row->booking_reference)
 					? 'ref:' . (int) $row->unit_id . ':' . (string) $row->booking_reference
