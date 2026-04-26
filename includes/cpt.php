@@ -60,7 +60,7 @@ class VSTRB_CPT {
 				'singular_name' => esc_html__('Amenity', 'vachr-short-term-rental-reservations'),
 			],
 			'public' => false,
-			'show_ui' => true,
+			'show_ui' => false,
 			'hierarchical' => false,
 			'show_in_rest' => true,
 		]);
@@ -71,7 +71,140 @@ class VSTRB_CPT {
 		// Custom columns
 		add_filter('manage_vstrb_unit_posts_columns', [__CLASS__, 'columns_head']);
 		add_action('manage_vstrb_unit_posts_custom_column', [__CLASS__, 'columns_content'], 10, 2);
+		add_filter('post_row_actions', [__CLASS__, 'row_actions'], 10, 2);
+		add_action('admin_action_vstrb_clone_unit', [__CLASS__, 'handle_clone_unit']);
+		add_action('admin_notices', [__CLASS__, 'admin_notices']);
 		add_action('admin_footer', [__CLASS__, 'render_table_footer']);
+	}
+
+	public static function row_actions($actions, $post) {
+		if (!$post || $post->post_type !== 'vstrb_unit' || !current_user_can('edit_post', $post->ID)) {
+			return $actions;
+		}
+
+		$clone_url = wp_nonce_url(
+			admin_url('admin.php?action=vstrb_clone_unit&post=' . (int) $post->ID),
+			'vstrb_clone_unit_' . (int) $post->ID
+		);
+		$actions['vstrb_clone'] = '<a href="' . esc_url($clone_url) . '" aria-label="' . esc_attr__('Clone Apartment', 'vachr-short-term-rental-reservations') . '">' . esc_html__('Clone', 'vachr-short-term-rental-reservations') . '</a>';
+
+		return $actions;
+	}
+
+	private static function clone_unit_table_rows($table, $source_id, $new_id, $skip_columns = []) {
+		global $wpdb;
+
+		$rows = $wpdb->get_results($wpdb->prepare("SELECT * FROM {$table} WHERE unit_id=%d", $source_id), ARRAY_A);
+		if (!$rows || !is_array($rows)) {
+			return;
+		}
+
+		foreach ($rows as $row) {
+			foreach ($skip_columns as $column) {
+				unset($row[$column]);
+			}
+			$row['unit_id'] = (int) $new_id;
+			$wpdb->insert($table, $row);
+		}
+	}
+
+	private static function bump_rates_cache_version() {
+		$v = wp_cache_get('vstrb_v_rates', 'vstrb_rates');
+		if (false === $v) {
+			wp_cache_set('vstrb_v_rates', 2, 'vstrb_rates', 3600);
+			return;
+		}
+		wp_cache_incr('vstrb_v_rates', 1, 'vstrb_rates');
+	}
+
+	public static function handle_clone_unit() {
+		$source_id = isset($_GET['post']) ? absint(wp_unslash($_GET['post'])) : 0;
+		if ($source_id <= 0) {
+			wp_die(esc_html__('Invalid or missing apartment.', 'vachr-short-term-rental-reservations'));
+		}
+
+		check_admin_referer('vstrb_clone_unit_' . $source_id);
+
+		$source = get_post($source_id);
+		if (!$source || $source->post_type !== 'vstrb_unit' || $source->post_status === 'trash') {
+			wp_die(esc_html__('Invalid or missing apartment.', 'vachr-short-term-rental-reservations'));
+		}
+		if (!current_user_can('edit_post', $source_id) || !current_user_can('edit_posts')) {
+			wp_die(esc_html__('Sorry, you are not allowed to clone this apartment.', 'vachr-short-term-rental-reservations'));
+		}
+
+		$copy_suffix = ' (' . __('copy', 'vachr-short-term-rental-reservations') . ')';
+		$copy_title = $source->post_title . $copy_suffix;
+
+		$new_id = wp_insert_post([
+			'post_type' => 'vstrb_unit',
+			'post_status' => 'draft',
+			'post_title' => $copy_title,
+			'post_content' => $source->post_content,
+			'post_excerpt' => $source->post_excerpt,
+			'post_author' => get_current_user_id(),
+			'post_parent' => 0,
+			'menu_order' => (int) $source->menu_order,
+			'comment_status' => $source->comment_status,
+			'ping_status' => $source->ping_status,
+		], true);
+
+		if (is_wp_error($new_id)) {
+			wp_safe_redirect(add_query_arg('vstrb_unit_clone_error', '1', admin_url('edit.php?post_type=vstrb_unit')));
+			exit;
+		}
+
+		$skip_meta = [
+			'_edit_lock' => true,
+			'_edit_last' => true,
+			'_wp_old_slug' => true,
+			'_vstrb_ical_token' => true,
+		];
+		$meta = get_post_meta($source_id);
+		foreach ($meta as $key => $values) {
+			if (isset($skip_meta[$key]) || !is_array($values)) {
+				continue;
+			}
+			foreach ($values as $value) {
+				add_post_meta($new_id, $key, maybe_unserialize($value));
+			}
+		}
+
+		foreach (get_object_taxonomies('vstrb_unit') as $taxonomy) {
+			$term_ids = wp_get_object_terms($source_id, $taxonomy, ['fields' => 'ids']);
+			if (!is_wp_error($term_ids)) {
+				wp_set_object_terms($new_id, array_map('intval', $term_ids), $taxonomy);
+			}
+		}
+
+		$t = VSTRB_DB::tables();
+		self::clone_unit_table_rows($t['unit_services'], $source_id, $new_id);
+		self::clone_unit_table_rows($t['unit_contact_fields'], $source_id, $new_id);
+		self::clone_unit_table_rows($t['rates'], $source_id, $new_id, ['id', 'created_at', 'updated_at']);
+		self::bump_rates_cache_version();
+
+		wp_safe_redirect(add_query_arg([
+			'post' => (int) $new_id,
+			'action' => 'edit',
+			'vstrb_unit_cloned' => '1',
+			'vstrb_source_unit' => (int) $source_id,
+		], admin_url('post.php')));
+		exit;
+	}
+
+	public static function admin_notices() {
+		$has_cloned = null !== filter_input(INPUT_GET, 'vstrb_unit_cloned', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+		$has_error = null !== filter_input(INPUT_GET, 'vstrb_unit_clone_error', FILTER_SANITIZE_FULL_SPECIAL_CHARS);
+		if (!$has_cloned && !$has_error) {
+			return;
+		}
+
+		if ($has_error) {
+			echo '<div class="notice notice-error is-dismissible"><p>' . esc_html__('Could not clone apartment.', 'vachr-short-term-rental-reservations') . '</p></div>';
+			return;
+		}
+
+		echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__('Apartment cloned as a draft. Review it and publish when ready.', 'vachr-short-term-rental-reservations') . '</p></div>';
 	}
 
 	public static function columns_head($columns) {
@@ -97,6 +230,9 @@ class VSTRB_CPT {
 			echo '<div style="display:none;margin-top:5px;padding:5px;background:#f0f0f1;border:1px solid #ddd">';
 			echo '<code style="display:block;margin-bottom:2px;font-size:10px;user-select:all">' . esc_html(sprintf('[vstrb_availability_calendar unit="%d"]', (int)$post_id)) . '</code>';
 			echo '<code style="display:block;margin-bottom:2px;font-size:10px;user-select:all">' . esc_html(sprintf('[vstrb_guest_registration unit="%d"]', (int)$post_id)) . '</code>';
+			echo '<code style="display:block;margin-bottom:2px;font-size:10px;user-select:all">' . esc_html(sprintf('[vstrb_unit_description unit="%d"]', (int)$post_id)) . '</code>';
+			echo '<code style="display:block;margin-bottom:2px;font-size:10px;user-select:all">' . esc_html(sprintf('[vstrb_unit_amenities unit="%d"]', (int)$post_id)) . '</code>';
+			echo '<code style="display:block;margin-bottom:2px;font-size:10px;user-select:all">' . esc_html(sprintf('[vstrb_unit_arrival_instructions unit="%d"]', (int)$post_id)) . '</code>';
 			echo '</div>';
 		}
 	}
@@ -124,12 +260,21 @@ class VSTRB_CPT {
 				<li><code>title="TEXT"</code> - <?php esc_html_e('Custom heading shown above the form. If omitted, the apartment name is used.', 'vachr-short-term-rental-reservations'); ?></li>
 				<li><code>language="LOCALE"</code> - <?php esc_html_e('Locale code for the form language (e.g. cs_CZ, de_DE, en_US). If omitted, the site language is used.', 'vachr-short-term-rental-reservations'); ?></li>
 			</ul>
+			<p style="margin:0 0 3px 0"><strong><?php esc_html_e('vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions', 'vachr-short-term-rental-reservations'); ?></strong></p>
+			<ul style="list-style:disc;margin-left:20px;margin-bottom:15px">
+				<li><code>language="CODE"</code> - <?php esc_html_e('Language code for apartment content (e.g. cs, de, en or cs_CZ). If omitted, the site language is used.', 'vachr-short-term-rental-reservations'); ?></li>
+				<li><?php esc_html_e('These shortcodes display the saved apartment description, amenities, or arrival instructions from the assigned content template and apartment-specific overrides.', 'vachr-short-term-rental-reservations'); ?></li>
+				<li><?php esc_html_e('Apartment-specific text has priority over the selected shared template.', 'vachr-short-term-rental-reservations'); ?></li>
+			</ul>
 			<strong><?php esc_html_e('Examples:', 'vachr-short-term-rental-reservations'); ?></strong><br>
 			<div style="background:#f0f0f1;padding:10px;margin-top:5px;border:1px solid #ddd">
                 <code>[vstrb_booking_form unit="123" currency="USD" months="3" grid="1" enable_stripe="1" enable_mollie="1" enable_bank_transfer="1" enable_cash="1"]</code> <span style="color:#666"> - <?php esc_html_e('Shows the booking form in USD with Stripe, Mollie, bank transfer, and cash payments enabled, displayed as a one-column grid for 3 months.', 'vachr-short-term-rental-reservations'); ?></span><br>
 				<code>[vstrb_availability_calendar unit="123" months="3" grid="3"]</code> <span style="color:#666"> - <?php esc_html_e('Shows a 3-month availability calendar in a single row.', 'vachr-short-term-rental-reservations'); ?></span><br>
 				<code>[vstrb_availability_calendar unit="123" months="12" grid="4"]</code> <span style="color:#666"> - <?php esc_html_e('Shows a full year calendar, 4 months per row.', 'vachr-short-term-rental-reservations'); ?></span><br>
-				<code>[vstrb_guest_registration unit="123" title="Apartment Blue House" language="en_US"]</code> <span style="color:#666"> - <?php esc_html_e('Guest registration form with a custom heading in English.', 'vachr-short-term-rental-reservations'); ?></span>
+				<code>[vstrb_guest_registration unit="123" title="Apartment Blue House" language="en_US"]</code> <span style="color:#666"> - <?php esc_html_e('Guest registration form with a custom heading in English.', 'vachr-short-term-rental-reservations'); ?></span><br>
+				<code>[vstrb_unit_description unit="123" language="cs"]</code> <span style="color:#666"> - <?php esc_html_e('Shows the apartment description in Czech when available.', 'vachr-short-term-rental-reservations'); ?></span><br>
+				<code>[vstrb_unit_amenities unit="123" language="de"]</code> <span style="color:#666"> - <?php esc_html_e('Shows the apartment amenities text in German when available.', 'vachr-short-term-rental-reservations'); ?></span><br>
+				<code>[vstrb_unit_arrival_instructions unit="123" language="en"]</code> <span style="color:#666"> - <?php esc_html_e('Shows the apartment arrival instructions in English when available.', 'vachr-short-term-rental-reservations'); ?></span>
 			</div>
 		</div>
 		<?php
@@ -146,11 +291,8 @@ class VSTRB_CPT {
 	}
 
 	public static function metaboxes() {
-		add_meta_box('vstrb_unit_details', esc_html__('Apartment Details', 'vachr-short-term-rental-reservations'), [__CLASS__, 'render_details'], 'vstrb_unit', 'normal', 'high');
-		add_meta_box('vstrb_unit_pricing', esc_html__('Pricing (Base)', 'vachr-short-term-rental-reservations'), [__CLASS__, 'render_pricing'], 'vstrb_unit', 'normal', 'default');
-		add_meta_box('vstrb_unit_services', esc_html__('Services', 'vachr-short-term-rental-reservations'), [__CLASS__, 'render_services'], 'vstrb_unit', 'normal', 'default');
-		add_meta_box('vstrb_unit_contacts', esc_html__('Contact Fields', 'vachr-short-term-rental-reservations'), [__CLASS__, 'render_contacts'], 'vstrb_unit', 'normal', 'default');
-		add_meta_box('vstrb_unit_ical', esc_html__('iCal Sync', 'vachr-short-term-rental-reservations'), [__CLASS__, 'render_ical'], 'vstrb_unit', 'side', 'default');
+		add_meta_box('vstrb_unit_basic', esc_html__('Basic Apartment Settings', 'vachr-short-term-rental-reservations'), [__CLASS__, 'render_basic'], 'vstrb_unit', 'normal', 'high');
+		add_meta_box('vstrb_unit_advanced', esc_html__('Advanced Apartment Settings', 'vachr-short-term-rental-reservations'), [__CLASS__, 'render_advanced'], 'vstrb_unit', 'normal', 'default');
 	}
 
 	private static function field($name, $value, $type='text', $placeholder='') {
@@ -170,6 +312,165 @@ class VSTRB_CPT {
 				'placeholder' => true,
 			],
 		];
+	}
+
+	private static function normalize_language_code($locale) {
+		$locale = strtolower(trim((string) $locale));
+		if (preg_match('/^([a-z]{2})/', $locale, $m)) {
+			return $m[1];
+		}
+		return '';
+	}
+
+	private static function get_language_options() {
+		$raw = (string) get_option('vstrb_available_languages', 'cs,en,sk,de,pl,fr,es,it,nl,pt,ru,uk,ja,zh');
+		$options = [];
+		foreach (explode(',', $raw) as $part) {
+			$code = self::normalize_language_code($part);
+			if ($code !== '' && !isset($options[$code])) {
+				$options[$code] = strtoupper($code);
+			}
+		}
+		if (!$options) {
+			$options = ['cs' => 'CS', 'en' => 'EN', 'de' => 'DE'];
+		}
+		return $options;
+	}
+
+	private static function get_content_templates() {
+		$templates = get_option('vstrb_unit_content_templates', []);
+		return is_array($templates) ? $templates : [];
+	}
+
+	private static function sanitize_i18n_textarea_array($key) {
+		$raw = self::post_array($key);
+		$out = [];
+		foreach ($raw as $lang => $value) {
+			if (is_array($value)) {
+				continue;
+			}
+			$lang = self::normalize_language_code($lang);
+			if ($lang === '') {
+				continue;
+			}
+			$text = wp_kses_post(html_entity_decode((string) $value, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+			if (trim(wp_strip_all_tags($text)) !== '') {
+				$out[$lang] = $text;
+			}
+		}
+		return $out;
+	}
+
+	private static function render_i18n_textareas($name, $values, $rows = 4) {
+		$values = is_array($values) ? $values : [];
+		foreach (self::get_language_options() as $lang => $label) {
+			echo '<p style="margin:8px 0"><label><strong>' . esc_html($label) . '</strong><br>';
+			echo '<textarea style="width:100%;min-height:' . (int) max(80, $rows * 24) . 'px" name="' . esc_attr($name) . '[' . esc_attr($lang) . ']">' . esc_textarea($values[$lang] ?? '') . '</textarea>';
+			echo '</label></p>';
+		}
+	}
+
+	private static function render_template_select($name, $selected, $templates) {
+		echo '<select name="' . esc_attr($name) . '" style="width:100%;max-width:420px">';
+		echo '<option value="">' . esc_html__('No template', 'vachr-short-term-rental-reservations') . '</option>';
+		foreach ($templates as $template_id => $template) {
+			$title = is_array($template) ? (string) ($template['title'] ?? $template_id) : (string) $template_id;
+			echo '<option value="' . esc_attr($template_id) . '" ' . selected((string) $selected, (string) $template_id, false) . '>' . esc_html($title) . '</option>';
+		}
+		echo '</select>';
+	}
+
+	private static function sanitize_placeholder_key($key) {
+		$key = strtolower(trim((string) $key));
+		$key = preg_replace('/[^a-z0-9_]/', '_', $key);
+		$key = preg_replace('/_+/', '_', (string) $key);
+		return trim((string) $key, '_');
+	}
+
+	private static function sanitize_content_placeholders_from_post() {
+		$raw = self::post_array('vstrb_content_placeholders');
+		$out = [];
+		foreach ($raw as $row) {
+			if (!is_array($row)) {
+				continue;
+			}
+			$key = self::sanitize_placeholder_key($row['key'] ?? '');
+			if ($key === '') {
+				continue;
+			}
+			$value = wp_kses_post(html_entity_decode((string) ($row['value'] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+			$i18n = [];
+			$lang_values = isset($row['i18n']) && is_array($row['i18n']) ? $row['i18n'] : [];
+			foreach ($lang_values as $lang => $lang_value) {
+				if (is_array($lang_value)) {
+					continue;
+				}
+				$lang = self::normalize_language_code($lang);
+				if ($lang === '') {
+					continue;
+				}
+				$text = wp_kses_post(html_entity_decode((string) $lang_value, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+				if (trim(wp_strip_all_tags($text)) !== '') {
+					$i18n[$lang] = $text;
+				}
+			}
+			if (trim(wp_strip_all_tags($value)) !== '' || $i18n) {
+				$out[$key] = [
+					'value' => $value,
+					'i18n' => $i18n,
+				];
+			}
+		}
+		return $out;
+	}
+
+	private static function render_content_placeholders($placeholders) {
+		$placeholders = is_array($placeholders) ? $placeholders : [];
+		if (!$placeholders) {
+			$placeholders = [
+				'door_pin' => ['value' => '', 'i18n' => []],
+			];
+		}
+		echo '<details style="margin:10px 0;padding:10px;border:1px solid #dcdcde;background:#fff"><summary><strong>' . esc_html__('Template Placeholders', 'vachr-short-term-rental-reservations') . '</strong></summary>';
+		echo '<p style="color:#666">' . esc_html__('Use placeholders in templates and apartment texts as {{placeholder_key}}. Built-in keys include {{apartment_name}}, {{checkin_time}}, {{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, {{guest_name}}, {{date_from}}, and {{date_to}}.', 'vachr-short-term-rental-reservations') . '</p>';
+		echo '<div id="vstrb-content-placeholders">';
+		$idx = 0;
+		foreach ($placeholders as $key => $row) {
+			$row = is_array($row) ? $row : ['value' => (string) $row, 'i18n' => []];
+			$row_i18n = isset($row['i18n']) && is_array($row['i18n']) ? $row['i18n'] : [];
+			echo '<div class="vstrb-content-placeholder" style="border:1px solid #dcdcde;background:#f6f7f7;padding:10px;margin:0 0 10px 0">';
+			echo '<div style="display:grid;grid-template-columns:minmax(150px,220px) 1fr auto;gap:10px;align-items:start">';
+			echo '<label>' . esc_html__('Key', 'vachr-short-term-rental-reservations') . '<br><input type="text" name="vstrb_content_placeholders[' . (int) $idx . '][key]" value="' . esc_attr($key) . '" placeholder="door_pin" style="width:100%"></label>';
+			echo '<label>' . esc_html__('Global value', 'vachr-short-term-rental-reservations') . '<br><textarea name="vstrb_content_placeholders[' . (int) $idx . '][value]" rows="2" style="width:100%">' . esc_textarea($row['value'] ?? '') . '</textarea></label>';
+			echo '<button type="button" class="button" onclick="this.closest(\'.vstrb-content-placeholder\').remove()">' . esc_html__('Remove', 'vachr-short-term-rental-reservations') . '</button>';
+			echo '</div>';
+			echo '<details style="margin-top:8px"><summary>' . esc_html__('Language-specific values', 'vachr-short-term-rental-reservations') . '</summary>';
+			foreach (self::get_language_options() as $lang => $label) {
+				echo '<label style="display:block;margin:6px 0"><strong>' . esc_html($label) . '</strong><br><textarea name="vstrb_content_placeholders[' . (int) $idx . '][i18n][' . esc_attr($lang) . ']" rows="2" style="width:100%">' . esc_textarea($row_i18n[$lang] ?? '') . '</textarea></label>';
+			}
+			echo '</details></div>';
+			$idx++;
+		}
+		echo '</div><p><button type="button" class="button" onclick="vstrbAddContentPlaceholder()">' . esc_html__('Add Placeholder', 'vachr-short-term-rental-reservations') . '</button></p>';
+		echo '</details>';
+
+		$langs_json = wp_json_encode(self::get_language_options());
+		self::add_inline_admin_script("
+			window.vstrbAddContentPlaceholder = function() {
+				const wrap = document.getElementById('vstrb-content-placeholders');
+				if (!wrap) return;
+				const idx = Date.now();
+				const langs = {$langs_json} || {};
+				const langFields = Object.entries(langs).map(function(entry) {
+					return '<label style=\"display:block;margin:6px 0\"><strong>' + entry[1] + '</strong><br><textarea name=\"vstrb_content_placeholders[' + idx + '][i18n][' + entry[0] + ']\" rows=\"2\" style=\"width:100%\"></textarea></label>';
+				}).join('');
+				const div = document.createElement('div');
+				div.className = 'vstrb-content-placeholder';
+				div.style = 'border:1px solid #dcdcde;background:#f6f7f7;padding:10px;margin:0 0 10px 0';
+				div.innerHTML = '<div style=\"display:grid;grid-template-columns:minmax(150px,220px) 1fr auto;gap:10px;align-items:start\"><label>" . esc_js(__('Key', 'vachr-short-term-rental-reservations')) . "<br><input type=\"text\" name=\"vstrb_content_placeholders[' + idx + '][key]\" value=\"\" placeholder=\"door_pin\" style=\"width:100%\"></label><label>" . esc_js(__('Global value', 'vachr-short-term-rental-reservations')) . "<br><textarea name=\"vstrb_content_placeholders[' + idx + '][value]\" rows=\"2\" style=\"width:100%\"></textarea></label><button type=\"button\" class=\"button\" onclick=\"this.closest(\\'.vstrb-content-placeholder\\').remove()\">" . esc_js(__('Remove', 'vachr-short-term-rental-reservations')) . "</button></div><details style=\"margin-top:8px\"><summary>" . esc_js(__('Language-specific values', 'vachr-short-term-rental-reservations')) . "</summary>' + langFields + '</details>';
+				wrap.appendChild(div);
+			};
+		");
 	}
 
 	private static function sanitize_closed_periods_from_post() {
@@ -234,11 +535,10 @@ class VSTRB_CPT {
 		return $periods;
 	}
 
-	public static function render_details($post) {
+	public static function render_basic($post) {
 		wp_nonce_field('vstrb_unit_meta', 'vstrb_unit_meta_nonce');
 		$checkin  = get_post_meta($post->ID, '_vstrb_checkin', true);
 		$checkout = get_post_meta($post->ID, '_vstrb_checkout', true);
-		$instructions = get_post_meta($post->ID, '_vstrb_instructions', true);
 		$capacity = get_post_meta($post->ID, '_vstrb_capacity', true);
 		$min_stay = get_post_meta($post->ID, '_vstrb_min_stay', true);
 		$max_stay = get_post_meta($post->ID, '_vstrb_max_stay', true);
@@ -306,9 +606,85 @@ class VSTRB_CPT {
 		echo '<option value="diff"' . selected($cal_mode_unit, 'diff', false) . '>' . esc_html__('Show discount / surcharge only', 'vachr-short-term-rental-reservations') . '</option>';
 		echo '</select></p>';
 
-		echo '<p><label><strong>'.esc_html__('Booking Instructions', 'vachr-short-term-rental-reservations').'</strong></label><br/>'.
-			 '<textarea style="width:100%;min-height:120px" name="_vstrb_instructions">'.esc_textarea($instructions).'</textarea></p>';
+		echo '<hr/><h3>' . esc_html__('Pricing (Base)', 'vachr-short-term-rental-reservations') . '</h3>';
+		self::render_pricing($post);
+		echo '<hr/><h3>' . esc_html__('Services', 'vachr-short-term-rental-reservations') . '</h3>';
+		self::render_services($post);
+	}
+
+	public static function render_advanced($post) {
+		$instructions = get_post_meta($post->ID, '_vstrb_instructions', true);
+		$instructions_i18n = get_post_meta($post->ID, '_vstrb_instructions_i18n', true);
+		$description_i18n = get_post_meta($post->ID, '_vstrb_description_i18n', true);
+		$amenities_i18n = get_post_meta($post->ID, '_vstrb_amenities_i18n', true);
+		$bank_transfer_i18n = get_post_meta($post->ID, '_vstrb_bank_transfer_instructions_i18n', true);
+		$instructions_template = get_post_meta($post->ID, '_vstrb_instructions_template_id', true);
+		$description_template = get_post_meta($post->ID, '_vstrb_description_template_id', true);
+		$amenities_template = get_post_meta($post->ID, '_vstrb_amenities_template_id', true);
+		$bank_transfer_template = get_post_meta($post->ID, '_vstrb_bank_transfer_instructions_template_id', true);
+		$content_placeholders = get_post_meta($post->ID, '_vstrb_content_placeholders', true);
+		$send_enabled = get_post_meta($post->ID, '_vstrb_arrival_instructions_enabled', true);
+		$send_days = get_post_meta($post->ID, '_vstrb_arrival_instructions_days_before', true);
+		$templates = self::get_content_templates();
+
+		echo '<b>' . esc_html__('Guest-facing Apartment Content', 'vachr-short-term-rental-reservations') . '</b>';
+		echo '<div style="background:#fff;border:1px solid #dcdcde;border-left:4px solid #2271b1;padding:10px 12px;margin:8px 0 12px 0">';
+		echo '<p style="margin:0 0 8px 0;color:#444">' . esc_html__('Choose a shared template for reusable descriptions, amenities, arrival instructions, and bank transfer instructions. Then fill only the apartment-specific overrides or private placeholders here.', 'vachr-short-term-rental-reservations') . '</p>';
+		echo '<ol style="margin:0 0 8px 20px;color:#555">';
+		echo '<li>' . esc_html__('Create or edit shared templates in Bookings -> Apartment Content.', 'vachr-short-term-rental-reservations') . '</li>';
+		echo '<li>' . esc_html__('Assign a template below for this apartment.', 'vachr-short-term-rental-reservations') . '</li>';
+		echo '<li>' . esc_html__('Add custom placeholders such as door_pin or wifi_password for values unique to this apartment.', 'vachr-short-term-rental-reservations') . '</li>';
+		echo '<li>' . esc_html__('Fill language override text only when this apartment should differ from the shared template.', 'vachr-short-term-rental-reservations') . '</li>';
+		echo '</ol>';
+		echo '<p style="margin:0"><a class="button button-secondary" href="' . esc_url(admin_url('admin.php?page=vstrb-unit-content')) . '">' . esc_html__('Manage Apartment Content Templates', 'vachr-short-term-rental-reservations') . '</a></p>';
+		echo '<p style="margin:12px 0 6px 0"><strong>' . esc_html__('Frontend shortcodes for this apartment', 'vachr-short-term-rental-reservations') . '</strong></p>';
+		echo '<p style="margin:0 0 6px 0;color:#666">' . esc_html__('Use these examples on pages where you want to show the saved apartment content. Add language="CODE" to force a specific language.', 'vachr-short-term-rental-reservations') . '</p>';
+		echo '<div style="background:#f6f7f7;border:1px solid #dcdcde;padding:8px;margin:0">';
+		echo '<code style="display:block;margin-bottom:3px;user-select:all">' . esc_html(sprintf('[vstrb_unit_description unit="%d" language="cs"]', (int) $post->ID)) . '</code>';
+		echo '<code style="display:block;margin-bottom:3px;user-select:all">' . esc_html(sprintf('[vstrb_unit_amenities unit="%d" language="cs"]', (int) $post->ID)) . '</code>';
+		echo '<code style="display:block;margin-bottom:3px;user-select:all">' . esc_html(sprintf('[vstrb_unit_arrival_instructions unit="%d" language="cs"]', (int) $post->ID)) . '</code>';
+		echo '<code style="display:block;user-select:all">' . esc_html(sprintf('[vstrb_unit_bank_transfer_instructions unit="%d" language="cs"]', (int) $post->ID)) . '</code>';
+		echo '</div>';
+		echo '</div>';
+		self::render_content_placeholders($content_placeholders);
+
+		echo '<details open style="margin:10px 0;padding:10px;border:1px solid #dcdcde;background:#fff"><summary><strong>' . esc_html__('Arrival Instructions', 'vachr-short-term-rental-reservations') . '</strong></summary>';
+		echo '<p><label>' . esc_html__('Template', 'vachr-short-term-rental-reservations') . '<br>';
+		self::render_template_select('_vstrb_instructions_template_id', $instructions_template, $templates);
+		echo '</label></p>';
+		echo '<p><label><input type="checkbox" name="_vstrb_arrival_instructions_enabled" value="1" ' . checked($send_enabled, 1, false) . '> ' . esc_html__('Email arrival instructions automatically before check-in', 'vachr-short-term-rental-reservations') . '</label></p>';
+		echo '<p><label>' . esc_html__('Send days before arrival', 'vachr-short-term-rental-reservations') . '<br>' . wp_kses(self::field('_vstrb_arrival_instructions_days_before', ($send_days !== '' ? $send_days : '1'), 'number', '1'), self::allowed_input_html()) . '</label></p>';
+		echo '<p><label><strong>' . esc_html__('Legacy / default text', 'vachr-short-term-rental-reservations') . '</strong><br><textarea style="width:100%;min-height:120px" name="_vstrb_instructions">' . esc_textarea($instructions) . '</textarea></label></p>';
+		self::render_i18n_textareas('vstrb_instructions_i18n', $instructions_i18n, 5);
+		echo '</details>';
+
+		echo '<details style="margin:10px 0;padding:10px;border:1px solid #dcdcde;background:#fff"><summary><strong>' . esc_html__('Apartment Description', 'vachr-short-term-rental-reservations') . '</strong></summary>';
+		echo '<p><label>' . esc_html__('Template', 'vachr-short-term-rental-reservations') . '<br>';
+		self::render_template_select('_vstrb_description_template_id', $description_template, $templates);
+		echo '</label></p>';
+		self::render_i18n_textareas('vstrb_description_i18n', $description_i18n, 5);
+		echo '</details>';
+
+		echo '<details style="margin:10px 0;padding:10px;border:1px solid #dcdcde;background:#fff"><summary><strong>' . esc_html__('Apartment Amenities Text', 'vachr-short-term-rental-reservations') . '</strong></summary>';
+		echo '<p><label>' . esc_html__('Template', 'vachr-short-term-rental-reservations') . '<br>';
+		self::render_template_select('_vstrb_amenities_template_id', $amenities_template, $templates);
+		echo '</label></p>';
+		self::render_i18n_textareas('vstrb_amenities_i18n', $amenities_i18n, 4);
+		echo '</details>';
+
+		echo '<details style="margin:10px 0;padding:10px;border:1px solid #dcdcde;background:#fff"><summary><strong>' . esc_html__('Bank Transfer Instructions', 'vachr-short-term-rental-reservations') . '</strong></summary>';
+		echo '<p><label>' . esc_html__('Template', 'vachr-short-term-rental-reservations') . '<br>';
+		self::render_template_select('_vstrb_bank_transfer_instructions_template_id', $bank_transfer_template, $templates);
+		echo '</label></p>';
+		echo '<p style="color:#666">' . esc_html__('Shown to guests after choosing bank transfer. Supports placeholders such as {{invoice_number}}, {{payment_amount}}, and {{payment_currency}}.', 'vachr-short-term-rental-reservations') . '</p>';
+		self::render_i18n_textareas('vstrb_bank_transfer_instructions_i18n', $bank_transfer_i18n, 5);
+		echo '</details>';
 		echo '<p style="color:#666">'.esc_html__("Set amenities in the 'Amenities' box on the right (tags).", 'vachr-short-term-rental-reservations').'</p>';
+
+		echo '<hr/><h3>' . esc_html__('Contact Fields', 'vachr-short-term-rental-reservations') . '</h3>';
+		self::render_contacts($post);
+		echo '<hr/><h3>' . esc_html__('iCal Sync', 'vachr-short-term-rental-reservations') . '</h3>';
+		self::render_ical($post);
 	}
 
 	public static function render_pricing($post) {
@@ -542,7 +918,9 @@ class VSTRB_CPT {
 			'_vstrb_checkin','_vstrb_checkout','_vstrb_instructions','_vstrb_capacity',
 			'_vstrb_price_mode',
 
-			'_vstrb_min_stay', '_vstrb_max_stay', '_vstrb_cal_price_mode'
+			'_vstrb_min_stay', '_vstrb_max_stay', '_vstrb_cal_price_mode',
+			'_vstrb_instructions_template_id', '_vstrb_description_template_id', '_vstrb_amenities_template_id', '_vstrb_bank_transfer_instructions_template_id',
+			'_vstrb_arrival_instructions_days_before'
 		];
 		$currencies = array_map('trim', explode(',', get_option('vstrb_available_currencies', 'EUR')));
 		foreach ($currencies as $c) {
@@ -565,6 +943,13 @@ class VSTRB_CPT {
 		// Save Pause status
 		$is_paused = (isset($_POST['_vstrb_is_paused']) && '1' === sanitize_text_field(wp_unslash($_POST['_vstrb_is_paused']))) ? 1 : 0;
 		update_post_meta($post_id, '_vstrb_is_paused', $is_paused);
+		$send_enabled = (isset($_POST['_vstrb_arrival_instructions_enabled']) && '1' === sanitize_text_field(wp_unslash($_POST['_vstrb_arrival_instructions_enabled']))) ? 1 : 0;
+		update_post_meta($post_id, '_vstrb_arrival_instructions_enabled', $send_enabled);
+		update_post_meta($post_id, '_vstrb_instructions_i18n', self::sanitize_i18n_textarea_array('vstrb_instructions_i18n'));
+		update_post_meta($post_id, '_vstrb_description_i18n', self::sanitize_i18n_textarea_array('vstrb_description_i18n'));
+		update_post_meta($post_id, '_vstrb_amenities_i18n', self::sanitize_i18n_textarea_array('vstrb_amenities_i18n'));
+		update_post_meta($post_id, '_vstrb_bank_transfer_instructions_i18n', self::sanitize_i18n_textarea_array('vstrb_bank_transfer_instructions_i18n'));
+		update_post_meta($post_id, '_vstrb_content_placeholders', self::sanitize_content_placeholders_from_post());
 		update_post_meta($post_id, '_vstrb_closed_periods', self::sanitize_closed_periods_from_post());
 		$v = wp_cache_get('vstrb_v_' . $post_id, 'vstrb_calendar');
 		if (false === $v) {

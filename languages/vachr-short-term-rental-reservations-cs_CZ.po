@@ -530,6 +530,12 @@ msgstr "Vybavení"
 msgid "Apartment Details"
 msgstr "Podrobnosti apartmánu"
 
+msgid "Basic Apartment Settings"
+msgstr "Základní nastavení apartmánu"
+
+msgid "Advanced Apartment Settings"
+msgstr "Pokročilé nastavení apartmánu"
+
 msgid "Pricing (Base)"
 msgstr "Ceník (Základ)"
 
@@ -562,6 +568,126 @@ msgstr "Rezervační pokyny"
 
 msgid "Set amenities in the 'Amenities' box on the right (tags)."
 msgstr "Nastavte vybavení v boxu 'Vybavení' vpravo (tagy)."
+
+msgid "Apartment Content"
+msgstr "Obsah apartmánu"
+
+msgid "Apartment Content Templates"
+msgstr "Šablony obsahu apartmánu"
+
+msgid "How to use apartment content templates"
+msgstr "Jak používat šablony obsahu apartmánu"
+
+msgid "Create one or more reusable templates below for descriptions, amenities, and arrival instructions."
+msgstr "Vytvořte níže jednu nebo více znovupoužitelných šablon pro popisy, vybavení a instrukce k příjezdu."
+
+msgid "Create one or more reusable templates below for descriptions, amenities, arrival instructions, and bank transfer instructions."
+msgstr "Vytvořte níže jednu nebo více znovupoužitelných šablon pro popisy, vybavení, instrukce k příjezdu a pokyny k bankovnímu převodu."
+
+msgid "Use placeholders such as {{apartment_name}}, {{checkin_time}}, {{door_pin}}, or {{wifi_password}} inside template text."
+msgstr "V textu šablon používejte zástupné proměnné jako {{apartment_name}}, {{checkin_time}}, {{door_pin}} nebo {{wifi_password}}."
+
+msgid "Use placeholders such as {{apartment_name}}, {{invoice_number}}, {{payment_amount}}, {{payment_currency}}, {{door_pin}}, or {{wifi_password}} inside template text."
+msgstr "V textu šablon používejte zástupné proměnné jako {{apartment_name}}, {{invoice_number}}, {{payment_amount}}, {{payment_currency}}, {{door_pin}} nebo {{wifi_password}}."
+
+msgid "Open Apartments"
+msgstr "Otevřít apartmány"
+
+msgid "Templates are shared; apartment placeholders and overrides are edited on each apartment."
+msgstr "Šablony jsou sdílené; zástupné proměnné a přepisy se upravují u každého apartmánu zvlášť."
+
+msgid "Guest-facing Apartment Content"
+msgstr "Obsah viditelný pro hosty"
+
+msgid "Choose a shared template for reusable descriptions, amenities, and arrival instructions. Then fill only the apartment-specific overrides or private placeholders here."
+msgstr "Vyberte sdílenou šablonu pro opakovaně použitelné popisy, vybavení a instrukce k příjezdu. Potom zde vyplňte jen specifické přepisy nebo soukromé zástupné proměnné pro tento apartmán."
+
+msgid "Choose a shared template for reusable descriptions, amenities, arrival instructions, and bank transfer instructions. Then fill only the apartment-specific overrides or private placeholders here."
+msgstr "Vyberte sdílenou šablonu pro opakovaně použitelné popisy, vybavení, instrukce k příjezdu a pokyny k bankovnímu převodu. Potom zde vyplňte jen specifické přepisy nebo soukromé zástupné proměnné pro tento apartmán."
+
+msgid "Create or edit shared templates in Bookings -> Apartment Content."
+msgstr "Vytvářejte nebo upravujte sdílené šablony v Rezervace -> Obsah apartmánu."
+
+msgid "Assign a template below for this apartment."
+msgstr "Níže tomuto apartmánu přiřaďte šablonu."
+
+msgid "Open an apartment and assign the template in the Guest-facing Apartment Content section."
+msgstr "Otevřete apartmán a přiřaďte mu šablonu v sekci Obsah viditelný pro hosty."
+
+msgid "Add custom placeholders such as door_pin or wifi_password for values unique to this apartment."
+msgstr "Přidejte vlastní zástupné proměnné jako door_pin nebo wifi_password pro hodnoty jedinečné pro tento apartmán."
+
+msgid "Fill language override text only when this apartment should differ from the shared template."
+msgstr "Texty přepisů podle jazyka vyplňte jen tehdy, když se má tento apartmán lišit od sdílené šablony."
+
+msgid "If one apartment needs different wording, fill an apartment-specific language override there. Overrides have priority over the template."
+msgstr "Pokud jeden apartmán potřebuje jiné znění, vyplňte zde přepis podle jazyka přímo pro tento apartmán. Tyto přepisy mají přednost před šablonou."
+
+msgid "For private values such as door PINs or Wi-Fi passwords, define custom placeholders in the apartment editor, not in the shared template."
+msgstr "Pro soukromé hodnoty, jako je PIN ke dveřím nebo heslo k Wi-Fi, definujte vlastní zástupné proměnné v editoru apartmánu, ne ve sdílené šabloně."
+
+msgid "Manage Apartment Content Templates"
+msgstr "Spravovat šablony obsahu apartmánu"
+
+msgid "Template Placeholders"
+msgstr "Zástupné proměnné šablony"
+
+msgid "Use placeholders in templates and apartment texts as {{placeholder_key}}. Built-in keys include {{apartment_name}}, {{checkin_time}}, {{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, {{guest_name}}, {{date_from}}, and {{date_to}}."
+msgstr "V šablonách a textech apartmánu používejte zástupné proměnné jako {{placeholder_key}}. Vestavěné klíče zahrnují {{apartment_name}}, {{checkin_time}}, {{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, {{guest_name}}, {{date_from}} a {{date_to}}."
+
+msgid "Template ID"
+msgstr "ID šablony"
+
+msgid "Template Name"
+msgstr "Název šablony"
+
+msgid "Global value"
+msgstr "Globální hodnota"
+
+msgid "Language-specific values"
+msgstr "Hodnoty podle jazyka"
+
+msgid "Add Placeholder"
+msgstr "Přidat zástupnou proměnnou"
+
+msgid "Add Template"
+msgstr "Přidat šablonu"
+
+msgid "Save Templates"
+msgstr "Uložit šablony"
+
+msgid "No template"
+msgstr "Žádná šablona"
+
+msgid "Apartment Description"
+msgstr "Popis apartmánu"
+
+msgid "Apartment Amenities Text"
+msgstr "Text vybavení apartmánu"
+
+msgid "Arrival Instructions"
+msgstr "Instrukce k příjezdu"
+
+msgid "Email arrival instructions automatically before check-in"
+msgstr "Automaticky odeslat instrukce k příjezdu před check-inem"
+
+msgid "Send days before arrival"
+msgstr "Odeslat tolik dní před příjezdem"
+
+msgid "Legacy / default text"
+msgstr "Záložní / výchozí text"
+
+msgid "Templates can be assigned to multiple apartments. Apartment-specific multilingual text overrides the selected template."
+msgstr "Šablony lze přiřadit více apartmánům. Vícejazyčný text nastavený přímo u apartmánu má přednost před vybranou šablonou."
+
+msgid "Choose an optional global template and override any language directly for this apartment."
+msgstr "Vyberte volitelnou globální šablonu a pro tento apartmán případně přepište libovolný jazyk přímo zde."
+
+msgid "Arrival Instructions: %s"
+msgstr "Instrukce k příjezdu: %s"
+
+msgid "Here are the arrival instructions for your stay."
+msgstr "Zde jsou instrukce k příjezdu pro váš pobyt."
 
 msgid "Currency"
 msgstr "Měna"
@@ -1989,6 +2115,9 @@ msgstr "Bankovní převod"
 msgid "Bank Transfer Instructions"
 msgstr "Pokyny k bankovnímu převodu"
 
+msgid "Shown to guests after choosing bank transfer. Supports placeholders such as {{invoice_number}}, {{payment_amount}}, and {{payment_currency}}."
+msgstr "Zobrazí se hostům po zvolení bankovního převodu. Podporuje zástupné proměnné jako {{invoice_number}}, {{payment_amount}} a {{payment_currency}}."
+
 msgid "Bank Webhook Token"
 msgstr "Token bankovního webhooku"
 
@@ -2108,11 +2237,11 @@ msgid ""
 "Open Stripe Dashboard -> Developers -> API keys and copy Publishable key "
 "(pk_...) and Secret key (sk_...)."
 msgstr ""
-"Otevřete Stripe Dashboard -> Developers -> API keys a zkopírujte Publishable"
-" key (pk_...) a Secret key (sk_...)."
+"Otevřete Stripe Dashboard -> Vývojáři -> API keys a zkopírujte veřejný klíč "
+"(pk_...) a tajný klíč (sk_...)."
 
 msgid "Open Stripe Dashboard -> Developers -> Webhooks -> Add endpoint."
-msgstr "Otevřete Stripe Dashboard -> Developers -> Webhooks -> Add endpoint."
+msgstr "Otevřete Stripe Dashboard -> Vývojáři -> Webhooks -> Přidat endpoint."
 
 msgid "Optional. Leave empty to use current booking page URL."
 msgstr ""
@@ -2198,10 +2327,34 @@ msgid "Stripe Setup Guide"
 msgstr "Návod k nastavení Stripe"
 
 msgid "Stripe Success URL"
-msgstr "Stripe Success URL"
+msgstr "Stripe URL po úspěchu"
 
 msgid "Stripe Webhook Secret"
-msgstr "Stripe webhook secret"
+msgstr "Stripe podpisový secret"
+
+msgid "Signing secret from Stripe webhook endpoint (whsec_...)."
+msgstr "Signing secret z endpointu Stripe webhooku (whsec_...)."
+
+msgid "Webhook URL"
+msgstr "URL webhooku"
+
+msgid "Stripe Success URL"
+msgstr "Stripe URL po úspěchu"
+
+msgid "Optional. Leave empty to use current booking page URL."
+msgstr "Volitelné. Nechte prázdné pro použití aktuální URL rezervační stránky."
+
+msgid "Stripe Cancel URL"
+msgstr "Stripe URL při zrušení"
+
+msgid "Mollie Gateway"
+msgstr "Brána Mollie"
+
+msgid "Mollie API Key"
+msgstr "Mollie API klíč"
+
+msgid "API key from Mollie Dashboard (test_... or live_...)."
+msgstr "API klíč z Mollie Dashboardu (test_... nebo live_...)."
 
 msgid "Styling"
 msgstr "Styly"
@@ -2404,9 +2557,25 @@ msgstr "Vypněte pro pozastavení tohoto ceníku bez jeho odstranění."
 msgid "Always"
 msgstr "Vždy"
 
-#: includes/admin.php
+#: includes/admin.php includes/cpt.php
 msgid "Clone"
 msgstr "Klonovat"
+
+#: includes/cpt.php
+msgid "Clone Apartment"
+msgstr "Klonovat apartmán"
+
+#: includes/cpt.php
+msgid "Sorry, you are not allowed to clone this apartment."
+msgstr "Nemáte oprávnění klonovat tento apartmán."
+
+#: includes/cpt.php
+msgid "Could not clone apartment."
+msgstr "Apartmán se nepodařilo naklonovat."
+
+#: includes/cpt.php
+msgid "Apartment cloned as a draft. Review it and publish when ready."
+msgstr "Apartmán byl naklonován jako koncept. Zkontrolujte ho a publikujte, až bude připravený."
 
 #: includes/admin.php
 msgid "Disable"
@@ -2428,7 +2597,7 @@ msgstr "Skupina ceníku byla vypnuta."
 msgid "Rate group cloned as disabled. Edit it and enable it when ready."
 msgstr "Skupina ceníku byla naklonována jako vypnutá. Upravte ji a zapněte, až bude připravena."
 
-#: includes/admin.php
+#: includes/admin.php includes/cpt.php
 msgid "copy"
 msgstr "kopie"
 
@@ -2527,3 +2696,39 @@ msgstr "Dny v týdnu:"
 #: includes/admin.php
 msgid "Annual dates:"
 msgstr "Roční data:"
+
+#: includes/cpt.php
+msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions"
+msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions"
+
+#: includes/cpt.php
+msgid "Language code for apartment content (e.g. cs, de, en or cs_CZ). If omitted, the site language is used."
+msgstr "Kód jazyka pro obsah apartmánu (např. cs, de, en nebo cs_CZ). Pokud není vyplněn, použije se jazyk webu."
+
+#: includes/cpt.php
+msgid "These shortcodes display the saved apartment description, amenities, or arrival instructions from the assigned content template and apartment-specific overrides."
+msgstr "Tyto shortcody zobrazí uložený popis apartmánu, vybavení nebo pokyny k příjezdu z přiřazené šablony obsahu a z úprav pro konkrétní apartmán."
+
+#: includes/cpt.php
+msgid "Apartment-specific text has priority over the selected shared template."
+msgstr "Text pro konkrétní apartmán má přednost před vybranou sdílenou šablonou."
+
+#: includes/cpt.php
+msgid "Shows the apartment description in Czech when available."
+msgstr "Zobrazí popis apartmánu v češtině, pokud je dostupný."
+
+#: includes/cpt.php
+msgid "Shows the apartment amenities text in German when available."
+msgstr "Zobrazí text vybavení apartmánu v němčině, pokud je dostupný."
+
+#: includes/cpt.php
+msgid "Shows the apartment arrival instructions in English when available."
+msgstr "Zobrazí pokyny k příjezdu v angličtině, pokud jsou dostupné."
+
+#: includes/cpt.php
+msgid "Frontend shortcodes for this apartment"
+msgstr "Frontend shortcody pro tento apartmán"
+
+#: includes/cpt.php
+msgid "Use these examples on pages where you want to show the saved apartment content. Add language=\"CODE\" to force a specific language."
+msgstr "Tyto příklady použijte na stránkách, kde chcete zobrazit uložený obsah apartmánu. Přidejte language=\"CODE\", pokud chcete vynutit konkrétní jazyk."

@@ -68,10 +68,169 @@ class VSTRB_Shortcodes {
 		return ob_get_clean();
 	}
 
+	private static function normalize_locale_code($locale) {
+		$locale = strtolower(trim((string) $locale));
+		$locale = str_replace('-', '_', $locale);
+		if (preg_match('/^([a-z]{2})/', $locale, $m)) {
+			return $m[1];
+		}
+		return '';
+	}
+
+	private static function build_unit_placeholder_values($unit_id, $locale = '', $context = []) {
+		$unit_id = (int) $unit_id;
+		$lang = self::normalize_locale_code($locale);
+		$values = [
+			'apartment_id' => (string) $unit_id,
+			'apartment_name' => get_the_title($unit_id),
+			'unit_id' => (string) $unit_id,
+			'unit_name' => get_the_title($unit_id),
+			'site_name' => get_bloginfo('name'),
+			'checkin_time' => (string) get_post_meta($unit_id, '_vstrb_checkin', true),
+			'checkout_time' => (string) get_post_meta($unit_id, '_vstrb_checkout', true),
+			'capacity' => (string) get_post_meta($unit_id, '_vstrb_capacity', true),
+		];
+
+		foreach ($context as $key => $value) {
+			if (is_scalar($value)) {
+				$values[strtolower((string) $key)] = (string) $value;
+			}
+		}
+
+		$custom = get_post_meta($unit_id, '_vstrb_content_placeholders', true);
+		if (is_array($custom)) {
+			foreach ($custom as $key => $row) {
+				$key = strtolower(trim((string) $key));
+				if ($key === '') {
+					continue;
+				}
+				if (is_array($row)) {
+					$i18n = isset($row['i18n']) && is_array($row['i18n']) ? $row['i18n'] : [];
+					if ($lang !== '' && isset($i18n[$lang]) && trim(wp_strip_all_tags((string) $i18n[$lang])) !== '') {
+						$values[$key] = (string) $i18n[$lang];
+					} else {
+						$values[$key] = (string) ($row['value'] ?? '');
+					}
+				} else {
+					$values[$key] = (string) $row;
+				}
+			}
+		}
+
+		return $values;
+	}
+
+	private static function apply_unit_placeholders($content, $unit_id, $locale = '', $context = []) {
+		$content = (string) $content;
+		if ($content === '' || strpos($content, '{{') === false) {
+			return $content;
+		}
+		$values = self::build_unit_placeholder_values($unit_id, $locale, $context);
+		return (string) preg_replace_callback('/\{\{\s*([a-zA-Z0-9_]+)(?:\|([^}]*))?\s*\}\}/', static function($m) use ($values) {
+			$key = strtolower((string) ($m[1] ?? ''));
+			if (array_key_exists($key, $values) && $values[$key] !== '') {
+				return (string) $values[$key];
+			}
+			return isset($m[2]) ? (string) $m[2] : '';
+		}, $content);
+	}
+
+	private static function resolve_unit_content($unit_id, $field, $locale = '') {
+		$unit_id = (int) $unit_id;
+		if (!VSTRB_DB::unit_exists($unit_id)) {
+			return '';
+		}
+		$lang = self::normalize_locale_code($locale);
+		if ($lang === '') {
+			$lang = self::normalize_locale_code(get_locale());
+		}
+		$field = in_array($field, ['description', 'amenities', 'instructions', 'bank_transfer_instructions'], true) ? $field : 'description';
+		$meta_map = [
+			'description' => '_vstrb_description_i18n',
+			'amenities' => '_vstrb_amenities_i18n',
+			'instructions' => '_vstrb_instructions_i18n',
+			'bank_transfer_instructions' => '_vstrb_bank_transfer_instructions_i18n',
+		];
+		$template_map = [
+			'description' => '_vstrb_description_template_id',
+			'amenities' => '_vstrb_amenities_template_id',
+			'instructions' => '_vstrb_instructions_template_id',
+			'bank_transfer_instructions' => '_vstrb_bank_transfer_instructions_template_id',
+		];
+
+		$values = get_post_meta($unit_id, $meta_map[$field], true);
+		if (is_array($values)) {
+			if ($lang !== '' && !empty($values[$lang])) {
+				return self::apply_unit_placeholders((string) $values[$lang], $unit_id, $lang);
+			}
+			foreach ($values as $value) {
+				if (trim(wp_strip_all_tags((string) $value)) !== '') {
+					return self::apply_unit_placeholders((string) $value, $unit_id, $lang);
+				}
+			}
+		}
+
+		$template_id = (string) get_post_meta($unit_id, $template_map[$field], true);
+		$templates = get_option('vstrb_unit_content_templates', []);
+		if ($template_id !== '' && is_array($templates) && isset($templates[$template_id]) && is_array($templates[$template_id])) {
+			$template_values = $templates[$template_id][$field] ?? [];
+			if (is_array($template_values)) {
+				if ($lang !== '' && !empty($template_values[$lang])) {
+					return self::apply_unit_placeholders((string) $template_values[$lang], $unit_id, $lang);
+				}
+				foreach ($template_values as $value) {
+					if (trim(wp_strip_all_tags((string) $value)) !== '') {
+						return self::apply_unit_placeholders((string) $value, $unit_id, $lang);
+					}
+				}
+			}
+		}
+
+		if ($field === 'instructions') {
+			return self::apply_unit_placeholders((string) get_post_meta($unit_id, '_vstrb_instructions', true), $unit_id, $lang);
+		}
+		if ($field === 'description') {
+			$post = get_post($unit_id);
+			return $post ? self::apply_unit_placeholders((string) $post->post_content, $unit_id, $lang) : '';
+		}
+		if ($field === 'bank_transfer_instructions') {
+			return self::apply_unit_placeholders((string) get_option('vstrb_payment_bank_details', ''), $unit_id, $lang);
+		}
+		return '';
+	}
+
 	public static function register() {
 		add_shortcode('vstrb_booking_form', [__CLASS__, 'booking_form']);
 		add_shortcode('vstrb_availability_calendar', [__CLASS__, 'availability_calendar']);
 		add_shortcode('vstrb_guest_registration', [__CLASS__, 'guest_registration_form']);
+		add_shortcode('vstrb_unit_description', [__CLASS__, 'unit_description']);
+		add_shortcode('vstrb_unit_amenities', [__CLASS__, 'unit_amenities']);
+		add_shortcode('vstrb_unit_arrival_instructions', [__CLASS__, 'unit_arrival_instructions']);
+		add_shortcode('vstrb_unit_bank_transfer_instructions', [__CLASS__, 'unit_bank_transfer_instructions']);
+	}
+
+	public static function unit_description($atts) {
+		$atts = shortcode_atts(['unit' => 0, 'language' => ''], $atts, 'vstrb_unit_description');
+		$content = self::resolve_unit_content((int) $atts['unit'], 'description', sanitize_text_field($atts['language']));
+		return $content !== '' ? '<div class="vstrb-unit-description">' . wp_kses_post(wpautop($content)) . '</div>' : '';
+	}
+
+	public static function unit_amenities($atts) {
+		$atts = shortcode_atts(['unit' => 0, 'language' => ''], $atts, 'vstrb_unit_amenities');
+		$content = self::resolve_unit_content((int) $atts['unit'], 'amenities', sanitize_text_field($atts['language']));
+		return $content !== '' ? '<div class="vstrb-unit-amenities">' . wp_kses_post(wpautop($content)) . '</div>' : '';
+	}
+
+	public static function unit_arrival_instructions($atts) {
+		$atts = shortcode_atts(['unit' => 0, 'language' => ''], $atts, 'vstrb_unit_arrival_instructions');
+		$content = self::resolve_unit_content((int) $atts['unit'], 'instructions', sanitize_text_field($atts['language']));
+		return $content !== '' ? '<div class="vstrb-unit-arrival-instructions">' . wp_kses_post(wpautop($content)) . '</div>' : '';
+	}
+
+	public static function unit_bank_transfer_instructions($atts) {
+		$atts = shortcode_atts(['unit' => 0, 'language' => ''], $atts, 'vstrb_unit_bank_transfer_instructions');
+		$content = self::resolve_unit_content((int) $atts['unit'], 'bank_transfer_instructions', sanitize_text_field($atts['language']));
+		return $content !== '' ? '<div class="vstrb-unit-bank-transfer-instructions">' . wp_kses_post(wpautop($content)) . '</div>' : '';
 	}
 
 	private static function sanitize_css_font_family($value) {

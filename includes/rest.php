@@ -26,6 +26,120 @@ class VSTRB_REST {
 		return str_replace('-', '_', $locale);
 	}
 
+	private static function normalize_content_language_code($locale) {
+		$locale = self::normalize_locale_code($locale);
+		if (preg_match('/^([a-z]{2})/', $locale, $m)) {
+			return $m[1];
+		}
+		return '';
+	}
+
+	private static function build_unit_placeholder_values($unit_id, $locale = '', $context = []) {
+		$unit_id = (int) $unit_id;
+		$lang = self::normalize_content_language_code($locale);
+		$values = [
+			'apartment_id' => (string) $unit_id,
+			'apartment_name' => get_the_title($unit_id),
+			'unit_id' => (string) $unit_id,
+			'unit_name' => get_the_title($unit_id),
+			'site_name' => get_bloginfo('name'),
+			'checkin_time' => (string) get_post_meta($unit_id, '_vstrb_checkin', true),
+			'checkout_time' => (string) get_post_meta($unit_id, '_vstrb_checkout', true),
+			'capacity' => (string) get_post_meta($unit_id, '_vstrb_capacity', true),
+		];
+
+		foreach ($context as $key => $value) {
+			if (is_scalar($value)) {
+				$values[strtolower((string) $key)] = (string) $value;
+			}
+		}
+
+		$custom = get_post_meta($unit_id, '_vstrb_content_placeholders', true);
+		if (is_array($custom)) {
+			foreach ($custom as $key => $row) {
+				$key = strtolower(trim((string) $key));
+				if ($key === '') {
+					continue;
+				}
+				if (is_array($row)) {
+					$i18n = isset($row['i18n']) && is_array($row['i18n']) ? $row['i18n'] : [];
+					if ($lang !== '' && isset($i18n[$lang]) && trim(wp_strip_all_tags((string) $i18n[$lang])) !== '') {
+						$values[$key] = (string) $i18n[$lang];
+					} else {
+						$values[$key] = (string) ($row['value'] ?? '');
+					}
+				} else {
+					$values[$key] = (string) $row;
+				}
+			}
+		}
+
+		return $values;
+	}
+
+	private static function apply_unit_placeholders($content, $unit_id, $locale = '', $context = []) {
+		$content = (string) $content;
+		if ($content === '' || strpos($content, '{{') === false) {
+			return $content;
+		}
+		$values = self::build_unit_placeholder_values($unit_id, $locale, $context);
+		return (string) preg_replace_callback('/\{\{\s*([a-zA-Z0-9_]+)(?:\|([^}]*))?\s*\}\}/', static function($m) use ($values) {
+			$key = strtolower((string) ($m[1] ?? ''));
+			if (array_key_exists($key, $values) && $values[$key] !== '') {
+				return (string) $values[$key];
+			}
+			return isset($m[2]) ? (string) $m[2] : '';
+		}, $content);
+	}
+
+	private static function resolve_unit_content($unit_id, $field, $locale = '', $context = []) {
+		$unit_id = (int) $unit_id;
+		if (!VSTRB_DB::unit_exists($unit_id)) {
+			return '';
+		}
+		$lang = self::normalize_content_language_code($locale);
+		if ($lang === '') {
+			$lang = self::normalize_content_language_code(get_locale());
+		}
+		$field = in_array($field, ['bank_transfer_instructions'], true) ? $field : 'bank_transfer_instructions';
+		$meta_map = [
+			'bank_transfer_instructions' => '_vstrb_bank_transfer_instructions_i18n',
+		];
+		$template_map = [
+			'bank_transfer_instructions' => '_vstrb_bank_transfer_instructions_template_id',
+		];
+
+		$values = get_post_meta($unit_id, $meta_map[$field], true);
+		if (is_array($values)) {
+			if ($lang !== '' && !empty($values[$lang])) {
+				return self::apply_unit_placeholders((string) $values[$lang], $unit_id, $lang, $context);
+			}
+			foreach ($values as $value) {
+				if (trim(wp_strip_all_tags((string) $value)) !== '') {
+					return self::apply_unit_placeholders((string) $value, $unit_id, $lang, $context);
+				}
+			}
+		}
+
+		$template_id = (string) get_post_meta($unit_id, $template_map[$field], true);
+		$templates = get_option('vstrb_unit_content_templates', []);
+		if ($template_id !== '' && is_array($templates) && isset($templates[$template_id]) && is_array($templates[$template_id])) {
+			$template_values = $templates[$template_id][$field] ?? [];
+			if (is_array($template_values)) {
+				if ($lang !== '' && !empty($template_values[$lang])) {
+					return self::apply_unit_placeholders((string) $template_values[$lang], $unit_id, $lang, $context);
+				}
+				foreach ($template_values as $value) {
+					if (trim(wp_strip_all_tags((string) $value)) !== '') {
+						return self::apply_unit_placeholders((string) $value, $unit_id, $lang, $context);
+					}
+				}
+			}
+		}
+
+		return self::apply_unit_placeholders((string) get_option('vstrb_payment_bank_details', ''), $unit_id, $lang, $context);
+	}
+
 	private static function locale_matches($meta_locale, $requested_locale) {
 		$meta = self::normalize_locale_code($meta_locale);
 		$req = self::normalize_locale_code($requested_locale);
@@ -80,6 +194,41 @@ class VSTRB_REST {
 			return strtoupper((string) $default);
 		}
 		return $currency;
+	}
+
+	private static function sanitize_card_last4($value) {
+		$value = preg_replace('/\D+/', '', (string) $value);
+		return substr($value, -4);
+	}
+
+	private static function gateway_datetime_to_mysql($value) {
+		if (is_numeric($value)) {
+			return gmdate('Y-m-d H:i:s', (int) $value);
+		}
+		$value = self::sanitize_scalar_text($value);
+		if ($value === '') {
+			return null;
+		}
+		$timestamp = strtotime($value);
+		return $timestamp ? gmdate('Y-m-d H:i:s', $timestamp) : null;
+	}
+
+	private static function sanitize_payment_gateway_details($details) {
+		$details = is_array($details) ? $details : [];
+		$out = [
+			'gateway_status' => self::sanitize_scalar_text($details['gateway_status'] ?? ''),
+			'gateway_payment_status' => self::sanitize_scalar_text($details['gateway_payment_status'] ?? ''),
+			'payment_method_type' => self::sanitize_scalar_text($details['payment_method_type'] ?? ''),
+			'card_brand' => self::sanitize_scalar_text($details['card_brand'] ?? ''),
+			'card_last4' => self::sanitize_card_last4($details['card_last4'] ?? ''),
+			'card_country' => strtoupper(self::sanitize_scalar_text($details['card_country'] ?? '')),
+			'gateway_created_at' => self::gateway_datetime_to_mysql($details['gateway_created_at'] ?? null),
+			'gateway_paid_at' => self::gateway_datetime_to_mysql($details['gateway_paid_at'] ?? null),
+		];
+		if (!preg_match('/^[A-Z]{2}$/', $out['card_country'])) {
+			$out['card_country'] = '';
+		}
+		return $out;
 	}
 
 	private static function is_valid_ymd($value) {
@@ -350,6 +499,176 @@ class VSTRB_REST {
 		));
 	}
 
+	private static function booking_id_by_payment_reference($reference) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+		$reference = self::sanitize_scalar_text($reference);
+		if ($reference === '') {
+			return 0;
+		}
+
+		if (!empty($t['payments'])) {
+			$payment_booking_id = (int) $wpdb->get_var($wpdb->prepare(
+				"SELECT booking_id FROM {$t['payments']} WHERE provider_reference=%s OR gateway_session_id=%s ORDER BY id DESC LIMIT 1",
+				$reference,
+				$reference
+			));
+			if ($payment_booking_id > 0) {
+				return $payment_booking_id;
+			}
+		}
+
+		$meta_booking_id = (int) $wpdb->get_var($wpdb->prepare(
+			"SELECT booking_id FROM {$t['booking_meta']} WHERE meta_key IN ('payment_reference','invoice_number') AND meta_value=%s ORDER BY id DESC LIMIT 1",
+			$reference
+		));
+		if ($meta_booking_id > 0) {
+			return $meta_booking_id;
+		}
+
+		return self::booking_id_by_invoice_number($reference);
+	}
+
+	private static function xml_node_to_array($node) {
+		$out = [];
+		foreach ($node->attributes() as $key => $value) {
+			$out[(string) $key] = (string) $value;
+		}
+		$text = trim((string) $node);
+		if ($text !== '' && count($node->children()) === 0) {
+			$out['_text'] = $text;
+			$out['value'] = $text;
+		}
+		foreach ($node->children() as $key => $child) {
+			$value = self::xml_node_to_array($child);
+			if ($value === []) {
+				$value = trim((string) $child);
+			}
+			if (isset($out[$key])) {
+				if (!is_array($out[$key]) || !array_key_exists(0, $out[$key])) {
+					$out[$key] = [$out[$key]];
+				}
+				$out[$key][] = $value;
+			} else {
+				$out[$key] = $value;
+			}
+		}
+		return $out;
+	}
+
+	private static function bank_notify_payload($req) {
+		$data = self::request_json_array($req);
+		if (!$data) {
+			$data = $req->get_body_params();
+			$data = is_array($data) ? $data : [];
+		}
+
+		if (!$data) {
+			$body = trim((string) $req->get_body());
+			if ($body !== '' && strpos($body, '<') === 0 && function_exists('simplexml_load_string')) {
+				$xml = @simplexml_load_string($body);
+				if ($xml) {
+					$data = [(string) $xml->getName() => self::xml_node_to_array($xml)];
+				}
+			}
+		}
+
+		if (!$data) {
+			$data = [];
+		}
+
+		$query = $req->get_query_params();
+		if (is_array($query)) {
+			$data['_query'] = $query;
+		}
+		return $data;
+	}
+
+	private static function bank_payload_flatten($value, $prefix = '') {
+		$out = [];
+		if (!is_array($value)) {
+			return $out;
+		}
+		foreach ($value as $key => $item) {
+			$key = is_int($key) ? (string) $key : (string) $key;
+			$path = ($prefix === '') ? $key : $prefix . '.' . $key;
+			if (is_array($item)) {
+				if (isset($item['_text']) && is_scalar($item['_text'])) {
+					$out[$path] = (string) $item['_text'];
+				}
+				$out += self::bank_payload_flatten($item, $path);
+			} elseif (is_scalar($item) || $item === null) {
+				$out[$path] = (string) $item;
+			}
+		}
+		return $out;
+	}
+
+	private static function bank_payload_find_first($flat, $aliases) {
+		$flat = is_array($flat) ? $flat : [];
+		$aliases = array_map('strtolower', (array) $aliases);
+		foreach ($flat as $path => $value) {
+			$value = trim((string) $value);
+			if ($value === '') {
+				continue;
+			}
+			$normalized_path = strtolower(str_replace(['-', '_'], '', (string) $path));
+			$parts = explode('.', $normalized_path);
+			$last = end($parts);
+			foreach ($aliases as $alias) {
+				$normalized_alias = str_replace(['-', '_', '.'], '', $alias);
+				if ($last === $normalized_alias || $normalized_path === $normalized_alias) {
+					return $value;
+				}
+			}
+		}
+		return '';
+	}
+
+	private static function normalize_bank_notify_data($data, $req = null) {
+		$flat = self::bank_payload_flatten(is_array($data) ? $data : []);
+		$token = self::bank_payload_find_first($flat, [
+			'token', 'webhook_token', 'webhookToken', 'secret', 'shared_secret', 'sharedSecret', 'api_key', 'apiKey',
+		]);
+		if ($token === '' && $req) {
+			$token = self::sanitize_scalar_text($req->get_header('x-vstrb-token') ?: $req->get_header('x-webhook-token') ?: $req->get_header('authorization'));
+			if (stripos($token, 'bearer ') === 0) {
+				$token = trim(substr($token, 7));
+			}
+		}
+
+		$reference = self::bank_payload_find_first($flat, [
+			'reference', 'payment_reference', 'paymentReference', 'provider_reference', 'providerReference',
+			'variable_symbol', 'variableSymbol', 'vs', 'variabilni_symbol', 'variabilniSymbol', 'ks', 'ss',
+			'transaction_id', 'transactionId', 'transactionid', 'bank_reference', 'bankReference',
+			'end_to_end_id', 'endToEndId', 'endtoendid', 'remittance_information', 'remittanceInformation',
+			'ustrd', 'message', 'note', 'comment', 'user_identification', 'userIdentification',
+		]);
+		$invoice_number = self::bank_payload_find_first($flat, [
+			'invoice_number', 'invoiceNumber', 'invoice_no', 'invoiceNo', 'invoice', 'bill_number', 'billNumber',
+		]);
+		$booking_id = (int) self::bank_payload_find_first($flat, [
+			'booking_id', 'bookingId', 'reservation_id', 'reservationId', 'order_id', 'orderId',
+		]);
+		$amount = self::bank_payload_find_first($flat, [
+			'amount', 'amount_value', 'amountValue', 'value', 'transaction_amount', 'transactionAmount',
+			'amt', 'instdamt', 'txamt', 'castka', 'objem', 'sum',
+		]);
+		$currency = self::bank_payload_find_first($flat, [
+			'currency', 'currency_code', 'currencyCode', 'ccy', 'mena',
+		]);
+
+		return [
+			'token' => self::sanitize_scalar_text($token),
+			'booking_id' => $booking_id,
+			'invoice_number' => self::sanitize_scalar_text($invoice_number),
+			'reference' => self::sanitize_scalar_text($reference),
+			'amount' => self::parse_decimal_input($amount, null),
+			'currency' => self::sanitize_currency_code($currency ?: 'EUR'),
+			'raw_format' => self::sanitize_scalar_text(self::bank_payload_find_first($flat, ['format', 'source', 'provider', 'bank'])),
+		];
+	}
+
 	private static function invoice_upsert_for_booking($booking_id, $invoice_number, $status, $total_amount, $currency, $billing = [], $paid_at = null) {
 		global $wpdb;
 		$t = VSTRB_DB::tables();
@@ -402,7 +721,7 @@ class VSTRB_REST {
 		return $inserted ? (int) $wpdb->insert_id : 0;
 	}
 
-	private static function payment_upsert_for_booking($booking_id, $invoice_id, $method, $provider, $status, $amount, $currency, $provider_reference = '', $gateway_session_id = '', $paid_at = null) {
+	private static function payment_upsert_for_booking($booking_id, $invoice_id, $method, $provider, $status, $amount, $currency, $provider_reference = '', $gateway_session_id = '', $paid_at = null, $gateway_details = []) {
 		global $wpdb;
 		$t = VSTRB_DB::tables();
 		$booking_id = (int) $booking_id;
@@ -424,6 +743,7 @@ class VSTRB_REST {
 		$amount_value = self::parse_decimal_input($amount, null);
 		$currency = self::sanitize_currency_code($currency ?: 'EUR');
 		$paid_at = $paid_at ? self::sanitize_scalar_text($paid_at) : null;
+		$gateway_details = self::sanitize_payment_gateway_details($gateway_details);
 
 		$data = [
 			'booking_id' => $booking_id,
@@ -435,7 +755,19 @@ class VSTRB_REST {
 			'currency' => $currency,
 			'provider_reference' => $provider_reference,
 			'gateway_session_id' => $gateway_session_id,
+			'gateway_status' => $gateway_details['gateway_status'],
+			'gateway_payment_status' => $gateway_details['gateway_payment_status'],
+			'payment_method_type' => $gateway_details['payment_method_type'],
+			'card_brand' => $gateway_details['card_brand'],
+			'card_last4' => $gateway_details['card_last4'],
+			'card_country' => $gateway_details['card_country'],
 		];
+		if ($gateway_details['gateway_created_at']) {
+			$data['gateway_created_at'] = $gateway_details['gateway_created_at'];
+		}
+		if ($gateway_details['gateway_paid_at']) {
+			$data['gateway_paid_at'] = $gateway_details['gateway_paid_at'];
+		}
 		if ($status === 'paid' && $paid_at) {
 			$data['paid_at'] = $paid_at;
 		}
@@ -468,7 +800,7 @@ class VSTRB_REST {
 		));
 	}
 
-	private static function mark_booking_as_paid($booking_id, $provider = '', $provider_reference = '', $amount = null, $currency = '') {
+	private static function mark_booking_as_paid($booking_id, $provider = '', $provider_reference = '', $amount = null, $currency = '', $gateway_details = []) {
 		global $wpdb;
 		$t = VSTRB_DB::tables();
 		$booking_id = (int) $booking_id;
@@ -541,7 +873,8 @@ class VSTRB_REST {
 			$currency,
 			$provider_reference,
 			'',
-			$paid_at
+			$paid_at,
+			$gateway_details
 		);
 		if ($invoice_number !== '') {
 			self::booking_meta_upsert($booking_id, 'invoice_number', $invoice_number);
@@ -658,7 +991,26 @@ class VSTRB_REST {
 		return [
 			'id' => self::sanitize_scalar_text($parsed['id'] ?? ''),
 			'url' => esc_url_raw((string) ($parsed['url'] ?? '')),
+			'status' => self::sanitize_scalar_text($parsed['status'] ?? ''),
+			'payment_status' => self::sanitize_scalar_text($parsed['payment_status'] ?? ''),
+			'payment_method_types' => isset($parsed['payment_method_types']) && is_array($parsed['payment_method_types']) ? $parsed['payment_method_types'] : [],
+			'created' => $parsed['created'] ?? null,
 		];
+	}
+
+	private static function stripe_payment_gateway_details($session) {
+		$session = is_array($session) ? $session : [];
+		$method_type = '';
+		if (isset($session['payment_method_types']) && is_array($session['payment_method_types'])) {
+			$payment_method_types = $session['payment_method_types'];
+			$method_type = self::sanitize_scalar_text(reset($payment_method_types));
+		}
+		return self::sanitize_payment_gateway_details([
+			'gateway_status' => $session['status'] ?? '',
+			'gateway_payment_status' => $session['payment_status'] ?? '',
+			'payment_method_type' => $method_type,
+			'gateway_created_at' => $session['created'] ?? null,
+		]);
 	}
 
 	private static function mollie_api_request($method, $endpoint, $body = null) {
@@ -735,6 +1087,21 @@ class VSTRB_REST {
 			'url' => esc_url_raw((string) ($payment['_links']['checkout']['href'] ?? '')),
 			'status' => self::sanitize_scalar_text($payment['status'] ?? ''),
 		];
+	}
+
+	private static function mollie_payment_gateway_details($payment) {
+		$payment = is_array($payment) ? $payment : [];
+		$details = (isset($payment['details']) && is_array($payment['details'])) ? $payment['details'] : [];
+		return self::sanitize_payment_gateway_details([
+			'gateway_status' => $payment['status'] ?? '',
+			'gateway_payment_status' => $payment['status'] ?? '',
+			'payment_method_type' => $payment['method'] ?? '',
+			'card_brand' => $details['cardLabel'] ?? ($details['cardAudience'] ?? ''),
+			'card_last4' => $details['cardNumber'] ?? '',
+			'card_country' => $details['cardCountryCode'] ?? '',
+			'gateway_created_at' => $payment['createdAt'] ?? null,
+			'gateway_paid_at' => $payment['paidAt'] ?? null,
+		]);
 	}
 
 	private static function booking_id_by_gateway_reference($reference) {
@@ -2229,6 +2596,7 @@ class VSTRB_REST {
 		$guests = max(1, (int)($data['guests'] ?? 1));
 		$services = isset($data['services']) && is_array($data['services']) ? $data['services'] : [];
 		$currency = self::sanitize_currency_code($data['currency'] ?? 'EUR');
+		$locale = self::sanitize_scalar_text($data['locale'] ?? '');
 		$name = self::sanitize_scalar_text($data['name'] ?? '');
 		$lastname = self::sanitize_scalar_text($data['lastname'] ?? '');
 		$gender = self::sanitize_scalar_text($data['gender'] ?? '');
@@ -2302,7 +2670,9 @@ class VSTRB_REST {
 		};
 
 		// Quote
-		[$base, $nights] = self::base_price($unit_id, $date_from, $date_to, $guests, $currency);
+		[$base, $nights, $discount_total, $surcharge_total, , $discount_breakdown, $discount_lines, $surcharge_lines] = self::base_price($unit_id, $date_from, $date_to, $guests, $currency, false, false, $locale);
+		$display_base = $base + $discount_total - $surcharge_total;
+		$discount_breakdown = is_array($discount_breakdown) ? $discount_breakdown : [];
 
 		// Validation: Min/Max stay
 		$min_stay = (int)get_post_meta($unit_id, '_vstrb_min_stay', true);
@@ -2314,10 +2684,29 @@ class VSTRB_REST {
 			return new WP_REST_Response(['error'=>'max_stay_violation', 'limit'=>$max_stay], 400);
 		}
 
-		[$svc_sum, $svc_lines] = self::services_price($unit_id, $services, $date_from, $date_to, $guests, $currency);
+		[$svc_sum, $svc_lines] = self::services_price($unit_id, $services, $date_from, $date_to, $guests, $currency, $locale);
 		$total = round($base + $svc_sum, 2);
 		$refundable_deposit = max(0, $get_meta('_vstrb_refundable_deposit'));
 		$total_with_deposit = round($total + $refundable_deposit, 2);
+		$price_breakdown = [
+			'nights' => $nights,
+			'base' => round($display_base, 2),
+			'discount_total' => round($discount_total, 2),
+			'discount_kind' => (string) ($discount_breakdown['kind'] ?? 'none'),
+			'discount_amount_nights' => (int) ($discount_breakdown['amount_nights'] ?? 0),
+			'discount_amount_stays' => (int) ($discount_breakdown['amount_stays'] ?? 0),
+			'discount_percent_nights' => (int) ($discount_breakdown['percent_nights'] ?? 0),
+			'discount_percent_stays' => (int) ($discount_breakdown['percent_stays'] ?? 0),
+			'discount_lines' => is_array($discount_lines) ? $discount_lines : [],
+			'surcharge_total' => round($surcharge_total, 2),
+			'surcharge_lines' => is_array($surcharge_lines) ? $surcharge_lines : [],
+			'refundable_deposit' => round($refundable_deposit, 2),
+			'services' => $svc_lines,
+			'services_total' => round($svc_sum, 2),
+			'total' => $total,
+			'total_with_deposit' => $total_with_deposit,
+			'currency' => $currency,
+		];
 		$include_refundable_deposit = ((int) get_option('vstrb_payment_include_refundable_deposit', 0) === 1);
 		$online_methods = ['card', 'bank_transfer'];
 		$payment_amount_due = (in_array($payment_method, $online_methods, true) && $include_refundable_deposit)
@@ -2464,9 +2853,13 @@ class VSTRB_REST {
 		}
 		self::booking_meta_upsert($booking_id, 'payment_amount_due', number_format((float) $payment_amount_due, 2, '.', ''));
 		self::booking_meta_upsert($booking_id, 'payment_currency', $currency);
+		if ($locale !== '') {
+			self::booking_meta_upsert($booking_id, 'customer_locale', $locale);
+		}
 		self::booking_meta_upsert($booking_id, 'payment_created_at', current_time('mysql'));
 		self::booking_meta_upsert($booking_id, 'refundable_deposit', number_format((float) $refundable_deposit, 2, '.', ''));
 		self::booking_meta_upsert($booking_id, 'total_with_deposit', number_format((float) $total_with_deposit, 2, '.', ''));
+		self::booking_meta_upsert($booking_id, 'price_breakdown', wp_json_encode($price_breakdown));
 		self::payment_upsert_for_booking(
 			$booking_id,
 			$invoice_id,
@@ -2521,8 +2914,21 @@ class VSTRB_REST {
 				'cancel_url' => $cancel_url,
 			]);
 			if (!empty($stripe_session['id']) && !empty($stripe_session['url'])) {
-				self::booking_meta_upsert($booking_id, 'payment_gateway_session_id', self::sanitize_scalar_text($stripe_session['id']));
-				self::payment_set_gateway_session($booking_id, self::sanitize_scalar_text($stripe_session['id']));
+				$stripe_session_id = self::sanitize_scalar_text($stripe_session['id']);
+				self::booking_meta_upsert($booking_id, 'payment_gateway_session_id', $stripe_session_id);
+				self::payment_upsert_for_booking(
+					$booking_id,
+					$invoice_id,
+					'card',
+					'stripe',
+					'pending',
+					$payment_amount_due,
+					$currency,
+					'',
+					$stripe_session_id,
+					null,
+					self::stripe_payment_gateway_details($stripe_session)
+				);
 				$payment_redirect_url = esc_url_raw((string) $stripe_session['url']);
 			} else {
 				self::booking_meta_upsert($booking_id, 'payment_gateway_error', self::sanitize_scalar_text($stripe_session['error'] ?? 'stripe_session_failed'));
@@ -2554,14 +2960,34 @@ class VSTRB_REST {
 					$payment_amount_due,
 					$currency,
 					$mollie_id,
-					$mollie_id
+					$mollie_id,
+					null,
+					[
+						'gateway_status' => self::sanitize_scalar_text($mollie_payment['status'] ?? ''),
+						'gateway_payment_status' => self::sanitize_scalar_text($mollie_payment['status'] ?? ''),
+					]
 				);
 				$payment_redirect_url = esc_url_raw((string) $mollie_payment['url']);
 			} else {
 				self::booking_meta_upsert($booking_id, 'payment_gateway_error', self::sanitize_scalar_text($mollie_payment['error'] ?? 'mollie_payment_failed'));
 			}
 		} elseif ($payment_method === 'bank_transfer') {
-			$payment_instructions = (string) get_option('vstrb_payment_bank_details', '');
+			$payment_instructions = self::resolve_unit_content($unit_id, 'bank_transfer_instructions', $locale, [
+				'booking_id' => $booking_id,
+				'invoice_number' => $invoice_number,
+				'payment_amount' => number_format_i18n((float) $payment_amount_due, 2),
+				'payment_amount_due' => number_format_i18n((float) $payment_amount_due, 2),
+				'payment_currency' => $currency,
+				'total' => number_format_i18n((float) $total, 2),
+				'total_price' => number_format_i18n((float) $total, 2),
+				'refundable_deposit' => number_format_i18n((float) $refundable_deposit, 2),
+				'guest_name' => trim($name . ' ' . $lastname),
+				'guest_first_name' => $name,
+				'guest_last_name' => $lastname,
+				'guest_email' => $email,
+				'date_from' => $date_from,
+				'date_to' => $date_to,
+			]);
 		}
 
 		return new WP_REST_Response([
@@ -2620,9 +3046,10 @@ class VSTRB_REST {
 		$currency = self::sanitize_currency_code($object['currency'] ?? 'EUR');
 		$amount_total = isset($object['amount_total']) ? ((float) $object['amount_total']) / 100 : null;
 
-		self::mark_booking_as_paid($booking_id, 'stripe', ($payment_intent !== '' ? $payment_intent : $session_id), $amount_total, $currency);
+		self::mark_booking_as_paid($booking_id, 'stripe', ($payment_intent !== '' ? $payment_intent : $session_id), $amount_total, $currency, self::stripe_payment_gateway_details($object));
 		if ($session_id !== '') {
 			self::booking_meta_upsert($booking_id, 'payment_gateway_session_id', $session_id);
+			self::payment_set_gateway_session($booking_id, $session_id);
 		}
 		if ($payment_intent !== '') {
 			self::booking_meta_upsert($booking_id, 'payment_gateway_intent_id', $payment_intent);
@@ -2702,9 +3129,10 @@ class VSTRB_REST {
 		$status = self::sanitize_scalar_text($payment['status'] ?? '');
 		$currency = self::sanitize_currency_code($payment['amount']['currency'] ?? 'EUR');
 		$amount = self::parse_decimal_input($payment['amount']['value'] ?? null, null);
+		$gateway_details = self::mollie_payment_gateway_details($payment);
 
 		if ($status === 'paid') {
-			self::mark_booking_as_paid($booking_id, 'mollie', $payment_id, $amount, $currency);
+			self::mark_booking_as_paid($booking_id, 'mollie', $payment_id, $amount, $currency, $gateway_details);
 		} elseif (in_array($status, ['failed', 'expired', 'canceled', 'cancelled'], true)) {
 			self::payment_upsert_for_booking(
 				$booking_id,
@@ -2715,7 +3143,9 @@ class VSTRB_REST {
 				$amount,
 				$currency,
 				$payment_id,
-				$payment_id
+				$payment_id,
+				null,
+				$gateway_details
 			);
 			self::booking_meta_upsert($booking_id, 'payment_status', 'failed');
 			self::booking_meta_upsert($booking_id, 'payment_provider', 'mollie');
@@ -2752,7 +3182,7 @@ class VSTRB_REST {
 	}
 
 	public static function bank_notify($req) {
-		$data = self::request_json_array($req);
+		$data = self::normalize_bank_notify_data(self::bank_notify_payload($req), $req);
 		$incoming_token = self::sanitize_scalar_text($data['token'] ?? '');
 		$expected_token = (string) get_option('vstrb_payment_bank_webhook_token', '');
 		if ($expected_token === '' || !hash_equals($expected_token, $incoming_token)) {
@@ -2760,9 +3190,20 @@ class VSTRB_REST {
 		}
 
 		$booking_id = (int) ($data['booking_id'] ?? 0);
+		$matched_by = $booking_id > 0 ? 'booking_id' : '';
 		if ($booking_id <= 0) {
 			$invoice_number = self::sanitize_scalar_text($data['invoice_number'] ?? '');
 			$booking_id = self::booking_id_by_invoice_number($invoice_number);
+			if ($booking_id > 0) {
+				$matched_by = 'invoice_number';
+			}
+		}
+		if ($booking_id <= 0) {
+			$reference_lookup = self::sanitize_scalar_text($data['reference'] ?? '');
+			$booking_id = self::booking_id_by_payment_reference($reference_lookup);
+			if ($booking_id > 0) {
+				$matched_by = 'reference';
+			}
 		}
 		if ($booking_id <= 0) {
 			return new WP_REST_Response(['error' => 'booking_not_found'], 404);
@@ -2772,7 +3213,12 @@ class VSTRB_REST {
 		$amount = self::parse_decimal_input($data['amount'] ?? null, null);
 		$currency = self::sanitize_currency_code($data['currency'] ?? 'EUR');
 		self::mark_booking_as_paid($booking_id, 'bank_transfer', $reference, $amount, $currency);
-		return new WP_REST_Response(['ok' => true, 'booking_id' => $booking_id], 200);
+		return new WP_REST_Response([
+			'ok' => true,
+			'booking_id' => $booking_id,
+			'matched_by' => ($matched_by !== '' ? $matched_by : 'unknown'),
+			'reference' => ($reference !== '' ? $reference : null),
+		], 200);
 	}
 
 	private static function map_guest_source_to_booking_source($guest_source) {

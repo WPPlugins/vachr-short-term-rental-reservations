@@ -1,4 +1,4 @@
-﻿#
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Vachr Short-Term Rental Reservations\n"
@@ -524,6 +524,12 @@ msgstr "设施"
 
 msgid "Apartment Details"
 msgstr "公寓详情"
+
+msgid "Basic Apartment Settings"
+msgstr "公寓基本设置"
+
+msgid "Advanced Apartment Settings"
+msgstr "公寓高级设置"
 
 msgid "Pricing (Base)"
 msgstr "定价（基础）"
@@ -2445,3 +2451,234 @@ msgstr "星期几："
 #: includes/admin.php
 msgid "Annual dates:"
 msgstr "年度日期："
+
+
+
+msgid "Apartment Content"
+msgstr "公寓内容"
+
+msgid "Apartment Content Templates"
+msgstr "公寓内容模板"
+
+msgid "How to use apartment content templates"
+msgstr "如何使用公寓内容模板"
+
+msgid "Create one or more reusable templates below for descriptions, amenities, and arrival instructions."
+msgstr "在下面创建一个或多个可重复使用的模板，用于描述、便利设施和抵达说明。"
+
+msgid "Use placeholders such as {{apartment_name}}, {{checkin_time}}, {{door_pin}}, or {{wifi_password}} inside template text."
+msgstr "在模板文本中使用占位符，例如 {{apartment_name}}、{{checkin_time}}、{{door_pin}} 或 {{wifi_password}}。"
+
+msgid "Open Apartments"
+msgstr "开放式公寓"
+
+msgid "Templates are shared; apartment placeholders and overrides are edited on each apartment."
+msgstr "模板共享；公寓占位符和覆盖在每间公寓上进行编辑。"
+
+msgid "Guest-facing Apartment Content"
+msgstr "面向客人的公寓内容"
+
+msgid "Choose a shared template for reusable descriptions, amenities, and arrival instructions. Then fill only the apartment-specific overrides or private placeholders here."
+msgstr "选择可重复使用的描述、便利设施和抵达说明的共享模板。然后在此处仅填充特定于公寓的覆盖或私人占位符。"
+
+msgid "Create or edit shared templates in Bookings -> Apartment Content."
+msgstr "在预订 -> 公寓内容中创建或编辑共享模板。"
+
+msgid "Assign a template below for this apartment."
+msgstr "为该公寓指定以下模板。"
+
+msgid "Open an apartment and assign the template in the Guest-facing Apartment Content section."
+msgstr "打开公寓并在面向客人的公寓内容部分分配模板。"
+
+msgid "Add custom placeholders such as door_pin or wifi_password for values unique to this apartment."
+msgstr "添加自定义占位符，例如 Door_pin 或 wifi_password 作为该公寓特有的值。"
+
+msgid "Fill language override text only when this apartment should differ from the shared template."
+msgstr "仅当该公寓与共享模板不同时才填写语言覆盖文本。"
+
+msgid "If one apartment needs different wording, fill an apartment-specific language override there. Overrides have priority over the template."
+msgstr "如果一间公寓需要不同的措辞，请在那里填写公寓特定的语言覆盖。覆盖优先于模板。"
+
+msgid "For private values such as door PINs or Wi-Fi passwords, define custom placeholders in the apartment editor, not in the shared template."
+msgstr "对于门 PIN 码或 Wi-Fi 密码等私有值，请在公寓编辑器中定义自定义占位符，而不是在共享模板中。"
+
+msgid "Manage Apartment Content Templates"
+msgstr "管理公寓内容模板"
+
+msgid "Template Placeholders"
+msgstr "模板占位符"
+
+msgid "Use placeholders in templates and apartment texts as {{placeholder_key}}. Built-in keys include {{apartment_name}}, {{checkin_time}}, {{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, {{guest_name}}, {{date_from}}, and {{date_to}}."
+msgstr "在模板和单元文本中使用占位符作为 {{placeholder_key}}。内置键包括 {{apartment_name}}、{{checkin_time}}、{{checkout_time}}、{{capacity}}、{{site_name}}、{{booking_id}}、{{guest_name}}、{{date_from}} 和 {{date_to}}。"
+
+msgid "Template ID"
+msgstr "模板ID"
+
+msgid "Template Name"
+msgstr "模板名称"
+
+msgid "Global value"
+msgstr "全球价值"
+
+msgid "Language-specific values"
+msgstr "特定于语言的值"
+
+msgid "Add Placeholder"
+msgstr "添加占位符"
+
+msgid "Add Template"
+msgstr "添加模板"
+
+msgid "Save Templates"
+msgstr "保存模板"
+
+msgid "No template"
+msgstr "无模板"
+
+msgid "Apartment Description"
+msgstr "公寓描述"
+
+msgid "Apartment Amenities Text"
+msgstr "公寓设施文本"
+
+msgid "Arrival Instructions"
+msgstr "到达须知"
+
+msgid "Email arrival instructions automatically before check-in"
+msgstr "入住前自动通过电子邮件发送抵达说明"
+
+msgid "Send days before arrival"
+msgstr "抵达前几天发送"
+
+msgid "Legacy / default text"
+msgstr "旧版/默认文本"
+
+msgid "Templates can be assigned to multiple apartments. Apartment-specific multilingual text overrides the selected template."
+msgstr "模板可以分配给多个公寓。公寓特定的多语言文本会覆盖所选模板。"
+
+msgid "Choose an optional global template and override any language directly for this apartment."
+msgstr "选择一个可选的全局模板并直接覆盖该公寓的任何语言。"
+
+msgid "Arrival Instructions: %s"
+msgstr "到达指示：%s"
+
+msgid "Here are the arrival instructions for your stay."
+msgstr "以下是您入住时的抵达说明。"
+
+msgid "Format: EUR=1,USD=1.08,CZK=24.50. Values are relative to base currency."
+msgstr "格式：欧元=1，美元=1.08，捷克克朗=24.50。价值是相对于基础货币的。"
+
+msgid "Invoice Prefix"
+msgstr "发票前缀"
+
+msgid "Used as {prefix} in invoice number format. Example: INV- or 2026-."
+msgstr "用作发票编号格式中的{前缀}。示例：INV- 或 2026-。"
+
+msgid "Invoice Number Format"
+msgstr "发票号码格式"
+
+msgid "Supported placeholders: {prefix}, {id}, {group_id}, {yyyy}, {yy}, {mm}, {dd}, {date}, {date_dash}."
+msgstr "支持的占位符：{prefix}、{id}、{group_id}、{yyyy}、{yy}、{mm}、{dd}、{date}、{date_dash}。"
+
+msgid "Open Stripe Dashboard -> Developers -> API keys and copy Publishable key (pk_...) and Secret key (sk_...)."
+msgstr "打开 Stripe Dashboard -> Developers -> API 密钥并复制可发布密钥 (pk_...) 和秘密密钥 (sk_...)。"
+
+msgid "Copy Signing secret (whsec_...) from Stripe webhook details and paste it below."
+msgstr "从 Stripe webhook 详细信息中复制签名密钥 (whsec_...) 并将其粘贴到下面。"
+
+msgid "Mollie Gateway"
+msgstr "莫莉盖特威"
+
+msgid "Mollie API Key"
+msgstr "莫莉 API 密钥"
+
+msgid "API key from Mollie Dashboard (test_... or live_...)."
+msgstr "来自 Mollie Dashboard 的 API 密钥（test_... 或 live_...）。"
+
+msgid "Shown after bank transfer booking submission (IBAN, variable symbol, due date, etc.)."
+msgstr "提交银行转账预订后显示（IBAN、变量符号、截止日期等）。"
+
+
+#: includes/cpt.php
+msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions"
+msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions"
+
+#: includes/cpt.php
+msgid "Language code for apartment content (e.g. cs, de, en or cs_CZ). If omitted, the site language is used."
+msgstr "公寓内容的语言代码（例如 cs、de、en 或 cs_CZ）。如果省略，将使用站点语言。"
+
+#: includes/cpt.php
+msgid "These shortcodes display the saved apartment description, amenities, or arrival instructions from the assigned content template and apartment-specific overrides."
+msgstr "这些短代码会显示来自已分配内容模板和公寓专属覆盖内容的已保存公寓描述、设施或到达说明。"
+
+#: includes/cpt.php
+msgid "Apartment-specific text has priority over the selected shared template."
+msgstr "公寓专属文本优先于所选的共享模板。"
+
+#: includes/cpt.php
+msgid "Shows the apartment description in Czech when available."
+msgstr "如果可用，显示捷克语公寓描述。"
+
+#: includes/cpt.php
+msgid "Shows the apartment amenities text in German when available."
+msgstr "如果可用，显示德语公寓设施文本。"
+
+#: includes/cpt.php
+msgid "Shows the apartment arrival instructions in English when available."
+msgstr "如果可用，显示英语公寓到达说明。"
+
+#: includes/cpt.php
+msgid "Frontend shortcodes for this apartment"
+msgstr "此公寓的前端短代码"
+
+#: includes/cpt.php
+msgid "Use these examples on pages where you want to show the saved apartment content. Add language=\"CODE\" to force a specific language."
+msgstr "在需要显示已保存公寓内容的页面上使用这些示例。添加 language=\"CODE\" 可强制使用特定语言。"
+
+msgid "Create one or more reusable templates below for descriptions, amenities, arrival instructions, and bank transfer instructions."
+msgstr "在下方创建一个或多个可重复使用的模板，用于描述、设施、到达说明和银行转账说明。"
+
+msgid "Use placeholders such as {{apartment_name}}, {{invoice_number}}, {{payment_amount}}, {{payment_currency}}, {{door_pin}}, or {{wifi_password}} inside template text."
+msgstr "在模板文本中使用 {{apartment_name}}、{{invoice_number}}、{{payment_amount}}、{{payment_currency}}、{{door_pin}} 或 {{wifi_password}} 等占位符。"
+
+msgid "Choose a shared template for reusable descriptions, amenities, arrival instructions, and bank transfer instructions. Then fill only the apartment-specific overrides or private placeholders here."
+msgstr "为可重复使用的描述、设施、到达说明和银行转账说明选择一个共享模板。然后只在这里填写该公寓专用的覆盖内容或私有占位符。"
+
+msgid "Shown to guests after choosing bank transfer. Supports placeholders such as {{invoice_number}}, {{payment_amount}}, and {{payment_currency}}."
+msgstr "在客人选择银行转账后显示。支持 {{invoice_number}}、{{payment_amount}} 和 {{payment_currency}} 等占位符。"
+
+msgid "Clone Apartment"
+msgstr "克隆公寓"
+
+msgid "Clone"
+msgstr "克隆"
+
+msgid "Could not clone apartment."
+msgstr "无法克隆公寓。"
+
+msgid "Sorry, you are not allowed to clone this apartment."
+msgstr "抱歉，您无权克隆此公寓。"
+
+msgid "Apartment cloned as a draft. Review it and publish when ready."
+msgstr "公寓已克隆为草稿。审查它并在准备好时发布。"
+
+msgid "Signing secret from Stripe webhook endpoint (whsec_...)."
+msgstr "来自Stripe Webhook端点的签名密钥 (whsec_...)。"
+
+msgid "Stripe Cancel URL"
+msgstr "Stripe取消URL"
+
+msgid "Stripe Success URL"
+msgstr "Stripe成功URL"
+
+msgid "Optional. Leave empty to use current booking page URL."
+msgstr "可选。留空以使用当前预订页面URL。"
+
+msgid "Webhook URL"
+msgstr "Webhook URL"
+
+msgid "— All Apartments —"
+msgstr "— 所有公寓 —"
+
+msgid "— select —"
+msgstr "— 选择 —"

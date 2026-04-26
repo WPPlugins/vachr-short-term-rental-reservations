@@ -1,4 +1,4 @@
-﻿#
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Vachr Short-Term Rental Reservations\n"
@@ -530,6 +530,12 @@ msgstr "Comfort"
 
 msgid "Apartment Details"
 msgstr "Dettagli appartamento"
+
+msgid "Basic Apartment Settings"
+msgstr "Impostazioni di base dell'appartamento"
+
+msgid "Advanced Apartment Settings"
+msgstr "Impostazioni avanzate dell'appartamento"
 
 msgid "Pricing (Base)"
 msgstr "Prezzi (base)"
@@ -2520,3 +2526,233 @@ msgstr "Giorni della settimana:"
 #: includes/admin.php
 msgid "Annual dates:"
 msgstr "Date annuali:"
+
+
+msgid "Apartment Content"
+msgstr "Contenuto dell'appartamento"
+
+msgid "Apartment Content Templates"
+msgstr "Modelli di contenuti per appartamenti"
+
+msgid "How to use apartment content templates"
+msgstr "Come utilizzare i modelli di contenuto dell'appartamento"
+
+msgid "Create one or more reusable templates below for descriptions, amenities, and arrival instructions."
+msgstr "Crea uno o più modelli riutilizzabili di seguito per descrizioni, servizi e istruzioni per l'arrivo."
+
+msgid "Use placeholders such as {{apartment_name}}, {{checkin_time}}, {{door_pin}}, or {{wifi_password}} inside template text."
+msgstr "Utilizza segnaposto come {{apartment_name}}, {{checkin_time}}, {{door_pin}} o {{wifi_password}} all'interno del testo del modello."
+
+msgid "Open Apartments"
+msgstr "Appartamenti aperti"
+
+msgid "Templates are shared; apartment placeholders and overrides are edited on each apartment."
+msgstr "I modelli sono condivisi; i segnaposto e le sostituzioni degli appartamenti vengono modificati su ciascun appartamento."
+
+msgid "Guest-facing Apartment Content"
+msgstr "Contenuto dell'appartamento rivolto agli ospiti"
+
+msgid "Choose a shared template for reusable descriptions, amenities, and arrival instructions. Then fill only the apartment-specific overrides or private placeholders here."
+msgstr "Scegli un modello condiviso per descrizioni riutilizzabili, servizi e istruzioni per l'arrivo. Quindi inserisci qui solo le sostituzioni specifiche dell'appartamento o i segnaposto privati."
+
+msgid "Create or edit shared templates in Bookings -> Apartment Content."
+msgstr "Crea o modifica modelli condivisi in Prenotazioni -> Contenuto dell'appartamento."
+
+msgid "Assign a template below for this apartment."
+msgstr "Assegna un modello qui sotto per questo appartamento."
+
+msgid "Open an apartment and assign the template in the Guest-facing Apartment Content section."
+msgstr "Apri un appartamento e assegna il modello nella sezione Contenuto dell'appartamento rivolto agli ospiti."
+
+msgid "Add custom placeholders such as door_pin or wifi_password for values unique to this apartment."
+msgstr "Aggiungi segnaposto personalizzati come door_pin o wifi_password per valori univoci per questo appartamento."
+
+msgid "Fill language override text only when this apartment should differ from the shared template."
+msgstr "Compila il testo di sostituzione della lingua solo quando questo appartamento deve differire dal modello condiviso."
+
+msgid "If one apartment needs different wording, fill an apartment-specific language override there. Overrides have priority over the template."
+msgstr "Se un appartamento necessita di una dicitura diversa, compila lì la sostituzione della lingua specifica dell'appartamento. Le sostituzioni hanno la priorità sul modello."
+
+msgid "For private values such as door PINs or Wi-Fi passwords, define custom placeholders in the apartment editor, not in the shared template."
+msgstr "Per valori privati ​​come PIN della porta o password Wi-Fi, definisci segnaposto personalizzati nell'editor dell'appartamento, non nel modello condiviso."
+
+msgid "Manage Apartment Content Templates"
+msgstr "Gestisci i modelli di contenuto degli appartamenti"
+
+msgid "Template Placeholders"
+msgstr "Segnaposto del modello"
+
+msgid "Use placeholders in templates and apartment texts as {{placeholder_key}}. Built-in keys include {{apartment_name}}, {{checkin_time}}, {{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, {{guest_name}}, {{date_from}}, and {{date_to}}."
+msgstr "Utilizza i segnaposto nei modelli e nei testi degli appartamenti come {{placeholder_key}}. Le chiavi integrate includono {{apartment_name}}, {{checkin_time}}, {{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, {{guest_name}}, {{date_from}} e {{date_to}}."
+
+msgid "Template ID"
+msgstr "ID modello"
+
+msgid "Template Name"
+msgstr "Nome del modello"
+
+msgid "Global value"
+msgstr "Valore globale"
+
+msgid "Language-specific values"
+msgstr "Valori specifici della lingua"
+
+msgid "Add Placeholder"
+msgstr "Aggiungi segnaposto"
+
+msgid "Add Template"
+msgstr "Aggiungi modello"
+
+msgid "Save Templates"
+msgstr "Salva modelli"
+
+msgid "No template"
+msgstr "Nessun modello"
+
+msgid "Apartment Description"
+msgstr "Descrizione dell'appartamento"
+
+msgid "Apartment Amenities Text"
+msgstr "Testo dei servizi dell'appartamento"
+
+msgid "Arrival Instructions"
+msgstr "Istruzioni per l'arrivo"
+
+msgid "Email arrival instructions automatically before check-in"
+msgstr "Invia automaticamente le istruzioni per l'arrivo tramite e-mail prima del check-in"
+
+msgid "Send days before arrival"
+msgstr "Invia giorni prima dell'arrivo"
+
+msgid "Legacy / default text"
+msgstr "Testo legacy/predefinito"
+
+msgid "Templates can be assigned to multiple apartments. Apartment-specific multilingual text overrides the selected template."
+msgstr "I modelli possono essere assegnati a più appartamenti. Il testo multilingue specifico dell'appartamento sovrascrive il modello selezionato."
+
+msgid "Choose an optional global template and override any language directly for this apartment."
+msgstr "Scegli un modello globale facoltativo e sostituisci qualsiasi lingua direttamente per questo appartamento."
+
+msgid "Arrival Instructions: %s"
+msgstr "Istruzioni per l'arrivo: %s"
+
+msgid "Here are the arrival instructions for your stay."
+msgstr "Ecco le istruzioni di arrivo per il vostro soggiorno."
+
+msgid "Format: EUR=1,USD=1.08,CZK=24.50. Values are relative to base currency."
+msgstr "Formato: EUR=1,USD=1,08,CZK=24,50. I valori sono relativi alla valuta di base."
+
+msgid "Invoice Prefix"
+msgstr "Prefisso fattura"
+
+msgid "Used as {prefix} in invoice number format. Example: INV- or 2026-."
+msgstr "Utilizzato come {prefix} nel formato del numero della fattura. Esempio: INV- o 2026-."
+
+msgid "Invoice Number Format"
+msgstr "Formato del numero della fattura"
+
+msgid "Supported placeholders: {prefix}, {id}, {group_id}, {yyyy}, {yy}, {mm}, {dd}, {date}, {date_dash}."
+msgstr "Segnaposto supportati: {prefix}, {id}, {group_id}, {aaaa}, {aa}, {mm}, {gg}, {data}, {date_dash}."
+
+msgid "Open Stripe Dashboard -> Developers -> API keys and copy Publishable key (pk_...) and Secret key (sk_...)."
+msgstr "Apri Stripe Dashboard -> Sviluppatori -> Chiavi API e copia la chiave pubblicabile (pk_...) e la chiave segreta (sk_...)."
+
+msgid "Copy Signing secret (whsec_...) from Stripe webhook details and paste it below."
+msgstr "Copia il segreto di firma (whsec_...) dai dettagli del webhook Stripe e incollalo di seguito."
+
+msgid "Mollie Gateway"
+msgstr "Mollie Gateway"
+
+msgid "Mollie API Key"
+msgstr "Chiave API Mollie"
+
+msgid "API key from Mollie Dashboard (test_... or live_...)."
+msgstr "Chiave API da Mollie Dashboard (test_... o live_...)."
+
+msgid "Shown after bank transfer booking submission (IBAN, variable symbol, due date, etc.)."
+msgstr "Visualizzato dopo l'invio della prenotazione del bonifico bancario (IBAN, simbolo variabile, data di scadenza, ecc.)."
+
+
+#: includes/cpt.php
+msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions"
+msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions"
+
+#: includes/cpt.php
+msgid "Language code for apartment content (e.g. cs, de, en or cs_CZ). If omitted, the site language is used."
+msgstr "Codice lingua per il contenuto dell'appartamento (ad es. cs, de, en o cs_CZ). Se omesso, viene usata la lingua del sito."
+
+#: includes/cpt.php
+msgid "These shortcodes display the saved apartment description, amenities, or arrival instructions from the assigned content template and apartment-specific overrides."
+msgstr "Questi shortcode mostrano la descrizione salvata dell'appartamento, i servizi o le istruzioni di arrivo dal modello di contenuto assegnato e dalle sostituzioni specifiche dell'appartamento."
+
+#: includes/cpt.php
+msgid "Apartment-specific text has priority over the selected shared template."
+msgstr "Il testo specifico dell'appartamento ha priorita sul modello condiviso selezionato."
+
+#: includes/cpt.php
+msgid "Shows the apartment description in Czech when available."
+msgstr "Mostra la descrizione dell'appartamento in ceco quando disponibile."
+
+#: includes/cpt.php
+msgid "Shows the apartment amenities text in German when available."
+msgstr "Mostra il testo dei servizi dell'appartamento in tedesco quando disponibile."
+
+#: includes/cpt.php
+msgid "Shows the apartment arrival instructions in English when available."
+msgstr "Mostra le istruzioni di arrivo dell'appartamento in inglese quando disponibili."
+
+#: includes/cpt.php
+msgid "Frontend shortcodes for this apartment"
+msgstr "Shortcode frontend per questo appartamento"
+
+#: includes/cpt.php
+msgid "Use these examples on pages where you want to show the saved apartment content. Add language=\"CODE\" to force a specific language."
+msgstr "Usa questi esempi nelle pagine in cui vuoi mostrare il contenuto salvato dell'appartamento. Aggiungi language=\"CODE\" per forzare una lingua specifica."
+
+msgid "Create one or more reusable templates below for descriptions, amenities, arrival instructions, and bank transfer instructions."
+msgstr "Crea qui sotto uno o più modelli riutilizzabili per descrizioni, servizi, istruzioni di arrivo e istruzioni per il bonifico bancario."
+
+msgid "Use placeholders such as {{apartment_name}}, {{invoice_number}}, {{payment_amount}}, {{payment_currency}}, {{door_pin}}, or {{wifi_password}} inside template text."
+msgstr "Usa segnaposto come {{apartment_name}}, {{invoice_number}}, {{payment_amount}}, {{payment_currency}}, {{door_pin}} o {{wifi_password}} nel testo del modello."
+
+msgid "Choose a shared template for reusable descriptions, amenities, arrival instructions, and bank transfer instructions. Then fill only the apartment-specific overrides or private placeholders here."
+msgstr "Scegli un modello condiviso per descrizioni, servizi, istruzioni di arrivo e istruzioni per il bonifico bancario riutilizzabili. Poi compila qui solo le sovrascritture specifiche dell’appartamento o i segnaposto privati."
+
+msgid "Shown to guests after choosing bank transfer. Supports placeholders such as {{invoice_number}}, {{payment_amount}}, and {{payment_currency}}."
+msgstr "Mostrato agli ospiti dopo aver scelto il bonifico bancario. Supporta segnaposto come {{invoice_number}}, {{payment_amount}} e {{payment_currency}}."
+
+msgid "Clone Apartment"
+msgstr "Clona appartamento"
+
+msgid "Clone"
+msgstr "Clona"
+
+msgid "Could not clone apartment."
+msgstr "Impossibile clonare l'appartamento."
+
+msgid "Sorry, you are not allowed to clone this apartment."
+msgstr "Scusa, non sei autorizzato a clonare questo appartamento."
+
+msgid "Apartment cloned as a draft. Review it and publish when ready."
+msgstr "Appartamento clonato come bozza. Revisionalo e pubblicalo quando sei pronto."
+
+msgid "Signing secret from Stripe webhook endpoint (whsec_...)."
+msgstr "Segreto di firma dall'endpoint del webhook di Stripe (whsec_...)."
+
+msgid "Stripe Cancel URL"
+msgstr "URL di annullamento Stripe"
+
+msgid "Stripe Success URL"
+msgstr "URL di successo Stripe"
+
+msgid "Optional. Leave empty to use current booking page URL."
+msgstr "Facoltativo. Lasciare vuoto per utilizzare l'URL della pagina di prenotazione corrente."
+
+msgid "Webhook URL"
+msgstr "URL webhook"
+
+msgid "— All Apartments —"
+msgstr "— Tutti gli appartamenti —"
+
+msgid "— select —"
+msgstr "— seleziona —"

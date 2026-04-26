@@ -484,7 +484,7 @@
       const res = await api({
         path: '/vstrb/v1/book',
         method: 'POST',
-        data: { unit_id: unitId, date_from: df, date_to: dt, guests, services, name, lastname, gender, email, phone, note, confirm_now: confirmNow, hp, captcha, captcha_token: captchaToken, custom_fields: customFields, currency, payment_method: paymentMethod, billing }
+        data: { unit_id: unitId, date_from: df, date_to: dt, guests, services, name, lastname, gender, email, phone, note, confirm_now: confirmNow, hp, captcha, captcha_token: captchaToken, custom_fields: customFields, currency, locale: getLocale(root), payment_method: paymentMethod, billing }
       });
 
       if (res?.payment_redirect_url) {

@@ -40,11 +40,15 @@ class VSTRB_DB {
 
 	public static function deactivate() {
 		wp_clear_scheduled_hook('vstrb_ical_import_cron');
+		wp_clear_scheduled_hook('vstrb_arrival_instructions_cron');
 	}
 
 	public static function schedule_cron() {
 		if (!wp_next_scheduled('vstrb_ical_import_cron')) {
 			wp_schedule_event(time() + 300, 'hourly', 'vstrb_ical_import_cron');
+		}
+		if (!wp_next_scheduled('vstrb_arrival_instructions_cron')) {
+			wp_schedule_event(time() + 600, 'daily', 'vstrb_arrival_instructions_cron');
 		}
 	}
 
@@ -296,6 +300,14 @@ class VSTRB_DB {
 			currency CHAR(3) NOT NULL DEFAULT 'EUR',
 			provider_reference VARCHAR(190) NOT NULL DEFAULT '',
 			gateway_session_id VARCHAR(190) NOT NULL DEFAULT '',
+			gateway_status VARCHAR(64) NOT NULL DEFAULT '',
+			gateway_payment_status VARCHAR(64) NOT NULL DEFAULT '',
+			payment_method_type VARCHAR(64) NOT NULL DEFAULT '',
+			card_brand VARCHAR(64) NOT NULL DEFAULT '',
+			card_last4 VARCHAR(4) NOT NULL DEFAULT '',
+			card_country VARCHAR(2) NOT NULL DEFAULT '',
+			gateway_created_at DATETIME NULL,
+			gateway_paid_at DATETIME NULL,
 			paid_at DATETIME NULL,
 			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -370,6 +382,14 @@ class VSTRB_DB {
 		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS currency CHAR(3) NOT NULL DEFAULT 'EUR'");
 		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS provider_reference VARCHAR(190) NOT NULL DEFAULT ''");
 		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS gateway_session_id VARCHAR(190) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS gateway_status VARCHAR(64) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS gateway_payment_status VARCHAR(64) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS payment_method_type VARCHAR(64) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS card_brand VARCHAR(64) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS card_last4 VARCHAR(4) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS card_country VARCHAR(2) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS gateway_created_at DATETIME NULL");
+		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS gateway_paid_at DATETIME NULL");
 		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS paid_at DATETIME NULL");
 		$payment_booking_idx = $wpdb->get_results("SHOW INDEX FROM {$t['payments']} WHERE Key_name = 'booking_id'");
 		if (empty($payment_booking_idx)) {

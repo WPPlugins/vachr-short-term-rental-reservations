@@ -1,4 +1,4 @@
-﻿#
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Vachr Short-Term Rental Reservations\n"
@@ -13,443 +13,443 @@ msgstr ""
 "X-Generator: POEdit\n"
 
 msgid "Bookings"
-msgstr "予約一覧"
+msgstr "äşç´„ä¸€č¦§"
 
 msgid "Calendar"
-msgstr "カレンダー"
+msgstr "ă‚«ă¬ăłă€ăĽ"
 
 msgid "Rates"
-msgstr "料金"
+msgstr "ć–™é‡‘"
 
 msgid "Services"
-msgstr "サービス"
+msgstr "ă‚µăĽă“ă‚ą"
 
 msgid "Styling"
-msgstr "スタイリング"
+msgstr "ă‚ąă‚żă‚¤ăŞăłă‚°"
 
 msgid "iCal Imports"
-msgstr "iCal インポート"
+msgstr "iCal ă‚¤ăłăťăĽă"
 
 msgid "Booking confirmed."
-msgstr "予約が確定しました。"
+msgstr "äşç´„ăŚç˘şĺ®šă—ăľă—ăźă€‚"
 
 msgid "Booking deleted."
-msgstr "予約を削除しました。"
+msgstr "äşç´„ă‚’ĺ‰Šé™¤ă—ăľă—ăźă€‚"
 
 msgid "Nonce verification failed."
-msgstr "Nonce の検証に失敗しました。"
+msgstr "Nonce ă®ć¤śč¨Ľă«ĺ¤±ć•—ă—ăľă—ăźă€‚"
 
 msgid "Filters"
-msgstr "フィルター"
+msgstr "ă•ă‚Łă«ă‚żăĽ"
 
 msgid "Unit"
-msgstr "ユニット"
+msgstr "ă¦ă‹ăă"
 
 msgid "All Units"
-msgstr "すべてのユニット"
+msgstr "ă™ăąă¦ă®ă¦ă‹ăă"
 
 msgid "Status"
-msgstr "ステータス"
+msgstr "ă‚ąă†ăĽă‚żă‚ą"
 
 msgid "All Statuses"
-msgstr "すべてのステータス"
+msgstr "ă™ăąă¦ă®ă‚ąă†ăĽă‚żă‚ą"
 
 msgid "Pending"
-msgstr "保留中"
+msgstr "äżťç•™ä¸­"
 
 msgid "Confirmed"
-msgstr "確定済み"
+msgstr "ç˘şĺ®šć¸ăż"
 
 msgid "Cancelled"
-msgstr "キャンセル済み"
+msgstr "ă‚­ăŁăłă‚»ă«ć¸ăż"
 
 msgid "Blocked"
-msgstr "ブロック中"
+msgstr "ă–ă­ăă‚Żä¸­"
 
 msgid "Source"
-msgstr "ソース"
+msgstr "ă‚˝ăĽă‚ą"
 
 msgid "All Sources"
-msgstr "すべてのソース"
+msgstr "ă™ăąă¦ă®ă‚˝ăĽă‚ą"
 
 msgid "Direct"
-msgstr "直接"
+msgstr "ç›´ćŽĄ"
 
 msgid "Admin"
-msgstr "管理者"
+msgstr "ç®ˇç†č€…"
 
 msgid "Date From"
-msgstr "開始日"
+msgstr "é–‹ĺ§‹ć—Ą"
 
 msgid "Date To"
-msgstr "終了日"
+msgstr "çµ‚äş†ć—Ą"
 
 msgid "Guest Name"
-msgstr "宿泊者名"
+msgstr "ĺ®żćłŠč€…ĺŤ"
 
 msgid "Search..."
-msgstr "検索..."
+msgstr "ć¤śç´˘..."
 
 msgid "Booking/Reservation ID"
-msgstr "予約ID"
+msgstr "äşç´„ID"
 
 msgid "ID or Reservation #"
-msgstr "IDまたは予約番号"
+msgstr "IDăľăźăŻäşç´„ç•ŞĺŹ·"
 
 msgid "Apply Filters"
-msgstr "フィルターを適用"
+msgstr "ă•ă‚Łă«ă‚żăĽă‚’é©ç”¨"
 
 msgid "Clear Filters"
-msgstr "フィルターをクリア"
+msgstr "ă•ă‚Łă«ă‚żăĽă‚’ă‚ŻăŞă‚˘"
 
 msgid "Showing %d-%d of %d bookings"
-msgstr "%d-%d / %d 枚を表示中"
+msgstr "%d-%d / %d ćžšă‚’čˇ¨ç¤şä¸­"
 
 msgid "From"
-msgstr "から"
+msgstr "ă‹ă‚‰"
 
 msgid "To"
-msgstr "まで"
+msgstr "ăľă§"
 
 msgid "Guest"
-msgstr "宿泊者"
+msgstr "ĺ®żćłŠč€…"
 
 msgid "Contact"
-msgstr "連絡先"
+msgstr "é€Łçµˇĺ…"
 
 msgid "Reservation #"
-msgstr "予約番号"
+msgstr "äşç´„ç•ŞĺŹ·"
 
 msgid "Total"
-msgstr "合計"
+msgstr "ĺč¨"
 
 msgid "Created"
-msgstr "作成日時"
+msgstr "ä˝śćć—Ąć™‚"
 
 msgid "Actions"
-msgstr "操作"
+msgstr "ć“Ťä˝ś"
 
 msgid "Show details"
-msgstr "詳細を表示"
+msgstr "č©łç´°ă‚’čˇ¨ç¤ş"
 
 msgid "Confirm"
-msgstr "確定"
+msgstr "ç˘şĺ®š"
 
 msgid "Delete"
-msgstr "削除"
+msgstr "ĺ‰Šé™¤"
 
 msgid "Delete this booking?"
-msgstr "この予約を削除しますか？"
+msgstr "ă“ă®äşç´„ă‚’ĺ‰Šé™¤ă—ăľă™ă‹ďĽź"
 
 msgid "iCal Details:"
-msgstr "iCal 詳細："
+msgstr "iCal č©łç´°ďĽš"
 
 msgid "Summary:"
-msgstr "件名："
+msgstr "ä»¶ĺŤďĽš"
 
 msgid "Description:"
-msgstr "内容："
+msgstr "ĺ†…ĺ®ąďĽš"
 
 msgid "No bookings found."
-msgstr "予約が見つかりませんでした。"
+msgstr "äşç´„ăŚč¦‹ă¤ă‹ă‚Šăľă›ă‚“ă§ă—ăźă€‚"
 
 msgid "%s items"
-msgstr "%s 件"
+msgstr "%s ä»¶"
 
 msgid "Items per page:"
-msgstr "ページあたりの表示件数："
+msgstr "ăšăĽă‚¸ă‚ăźă‚Šă®čˇ¨ç¤şä»¶ć•°ďĽš"
 
 msgid "Hide details"
-msgstr "詳細を隠す"
+msgstr "č©łç´°ă‚’éš ă™"
 
 msgid "select unit"
-msgstr "ユニットを選択"
+msgstr "ă¦ă‹ăăă‚’é¸ćŠž"
 
 msgid "Show"
-msgstr "表示"
+msgstr "čˇ¨ç¤ş"
 
 msgid "Service deleted."
-msgstr "サービスを削除しました。"
+msgstr "ă‚µăĽă“ă‚ąă‚’ĺ‰Šé™¤ă—ăľă—ăźă€‚"
 
 msgid "Updated."
-msgstr "更新しました。"
+msgstr "ć›´ć–°ă—ăľă—ăźă€‚"
 
 msgid "Saved."
-msgstr "保存しました。"
+msgstr "äżťĺ­ă—ăľă—ăźă€‚"
 
 msgid "Quick Add:"
-msgstr "クイック追加："
+msgstr "ă‚Żă‚¤ăă‚Żčż˝ĺŠ ďĽš"
 
 msgid "Cleaning"
-msgstr "清掃"
+msgstr "ć¸…ćŽ"
 
 msgid "Bed Linen"
-msgstr "リネン"
+msgstr "ăŞăŤăł"
 
 msgid "Towels"
-msgstr "タオル"
+msgstr "ă‚żă‚Şă«"
 
 msgid "Parking"
-msgstr "駐車場"
+msgstr "é§č»Šĺ ´"
 
 msgid "Garage"
-msgstr "ガレージ"
+msgstr "ă‚¬ă¬ăĽă‚¸"
 
 msgid "Breakfast"
-msgstr "朝食"
+msgstr "ćśťéŁź"
 
 msgid "Sauna"
-msgstr "サウナ"
+msgstr "ă‚µă‚¦ăŠ"
 
 msgid "Pool"
-msgstr "プール"
+msgstr "ă—ăĽă«"
 
 msgid "Late Check-out"
-msgstr "レイトチェックアウト"
+msgstr "ă¬ă‚¤ăăă‚§ăă‚Żă‚˘ă‚¦ă"
 
 msgid "Pet Fee"
-msgstr "ペット料金"
+msgstr "ăšăăć–™é‡‘"
 
 msgid "Edit Service"
-msgstr "サービスを編集"
+msgstr "ă‚µăĽă“ă‚ąă‚’ç·¨é›†"
 
 msgid "Add Service"
-msgstr "サービスを追加"
+msgstr "ă‚µăĽă“ă‚ąă‚’čż˝ĺŠ "
 
 msgid "Update"
-msgstr "更新"
+msgstr "ć›´ć–°"
 
 msgid "Add"
-msgstr "追加"
+msgstr "čż˝ĺŠ "
 
 msgid "Cancel"
-msgstr "キャンセル"
+msgstr "ă‚­ăŁăłă‚»ă«"
 
 msgid "Name"
-msgstr "名称"
+msgstr "ĺŤç§°"
 
 msgid "Code"
-msgstr "コード"
+msgstr "ă‚łăĽă‰"
 
 msgid "Type"
-msgstr "タイプ"
+msgstr "ă‚żă‚¤ă—"
 
 msgid "per stay"
-msgstr "1滞在あたり"
+msgstr "1ć»žĺś¨ă‚ăźă‚Š"
 
 msgid "per night"
-msgstr "1泊あたり"
+msgstr "1ćłŠă‚ăźă‚Š"
 
 msgid "per person"
-msgstr "1名あたり"
+msgstr "1ĺŤă‚ăźă‚Š"
 
 msgid "per person/night"
-msgstr "1名1泊あたり"
+msgstr "1ĺŤ1ćłŠă‚ăźă‚Š"
 
 msgid "free"
-msgstr "無料"
+msgstr "ç„ˇć–™"
 
 msgid "Price"
-msgstr "価格"
+msgstr "äľˇć Ľ"
 
 msgid "Description"
-msgstr "説明"
+msgstr "čŞ¬ćŽ"
 
 msgid "All (Global)"
-msgstr "すべて（グローバル）"
+msgstr "ă™ăąă¦ďĽă‚°ă­ăĽăă«ďĽ‰"
 
 msgid "Metadata (Key-Value)"
-msgstr "メタデータ (Key-Value)"
+msgstr "ăˇă‚żă‡ăĽă‚ż (Key-Value)"
 
 msgid "+ Add Meta"
-msgstr "+ メタデータを追加"
+msgstr "+ ăˇă‚żă‡ăĽă‚żă‚’čż˝ĺŠ "
 
 msgid "All"
-msgstr "すべて"
+msgstr "ă™ăąă¦"
 
 msgid "active"
-msgstr "有効"
+msgstr "ćś‰ĺŠą"
 
 msgid "List"
-msgstr "リスト"
+msgstr "ăŞă‚ąă"
 
 msgid "Active"
-msgstr "有効"
+msgstr "ćś‰ĺŠą"
 
 msgid "yes"
-msgstr "はい"
+msgstr "ăŻă„"
 
 msgid "no"
-msgstr "いいえ"
+msgstr "ă„ă„ă"
 
 msgid "Edit"
-msgstr "編集"
+msgstr "ç·¨é›†"
 
 msgid "Are you sure?"
-msgstr "よろしいですか？"
+msgstr "ă‚ă‚Ťă—ă„ă§ă™ă‹ďĽź"
 
 msgid "Rates (Seasonal)"
-msgstr "料金（季節別）"
+msgstr "ć–™é‡‘ďĽĺ­ŁçŻ€ĺĄďĽ‰"
 
 msgid "Add Rate"
-msgstr "料金を追加"
+msgstr "ć–™é‡‘ă‚’čż˝ĺŠ "
 
 msgid "Rule"
-msgstr "ルール"
+msgstr "ă«ăĽă«"
 
 msgid "per unit/night"
-msgstr "1ユニット1泊あたり"
+msgstr "1ă¦ă‹ăă1ćłŠă‚ăźă‚Š"
 
 msgid "weekend (MVP)"
-msgstr "週末 (MVP)"
+msgstr "é€±ćś« (MVP)"
 
 msgid "fixed (MVP)"
-msgstr "固定 (MVP)"
+msgstr "ĺ›şĺ®š (MVP)"
 
 msgid "Priority"
-msgstr "優先順位"
+msgstr "ĺ„Şĺ…é †ä˝Ť"
 
 msgid "List (last 200)"
-msgstr "リスト（直近200件）"
+msgstr "ăŞă‚ąăďĽç›´čż‘200ä»¶ďĽ‰"
 
 msgid "Short Form Styling"
-msgstr "フォームのスタイリング"
+msgstr "ă•ă‚©ăĽă ă®ă‚ąă‚żă‚¤ăŞăłă‚°"
 
 msgid "Settings saved."
-msgstr "設定を保存しました。"
+msgstr "č¨­ĺ®šă‚’äżťĺ­ă—ăľă—ăźă€‚"
 
 msgid "Styling Mode"
-msgstr "スタイリングモード"
+msgstr "ă‚ąă‚żă‚¤ăŞăłă‚°ă˘ăĽă‰"
 
 msgid "Default (Theme/Plugin CSS)"
-msgstr "デフォルト (テーマ/プラグイン CSS)"
+msgstr "ă‡ă•ă‚©ă«ă (ă†ăĽăž/ă—ă©ă‚°ă‚¤ăł CSS)"
 
 msgid "Custom CSS URL"
-msgstr "カスタム CSS URL"
+msgstr "ă‚«ă‚ąă‚żă  CSS URL"
 
 msgid "Visual Settings"
-msgstr "ビジュアル設定"
+msgstr "ă“ă‚¸ăĄă‚˘ă«č¨­ĺ®š"
 
 msgid "Custom CSS"
-msgstr "カスタム CSS"
+msgstr "ă‚«ă‚ąă‚żă  CSS"
 
 msgid "CSS File URL"
-msgstr "CSS ファイル URL"
+msgstr "CSS ă•ă‚ˇă‚¤ă« URL"
 
 msgid "Font Family"
-msgstr "フォントファミリー"
+msgstr "ă•ă‚©ăłăă•ă‚ˇăźăŞăĽ"
 
 msgid "Enter font stack, e.g. 'Open Sans', sans-serif"
-msgstr "フォントスタックを入力してください（例: 'Open Sans', sans-serif）"
+msgstr "ă•ă‚©ăłăă‚ąă‚żăă‚Żă‚’ĺ…ĄĺŠ›ă—ă¦ăŹă ă•ă„ďĽäľ‹: 'Open Sans', sans-serifďĽ‰"
 
 msgid "Form Background"
-msgstr "フォームの背景"
+msgstr "ă•ă‚©ăĽă ă®čŚć™Ż"
 
 msgid "Background of the booking dialog/form"
-msgstr "予約ダイアログ/フォームの背景"
+msgstr "äşç´„ă€ă‚¤ă‚˘ă­ă‚°/ă•ă‚©ăĽă ă®čŚć™Ż"
 
 msgid "Calendar Background"
-msgstr "カレンダーの背景"
+msgstr "ă‚«ă¬ăłă€ăĽă®čŚć™Ż"
 
 msgid "Calendar Text Color"
-msgstr "カレンダーのテキスト色"
+msgstr "ă‚«ă¬ăłă€ăĽă®ă†ă‚­ă‚ąăč‰˛"
 
 msgid "Calendar Active/Selection"
-msgstr "カレンダーのアクティブ/選択"
+msgstr "ă‚«ă¬ăłă€ăĽă®ă‚˘ă‚Żă†ă‚Łă–/é¸ćŠž"
 
 msgid "Calendar Occupied Color"
-msgstr "カレンダーの予約済み色"
+msgstr "ă‚«ă¬ăłă€ăĽă®äşç´„ć¸ăżč‰˛"
 
 msgid "Max Width"
-msgstr "最大幅"
+msgstr "ćś€ĺ¤§ĺą…"
 
 msgid "Base Font Size (px)"
-msgstr "基本フォントサイズ (px)"
+msgstr "ĺźşćś¬ă•ă‚©ăłăă‚µă‚¤ă‚ş (px)"
 
 msgid "Services & Metadata"
-msgstr "サービスとメタデータ"
+msgstr "ă‚µăĽă“ă‚ąă¨ăˇă‚żă‡ăĽă‚ż"
 
 msgid "Services Header Label"
-msgstr "サービスヘッダーラベル"
+msgstr "ă‚µăĽă“ă‚ąăăă€ăĽă©ă™ă«"
 
 msgid "Optional Services"
-msgstr "オプションサービス"
+msgstr "ă‚Şă—ă‚·ă§ăłă‚µăĽă“ă‚ą"
 
 msgid "Metadata Style"
-msgstr "メタデータのスタイル"
+msgstr "ăˇă‚żă‡ăĽă‚żă®ă‚ąă‚żă‚¤ă«"
 
 msgid "List (Default)"
-msgstr "リスト（デフォルト）"
+msgstr "ăŞă‚ąăďĽă‡ă•ă‚©ă«ăďĽ‰"
 
 msgid "Inline (Key Bold)"
-msgstr "インライン（キーを太字）"
+msgstr "ă‚¤ăłă©ă‚¤ăłďĽă‚­ăĽă‚’ĺ¤Şĺ­—ďĽ‰"
 
 msgid "Inline (Normal)"
-msgstr "インライン（通常）"
+msgstr "ă‚¤ăłă©ă‚¤ăłďĽé€šĺ¸¸ďĽ‰"
 
 msgid "Metadata Separator"
-msgstr "メタデータのセパレーター"
+msgstr "ăˇă‚żă‡ăĽă‚żă®ă‚»ă‘ă¬ăĽă‚żăĽ"
 
 msgid "Symbol to separate inline metadata items"
-msgstr "インラインメタデータ項目を区切る記号"
+msgstr "ă‚¤ăłă©ă‚¤ăłăˇă‚żă‡ăĽă‚żé …ç›®ă‚’ĺŚşĺ‡ă‚‹č¨ĺŹ·"
 
 msgid "Save Changes"
-msgstr "変更を保存"
+msgstr "ĺ¤‰ć›´ă‚’äżťĺ­"
 
 msgid "Available"
-msgstr "空室"
+msgstr "ç©şĺ®¤"
 
 msgid "Occupied"
-msgstr "予約済み"
+msgstr "äşç´„ć¸ăż"
 
 msgid "Selection"
-msgstr "選択"
+msgstr "é¸ćŠž"
 
 msgid "Unit missing."
-msgstr "ユニットがありません。"
+msgstr "ă¦ă‹ăăăŚă‚ă‚Šăľă›ă‚“ă€‚"
 
 msgid "This apartment is temporarily unavailable for booking."
-msgstr "このアパートメントは現在予約を受け付けておりません。"
+msgstr "ă“ă®ă‚˘ă‘ăĽăăˇăłăăŻçŹľĺś¨äşç´„ă‚’ĺŹ—ă‘ä»ă‘ă¦ăŠă‚Šăľă›ă‚“ă€‚"
 
 msgid "Guests"
-msgstr "人数"
+msgstr "äşşć•°"
 
 msgid "Total price with selected services"
-msgstr "選択したサービスを含む合計金額"
+msgstr "é¸ćŠžă—ăźă‚µăĽă“ă‚ąă‚’ĺ«ă‚€ĺč¨é‡‘éˇŤ"
 
 msgid "First Name"
-msgstr "名"
+msgstr "ĺŤ"
 
 msgid "Last Name"
-msgstr "姓"
+msgstr "ĺ§“"
 
 msgid "Gender"
-msgstr "性別"
+msgstr "ć€§ĺĄ"
 
 msgid "Male"
-msgstr "男性"
+msgstr "ç”·ć€§"
 
 msgid "Female"
-msgstr "女性"
+msgstr "ĺĄłć€§"
 
 msgid "Other"
-msgstr "その他"
+msgstr "ăťă®ä»–"
 
 msgid "Email"
-msgstr "メールアドレス"
+msgstr "ăˇăĽă«ă‚˘ă‰ă¬ă‚ą"
 
 msgid "Phone"
-msgstr "電話番号"
+msgstr "é›»č©±ç•ŞĺŹ·"
 
 msgid "Note"
-msgstr "備考"
+msgstr "ĺ‚™č€"
 
 #. translators: 1: first number, 2: operator (+ or -), 3: second number
 msgid "Security check: %1$d %2$s %3$d = ?"
-msgstr "セキュリティチェック: %1$d %2$s %3$d = ?"
+msgstr "ă‚»ă‚­ăĄăŞă†ă‚Łăă‚§ăă‚Ż: %1$d %2$s %3$d = ?"
 
 msgid "Send Booking"
-msgstr "予約を送信"
+msgstr "äşç´„ă‚’é€äżˇ"
 
 msgid "Vachr Short-Term Rental Reservations"
 msgstr "Vachr Short-Term Rental Reservations"
@@ -457,1201 +457,1207 @@ msgstr "Vachr Short-Term Rental Reservations"
 msgid ""
 "We have received your booking request. We are looking forward to your visit "
 "and will contact you shortly."
-msgstr "予約リクエストを受け付けました。ご来訪を楽しみにしております。追ってご連絡いたします。"
+msgstr "äşç´„ăŞă‚Żă‚¨ă‚ąăă‚’ĺŹ—ă‘ä»ă‘ăľă—ăźă€‚ă”ćťĄč¨Şă‚’ćĄ˝ă—ăżă«ă—ă¦ăŠă‚Šăľă™ă€‚čż˝ăŁă¦ă”é€Łçµˇă„ăźă—ăľă™ă€‚"
 
 msgid "Temporarily unavailable."
-msgstr "一時的に利用不可。"
+msgstr "ä¸€ć™‚çš„ă«ĺ©ç”¨ä¸ŤĺŹŻă€‚"
 
 msgid "Select dates"
-msgstr "日付を選択"
+msgstr "ć—Ąä»ă‚’é¸ćŠž"
 
-msgid "Loading…"
-msgstr "読み込み中…"
+msgid "Loadingâ€¦"
+msgstr "čŞ­ăżčľĽăżä¸­â€¦"
 
 msgid "nights"
-msgstr "泊"
+msgstr "ćłŠ"
 
 msgid "Booking sent successfully!"
-msgstr "予約が正常に送信されました！"
+msgstr "äşç´„ăŚć­Łĺ¸¸ă«é€äżˇă•ă‚Śăľă—ăźďĽ"
 
 msgid "Error sending booking."
-msgstr "予約の送信中にエラーが発生しました。"
+msgstr "äşç´„ă®é€äżˇä¸­ă«ă‚¨ă©ăĽăŚç™şç”źă—ăľă—ăźă€‚"
 
 msgid "No services."
-msgstr "サービスなし"
+msgstr "ă‚µăĽă“ă‚ąăŞă—"
 
 msgid "Error loading services."
-msgstr "サービスの読み込み中にエラーが発生しました。"
+msgstr "ă‚µăĽă“ă‚ąă®čŞ­ăżčľĽăżä¸­ă«ă‚¨ă©ăĽăŚç™şç”źă—ăľă—ăźă€‚"
 
 msgid "Fill in all required fields (indicated by *)."
-msgstr "必須項目（*印付き）をすべて入力してください。"
+msgstr "ĺż…é é …ç›®ďĽ*ĺŤ°ä»ăŤďĽ‰ă‚’ă™ăąă¦ĺ…ĄĺŠ›ă—ă¦ăŹă ă•ă„ă€‚"
 
 msgid "Check-out"
-msgstr "チェックアウト"
+msgstr "ăă‚§ăă‚Żă‚˘ă‚¦ă"
 
 msgid "Transition"
-msgstr "切り替え"
+msgstr "ĺ‡ă‚Šć›żă"
 
 msgid "Minimum stay is %d nights."
-msgstr "最短宿泊日数は %d 泊です。"
+msgstr "ćś€çź­ĺ®żćłŠć—Ąć•°ăŻ %d ćłŠă§ă™ă€‚"
 
 msgid "Maximum stay is %d nights."
-msgstr "最長宿泊日数は %d 泊です。"
+msgstr "ćś€é•·ĺ®żćłŠć—Ąć•°ăŻ %d ćłŠă§ă™ă€‚"
 
 msgid "Please answer the security question correctly."
-msgstr "セキュリティ質問に正しく答えてください。"
+msgstr "ă‚»ă‚­ăĄăŞă†ă‚ŁčłŞĺ•Źă«ć­Łă—ăŹç­”ăă¦ăŹă ă•ă„ă€‚"
 
 msgid "Robots are not allowed!"
-msgstr "ロボットは許可されていません！"
+msgstr "ă­ăśăăăŻč¨±ĺŹŻă•ă‚Śă¦ă„ăľă›ă‚“ďĽ"
 
 msgid "Apartments"
-msgstr "アパートメント"
+msgstr "ă‚˘ă‘ăĽăăˇăłă"
 
 msgid "Apartment"
-msgstr "アパートメント"
+msgstr "ă‚˘ă‘ăĽăăˇăłă"
 
 msgid "Add Apartment"
-msgstr "アパートメントを追加"
+msgstr "ă‚˘ă‘ăĽăăˇăłăă‚’čż˝ĺŠ "
 
 msgid "Edit Apartment"
-msgstr "アパートメントを編集"
+msgstr "ă‚˘ă‘ăĽăăˇăłăă‚’ç·¨é›†"
 
 msgid "Amenities"
-msgstr "アメニティ"
+msgstr "ă‚˘ăˇă‹ă†ă‚Ł"
 
 msgid "Amenity"
-msgstr "アメニティ"
+msgstr "ă‚˘ăˇă‹ă†ă‚Ł"
 
 msgid "Apartment Details"
-msgstr "アパートメント詳細"
+msgstr "ă‚˘ă‘ăĽăăˇăłăč©łç´°"
+
+msgid "Basic Apartment Settings"
+msgstr "アパートメントの基本設定"
+
+msgid "Advanced Apartment Settings"
+msgstr "アパートメントの詳細設定"
 
 msgid "Pricing (Base)"
-msgstr "料金（基本）"
+msgstr "ć–™é‡‘ďĽĺźşćś¬ďĽ‰"
 
 msgid "iCal Sync"
-msgstr "iCal 同期"
+msgstr "iCal ĺŚćśź"
 
 msgid "Pause Apartment"
-msgstr "アパートメントを休止"
+msgstr "ă‚˘ă‘ăĽăăˇăłăă‚’äĽ‘ć­˘"
 
 msgid "Temporarily stop new bookings"
-msgstr "新規予約を一時停止"
+msgstr "ć–°č¦Źäşç´„ă‚’ä¸€ć™‚ĺść­˘"
 
 msgid "Check-in time"
-msgstr "チェックイン時間"
+msgstr "ăă‚§ăă‚Żă‚¤ăłć™‚é–“"
 
 msgid "Check-out time"
-msgstr "チェックアウト時間"
+msgstr "ăă‚§ăă‚Żă‚˘ă‚¦ăć™‚é–“"
 
 msgid "Capacity (guests)"
-msgstr "最大人数"
+msgstr "ćś€ĺ¤§äşşć•°"
 
 msgid "Minimum stay (days)"
-msgstr "最短宿泊日数"
+msgstr "ćś€çź­ĺ®żćłŠć—Ąć•°"
 
 msgid "Maximum stay (days)"
-msgstr "最长宿泊日数"
+msgstr "ćś€é•żĺ®żćłŠć—Ąć•°"
 
 msgid "Booking Instructions"
-msgstr "予約手順"
+msgstr "äşç´„ć‰‹é †"
 
 msgid "Set amenities in the 'Amenities' box on the right (tags)."
-msgstr "右側の「アメニティ」ボックスでアメニティを設定してください（タグ）。"
+msgstr "ĺŹłĺ´ă®ă€Śă‚˘ăˇă‹ă†ă‚Łă€Ťăśăă‚Żă‚ąă§ă‚˘ăˇă‹ă†ă‚Łă‚’č¨­ĺ®šă—ă¦ăŹă ă•ă„ďĽă‚żă‚°ďĽ‰ă€‚"
 
 msgid "Currency"
-msgstr "通貨"
+msgstr "é€šč˛¨"
 
 msgid "Price mode"
-msgstr "料金モード"
+msgstr "ć–™é‡‘ă˘ăĽă‰"
 
 msgid "Price per unit / night"
-msgstr "1ユニット1泊あたりの料金"
+msgstr "1ă¦ă‹ăă1ćłŠă‚ăźă‚Šă®ć–™é‡‘"
 
 msgid "Price per person / night"
-msgstr "1名1泊あたりの料金"
+msgstr "1ĺŤ1ćłŠă‚ăźă‚Šă®ć–™é‡‘"
 
 msgid "Price per stay (one-time)"
-msgstr "1滞在あたりの料金（1回限り）"
+msgstr "1ć»žĺś¨ă‚ăźă‚Šă®ć–™é‡‘ďĽ1ĺ›žé™ă‚ŠďĽ‰"
 
 msgid "Price per night"
-msgstr "1泊あたりの料金"
+msgstr "1ćłŠă‚ăźă‚Šă®ć–™é‡‘"
 
 msgid "Price per person (one-time)"
-msgstr "1名あたりの料金（1回限り）"
+msgstr "1ĺŤă‚ăźă‚Šă®ć–™é‡‘ďĽ1ĺ›žé™ă‚ŠďĽ‰"
 
 msgid ""
 "Seasonal prices (Christmas, New Year, weekend...) can be set in the "
-"'Apartments → Rates' menu. (MVP: basic UI is simple.)"
-msgstr "季節ごとの料金は「アパートメント → 料金」メニューで設定できます。"
+"'Apartments â†’ Rates' menu. (MVP: basic UI is simple.)"
+msgstr "ĺ­ŁçŻ€ă”ă¨ă®ć–™é‡‘ăŻă€Śă‚˘ă‘ăĽăăˇăłă â†’ ć–™é‡‘ă€Ťăˇă‹ăĄăĽă§č¨­ĺ®šă§ăŤăľă™ă€‚"
 
 msgid ""
 "Select services available for this unit. You can override price or make them"
 " mandatory."
-msgstr "このユニットで利用可能なサービスを選択してください。料金の上書きや、必須項目への設定が可能です。"
+msgstr "ă“ă®ă¦ă‹ăăă§ĺ©ç”¨ĺŹŻč˝ăŞă‚µăĽă“ă‚ąă‚’é¸ćŠžă—ă¦ăŹă ă•ă„ă€‚ć–™é‡‘ă®ä¸Šć›¸ăŤă‚„ă€ĺż…é é …ç›®ă¸ă®č¨­ĺ®šăŚĺŹŻč˝ă§ă™ă€‚"
 
 msgid "No active services defined."
-msgstr "有効なサービスが定義されていません。"
+msgstr "ćś‰ĺŠąăŞă‚µăĽă“ă‚ąăŚĺ®šçľ©ă•ă‚Śă¦ă„ăľă›ă‚“ă€‚"
 
 msgid "Add Services"
-msgstr "サービスを追加"
+msgstr "ă‚µăĽă“ă‚ąă‚’čż˝ĺŠ "
 
 msgid "Service"
-msgstr "サービス"
+msgstr "ă‚µăĽă“ă‚ą"
 
 msgid "Default Price"
-msgstr "デフォルト料金"
+msgstr "ă‡ă•ă‚©ă«ăć–™é‡‘"
 
 msgid "Custom Price"
-msgstr "カスタム料金"
+msgstr "ă‚«ă‚ąă‚żă ć–™é‡‘"
 
 msgid "Pricing Type"
-msgstr "料金タイプ"
+msgstr "ć–™é‡‘ă‚żă‚¤ă—"
 
 msgid "Mode"
-msgstr "モード"
+msgstr "ă˘ăĽă‰"
 
 msgid "Default"
-msgstr "デフォルト"
+msgstr "ă‡ă•ă‚©ă«ă"
 
 msgid "Optional (Customer choice)"
-msgstr "オプション（お客様が選択）"
+msgstr "ă‚Şă—ă‚·ă§ăłďĽăŠĺ®˘ć§ăŚé¸ćŠžďĽ‰"
 
 msgid "Mandatory (Always added)"
-msgstr "必須（常に追加）"
+msgstr "ĺż…é ďĽĺ¸¸ă«čż˝ĺŠ ďĽ‰"
 
 msgid "iCal Export URL"
-msgstr "iCal エクスポート URL"
+msgstr "iCal ă‚¨ă‚Żă‚ąăťăĽă URL"
 
 msgid "Paste this URL into Airbnb/Booking as a calendar import."
-msgstr "この URL を Airbnb/Booking のカレンダーインポートに貼り付けてください。"
+msgstr "ă“ă® URL ă‚’ Airbnb/Booking ă®ă‚«ă¬ăłă€ăĽă‚¤ăłăťăĽăă«č˛Ľă‚Šä»ă‘ă¦ăŹă ă•ă„ă€‚"
 
 msgid "Configure Imports"
-msgstr "インポート設定"
+msgstr "ă‚¤ăłăťăĽăč¨­ĺ®š"
 
 msgid "New Booking: %s"
-msgstr "新規予約: %s"
+msgstr "ć–°č¦Źäşç´„: %s"
 
 msgid "New booking received for %s"
-msgstr "%s の新規予約を受け付けました"
+msgstr "%s ă®ć–°č¦Źäşç´„ă‚’ĺŹ—ă‘ä»ă‘ăľă—ăź"
 
 msgid "ID:"
 msgstr "ID:"
 
 msgid "Customer:"
-msgstr "お客様:"
+msgstr "ăŠĺ®˘ć§:"
 
 msgid "Email:"
-msgstr "メールアドレス:"
+msgstr "ăˇăĽă«ă‚˘ă‰ă¬ă‚ą:"
 
 msgid "Phone:"
-msgstr "電話番号:"
+msgstr "é›»č©±ç•ŞĺŹ·:"
 
 msgid "Dates:"
-msgstr "日程:"
+msgstr "ć—Ąç¨‹:"
 
 msgid "Total:"
-msgstr "合計:"
+msgstr "ĺč¨:"
 
 msgid "Note:"
-msgstr "備考:"
+msgstr "ĺ‚™č€:"
 
 msgid "Manage bookings:"
-msgstr "予約管理："
+msgstr "äşç´„ç®ˇç†ďĽš"
 
 msgid "Booking Confirmed: %s"
-msgstr "予約確定: %s"
+msgstr "äşç´„ç˘şĺ®š: %s"
 
 msgid "Hello %s,"
-msgstr "%s 様、こんにちは"
+msgstr "%s ć§ă€ă“ă‚“ă«ăˇăŻ"
 
 msgid "Your booking has been confirmed."
-msgstr "予約が確定しました。"
+msgstr "äşç´„ăŚç˘şĺ®šă—ăľă—ăźă€‚"
 
 msgid "Details:"
-msgstr "詳細："
+msgstr "č©łç´°ďĽš"
 
 msgid "Unit:"
-msgstr "ユニット："
+msgstr "ă¦ă‹ăăďĽš"
 
 msgid "Total Price:"
-msgstr "合計金額："
+msgstr "ĺč¨é‡‘éˇŤďĽš"
 
 msgid "Thank you!"
-msgstr "ありがとうございました！"
+msgstr "ă‚ă‚ŠăŚă¨ă†ă”ă–ă„ăľă—ăźďĽ"
 
 msgid "Mo"
-msgstr "月"
+msgstr "ćś"
 
 msgid "Tu"
-msgstr "火"
+msgstr "ç«"
 
 msgid "We"
-msgstr "水"
+msgstr "ć°´"
 
 msgid "Th"
-msgstr "木"
+msgstr "ćś¨"
 
 msgid "Fr"
-msgstr "金"
+msgstr "é‡‘"
 
 msgid "Sa"
-msgstr "土"
+msgstr "ĺśź"
 
 msgid "Su"
-msgstr "日"
+msgstr "ć—Ą"
 
 msgid "Prices in %s"
-msgstr "価格（%s）"
+msgstr "äľˇć ĽďĽ%sďĽ‰"
 
 msgid "General"
-msgstr "全般"
+msgstr "ĺ…¨č¬"
 
 msgid "Shortcodes"
-msgstr "ショートコード"
+msgstr "ă‚·ă§ăĽăă‚łăĽă‰"
 
 msgid "Show more"
-msgstr "もっと見る"
+msgstr "ă‚‚ăŁă¨č¦‹ă‚‹"
 
 msgid "Shortcode Guide & Examples"
-msgstr "ショートコードガイドと例"
+msgstr "ă‚·ă§ăĽăă‚łăĽă‰ă‚¬ă‚¤ă‰ă¨äľ‹"
 
 msgid ""
 "You can customize the calendar/form using these parameters in the shortcode:"
-msgstr "ショートコード内で以下のパラメーターを使用して、カレンダーやフォームをカスタマイズできます。"
+msgstr "ă‚·ă§ăĽăă‚łăĽă‰ĺ†…ă§ä»Ąä¸‹ă®ă‘ă©ăˇăĽă‚żăĽă‚’ä˝żç”¨ă—ă¦ă€ă‚«ă¬ăłă€ăĽă‚„ă•ă‚©ăĽă ă‚’ă‚«ă‚ąă‚żăžă‚¤ă‚şă§ăŤăľă™ă€‚"
 
 msgid "Number of months to display (e.g. 1, 3, 6, 12). Default is 1."
-msgstr "表示する月数（例：1、3、6、12）。デフォルトは1です。"
+msgstr "čˇ¨ç¤şă™ă‚‹ćść•°ďĽäľ‹ďĽš1ă€3ă€6ă€12ďĽ‰ă€‚ă‡ă•ă‚©ă«ăăŻ1ă§ă™ă€‚"
 
 msgid ""
 "How many months to show per row (grid layout). Useful for multi-month views."
-msgstr "1行に表示する月数（グリッドレイアウト）。複数月表示に便利です。"
+msgstr "1čˇŚă«čˇ¨ç¤şă™ă‚‹ćść•°ďĽă‚°ăŞăă‰ă¬ă‚¤ă‚˘ă‚¦ăďĽ‰ă€‚č¤‡ć•°ćśčˇ¨ç¤şă«äľżĺ©ă§ă™ă€‚"
 
 msgid ""
 "Currency to use for prices (e.g. EUR, USD, CZK). Must be one of the defined "
 "active currencies."
-msgstr "価格に使用する通貨（例：EUR、USD、CZK）。定義されている有効な通貨のいずれかである必要があります。"
+msgstr "äľˇć Ľă«ä˝żç”¨ă™ă‚‹é€šč˛¨ďĽäľ‹ďĽšEURă€USDă€CZKďĽ‰ă€‚ĺ®šçľ©ă•ă‚Śă¦ă„ă‚‹ćś‰ĺŠąăŞé€šč˛¨ă®ă„ăšă‚Śă‹ă§ă‚ă‚‹ĺż…č¦ăŚă‚ă‚Šăľă™ă€‚"
 
 msgid "Examples:"
-msgstr "例："
+msgstr "äľ‹ďĽš"
 
 msgid "Shows a 3-month availability calendar in a single row."
-msgstr "3ヶ月分の空室カレンダーを1行で表示します。"
+msgstr "3ă¶ćśĺ†ă®ç©şĺ®¤ă‚«ă¬ăłă€ăĽă‚’1čˇŚă§čˇ¨ç¤şă—ăľă™ă€‚"
 
 msgid "Shows a full year calendar, 4 months per row."
-msgstr "年間カレンダーを1行4ヶ月で表示します。"
+msgstr "ĺą´é–“ă‚«ă¬ăłă€ăĽă‚’1čˇŚ4ă¶ćśă§čˇ¨ç¤şă—ăľă™ă€‚"
 
 msgid "Shows the booking form with prices in USD."
-msgstr "価格を米ドルで表示した予約フォームを表示します。"
+msgstr "äľˇć Ľă‚’ç±łă‰ă«ă§čˇ¨ç¤şă—ăźäşç´„ă•ă‚©ăĽă ă‚’čˇ¨ç¤şă—ăľă™ă€‚"
 
 msgid ""
 "Select custom contact fields to be displayed in the booking form for this "
 "apartment."
-msgstr "このアパートの予約フォームに表示するカスタム連絡先フィールドを選択します。"
+msgstr "ă“ă®ă‚˘ă‘ăĽăă®äşç´„ă•ă‚©ăĽă ă«čˇ¨ç¤şă™ă‚‹ă‚«ă‚ąă‚żă é€Łçµˇĺ…ă•ă‚ŁăĽă«ă‰ă‚’é¸ćŠžă—ăľă™ă€‚"
 
 msgid "No active contact fields defined."
-msgstr "有効な連絡先フィールドが定義されていません。"
+msgstr "ćś‰ĺŠąăŞé€Łçµˇĺ…ă•ă‚ŁăĽă«ă‰ăŚĺ®šçľ©ă•ă‚Śă¦ă„ăľă›ă‚“ă€‚"
 
 msgid "Add Fields"
-msgstr "フィールドを追加"
+msgstr "ă•ă‚ŁăĽă«ă‰ă‚’čż˝ĺŠ "
 
 msgid "Optional"
-msgstr "任意"
+msgstr "ä»»ć„Ź"
 
 msgid "Mandatory"
-msgstr "必須"
+msgstr "ĺż…é "
 
 msgid "No optional services."
-msgstr "オプションサービスはありません。"
+msgstr "ă‚Şă—ă‚·ă§ăłă‚µăĽă“ă‚ąăŻă‚ă‚Šăľă›ă‚“ă€‚"
 
 msgid "Discount"
-msgstr "割引"
+msgstr "ĺ‰˛ĺĽ•"
 
 msgid "General Settings"
-msgstr "全般設定"
+msgstr "ĺ…¨č¬č¨­ĺ®š"
 
 msgid "Available Currencies"
-msgstr "利用可能な通貨"
+msgstr "ĺ©ç”¨ĺŹŻč˝ăŞé€šč˛¨"
 
 msgid "Comma separated list, e.g. EUR,CZK"
-msgstr "カンマ区切りのリスト（例：EUR,CZK）"
+msgstr "ă‚«ăłăžĺŚşĺ‡ă‚Šă®ăŞă‚ąăďĽäľ‹ďĽšEUR,CZKďĽ‰"
 
 msgid "Rates & Discounts (Seasonal)"
-msgstr "料金と割引（季節設定）"
+msgstr "ć–™é‡‘ă¨ĺ‰˛ĺĽ•ďĽĺ­ŁçŻ€č¨­ĺ®šďĽ‰"
 
 msgid "Rate group deleted."
-msgstr "料金グループが削除されました。"
+msgstr "ć–™é‡‘ă‚°ă«ăĽă—ăŚĺ‰Šé™¤ă•ă‚Śăľă—ăźă€‚"
 
 msgid "Edit Rate"
-msgstr "料金を編集"
+msgstr "ć–™é‡‘ă‚’ç·¨é›†"
 
 msgid "Add Rate/Discount"
-msgstr "料金/割引を追加"
+msgstr "ć–™é‡‘/ĺ‰˛ĺĽ•ă‚’čż˝ĺŠ "
 
 msgid "Update All Currencies"
-msgstr "すべての通貨を更新"
+msgstr "ă™ăąă¦ă®é€šč˛¨ă‚’ć›´ć–°"
 
 msgid "Type & Value"
-msgstr "タイプと値"
+msgstr "ă‚żă‚¤ă—ă¨ĺ€¤"
 
 msgid "Operation"
-msgstr "操作"
+msgstr "ć“Ťä˝ś"
 
 msgid "Price Override (Standard)"
-msgstr "価格の上書き（標準）"
+msgstr "äľˇć Ľă®ä¸Šć›¸ăŤďĽć¨™ćş–ďĽ‰"
 
 msgid "Discount (%)"
-msgstr "割引（%）"
+msgstr "ĺ‰˛ĺĽ•ďĽ%ďĽ‰"
 
 msgid "Discount (Fixed Amount)"
-msgstr "割引（固定額）"
+msgstr "ĺ‰˛ĺĽ•ďĽĺ›şĺ®šéˇŤďĽ‰"
 
 msgid "Values per Currency:"
-msgstr "通貨ごとの値："
+msgstr "é€šč˛¨ă”ă¨ă®ĺ€¤ďĽš"
 
 msgid "Application Rule"
-msgstr "適用ルール"
+msgstr "é©ç”¨ă«ăĽă«"
 
 msgid "Most discounts should use %s or %s"
-msgstr "ほとんどの割引は %s または %s を使用する必要があります"
+msgstr "ă»ă¨ă‚“ă©ă®ĺ‰˛ĺĽ•ăŻ %s ăľăźăŻ %s ă‚’ä˝żç”¨ă™ă‚‹ĺż…č¦ăŚă‚ă‚Šăľă™"
 
 msgid "Every Night (per unit)"
-msgstr "毎晩（1ユニットあたり）"
+msgstr "ćŻŽć™©ďĽ1ă¦ă‹ăăă‚ăźă‚ŠďĽ‰"
 
 msgid "Every Night (per person)"
-msgstr "毎晩（1人あたり）"
+msgstr "ćŻŽć™©ďĽ1äşşă‚ăźă‚ŠďĽ‰"
 
 msgid "Weekend nights only (Fri-Sat, Sat-Sun)"
-msgstr "週末の夜のみ（金-土、土-日）"
+msgstr "é€±ćś«ă®ĺ¤śă®ăżďĽé‡‘-ĺśźă€ĺśź-ć—ĄďĽ‰"
 
 msgid "Workdays Only (Mon-Thu)"
-msgstr "平日のみ（月～木）"
+msgstr "ĺąłć—Ąă®ăżďĽćśď˝žćś¨ďĽ‰"
 
 msgid "Christmas (Dec 24-26)"
-msgstr "クリスマス（12月24日～26日）"
+msgstr "ă‚ŻăŞă‚ąăžă‚ąďĽ12ćś24ć—Ąď˝ž26ć—ĄďĽ‰"
 
 msgid "New Year (Dec 31)"
-msgstr "大晦日（12月31日）"
+msgstr "ĺ¤§ć™¦ć—ĄďĽ12ćś31ć—ĄďĽ‰"
 
 msgid "Winter Season (Dec-Mar)"
-msgstr "冬期（12月～3月）"
+msgstr "ĺ†¬ćśźďĽ12ćśď˝ž3ćśďĽ‰"
 
 msgid "Summer Season (Jul-Aug)"
-msgstr "夏期（7月～8月）"
+msgstr "ĺ¤ŹćśźďĽ7ćśď˝ž8ćśďĽ‰"
 
 msgid "Off-season (Apr-Jun, Sep-Nov)"
-msgstr "オフシーズン（4月～6月、9月～11月）"
+msgstr "ă‚Şă•ă‚·ăĽă‚şăłďĽ4ćśď˝ž6ćśă€9ćśď˝ž11ćśďĽ‰"
 
 msgid "One-time Fixed (legacy)"
-msgstr "1回限りの固定額（レガシー）"
+msgstr "1ĺ›žé™ă‚Šă®ĺ›şĺ®šéˇŤďĽă¬ă‚¬ă‚·ăĽďĽ‰"
 
 msgid "(Lower = applied first)"
-msgstr "（值が小さいほど先に適用されます）"
+msgstr "ďĽĺ€ĽăŚĺ°Źă•ă„ă»ă©ĺ…ă«é©ç”¨ă•ă‚Śăľă™ďĽ‰"
 
 msgid "Dates"
-msgstr "日付"
+msgstr "ć—Ąä»"
 
 msgid "Values"
-msgstr "値"
+msgstr "ĺ€¤"
 
 msgid "Prio"
-msgstr "優先度"
+msgstr "ĺ„Şĺ…ĺş¦"
 
 msgid "Override"
-msgstr "上書き"
+msgstr "ä¸Šć›¸ăŤ"
 
 msgid "Discount %"
-msgstr "割引 %"
+msgstr "ĺ‰˛ĺĽ• %"
 
 msgid "Discount $"
-msgstr "割引額"
+msgstr "ĺ‰˛ĺĽ•éˇŤ"
 
 msgid "Delete group?"
-msgstr "グループを削除しますか？"
+msgstr "ă‚°ă«ăĽă—ă‚’ĺ‰Šé™¤ă—ăľă™ă‹ďĽź"
 
 msgid "%d custom fields"
-msgstr "%d 個のカスタムフィールド"
+msgstr "%d ĺ€‹ă®ă‚«ă‚ąă‚żă ă•ă‚ŁăĽă«ă‰"
 
 msgid "Custom Contact Fields:"
-msgstr "カスタム連絡先フィールド："
+msgstr "ă‚«ă‚ąă‚żă é€Łçµˇĺ…ă•ă‚ŁăĽă«ă‰ďĽš"
 
 msgid "Field deleted."
-msgstr "フィールドが削除されました。"
+msgstr "ă•ă‚ŁăĽă«ă‰ăŚĺ‰Šé™¤ă•ă‚Śăľă—ăźă€‚"
 
 msgid "Edit Field"
-msgstr "フィールドを編集"
+msgstr "ă•ă‚ŁăĽă«ă‰ă‚’ç·¨é›†"
 
 msgid "Add Field"
-msgstr "フィールドを追加"
+msgstr "ă•ă‚ŁăĽă«ă‰ă‚’čż˝ĺŠ "
 
 msgid "Unique Key"
-msgstr "一意のキー"
+msgstr "ä¸€ć„Źă®ă‚­ăĽ"
 
 msgid "Sort Order"
-msgstr "並べ替え順序"
+msgstr "ä¸¦ăąć›żăé †ĺşŹ"
 
 msgid "Labels (per Language)"
-msgstr "ラベル（言語別）"
+msgstr "ă©ă™ă«ďĽč¨€čŞžĺĄďĽ‰"
 
 msgid "Label text..."
-msgstr "ラベルテキスト..."
+msgstr "ă©ă™ă«ă†ă‚­ă‚ąă..."
 
 msgid "+ Add Label"
-msgstr "+ ラベルを追加"
+msgstr "+ ă©ă™ă«ă‚’čż˝ĺŠ "
 
 msgid "Available Contact Fields"
-msgstr "利用可能な連絡先フィールド"
+msgstr "ĺ©ç”¨ĺŹŻč˝ăŞé€Łçµˇĺ…ă•ă‚ŁăĽă«ă‰"
 
 msgid "Key"
-msgstr "キー"
+msgstr "ă‚­ăĽ"
 
 msgid "Labels"
-msgstr "ラベル"
+msgstr "ă©ă™ă«"
 
 msgid "Price (%s)"
-msgstr "価格（%s）"
+msgstr "äľˇć ĽďĽ%sďĽ‰"
 
 msgid "Order"
-msgstr "順序"
+msgstr "é †ĺşŹ"
 
 msgid "Optional (default)"
-msgstr "任意（デフォルト）"
+msgstr "ä»»ć„ŹďĽă‡ă•ă‚©ă«ăďĽ‰"
 
 msgid "Half Board"
-msgstr "1泊2食付（ハーフボード）"
+msgstr "1ćłŠ2éŁźä»ďĽăŹăĽă•ăśăĽă‰ďĽ‰"
 
 msgid "All Inclusive"
-msgstr "オールインクルーシブ"
+msgstr "ă‚ŞăĽă«ă‚¤ăłă‚Żă«ăĽă‚·ă–"
 
 msgid "Netflix / Streaming"
-msgstr "Netflix / ストリーミング"
+msgstr "Netflix / ă‚ąăăŞăĽăźăłă‚°"
 
 msgid "Game Console"
-msgstr "ゲーム機"
+msgstr "ă‚˛ăĽă ć©ź"
 
 msgid "Wellness / Spa"
-msgstr "ウェルネス / スパ"
+msgstr "ă‚¦ă‚§ă«ăŤă‚ą / ă‚ąă‘"
 
 msgid "Bike Rental"
-msgstr "レンタサイクル"
+msgstr "ă¬ăłă‚żă‚µă‚¤ă‚Żă«"
 
 msgid "EV Charging"
-msgstr "電気自動車充電"
+msgstr "é›»ć°—č‡Şĺ‹•č»Šĺ……é›»"
 
 msgid "Wood for Fireplace"
-msgstr "暖炉用の薪"
+msgstr "ćš–ç‚‰ç”¨ă®č–Ş"
 
 msgid "Airport Shuttle"
-msgstr "空港シャトル"
+msgstr "ç©şć¸Żă‚·ăŁăă«"
 
 msgid "Extra Bed"
-msgstr "エキストラベッド"
+msgstr "ă‚¨ă‚­ă‚ąăă©ă™ăă‰"
 
 msgid "Tourist Tax"
-msgstr "宿泊税"
+msgstr "ĺ®żćłŠç¨Ž"
 
 msgid "Air Conditioning"
-msgstr "エアコン"
+msgstr "ă‚¨ă‚˘ă‚łăł"
 
 msgid "TV"
-msgstr "テレビ"
+msgstr "ă†ă¬ă“"
 
 msgid "WIFI"
 msgstr "WIFI"
 
 msgid "Boat Rental"
-msgstr "ボートレンタル"
+msgstr "ăśăĽăă¬ăłă‚żă«"
 
 msgid "Paddleboard Rental"
-msgstr "パドルボードレンタル"
+msgstr "ă‘ă‰ă«ăśăĽă‰ă¬ăłă‚żă«"
 
 msgid "Beach Access"
-msgstr "ビーチアクセス"
+msgstr "ă“ăĽăă‚˘ă‚Żă‚»ă‚ą"
 
 msgid "Sunbed & Umbrella"
-msgstr "サンベッド＆パラソル"
+msgstr "ă‚µăłă™ăă‰ďĽ†ă‘ă©ă‚˝ă«"
 
 msgid "Energy"
-msgstr "エネルギー"
+msgstr "ă‚¨ăŤă«ă‚®ăĽ"
 
 msgid "Car Rental"
-msgstr "レンタカー"
+msgstr "ă¬ăłă‚żă‚«ăĽ"
 
 msgid "Motorcycle Rental"
-msgstr "バイクレンタル"
+msgstr "ăă‚¤ă‚Żă¬ăłă‚żă«"
 
 msgid "free (service)"
-msgstr "無料"
+msgstr "ç„ˇć–™"
 
 msgid "Select All / Deselect All"
-msgstr "すべて選択 / すべて解除"
+msgstr "ă™ăąă¦é¸ćŠž / ă™ăąă¦č§Łé™¤"
 
 msgid "Occupied Text Color"
-msgstr "予約済みテキストの色"
+msgstr "äşç´„ć¸ăżă†ă‚­ă‚ąăă®č‰˛"
 
 msgid "Selected Text Color"
-msgstr "選択済みテキストの色"
+msgstr "é¸ćŠžć¸ăżă†ă‚­ă‚ąăă®č‰˛"
 
 msgid "Calendar Text Outline"
-msgstr "カレンダーテキストの縁取り"
+msgstr "ă‚«ă¬ăłă€ăĽă†ă‚­ă‚ąăă®ç¸ĺŹ–ă‚Š"
 
 msgid "Creates a slight shadow/outline for readability"
-msgstr "読みやすさのためにわずかな影/縁取りを作成します"
+msgstr "čŞ­ăżă‚„ă™ă•ă®ăźă‚ă«ă‚Źăšă‹ăŞĺ˝±/ç¸ĺŹ–ă‚Šă‚’ä˝śćă—ăľă™"
 
 msgid "Calendar Text Shadow"
-msgstr "カレンダーテキストの影"
+msgstr "ă‚«ă¬ăłă€ăĽă†ă‚­ă‚ąăă®ĺ˝±"
 
 msgid "Color"
-msgstr "色"
+msgstr "č‰˛"
 
 msgid "X Offset"
-msgstr "Xオフセット"
+msgstr "Xă‚Şă•ă‚»ăă"
 
 msgid "Y Offset"
-msgstr "Yオフセット"
+msgstr "Yă‚Şă•ă‚»ăă"
 
 msgid "Blur"
-msgstr "ぼかし"
+msgstr "ăĽă‹ă—"
 
 msgid "Spread (Note: Text shadow might not support spread in all browsers)"
-msgstr "スプレッド (注: テキストシャドウは一部のブラウザでスプレッドをサポートしていない場合があります)"
+msgstr "ă‚ąă—ă¬ăă‰ (ćł¨: ă†ă‚­ă‚ąăă‚·ăŁă‰ă‚¦ăŻä¸€é¨ă®ă–ă©ă‚¦ă‚¶ă§ă‚ąă—ă¬ăă‰ă‚’ă‚µăťăĽăă—ă¦ă„ăŞă„ĺ ´ĺăŚă‚ă‚Šăľă™)"
 
 msgid "Applies a shadow to the numbers (dates) inside the calendar."
-msgstr "カレンダー内の数字（日付）に影を適用します。"
+msgstr "ă‚«ă¬ăłă€ăĽĺ†…ă®ć•°ĺ­—ďĽć—Ąä»ďĽ‰ă«ĺ˝±ă‚’é©ç”¨ă—ăľă™ă€‚"
 
 msgid "Calendar Dates Font"
-msgstr "カレンダーの日付フォント"
+msgstr "ă‚«ă¬ăłă€ăĽă®ć—Ąä»ă•ă‚©ăłă"
 
 msgid "Font Size"
-msgstr "フォントサイズ"
+msgstr "ă•ă‚©ăłăă‚µă‚¤ă‚ş"
 
 msgid "Bold"
-msgstr "太字"
+msgstr "ĺ¤Şĺ­—"
 
 msgid "Styling for the day numbers in the calendar grid."
-msgstr "カレンダーグリッド内の日付数字のスタイリング。"
+msgstr "ă‚«ă¬ăłă€ăĽă‚°ăŞăă‰ĺ†…ă®ć—Ąä»ć•°ĺ­—ă®ă‚ąă‚żă‚¤ăŞăłă‚°ă€‚"
 
 msgid "Calendar Labels Font"
-msgstr "カレンダーラベルのフォント"
+msgstr "ă‚«ă¬ăłă€ăĽă©ă™ă«ă®ă•ă‚©ăłă"
 
 msgid "Styling for the 'Available', 'Occupied', etc. labels below the calendar."
-msgstr "カレンダーの下にある「予約可能」、「予約済み」などのラベルのスタイリング。"
+msgstr "ă‚«ă¬ăłă€ăĽă®ä¸‹ă«ă‚ă‚‹ă€Śäşç´„ĺŹŻč˝ă€Ťă€ă€Śäşç´„ć¸ăżă€ŤăŞă©ă®ă©ă™ă«ă®ă‚ąă‚żă‚¤ăŞăłă‚°ă€‚"
 
 msgid "Section Headings"
-msgstr "セクションの見出し"
+msgstr "ă‚»ă‚Żă‚·ă§ăłă®č¦‹ĺ‡şă—"
 
 msgid "Calendar Heading"
-msgstr "カレンダーの見出し"
+msgstr "ă‚«ă¬ăłă€ăĽă®č¦‹ĺ‡şă—"
 
 msgid "Availability Calendar"
-msgstr "空室状況カレンダー"
+msgstr "ç©şĺ®¤çŠ¶ćłă‚«ă¬ăłă€ăĽ"
 
 msgid "Alignment"
-msgstr "配置"
+msgstr "é…Ťç˝®"
 
 msgid "Left"
-msgstr "左詰め"
+msgstr "ĺ·¦č©°ă‚"
 
 msgid "Center"
-msgstr "中央揃え"
+msgstr "ä¸­ĺ¤®ćŹă"
 
 msgid "Right"
-msgstr "右詰め"
+msgstr "ĺŹłč©°ă‚"
 
 msgid "Booking Form Heading"
-msgstr "予約フォームの見出し"
+msgstr "äşç´„ă•ă‚©ăĽă ă®č¦‹ĺ‡şă—"
 
 msgid "Booking Button"
-msgstr "予約ボタン"
+msgstr "äşç´„ăśă‚żăł"
 
 msgid "Button Label"
-msgstr "ボタンのラベル"
+msgstr "ăśă‚żăłă®ă©ă™ă«"
 
 msgid "Typography"
-msgstr "タイポグラフィ"
+msgstr "ă‚żă‚¤ăťă‚°ă©ă•ă‚Ł"
 
 msgid "Visuals"
-msgstr "ビジュアル"
+msgstr "ă“ă‚¸ăĄă‚˘ă«"
 
 msgid "Background Color"
-msgstr "背景色"
+msgstr "čŚć™Żč‰˛"
 
 msgid "Text Color"
-msgstr "文字色"
+msgstr "ć–‡ĺ­—č‰˛"
 
 msgid "Border Radius"
-msgstr "枠線の半径"
+msgstr "ćž ç·šă®ĺŤŠĺľ„"
 
 msgid "Booking Received: %s"
-msgstr "予約を受け付けました: %s"
+msgstr "äşç´„ă‚’ĺŹ—ă‘ä»ă‘ăľă—ăź: %s"
 
 msgid ""
 "We received your booking request. We look forward to your visit and will "
 "contact you soon."
-msgstr "予約リクエストを受け付けました。ご滞在を楽しみにしており、近日中にご連絡いたします。"
+msgstr "äşç´„ăŞă‚Żă‚¨ă‚ąăă‚’ĺŹ—ă‘ä»ă‘ăľă—ăźă€‚ă”ć»žĺś¨ă‚’ćĄ˝ă—ăżă«ă—ă¦ăŠă‚Šă€čż‘ć—Ąä¸­ă«ă”é€Łçµˇă„ăźă—ăľă™ă€‚"
 
 msgid "iCal Export Link"
-msgstr "iCalエクスポートリンク"
+msgstr "iCală‚¨ă‚Żă‚ąăťăĽăăŞăłă‚Ż"
 
 msgid ""
 "Use this link to sync THIS apartment to other channels (Airbnb, Booking.com,"
 " etc):"
-msgstr "このリンクを使用して、このアパートメントを他のチャネル（Airbnb、Booking.comなど）と同期します："
+msgstr "ă“ă®ăŞăłă‚Żă‚’ä˝żç”¨ă—ă¦ă€ă“ă®ă‚˘ă‘ăĽăăˇăłăă‚’ä»–ă®ăăŁăŤă«ďĽAirbnbă€Booking.comăŞă©ďĽ‰ă¨ĺŚćśźă—ăľă™ďĽš"
 
 msgid "iCal feed deleted."
-msgstr "iCalフィードが削除されました。"
+msgstr "iCală•ă‚ŁăĽă‰ăŚĺ‰Šé™¤ă•ă‚Śăľă—ăźă€‚"
 
 msgid "Feed saved."
-msgstr "フィードが保存されました。"
+msgstr "ă•ă‚ŁăĽă‰ăŚäżťĺ­ă•ă‚Śăľă—ăźă€‚"
 
 msgid "Provider / Name"
-msgstr "プロバイダー / 名前"
+msgstr "ă—ă­ăă‚¤ă€ăĽ / ĺŤĺ‰Ť"
 
 msgid "e.g. Airbnb, My Channel..."
-msgstr "例: Airbnb, マイチャンネル..."
+msgstr "äľ‹: Airbnb, ăžă‚¤ăăŁăłăŤă«..."
 
 msgid "Add Import URL"
-msgstr "インポートURLを追加"
+msgstr "ă‚¤ăłăťăĽăURLă‚’čż˝ĺŠ "
 
 msgid "Imports"
-msgstr "インポート"
+msgstr "ă‚¤ăłăťăĽă"
 
 msgid "Last Import"
-msgstr "最終インポート"
+msgstr "ćś€çµ‚ă‚¤ăłăťăĽă"
 
 msgid "Error"
-msgstr "エラー"
+msgstr "ă‚¨ă©ăĽ"
 
 msgid "Delete this iCal feed?"
-msgstr "このiCalフィードを削除しますか？"
+msgstr "ă“ă®iCală•ă‚ŁăĽă‰ă‚’ĺ‰Šé™¤ă—ăľă™ă‹ďĽź"
 
 msgid "Run Import Now"
-msgstr "今すぐインポートを実行"
+msgstr "ä»Šă™ăă‚¤ăłăťăĽăă‚’ĺ®źčˇŚ"
 
 msgid "Import:"
-msgstr "インポート："
+msgstr "ă‚¤ăłăťăĽăďĽš"
 
 msgid "Support Developer"
-msgstr "開発者を支援する"
+msgstr "é–‹ç™şč€…ă‚’ć”ŻćŹ´ă™ă‚‹"
 
 msgid ""
 "If you like this plugin and find it useful, please consider a small donation"
 " to support further development and maintenance. Help me keep it free!"
-msgstr "このプラグインを気に入っていただけたら、さらなる開発とメンテナンスのために少額の寄付をご検討ください。無料で維持するのにご協力ください！"
+msgstr "ă“ă®ă—ă©ă‚°ă‚¤ăłă‚’ć°—ă«ĺ…ĄăŁă¦ă„ăźă ă‘ăźă‚‰ă€ă•ă‚‰ăŞă‚‹é–‹ç™şă¨ăˇăłă†ăŠăłă‚ąă®ăźă‚ă«ĺ°‘éˇŤă®ĺŻ„ä»ă‚’ă”ć¤śč¨ŽăŹă ă•ă„ă€‚ç„ˇć–™ă§ç¶­ćŚă™ă‚‹ă®ă«ă”ĺŤ”ĺŠ›ăŹă ă•ă„ďĽ"
 
 msgid ""
 "Need help with setup? I offer one-time WordPress setup for short-term "
 "rentals, including connection to Booking.com, Airbnb, and more for 100 EUR, "
 "plus optional yearly light support for 20 EUR."
 msgstr ""
-"設定でお困りですか？ Booking.com、Airbnb などとの連携を含む短期賃貸向け WordPress の初期設定を 100 EUR "
-"で承ります。さらに、年間の軽微なサポートを 20 EUR で任意でご提供します。"
+"č¨­ĺ®šă§ăŠĺ›°ă‚Šă§ă™ă‹ďĽź Booking.comă€Airbnb ăŞă©ă¨ă®é€Łćşă‚’ĺ«ă‚€çź­ćśźčłč˛¸ĺ‘ă‘ WordPress ă®ĺťćśźč¨­ĺ®šă‚’ 100 EUR "
+"ă§ć‰żă‚Šăľă™ă€‚ă•ă‚‰ă«ă€ĺą´é–“ă®č»˝ĺľ®ăŞă‚µăťăĽăă‚’ 20 EUR ă§ä»»ć„Źă§ă”ćŹäľ›ă—ăľă™ă€‚"
 
 msgid "Buy me a coffee"
-msgstr "コーヒーをおごる"
+msgstr "ă‚łăĽă’ăĽă‚’ăŠă”ă‚‹"
 
 msgid "Contact Fields"
-msgstr "連絡先フィールド"
+msgstr "é€Łçµˇĺ…ă•ă‚ŁăĽă«ă‰"
 
 msgid "No custom fields defined."
-msgstr "カスタムフィールドが定義されていません。"
+msgstr "ă‚«ă‚ąă‚żă ă•ă‚ŁăĽă«ă‰ăŚĺ®šçľ©ă•ă‚Śă¦ă„ăľă›ă‚“ă€‚"
 
 msgid "Minimum Stay (nights)"
-msgstr "最低宿泊数（泊）"
+msgstr "ćś€ä˝Žĺ®żćłŠć•°ďĽćłŠďĽ‰"
 
 msgid "(Leave empty = applies to any stay length)"
-msgstr "（空欄 = すべての宿泊日数に適用）"
+msgstr "ďĽç©şć¬„ = ă™ăąă¦ă®ĺ®żćłŠć—Ąć•°ă«é©ç”¨ďĽ‰"
 
 msgid "(Lower = applied first when Min Nights is the same)"
-msgstr "（小さい値 = 最低宿泊数が同じ場合に先に適用）"
+msgstr "ďĽĺ°Źă•ă„ĺ€¤ = ćś€ä˝Žĺ®żćłŠć•°ăŚĺŚăĺ ´ĺă«ĺ…ă«é©ç”¨ďĽ‰"
 
 msgid "Min Nights"
-msgstr "最低宿泊数"
+msgstr "ćś€ä˝Žĺ®żćłŠć•°"
 
 msgid "Nights"
-msgstr "泊"
+msgstr "ćłŠ"
 
 msgid "Accommodation"
-msgstr "宿泊料金"
+msgstr "ĺ®żćłŠć–™é‡‘"
 
 msgid "Final total"
-msgstr "最終合計"
+msgstr "ćś€çµ‚ĺč¨"
 
 msgid "Surcharge"
-msgstr "追加料金"
+msgstr "čż˝ĺŠ ć–™é‡‘"
 
 msgid "Surcharge $"
-msgstr "追加料金 $"
+msgstr "čż˝ĺŠ ć–™é‡‘ $"
 
 msgid "Surcharge (Fixed Amount)"
-msgstr "追加料金（固定額）"
+msgstr "čż˝ĺŠ ć–™é‡‘ďĽĺ›şĺ®šéˇŤďĽ‰"
 
 msgid "Surcharge %"
-msgstr "追加料金 %"
+msgstr "čż˝ĺŠ ć–™é‡‘ %"
 
 msgid "Single Night Only"
-msgstr "1泊のみ"
+msgstr "1ćłŠă®ăż"
 
 msgid "Surcharge (%)"
-msgstr "追加料金（％）"
+msgstr "čż˝ĺŠ ć–™é‡‘ďĽďĽ…ďĽ‰"
 
 msgid "No end date (valid indefinitely)"
-msgstr "終了日なし（無期限で有効）"
+msgstr "çµ‚äş†ć—ĄăŞă—ďĽç„ˇćśźé™ă§ćś‰ĺŠąďĽ‰"
 
 msgid "Base Currency"
-msgstr "基準通貨"
+msgstr "ĺźşćş–é€šč˛¨"
 
 msgid "Reference currency used for automatic conversion."
-msgstr "自動換算に使用する基準通貨です。"
+msgstr "č‡Şĺ‹•ćŹ›ç®—ă«ä˝żç”¨ă™ă‚‹ĺźşćş–é€šč˛¨ă§ă™ă€‚"
 
 msgid "Currency Rates"
-msgstr "為替レート"
+msgstr "ç‚şć›żă¬ăĽă"
 
 msgid ""
 "Format: EUR=1,USD=1.08,CZK=24.50. Values are relative to base currency."
-msgstr "形式: EUR=1,USD=1.08,CZK=24.50。値は基準通貨に対する比率です。"
+msgstr "ĺ˝˘ĺĽŹ: EUR=1,USD=1.08,CZK=24.50ă€‚ĺ€¤ăŻĺźşćş–é€šč˛¨ă«ĺŻľă™ă‚‹ćŻ”çŽ‡ă§ă™ă€‚"
 
 msgid "Pricing (Standard Fields)"
-msgstr "料金（標準フィールド）"
+msgstr "ć–™é‡‘ďĽć¨™ćş–ă•ă‚ŁăĽă«ă‰ďĽ‰"
 
 msgid ""
 "Set base price once and optionally auto-calculate currency prices using "
 "rates from General settings."
-msgstr "基本価格を一度設定し、必要に応じて一般設定のレートを使って通貨別価格を自動計算します。"
+msgstr "ĺźşćś¬äľˇć Ľă‚’ä¸€ĺş¦č¨­ĺ®šă—ă€ĺż…č¦ă«ĺżśăă¦ä¸€č¬č¨­ĺ®šă®ă¬ăĽăă‚’ä˝żăŁă¦é€šč˛¨ĺĄäľˇć Ľă‚’č‡Şĺ‹•č¨ç®—ă—ăľă™ă€‚"
 
 msgid "Auto convert prices from base currency"
-msgstr "基準通貨から価格を自動換算"
+msgstr "ĺźşćş–é€šč˛¨ă‹ă‚‰äľˇć Ľă‚’č‡Şĺ‹•ćŹ›ç®—"
 
 msgid "Base Price"
-msgstr "基本価格"
+msgstr "ĺźşćś¬äľˇć Ľ"
 
 msgid "auto"
-msgstr "自動"
+msgstr "č‡Şĺ‹•"
 
 msgid "Translations (Standard Fields)"
-msgstr "翻訳（標準フィールド）"
+msgstr "çż»č¨łďĽć¨™ćş–ă•ă‚ŁăĽă«ă‰ďĽ‰"
 
 msgid ""
 "Global Name and Description are above. Fill locale-specific translations "
 "below if needed."
-msgstr "グローバルな名前と説明は上部にあります。必要に応じて、下でロケール別の翻訳を入力してください。"
+msgstr "ă‚°ă­ăĽăă«ăŞĺŤĺ‰Ťă¨čŞ¬ćŽăŻä¸Šé¨ă«ă‚ă‚Šăľă™ă€‚ĺż…č¦ă«ĺżśăă¦ă€ä¸‹ă§ă­ă‚±ăĽă«ĺĄă®çż»č¨łă‚’ĺ…ĄĺŠ›ă—ă¦ăŹă ă•ă„ă€‚"
 
 msgid "Locale"
-msgstr "ロケール"
+msgstr "ă­ă‚±ăĽă«"
 
 msgid "Name Translation"
-msgstr "名前の翻訳"
+msgstr "ĺŤĺ‰Ťă®çż»č¨ł"
 
 msgid "Description Translation"
-msgstr "説明の翻訳"
+msgstr "čŞ¬ćŽă®çż»č¨ł"
 
 msgid "optional"
-msgstr "任意"
+msgstr "ä»»ć„Ź"
 
 msgid "Additional Metadata (Advanced)"
-msgstr "追加メタデータ（詳細）"
+msgstr "čż˝ĺŠ ăˇă‚żă‡ăĽă‚żďĽč©łç´°ďĽ‰"
 
 msgid "Guest Registrations"
-msgstr "ゲスト登録"
+msgstr "ă‚˛ă‚ąăç™»éŚ˛"
 
 msgid "View guest registrations"
-msgstr "ゲスト登録を表示"
+msgstr "ă‚˛ă‚ąăç™»éŚ˛ă‚’čˇ¨ç¤ş"
 
 msgctxt "Abbreviation for Registrations button"
 msgid "R"
-msgstr "登"
+msgstr "ç™»"
 
 msgid "Registration deleted."
-msgstr "登録が削除されました。"
+msgstr "ç™»éŚ˛ăŚĺ‰Šé™¤ă•ă‚Śăľă—ăźă€‚"
 
 msgid "No registrations found."
-msgstr "登録が見つかりません。"
+msgstr "ç™»éŚ˛ăŚč¦‹ă¤ă‹ă‚Šăľă›ă‚“ă€‚"
 
-msgid "— All Apartments —"
-msgstr "— すべてのアパート —"
+msgid "â€” All Apartments â€”"
+msgstr "â€” ă™ăąă¦ă®ă‚˘ă‘ăĽă â€”"
 
 msgid "Date of Birth"
-msgstr "生年月日"
+msgstr "ç”źĺą´ćść—Ą"
 
 msgid "Nationality"
-msgstr "国籍"
+msgstr "ĺ›˝ç±Ť"
 
 msgid "Document Type"
-msgstr "書類の種類"
+msgstr "ć›¸éˇžă®ç¨®éˇž"
 
-msgid "— select —"
-msgstr "— 選択してください —"
+msgid "â€” select â€”"
+msgstr "â€” é¸ćŠžă—ă¦ăŹă ă•ă„ â€”"
 
 msgid "Passport"
-msgstr "パスポート"
+msgstr "ă‘ă‚ąăťăĽă"
 
 msgid "ID Card"
-msgstr "身分証明書"
+msgstr "čş«ĺ†č¨ĽćŽć›¸"
 
 msgid "Driving License"
-msgstr "運転免許証"
+msgstr "é‹č»˘ĺ…Ťč¨±č¨Ľ"
 
 msgid "Document Number"
-msgstr "書類番号"
+msgstr "ć›¸éˇžç•ŞĺŹ·"
 
 msgid "Check-in Date"
-msgstr "チェックイン日"
+msgstr "ăă‚§ăă‚Żă‚¤ăłć—Ą"
 
 msgid "Check-out Date"
-msgstr "チェックアウト日"
+msgstr "ăă‚§ăă‚Żă‚˘ă‚¦ăć—Ą"
 
 msgid "Your registration has been submitted. Thank you!"
-msgstr "登録が送信されました。ありがとうございます！"
+msgstr "ç™»éŚ˛ăŚé€äżˇă•ă‚Śăľă—ăźă€‚ă‚ă‚ŠăŚă¨ă†ă”ă–ă„ăľă™ďĽ"
 
 msgid "Please fill in all required fields."
-msgstr "すべての必須フィールドに入力してください。"
+msgstr "ă™ăąă¦ă®ĺż…é ă•ă‚ŁăĽă«ă‰ă«ĺ…ĄĺŠ›ă—ă¦ăŹă ă•ă„ă€‚"
 
 msgid "Check-out must be after check-in."
-msgstr "チェックアウト日はチェックイン日より後でなければなりません。"
+msgstr "ăă‚§ăă‚Żă‚˘ă‚¦ăć—ĄăŻăă‚§ăă‚Żă‚¤ăłć—Ąă‚ă‚ŠĺľŚă§ăŞă‘ă‚Śă°ăŞă‚Šăľă›ă‚“ă€‚"
 
 msgid "An error occurred. Please try again."
-msgstr "エラーが発生しました。もう一度お試しください。"
+msgstr "ă‚¨ă©ăĽăŚç™şç”źă—ăľă—ăźă€‚ă‚‚ă†ä¸€ĺş¦ăŠč©¦ă—ăŹă ă•ă„ă€‚"
 
 msgid "Invalid or missing apartment."
-msgstr "無効または存在しないアパートです。"
+msgstr "ç„ˇĺŠąăľăźăŻĺ­ĺś¨ă—ăŞă„ă‚˘ă‘ăĽăă§ă™ă€‚"
 
 msgid "New Guest Registration: %s"
-msgstr "新しいゲスト登録: %s"
+msgstr "ć–°ă—ă„ă‚˛ă‚ąăç™»éŚ˛: %s"
 
 msgid "New guest registration received for %s"
-msgstr "%s の新しいゲスト登録を受け付けました"
+msgstr "%s ă®ć–°ă—ă„ă‚˛ă‚ąăç™»éŚ˛ă‚’ĺŹ—ă‘ä»ă‘ăľă—ăź"
 
 msgid "Date of Birth:"
-msgstr "生年月日:"
+msgstr "ç”źĺą´ćść—Ą:"
 
 msgid "Document Type:"
-msgstr "書類の種類:"
+msgstr "ć›¸éˇžă®ç¨®éˇž:"
 
 msgid "Document Number:"
-msgstr "書類番号:"
+msgstr "ć›¸éˇžç•ŞĺŹ·:"
 
 msgid "Nationality:"
-msgstr "国籍:"
+msgstr "ĺ›˝ç±Ť:"
 
 msgid "Stay:"
-msgstr "滞在期間:"
+msgstr "ć»žĺś¨ćśźé–“:"
 
 msgid "View registrations:"
-msgstr "登録を表示:"
+msgstr "ç™»éŚ˛ă‚’čˇ¨ç¤ş:"
 
 msgid "Registration Received: %s"
-msgstr "登録受付: %s"
+msgstr "ç™»éŚ˛ĺŹ—ä»: %s"
 
 msgid "Your registration details have been received. Thank you!"
-msgstr "登録情報を受け付けました。ありがとうございます！"
+msgstr "ç™»éŚ˛ć…ĺ ±ă‚’ĺŹ—ă‘ä»ă‘ăľă—ăźă€‚ă‚ă‚ŠăŚă¨ă†ă”ă–ă„ăľă™ďĽ"
 
 msgid "Delete this registration?"
-msgstr "この登録を削除しますか？"
+msgstr "ă“ă®ç™»éŚ˛ă‚’ĺ‰Šé™¤ă—ăľă™ă‹ďĽź"
 
 msgid "Guest %d"
-msgstr "ゲスト %d"
+msgstr "ă‚˛ă‚ąă %d"
 
 msgid "Add Guest"
-msgstr "ゲストを追加"
+msgstr "ă‚˛ă‚ąăă‚’čż˝ĺŠ "
 
 msgid "Remove"
-msgstr "削除"
+msgstr "ĺ‰Šé™¤"
 
 msgid "Hello,"
-msgstr "こんにちは、"
+msgstr "ă“ă‚“ă«ăˇăŻă€"
 
 msgid "New guest registration received for %2$s (%1$d guest)"
-msgstr "%2$s の新しいゲスト登録を受け付けました（%1$d 名）"
+msgstr "%2$s ă®ć–°ă—ă„ă‚˛ă‚ąăç™»éŚ˛ă‚’ĺŹ—ă‘ä»ă‘ăľă—ăźďĽ%1$d ĺŤďĽ‰"
 
 msgid "New guest registration received for %2$s (%1$d guests)"
-msgstr "%2$s の新しいゲスト登録を受け付けました（%1$d 名）"
+msgstr "%2$s ă®ć–°ă—ă„ă‚˛ă‚ąăç™»éŚ˛ă‚’ĺŹ—ă‘ä»ă‘ăľă—ăźďĽ%1$d ĺŤďĽ‰"
 
 msgid "Booking Source"
-msgstr "予約元"
+msgstr "äşç´„ĺ…"
 
 msgid "Booking Reference"
-msgstr "予約番号"
+msgstr "äşç´„ç•ŞĺŹ·"
 
 msgid "Submit Form"
-msgstr "フォームを送信"
+msgstr "ă•ă‚©ăĽă ă‚’é€äżˇ"
 
 msgid "Street"
-msgstr "番地"
+msgstr "ç•Şĺś°"
 
 msgid "City"
-msgstr "市区町村"
+msgstr "ĺ¸‚ĺŚşç”şćť‘"
 
 msgid "Country"
-msgstr "国"
+msgstr "ĺ›˝"
 
 msgid "Street:"
-msgstr "番地："
+msgstr "ç•Şĺś°ďĽš"
 
 msgid "City:"
-msgstr "市区町村："
+msgstr "ĺ¸‚ĺŚşç”şćť‘ďĽš"
 
 msgid "Country:"
-msgstr "国："
+msgstr "ĺ›˝ďĽš"
 
 msgid "Thank You!"
-msgstr "ありがとうございます！"
+msgstr "ă‚ă‚ŠăŚă¨ă†ă”ă–ă„ăľă™ďĽ"
 
 msgid ""
 "Your registration has been submitted successfully. We look forward to your "
 "stay!"
-msgstr "登録が正常に送信されました。ご滞在を楽しみにしております！"
+msgstr "ç™»éŚ˛ăŚć­Łĺ¸¸ă«é€äżˇă•ă‚Śăľă—ăźă€‚ă”ć»žĺś¨ă‚’ćĄ˝ă—ăżă«ă—ă¦ăŠă‚Šăľă™ďĽ"
 
 msgid "Show guests"
-msgstr "ゲストを表示"
+msgstr "ă‚˛ă‚ąăă‚’čˇ¨ç¤ş"
 
 msgid "Hide guests"
-msgstr "ゲストを非表示"
+msgstr "ă‚˛ă‚ąăă‚’éťžčˇ¨ç¤ş"
 
 msgid "Delete group"
-msgstr "グループを削除"
+msgstr "ă‚°ă«ăĽă—ă‚’ĺ‰Šé™¤"
 
 msgid "Delete entire group?"
-msgstr "グループ全体を削除しますか？"
+msgstr "ă‚°ă«ăĽă—ĺ…¨ä˝“ă‚’ĺ‰Šé™¤ă—ăľă™ă‹ďĽź"
 
 msgid "Group deleted."
-msgstr "グループを削除しました。"
+msgstr "ă‚°ă«ăĽă—ă‚’ĺ‰Šé™¤ă—ăľă—ăźă€‚"
 
 msgid "from %s / night"
-msgstr "%s から / 泊"
+msgstr "%s ă‹ă‚‰ / ćłŠ"
 
 msgid "from %s / stay"
-msgstr "%s から / 滞在"
+msgstr "%s ă‹ă‚‰ / ć»žĺś¨"
 
 msgid "from %s / person"
-msgstr "%s から / 人"
+msgstr "%s ă‹ă‚‰ / äşş"
 
 msgid "per unit / night"
-msgstr "1部屋 / 泊"
+msgstr "1é¨ĺ±‹ / ćłŠ"
 
 msgid "per person / night"
-msgstr "1人 / 泊"
+msgstr "1äşş / ćłŠ"
 
 msgid "Calendar Price Display"
-msgstr "カレンダーの価格表示"
+msgstr "ă‚«ă¬ăłă€ăĽă®äľˇć Ľčˇ¨ç¤ş"
 
 msgid "Hidden (default)"
-msgstr "非表示（デフォルト）"
+msgstr "éťžčˇ¨ç¤şďĽă‡ă•ă‚©ă«ăďĽ‰"
 
 msgid "Show nightly price"
-msgstr "1泊の価格を表示"
+msgstr "1ćłŠă®äľˇć Ľă‚’čˇ¨ç¤ş"
 
 msgid "Show discount / surcharge only"
-msgstr "割引/追加料金のみ表示"
+msgstr "ĺ‰˛ĺĽ•/čż˝ĺŠ ć–™é‡‘ă®ăżčˇ¨ç¤ş"
 
 msgid ""
 "Controls what is shown in each calendar day cell. Per-apartment override is "
 "available in the apartment editor."
-msgstr "各カレンダーセルに表示される内容を制御します。アパートごとの上書きはアパート編集画面で設定できます。"
+msgstr "ĺ„ă‚«ă¬ăłă€ăĽă‚»ă«ă«čˇ¨ç¤şă•ă‚Śă‚‹ĺ†…ĺ®ąă‚’ĺ¶ĺľˇă—ăľă™ă€‚ă‚˘ă‘ăĽăă”ă¨ă®ä¸Šć›¸ăŤăŻă‚˘ă‘ăĽăç·¨é›†ç”»éť˘ă§č¨­ĺ®šă§ăŤăľă™ă€‚"
 
 msgid "Calendar Price Badge"
-msgstr "カレンダー価格バッジ"
+msgstr "ă‚«ă¬ăłă€ăĽäľˇć Ľăăă‚¸"
 
 msgid "Badge Background Color"
-msgstr "バッジ背景色"
+msgstr "ăăă‚¸čŚć™Żč‰˛"
 
 msgid "Badge Text Color"
-msgstr "バッジテキスト色"
+msgstr "ăăă‚¸ă†ă‚­ă‚ąăč‰˛"
 
 msgid "Badge Font Size (px)"
-msgstr "バッジフォントサイズ（px）"
+msgstr "ăăă‚¸ă•ă‚©ăłăă‚µă‚¤ă‚şďĽpxďĽ‰"
 
 msgid "Discount Strip Color"
-msgstr "割引ストライプ色"
+msgstr "ĺ‰˛ĺĽ•ă‚ąăă©ă‚¤ă—č‰˛"
 
 msgid "Surcharge Strip Color"
-msgstr "追加料金ストライプ色"
+msgstr "čż˝ĺŠ ć–™é‡‘ă‚ąăă©ă‚¤ă—č‰˛"
 
 msgid "Price Mode Label Color"
-msgstr "価格モードラベル色"
+msgstr "äľˇć Ľă˘ăĽă‰ă©ă™ă«č‰˛"
 
 msgid "Price Mode Label Size (px)"
-msgstr "価格モードラベルサイズ（px）"
+msgstr "äľˇć Ľă˘ăĽă‰ă©ă™ă«ă‚µă‚¤ă‚şďĽpxďĽ‰"
 
 msgid "Price Mode Label Style"
-msgstr "価格モードラベルスタイル"
+msgstr "äľˇć Ľă˘ăĽă‰ă©ă™ă«ă‚ąă‚żă‚¤ă«"
 
 msgid "Italic"
-msgstr "イタリック"
+msgstr "ă‚¤ă‚żăŞăă‚Ż"
 
 msgid "Global default"
-msgstr "グローバルデフォルト"
+msgstr "ă‚°ă­ăĽăă«ă‡ă•ă‚©ă«ă"
 
 #: includes/admin.php:1989
 msgid "Highlight"
-msgstr "ハイライト"
+msgstr "ăŹă‚¤ă©ă‚¤ă"
 
 #: includes/admin.php:1910
 msgid "Highlight in calendar"
-msgstr "カレンダーのハイライト"
+msgstr "ă‚«ă¬ăłă€ăĽă®ăŹă‚¤ă©ă‚¤ă"
 
 #: includes/admin.php:1256
 msgid "Show nightly price (default)"
-msgstr "1 泊あたりの料金を表示 (デフォルト)"
+msgstr "1 ćłŠă‚ăźă‚Šă®ć–™é‡‘ă‚’čˇ¨ç¤ş (ă‡ă•ă‚©ă«ă)"
 
 #: includes/admin.php:1255 includes/cpt.php:199
 msgid "Hidden"
-msgstr "隠れた"
+msgstr "éš ă‚Śăź"
 
 #: includes/admin.php:3154
 msgid "Pair"
-msgstr "ペア"
+msgstr "ăšă‚˘"
 
 #: includes/admin.php:3134
 msgid "- Unpair / no booking -"
-msgstr "- ペアリング解除 / 予約なし -"
+msgstr "- ăšă‚˘ăŞăłă‚°č§Łé™¤ / äşç´„ăŞă— -"
 
 #: includes/admin.php:3126
 msgid "Not linked"
-msgstr "リンクされていません"
+msgstr "ăŞăłă‚Żă•ă‚Śă¦ă„ăľă›ă‚“"
 
 #: includes/admin.php:3124
 msgid "Mixed group (different links)"
-msgstr "混合グループ (異なるリンク)"
+msgstr "ć··ĺă‚°ă«ăĽă— (ç•°ăŞă‚‹ăŞăłă‚Ż)"
 
 #: includes/admin.php:3068
 msgid "Linked Booking"
-msgstr "リンクされた予約"
+msgstr "ăŞăłă‚Żă•ă‚Śăźäşç´„"
 
 #: includes/admin.php:2982
 msgid "Pairing removed."
-msgstr "ペアリングが解除されました。"
+msgstr "ăšă‚˘ăŞăłă‚°ăŚč§Łé™¤ă•ă‚Śăľă—ăźă€‚"
 
 #: includes/admin.php:2980
 msgid "Registration group paired with booking."
-msgstr "予約とペアになった登録グループ。"
+msgstr "äşç´„ă¨ăšă‚˘ă«ăŞăŁăźç™»éŚ˛ă‚°ă«ăĽă—ă€‚"
 
 #: includes/admin.php:2977
 msgid "Unable to update pairing."
-msgstr "ペアリングを更新できません。"
+msgstr "ăšă‚˘ăŞăłă‚°ă‚’ć›´ć–°ă§ăŤăľă›ă‚“ă€‚"
 
 #: includes/admin.php:2959
 msgid "Selected booking is not compatible with this registration group."
-msgstr "選択した予約はこの登録グループと互換性がありません。"
+msgstr "é¸ćŠžă—ăźäşç´„ăŻă“ă®ç™»éŚ˛ă‚°ă«ăĽă—ă¨äş’ćŹ›ć€§ăŚă‚ă‚Šăľă›ă‚“ă€‚"
 
 #: includes/admin.php:2938 includes/admin.php:2942
 msgid "Registration group not found."
-msgstr "登録グループが見つかりません。"
+msgstr "ç™»éŚ˛ă‚°ă«ăĽă—ăŚč¦‹ă¤ă‹ă‚Šăľă›ă‚“ă€‚"
 
 #: includes/admin.php:947
 msgid "Edit note"
-msgstr "メモを編集する"
+msgstr "ăˇă˘ă‚’ç·¨é›†ă™ă‚‹"
 
 #: includes/admin.php:494
 msgid "Imported reservations can only edit note."
-msgstr "インポートされた予約はメモのみを編集できます。"
+msgstr "ă‚¤ăłăťăĽăă•ă‚Śăźäşç´„ăŻăˇă˘ă®ăżă‚’ç·¨é›†ă§ăŤăľă™ă€‚"
 
 #: includes/admin.php:491
 msgid "Edit booking"
-msgstr "予約を編集する"
+msgstr "äşç´„ă‚’ç·¨é›†ă™ă‚‹"
 
 #: includes/admin.php:491
 msgid "Edit imported booking note"
-msgstr "インポートされた予約メモを編集する"
+msgstr "ă‚¤ăłăťăĽăă•ă‚Śăźäşç´„ăˇă˘ă‚’ç·¨é›†ă™ă‚‹"
 
 #: includes/admin.php:460
 msgid "Booking updated."
-msgstr "予約を更新しました。"
+msgstr "äşç´„ă‚’ć›´ć–°ă—ăľă—ăźă€‚"
 
 #: includes/admin.php:453
 msgid ""
 "Unable to save changes. The selected dates may conflict with another "
 "booking."
-msgstr "変更を保存できません。選択した日付は別の予約と競合する可能性があります。"
+msgstr "ĺ¤‰ć›´ă‚’äżťĺ­ă§ăŤăľă›ă‚“ă€‚é¸ćŠžă—ăźć—Ąä»ăŻĺĄă®äşç´„ă¨ç«¶ĺă™ă‚‹ĺŹŻč˝ć€§ăŚă‚ă‚Šăľă™ă€‚"
 
 #: includes/admin.php:394
 msgid "Invalid date range."
-msgstr "日付範囲が無効です。"
+msgstr "ć—Ąä»çŻ„ĺ›˛ăŚç„ˇĺŠąă§ă™ă€‚"
 
 #: includes/admin.php:390
 msgid "Invalid unit selected."
-msgstr "無効なユニットが選択されました。"
+msgstr "ç„ˇĺŠąăŞă¦ă‹ăăăŚé¸ćŠžă•ă‚Śăľă—ăźă€‚"
 
 #: includes/admin.php:359
 msgid "Note updated."
-msgstr "ノートが更新されました。"
+msgstr "ăŽăĽăăŚć›´ć–°ă•ă‚Śăľă—ăźă€‚"
 
 #: includes/admin.php:357
 msgid "Unable to save changes."
-msgstr "変更を保存できません。"
+msgstr "ĺ¤‰ć›´ă‚’äżťĺ­ă§ăŤăľă›ă‚“ă€‚"
 
 #: includes/admin.php:344 includes/admin.php:348 includes/admin.php:477
 msgid "Booking not found."
-msgstr "予約が見つかりませんでした。"
+msgstr "äşç´„ăŚč¦‹ă¤ă‹ă‚Šăľă›ă‚“ă§ă—ăźă€‚"
 
 #: includes/shortcodes.php:821
 msgid "Direct booking"
-msgstr "直接予約"
+msgstr "ç›´ćŽĄäşç´„"
 
 #: includes/shortcodes.php:764 includes/shortcodes.php:854
 msgid "- select -"
-msgstr "- 選択 -"
+msgstr "- é¸ćŠž -"
 
 #. translators: %d: number of nights
 #: includes/shortcodes.php:678
 msgid "Maximum stay is %1$d nights."
-msgstr "最大宿泊日数は%1$d泊です。"
+msgstr "ćś€ĺ¤§ĺ®żćłŠć—Ąć•°ăŻ%1$dćłŠă§ă™ă€‚"
 
 #. translators: %d: number of nights
 #: includes/shortcodes.php:676
 msgid "Minimum stay is %1$d nights."
-msgstr "最低宿泊日数は%1$d泊です。"
+msgstr "ćś€ä˝Žĺ®żćłŠć—Ąć•°ăŻ%1$dćłŠă§ă™ă€‚"
 
 #: includes/shortcodes.php:659
 msgid "Loading..."
-msgstr "読み込み中..."
+msgstr "čŞ­ăżčľĽăżä¸­..."
 
 #. translators: %d: number of imported or updated blocks
 #: includes/ical.php:173
 msgid "Done. Imported/updated blocks: %d"
-msgstr "終わり。インポート/更新されたブロック: %d"
+msgstr "çµ‚ă‚Źă‚Šă€‚ă‚¤ăłăťăĽă/ć›´ć–°ă•ă‚Śăźă–ă­ăă‚Ż: %d"
 
 #: includes/emails.php:348
 msgid "Address:"
-msgstr "住所："
+msgstr "ä˝Źć‰€ďĽš"
 
 #: includes/emails.php:346
 msgid "Name:"
-msgstr "名前："
+msgstr "ĺŤĺ‰ŤďĽš"
 
 #: includes/emails.php:276
 msgid "Booking Reference:"
-msgstr "予約番号:"
+msgstr "äşç´„ç•ŞĺŹ·:"
 
 #: includes/emails.php:273
 msgid "Booking Source:"
-msgstr "予約元:"
+msgstr "äşç´„ĺ…:"
 
 #. translators: 1: count, 2: apartment title
 #: includes/emails.php:269
 msgid "New guest registration received for %2$s (%1$d guest)"
 msgid_plural "New guest registration received for %2$s (%1$d guests)"
-msgstr[0] "%2$s (%1$d ゲスト) の新規ゲスト登録を受け取りました"
-msgstr[1] "%2$s 件の新規ゲスト登録を受け取りました (%1$d 件のゲスト)"
+msgstr[0] "%2$s (%1$d ă‚˛ă‚ąă) ă®ć–°č¦Źă‚˛ă‚ąăç™»éŚ˛ă‚’ĺŹ—ă‘ĺŹ–ă‚Šăľă—ăź"
+msgstr[1] "%2$s ä»¶ă®ć–°č¦Źă‚˛ă‚ąăç™»éŚ˛ă‚’ĺŹ—ă‘ĺŹ–ă‚Šăľă—ăź (%1$d ä»¶ă®ă‚˛ă‚ąă)"
 
 #: includes/cpt.php:260
 msgid ""
 "Seasonal prices (Christmas, New Year, weekend...) can be set in the "
 "'Apartments -> Rates' menu."
-msgstr "季節料金（クリスマス、新年、週末など）は、「アパートメント -> 料金」メニューで設定できます。"
+msgstr "ĺ­ŁçŻ€ć–™é‡‘ďĽă‚ŻăŞă‚ąăžă‚ąă€ć–°ĺą´ă€é€±ćś«ăŞă©ďĽ‰ăŻă€ă€Śă‚˘ă‘ăĽăăˇăłă -> ć–™é‡‘ă€Ťăˇă‹ăĄăĽă§č¨­ĺ®šă§ăŤăľă™ă€‚"
 
 #: includes/cpt.php:128
 msgid "Guest registration form with a custom heading in English."
-msgstr "英語のカスタム見出しが付いたゲスト登録フォーム。"
+msgstr "č‹±čŞžă®ă‚«ă‚ąă‚żă č¦‹ĺ‡şă—ăŚä»ă„ăźă‚˛ă‚ąăç™»éŚ˛ă•ă‚©ăĽă ă€‚"
 
 #: includes/cpt.php:121
 msgid ""
 "Locale code for the form language (e.g. cs_CZ, de_DE, en_US). If omitted, "
 "the site language is used."
-msgstr "フォーム言語のロケール コード (例: cs_CZ、de_DE、en_US)。省略した場合は、サイトの言語が使用されます。"
+msgstr "ă•ă‚©ăĽă č¨€čŞžă®ă­ă‚±ăĽă« ă‚łăĽă‰ (äľ‹: cs_CZă€de_DEă€en_US)ă€‚çśç•Ąă—ăźĺ ´ĺăŻă€ă‚µă‚¤ăă®č¨€čŞžăŚä˝żç”¨ă•ă‚Śăľă™ă€‚"
 
 #: includes/cpt.php:120
 msgid ""
 "Custom heading shown above the form. If omitted, the apartment name is used."
-msgstr "フォームの上に表示されるカスタム見出し。省略した場合はアパートメント名が使用されます。"
+msgstr "ă•ă‚©ăĽă ă®ä¸Šă«čˇ¨ç¤şă•ă‚Śă‚‹ă‚«ă‚ąă‚żă č¦‹ĺ‡şă—ă€‚çśç•Ąă—ăźĺ ´ĺăŻă‚˘ă‘ăĽăăˇăłăĺŤăŚä˝żç”¨ă•ă‚Śăľă™ă€‚"
 
 #: includes/cpt.php:118
 msgid "vstrb_guest_registration"
@@ -1663,7 +1669,7 @@ msgstr "vstrb_booking_form / vstrb_availability_calendar"
 
 #: includes/admin.php:3171
 msgid "Document"
-msgstr "書類"
+msgstr "ć›¸éˇž"
 
 #: includes/admin.php:3167
 msgid "ID"
@@ -1671,23 +1677,23 @@ msgstr "ID"
 
 #: includes/admin.php:3067
 msgid "Submitted"
-msgstr "提出済み"
+msgstr "ćŹĺ‡şć¸ăż"
 
 #: includes/admin.php:3062
 msgid "Stay"
-msgstr "滞在する"
+msgstr "ć»žĺś¨ă™ă‚‹"
 
 #: includes/admin.php:3052
 msgid "Filter"
-msgstr "フィルター"
+msgstr "ă•ă‚Łă«ă‚żăĽ"
 
 #: includes/admin.php:3045
 msgid "- All Apartments -"
-msgstr "- すべてのアパートメント -"
+msgstr "- ă™ăąă¦ă®ă‚˘ă‘ăĽăăˇăłă -"
 
 #: includes/admin.php:2621
 msgid "Security check failed."
-msgstr "セキュリティチェックに失敗しました。"
+msgstr "ă‚»ă‚­ăĄăŞă†ă‚Łăă‚§ăă‚Żă«ĺ¤±ć•—ă—ăľă—ăźă€‚"
 
 #: includes/admin.php:2561 includes/admin.php:2586
 msgid "URL"
@@ -1695,59 +1701,59 @@ msgstr "URL"
 
 #: includes/admin.php:2537
 msgid "iCal feed not found."
-msgstr "iCal フィードが見つかりません。"
+msgstr "iCal ă•ă‚ŁăĽă‰ăŚč¦‹ă¤ă‹ă‚Šăľă›ă‚“ă€‚"
 
 #. translators: %d: number of removed future iCal blocks
 #: includes/admin.php:2530
 msgid "iCal feed deleted. Removed future imported blocks: %d"
-msgstr "iCal フィードが削除されました。今後インポートされるブロックを削除しました: %d"
+msgstr "iCal ă•ă‚ŁăĽă‰ăŚĺ‰Šé™¤ă•ă‚Śăľă—ăźă€‚ä»ŠĺľŚă‚¤ăłăťăĽăă•ă‚Śă‚‹ă–ă­ăă‚Żă‚’ĺ‰Šé™¤ă—ăľă—ăź: %d"
 
 #: includes/admin.php:2254
 msgid "Spread"
-msgstr "広める"
+msgstr "ĺşă‚ă‚‹"
 
 #: includes/admin.php:1929
 msgid "weekend"
-msgstr "週末"
+msgstr "é€±ćś«"
 
 #. translators: 1: per unit/night rule, 2: weekend rule
 #: includes/admin.php:1927
 msgid "Most discounts should use %1$s or %2$s"
-msgstr "ほとんどの割引では %1$s または %2$s を使用する必要があります。"
+msgstr "ă»ă¨ă‚“ă©ă®ĺ‰˛ĺĽ•ă§ăŻ %1$s ăľăźăŻ %2$s ă‚’ä˝żç”¨ă™ă‚‹ĺż…č¦ăŚă‚ă‚Šăľă™ă€‚"
 
 #: includes/admin.php:1891
 msgid "(e.g. Summer Season, Long Stay Discount)"
-msgstr "（例：サマーシーズン、長期滞在割引）"
+msgstr "ďĽäľ‹ďĽšă‚µăžăĽă‚·ăĽă‚şăłă€é•·ćśźć»žĺś¨ĺ‰˛ĺĽ•ďĽ‰"
 
 #: includes/admin.php:1228
 msgid "Comma separated 2-letter language codes, e.g. cs,en,de,pl."
-msgstr "カンマ区切りの 2 文字の言語コード。例: cs、en、de、pl。"
+msgstr "ă‚«ăłăžĺŚşĺ‡ă‚Šă® 2 ć–‡ĺ­—ă®č¨€čŞžă‚łăĽă‰ă€‚äľ‹: csă€enă€deă€plă€‚"
 
 #: includes/admin.php:1225
 msgid "Available Languages"
-msgstr "利用可能な言語"
+msgstr "ĺ©ç”¨ĺŹŻč˝ăŞč¨€čŞž"
 
 #: includes/admin.php:979 includes/emails.php:134
 msgid "Selected Services:"
-msgstr "選択されたサービス:"
+msgstr "é¸ćŠžă•ă‚Śăźă‚µăĽă“ă‚ą:"
 
 #: includes/admin.php:945
 msgid "Set to Pending"
-msgstr "保留に設定"
+msgstr "äżťç•™ă«č¨­ĺ®š"
 
 #. translators: %d: number of selected services
 #: includes/admin.php:927
 msgid "%d selected services"
-msgstr "%d の選択されたサービス"
+msgstr "%d ă®é¸ćŠžă•ă‚Śăźă‚µăĽă“ă‚ą"
 
 #. translators: 1: start index, 2: end index, 3: total count
 #: includes/admin.php:830
 msgid "Showing %1$d-%2$d of %3$d bookings"
-msgstr "%3$d件中%1$d-%2$d件の予約を表示しています"
+msgstr "%3$dä»¶ä¸­%1$d-%2$dä»¶ă®äşç´„ă‚’čˇ¨ç¤şă—ă¦ă„ăľă™"
 
 #: includes/admin.php:325
 msgid "Booking set to pending."
-msgstr "予約は保留に設定されています。"
+msgstr "äşç´„ăŻäżťç•™ă«č¨­ĺ®šă•ă‚Śă¦ă„ăľă™ă€‚"
 
 #. Author URI of the plugin
 #: vachr-short-term-rental-reservations.php
@@ -1757,7 +1763,7 @@ msgstr "https://vachr.cz"
 #. Author of the plugin
 #: vachr-short-term-rental-reservations.php
 msgid "Radomir Vachr"
-msgstr "ラドミール・ヴァクル"
+msgstr "ă©ă‰ăźăĽă«ă»ă´ă‚ˇă‚Żă«"
 
 #. Description of the plugin
 #: vachr-short-term-rental-reservations.php
@@ -1770,10 +1776,10 @@ msgid ""
 "and automated email notifications. Lightweight, collision-protected, and "
 "fully translatable."
 msgstr ""
-"WordPress 用のプロフェッショナルな短期レンタル予約エンジン。高度な季節料金 "
-"(夏期、冬期、祝日)、動的割引、および複数通貨のサポートが含まれます。双方向の iCal 統合により、Airbnb、Booking.com "
-"などと簡単に同期できます。応答性の高いフロントエンド カレンダー、カスタマイズ可能な連絡先フィールド、追加サービス "
-"(清掃、駐車場など)、および自動電子メール通知が特徴です。軽量で、衝突から保護され、完全に移動可能です。"
+"WordPress ç”¨ă®ă—ă­ă•ă‚§ăă‚·ă§ăŠă«ăŞçź­ćśźă¬ăłă‚żă«äşç´„ă‚¨ăłă‚¸ăłă€‚é«ĺş¦ăŞĺ­ŁçŻ€ć–™é‡‘ "
+"(ĺ¤Źćśźă€ĺ†¬ćśźă€çĄťć—Ą)ă€ĺ‹•çš„ĺ‰˛ĺĽ•ă€ăŠă‚ăłč¤‡ć•°é€šč˛¨ă®ă‚µăťăĽăăŚĺ«ăľă‚Śăľă™ă€‚ĺŹŚć–ąĺ‘ă® iCal çµ±ĺă«ă‚ă‚Šă€Airbnbă€Booking.com "
+"ăŞă©ă¨ç°ˇĺŤă«ĺŚćśźă§ăŤăľă™ă€‚ĺżśç­”ć€§ă®é«ă„ă•ă­ăłăă‚¨ăłă‰ ă‚«ă¬ăłă€ăĽă€ă‚«ă‚ąă‚żăžă‚¤ă‚şĺŹŻč˝ăŞé€Łçµˇĺ…ă•ă‚ŁăĽă«ă‰ă€čż˝ĺŠ ă‚µăĽă“ă‚ą "
+"(ć¸…ćŽă€é§č»Šĺ ´ăŞă©)ă€ăŠă‚ăłč‡Şĺ‹•é›»ĺ­ăˇăĽă«é€šçźĄăŚç‰ąĺľ´ă§ă™ă€‚č»˝é‡Źă§ă€čˇťçŞă‹ă‚‰äżťč­·ă•ă‚Śă€ĺ®Śĺ…¨ă«ç§»ĺ‹•ĺŹŻč˝ă§ă™ă€‚"
 
 msgid "Add Billing Details"
 msgstr "Add Billing Details"
@@ -1879,374 +1885,374 @@ msgid "Save guest"
 msgstr "Save guest"
 
 msgid "Actions"
-msgstr "アクション"
+msgstr "ă‚˘ă‚Żă‚·ă§ăł"
 
 msgid "All methods"
-msgstr "すべてのメソッド"
+msgstr "ă™ăąă¦ă®ăˇă‚˝ăă‰"
 
 msgid "All statuses"
-msgstr "すべてのステータス"
+msgstr "ă™ăąă¦ă®ă‚ąă†ăĽă‚żă‚ą"
 
 msgid "Apply Filters"
-msgstr "フィルターを適用する"
+msgstr "ă•ă‚Łă«ă‚żăĽă‚’é©ç”¨ă™ă‚‹"
 
 msgid "Auto-confirm Booking After Payment"
-msgstr "支払い後の予約の自動確認"
+msgstr "ć”Żć‰•ă„ĺľŚă®äşç´„ă®č‡Şĺ‹•ç˘şčŞŤ"
 
 msgid "Automatically set booking status to confirmed when payment is matched."
-msgstr "支払いが一致すると、予約ステータスが自動的に確認済みに設定されます。"
+msgstr "ć”Żć‰•ă„ăŚä¸€č‡´ă™ă‚‹ă¨ă€äşç´„ă‚ąă†ăĽă‚żă‚ąăŚč‡Şĺ‹•çš„ă«ç˘şčŞŤć¸ăżă«č¨­ĺ®šă•ă‚Śăľă™ă€‚"
 
 msgid "Bank Notify URL"
-msgstr "銀行通知 URL"
+msgstr "éŠ€čˇŚé€šçźĄ URL"
 
 msgid "Bank transfer"
-msgstr "銀行振込"
+msgstr "éŠ€čˇŚćŚŻčľĽ"
 
 msgid "Bank Transfer"
-msgstr "銀行振込"
+msgstr "éŠ€čˇŚćŚŻčľĽ"
 
 msgid "Bank Transfer Instructions"
-msgstr "銀行振込のご案内"
+msgstr "éŠ€čˇŚćŚŻčľĽă®ă”ćˇĺ†…"
 
 msgid "Bank Webhook Token"
-msgstr "銀行 Webhook トークン"
+msgstr "éŠ€čˇŚ Webhook ăăĽă‚Żăł"
 
 msgid "Billing City"
-msgstr "請求市"
+msgstr "č«‹ć±‚ĺ¸‚"
 
 msgid "Billing Country"
-msgstr "請求先の国"
+msgstr "č«‹ć±‚ĺ…ă®ĺ›˝"
 
 msgid "Billing Details"
-msgstr "請求の詳細"
+msgstr "č«‹ć±‚ă®č©łç´°"
 
 msgid "Billing enabled"
-msgstr "課金が有効になっています"
+msgstr "čŞ˛é‡‘ăŚćś‰ĺŠąă«ăŞăŁă¦ă„ăľă™"
 
 msgid "Billing Name"
-msgstr "請求先名"
+msgstr "č«‹ć±‚ĺ…ĺŤ"
 
 msgid "Billing Street"
-msgstr "ビリングストリート"
+msgstr "ă“ăŞăłă‚°ă‚ąăăŞăĽă"
 
 msgid "Booking"
-msgstr "予約"
+msgstr "äşç´„"
 
 msgid "Booking Behavior"
-msgstr "予約行動"
+msgstr "äşç´„čˇŚĺ‹•"
 
 msgid "Booking Form Payment Shortcode"
-msgstr "予約フォーム支払いショートコード"
+msgstr "äşç´„ă•ă‚©ăĽă ć”Żć‰•ă„ă‚·ă§ăĽăă‚łăĽă‰"
 
 msgid "Booking ID"
-msgstr "予約ID"
+msgstr "äşç´„ID"
 
 msgid "Calendar"
-msgstr "カレンダー"
+msgstr "ă‚«ă¬ăłă€ăĽ"
 
 msgid "Cash"
-msgstr "現金"
+msgstr "çŹľé‡‘"
 
 msgid "Clear Filters"
-msgstr "フィルターをクリアする"
+msgstr "ă•ă‚Łă«ă‚żăĽă‚’ă‚ŻăŞă‚˘ă™ă‚‹"
 
 msgid "Company ID"
-msgstr "会社ID"
+msgstr "äĽšç¤ľID"
 
 msgid ""
 "Copy Signing secret (whsec_...) from Stripe webhook details and paste it "
 "below."
-msgstr "Stripe Webhook の詳細から署名シークレット (whsec_...) をコピーし、下に貼り付けます。"
+msgstr "Stripe Webhook ă®č©łç´°ă‹ă‚‰ç˝˛ĺŤă‚·ăĽă‚Żă¬ăă (whsec_...) ă‚’ă‚łă”ăĽă—ă€ä¸‹ă«č˛Ľă‚Šä»ă‘ăľă™ă€‚"
 
 msgid "Currency"
-msgstr "通貨"
+msgstr "é€šč˛¨"
 
 msgid "Customer"
-msgstr "お客様"
+msgstr "ăŠĺ®˘ć§"
 
 msgid "Edit Invoice"
-msgstr "請求書の編集"
+msgstr "č«‹ć±‚ć›¸ă®ç·¨é›†"
 
 msgid "Endpoint URL:"
-msgstr "エンドポイント URL:"
+msgstr "ă‚¨ăłă‰ăťă‚¤ăłă URL:"
 
 msgid "Fill in billing details for selected payment method."
-msgstr "選択した支払い方法の請求詳細を入力します。"
+msgstr "é¸ćŠžă—ăźć”Żć‰•ă„ć–ąćł•ă®č«‹ć±‚č©łç´°ă‚’ĺ…ĄĺŠ›ă—ăľă™ă€‚"
 
 msgid "Filters"
-msgstr "フィルター"
+msgstr "ă•ă‚Łă«ă‚żăĽ"
 
 msgid "Guest Registrations"
-msgstr "ゲスト登録"
+msgstr "ă‚˛ă‚ąăç™»éŚ˛"
 
 msgid "iCal Imports"
-msgstr "iCal インポート"
+msgstr "iCal ă‚¤ăłăťăĽă"
 
 msgid "Invoice"
-msgstr "請求書"
+msgstr "č«‹ć±‚ć›¸"
 
 msgid "Invoice not found."
-msgstr "請求書が見つかりません。"
+msgstr "č«‹ć±‚ć›¸ăŚč¦‹ă¤ă‹ă‚Šăľă›ă‚“ă€‚"
 
 msgid "Invoice Number"
-msgstr "請求書番号"
+msgstr "č«‹ć±‚ć›¸ç•ŞĺŹ·"
 
 msgid "Invoice Status"
-msgstr "請求書のステータス"
+msgstr "č«‹ć±‚ć›¸ă®ă‚ąă†ăĽă‚żă‚ą"
 
 msgid "Invoice Total"
-msgstr "請求書の合計"
+msgstr "č«‹ć±‚ć›¸ă®ĺč¨"
 
 msgid "Invoice updated."
-msgstr "請求書が更新されました。"
+msgstr "č«‹ć±‚ć›¸ăŚć›´ć–°ă•ă‚Śăľă—ăźă€‚"
 
 msgid "Invoice/payment tables are not available."
-msgstr "請求書/支払表は利用できません。"
+msgstr "č«‹ć±‚ć›¸/ć”Żć‰•čˇ¨ăŻĺ©ç”¨ă§ăŤăľă›ă‚“ă€‚"
 
 msgid "Invoices & Transactions"
-msgstr "請求書と取引"
+msgstr "č«‹ć±‚ć›¸ă¨ĺŹ–ĺĽ•"
 
 msgid "Invoicing"
-msgstr "請求書発行"
+msgstr "č«‹ć±‚ć›¸ç™şčˇŚ"
 
 msgid "Localization & Currency"
-msgstr "ローカリゼーションと通貨"
+msgstr "ă­ăĽă‚«ăŞă‚ĽăĽă‚·ă§ăłă¨é€šč˛¨"
 
 msgid "Mark Paid"
-msgstr "支払い済みとしてマークする"
+msgstr "ć”Żć‰•ă„ć¸ăżă¨ă—ă¦ăžăĽă‚Żă™ă‚‹"
 
 msgid "No bookings found."
-msgstr "予約が見つかりませんでした。"
+msgstr "äşç´„ăŚč¦‹ă¤ă‹ă‚Šăľă›ă‚“ă§ă—ăźă€‚"
 
 msgid "No invoices or payments found."
-msgstr "請求書または支払いが見つかりません。"
+msgstr "č«‹ć±‚ć›¸ăľăźăŻć”Żć‰•ă„ăŚč¦‹ă¤ă‹ă‚Šăľă›ă‚“ă€‚"
 
 msgid ""
 "Open Stripe Dashboard -> Developers -> API keys and copy Publishable key "
 "(pk_...) and Secret key (sk_...)."
 msgstr ""
-"Stripe ダッシュボード -> 開発者 -> API キーを開き、公開可能キー (pk_...) と秘密キー (sk_...) をコピーします。"
+"Stripe ă€ăă‚·ăĄăśăĽă‰ -> é–‹ç™şč€… -> API ă‚­ăĽă‚’é–‹ăŤă€ĺ…¬é–‹ĺŹŻč˝ă‚­ăĽ (pk_...) ă¨ç§ĺŻ†ă‚­ăĽ (sk_...) ă‚’ă‚łă”ăĽă—ăľă™ă€‚"
 
 msgid "Open Stripe Dashboard -> Developers -> Webhooks -> Add endpoint."
-msgstr "Stripe ダッシュボード -> 開発者 -> Webhook -> エンドポイントの追加を開きます。"
+msgstr "Stripe ă€ăă‚·ăĄăśăĽă‰ -> é–‹ç™şč€… -> Webhook -> ă‚¨ăłă‰ăťă‚¤ăłăă®čż˝ĺŠ ă‚’é–‹ăŤăľă™ă€‚"
 
 msgid "Optional. Leave empty to use current booking page URL."
-msgstr "オプション。現在の予約ページの URL を使用するには、空白のままにします。"
+msgstr "ă‚Şă—ă‚·ă§ăłă€‚çŹľĺś¨ă®äşç´„ăšăĽă‚¸ă® URL ă‚’ä˝żç”¨ă™ă‚‹ă«ăŻă€ç©şç™˝ă®ăľăľă«ă—ăľă™ă€‚"
 
 msgid "Paid At"
-msgstr "支払い先"
+msgstr "ć”Żć‰•ă„ĺ…"
 
 msgid "Paste keys below and save this page."
-msgstr "以下のキーを貼り付けて、このページを保存します。"
+msgstr "ä»Ąä¸‹ă®ă‚­ăĽă‚’č˛Ľă‚Šä»ă‘ă¦ă€ă“ă®ăšăĽă‚¸ă‚’äżťĺ­ă—ăľă™ă€‚"
 
 msgid "Payment"
-msgstr "支払い"
+msgstr "ć”Żć‰•ă„"
 
 msgid "Payment card (Stripe)"
-msgstr "決済カード（ストライプ）"
+msgstr "ć±şć¸ă‚«ăĽă‰ďĽă‚ąăă©ă‚¤ă—ďĽ‰"
 
 msgid "Payment has been successfully completed. Thank you!"
-msgstr "支払いは正常に完了しました。ありがとう！"
+msgstr "ć”Żć‰•ă„ăŻć­Łĺ¸¸ă«ĺ®Śäş†ă—ăľă—ăźă€‚ă‚ă‚ŠăŚă¨ă†ďĽ"
 
 msgid "Payment marked as paid and invoice matched."
-msgstr "支払いは支払い済みとしてマークされ、請求書は一致しました。"
+msgstr "ć”Żć‰•ă„ăŻć”Żć‰•ă„ć¸ăżă¨ă—ă¦ăžăĽă‚Żă•ă‚Śă€č«‹ć±‚ć›¸ăŻä¸€č‡´ă—ăľă—ăźă€‚"
 
 msgid "Payment Method"
-msgstr "支払方法"
+msgstr "ć”Żć‰•ć–ąćł•"
 
 msgid "Payment Status"
-msgstr "支払い状況"
+msgstr "ć”Żć‰•ă„çŠ¶ćł"
 
 msgid "Payments & Invoices"
-msgstr "支払いと請求書"
+msgstr "ć”Żć‰•ă„ă¨č«‹ć±‚ć›¸"
 
 msgid "Public key from Stripe (pk_...)."
-msgstr "Stripe からの公開キー (pk_...)。"
+msgstr "Stripe ă‹ă‚‰ă®ĺ…¬é–‹ă‚­ăĽ (pk_...)ă€‚"
 
 msgid "Redirecting to payment gateway..."
-msgstr "支払いゲートウェイにリダイレクトしています..."
+msgstr "ć”Żć‰•ă„ă‚˛ăĽăă‚¦ă‚§ă‚¤ă«ăŞă€ă‚¤ă¬ă‚Żăă—ă¦ă„ăľă™..."
 
 msgid "Save Invoice"
-msgstr "請求書の保存"
+msgstr "č«‹ć±‚ć›¸ă®äżťĺ­"
 
 msgid "Secret key from Stripe (sk_...)."
-msgstr "Stripe からの秘密キー (sk_...)。"
+msgstr "Stripe ă‹ă‚‰ă®ç§ĺŻ†ă‚­ăĽ (sk_...)ă€‚"
 
 msgid "Select event: checkout.session.completed"
-msgstr "イベントを選択: checkout.session.completed"
+msgstr "ă‚¤ă™ăłăă‚’é¸ćŠž: checkout.session.completed"
 
 msgid "Services"
-msgstr "サービス"
+msgstr "ă‚µăĽă“ă‚ą"
 
 msgid "Settings"
-msgstr "設定"
+msgstr "č¨­ĺ®š"
 
 msgid "Shared secret token for bank callback endpoint."
-msgstr "銀行コールバック エンドポイントの共有秘密トークン。"
+msgstr "éŠ€čˇŚă‚łăĽă«ăăă‚Ż ă‚¨ăłă‰ăťă‚¤ăłăă®ĺ…±ćś‰ç§ĺŻ†ăăĽă‚Żăłă€‚"
 
 msgid ""
 "Shown after bank transfer booking submission (IBAN, variable symbol, due "
 "date, etc.)."
-msgstr "銀行振込予約の送信後に表示されます（IBAN、可変記号、期限など）。"
+msgstr "éŠ€čˇŚćŚŻčľĽäşç´„ă®é€äżˇĺľŚă«čˇ¨ç¤şă•ă‚Śăľă™ďĽIBANă€ĺŹŻĺ¤‰č¨ĺŹ·ă€ćśźé™ăŞă©ďĽ‰ă€‚"
 
 msgid "Signing secret from Stripe webhook endpoint (whsec_...)."
-msgstr "Stripe Webhook エンドポイント (whsec_...) からの署名シークレット。"
+msgstr "Stripe Webhook ă‚¨ăłă‰ăťă‚¤ăłă (whsec_...) ă‹ă‚‰ă®ç˝˛ĺŤă‚·ăĽă‚Żă¬ăăă€‚"
 
 msgid "Status"
-msgstr "状態"
+msgstr "çŠ¶ć…‹"
 
 msgid "Stripe Cancel URL"
-msgstr "ストライプキャンセルURL"
+msgstr "ă‚ąăă©ă‚¤ă—ă‚­ăŁăłă‚»ă«URL"
 
 msgid "Stripe Gateway"
-msgstr "ストライプゲートウェイ"
+msgstr "ă‚ąăă©ă‚¤ă—ă‚˛ăĽăă‚¦ă‚§ă‚¤"
 
 msgid "Stripe Publishable Key"
-msgstr "ストライプ公開可能キー"
+msgstr "ă‚ąăă©ă‚¤ă—ĺ…¬é–‹ĺŹŻč˝ă‚­ăĽ"
 
 msgid "Stripe Secret Key"
-msgstr "ストライプ秘密鍵"
+msgstr "ă‚ąăă©ă‚¤ă—ç§ĺŻ†éŤµ"
 
 msgid "Stripe Setup Guide"
-msgstr "ストライプセットアップガイド"
+msgstr "ă‚ąăă©ă‚¤ă—ă‚»ăăă‚˘ăă—ă‚¬ă‚¤ă‰"
 
 msgid "Stripe Success URL"
-msgstr "ストライプの成功 URL"
+msgstr "ă‚ąăă©ă‚¤ă—ă®ćĺŠź URL"
 
 msgid "Stripe Webhook Secret"
-msgstr "Stripe Webhook シークレット"
+msgstr "Stripe Webhook ă‚·ăĽă‚Żă¬ăă"
 
 msgid "Styling"
-msgstr "スタイリング"
+msgstr "ă‚ąă‚żă‚¤ăŞăłă‚°"
 
 msgid ""
 "There was a problem with payment confirmation. Please try again or contact "
 "us."
-msgstr "支払い確認に問題が発生しました。もう一度お試しいただくか、お問い合わせください。"
+msgstr "ć”Żć‰•ă„ç˘şčŞŤă«ĺ•ŹéˇŚăŚç™şç”źă—ăľă—ăźă€‚ă‚‚ă†ä¸€ĺş¦ăŠč©¦ă—ă„ăźă ăŹă‹ă€ăŠĺ•Źă„ĺă‚Źă›ăŹă ă•ă„ă€‚"
 
 msgid "Total Amount"
-msgstr "合計金額"
+msgstr "ĺč¨é‡‘éˇŤ"
 
 msgid "Unable to mark payment as paid."
-msgstr "支払いを支払い済みとしてマークできません。"
+msgstr "ć”Żć‰•ă„ă‚’ć”Żć‰•ă„ć¸ăżă¨ă—ă¦ăžăĽă‚Żă§ăŤăľă›ă‚“ă€‚"
 
 msgid "Unable to save invoice."
-msgstr "請求書を保存できません。"
+msgstr "č«‹ć±‚ć›¸ă‚’äżťĺ­ă§ăŤăľă›ă‚“ă€‚"
 
 msgid "Unit"
-msgstr "ユニット"
+msgstr "ă¦ă‹ăă"
 
 msgid "Use shortcode attributes to enable/disable payment methods per form."
-msgstr "ショートコード属性を使用して、フォームごとに支払い方法を有効/無効にします。"
+msgstr "ă‚·ă§ăĽăă‚łăĽă‰ĺ±žć€§ă‚’ä˝żç”¨ă—ă¦ă€ă•ă‚©ăĽă ă”ă¨ă«ć”Żć‰•ă„ć–ąćł•ă‚’ćś‰ĺŠą/ç„ˇĺŠąă«ă—ăľă™ă€‚"
 
 msgid "VAT ID"
-msgstr "VAT番号"
+msgstr "VATç•ŞĺŹ·"
 
 msgid "Webhook URL"
-msgstr "WebhookのURL"
+msgstr "Webhookă®URL"
 
 msgid "ZIP Code"
-msgstr "郵便番号"
+msgstr "éµäľżç•ŞĺŹ·"
 
 msgid "Enable credit card payments via Stripe."
-msgstr "Stripe 経由でのクレジット カード支払いを有効にします。"
+msgstr "Stripe çµŚç”±ă§ă®ă‚Żă¬ă‚¸ăă ă‚«ăĽă‰ć”Żć‰•ă„ă‚’ćś‰ĺŠąă«ă—ăľă™ă€‚"
 
 msgid "Enable bank transfer payments."
-msgstr "銀行振込による支払いを有効にします。"
+msgstr "éŠ€čˇŚćŚŻčľĽă«ă‚ă‚‹ć”Żć‰•ă„ă‚’ćś‰ĺŠąă«ă—ăľă™ă€‚"
 
 msgid "Enable cash payments."
-msgstr "現金支払いを有効にします。"
+msgstr "çŹľé‡‘ć”Żć‰•ă„ă‚’ćś‰ĺŠąă«ă—ăľă™ă€‚"
 
 msgid ""
 "Shows the booking form in USD with credit card (Stripe), bank transfer, and "
 "cash payments enabled, displayed as a one-column grid for 3 months."
 msgstr ""
-"クレジット カード (Stripe)、銀行振込、現金支払いが有効になっている予約フォームを USD で表示し、3 か月間 1 "
-"列のグリッドとして表示します。"
+"ă‚Żă¬ă‚¸ăă ă‚«ăĽă‰ (Stripe)ă€éŠ€čˇŚćŚŻčľĽă€çŹľé‡‘ć”Żć‰•ă„ăŚćś‰ĺŠąă«ăŞăŁă¦ă„ă‚‹äşç´„ă•ă‚©ăĽă ă‚’ USD ă§čˇ¨ç¤şă—ă€3 ă‹ćśé–“ 1 "
+"ĺ—ă®ă‚°ăŞăă‰ă¨ă—ă¦čˇ¨ç¤şă—ăľă™ă€‚"
 
 msgid "When should this apply?"
-msgstr "いつ適用しますか？"
+msgstr "ă„ă¤é©ç”¨ă—ăľă™ă‹ďĽź"
 
 msgid "Specific dates"
-msgstr "特定の日付"
+msgstr "ç‰ąĺ®šă®ć—Ąä»"
 
 msgid "Selected months every year"
-msgstr "毎年の選択した月"
+msgstr "ćŻŽĺą´ă®é¸ćŠžă—ăźćś"
 
 msgid "Day-of-year range every year"
-msgstr "毎年の年内日範囲"
+msgstr "ćŻŽĺą´ă®ĺą´ĺ†…ć—ĄçŻ„ĺ›˛"
 
 msgid "Months in year"
-msgstr "年内の月"
+msgstr "ĺą´ĺ†…ă®ćś"
 
 msgid "Day from (1-366)"
-msgstr "開始日（1-366）"
+msgstr "é–‹ĺ§‹ć—ĄďĽ1-366ďĽ‰"
 
 msgid "Day to (1-366)"
-msgstr "終了日（1-366）"
+msgstr "çµ‚äş†ć—ĄďĽ1-366ďĽ‰"
 
 msgid "Supports wrap-around ranges, e.g. 350 to 20."
-msgstr "年末をまたぐ範囲に対応（例: 350 から 20）。"
+msgstr "ĺą´ćś«ă‚’ăľăźăçŻ„ĺ›˛ă«ĺŻľĺżśďĽäľ‹: 350 ă‹ă‚‰ 20ďĽ‰ă€‚"
 
 msgid "Please fill a valid 'From' date."
-msgstr "有効な「開始日」を入力してください。"
+msgstr "ćś‰ĺŠąăŞă€Śé–‹ĺ§‹ć—Ąă€Ťă‚’ĺ…ĄĺŠ›ă—ă¦ăŹă ă•ă„ă€‚"
 
 msgid "Please fill a valid 'To' date later than 'From'."
-msgstr "「開始日」より後の有効な「終了日」を入力してください。"
+msgstr "ă€Śé–‹ĺ§‹ć—Ąă€Ťă‚ă‚ŠĺľŚă®ćś‰ĺŠąăŞă€Śçµ‚äş†ć—Ąă€Ťă‚’ĺ…ĄĺŠ›ă—ă¦ăŹă ă•ă„ă€‚"
 
 msgid "Select at least one month."
-msgstr "少なくとも1つの月を選択してください。"
+msgstr "ĺ°‘ăŞăŹă¨ă‚‚1ă¤ă®ćśă‚’é¸ćŠžă—ă¦ăŹă ă•ă„ă€‚"
 
 msgid "Fill valid day-of-year values (1-366)."
-msgstr "有効な年内日（1-366）を入力してください。"
+msgstr "ćś‰ĺŠąăŞĺą´ĺ†…ć—ĄďĽ1-366ďĽ‰ă‚’ĺ…ĄĺŠ›ă—ă¦ăŹă ă•ă„ă€‚"
 
 msgid "Months:"
-msgstr "月:"
+msgstr "ćś:"
 
 msgid "Days in year:"
-msgstr "年内日:"
+msgstr "ĺą´ĺ†…ć—Ą:"
 
 msgid "Jan"
-msgstr "1月"
+msgstr "1ćś"
 
 msgid "Feb"
-msgstr "2月"
+msgstr "2ćś"
 
 msgid "Mar"
-msgstr "3月"
+msgstr "3ćś"
 
 msgid "Apr"
-msgstr "4月"
+msgstr "4ćś"
 
 msgid "May"
-msgstr "5月"
+msgstr "5ćś"
 
 msgid "Jun"
-msgstr "6月"
+msgstr "6ćś"
 
 msgid "Jul"
-msgstr "7月"
+msgstr "7ćś"
 
 msgid "Aug"
-msgstr "8月"
+msgstr "8ćś"
 
 msgid "Sep"
-msgstr "9月"
+msgstr "9ćś"
 
 msgid "Oct"
-msgstr "10月"
+msgstr "10ćś"
 
 msgid "Nov"
-msgstr "11月"
+msgstr "11ćś"
 
 msgid "Dec"
-msgstr "12月"
+msgstr "12ćś"
 
 msgid "Refundable deposit"
-msgstr "返金可能な保証金"
+msgstr "čż”é‡‘ĺŹŻč˝ăŞäżťč¨Ľé‡‘"
 
 msgid "Refundable deposit (per stay)"
-msgstr "返金可能な保証金（滞在ごと）"
+msgstr "čż”é‡‘ĺŹŻč˝ăŞäżťč¨Ľé‡‘ďĽć»žĺś¨ă”ă¨ďĽ‰"
 
 msgid "Discount (Fixed Amount per Stay)"
 msgstr "????????????"
@@ -2284,154 +2290,154 @@ msgid ""
 msgstr "???????????????????????????????????????????????"
 
 msgid "Translated Name"
-msgstr "翻訳名"
+msgstr "çż»č¨łĺŤ"
 
 msgid "Language"
-msgstr "言語"
+msgstr "č¨€čŞž"
 
 #: includes/admin.php
 msgid "Include Refundable Deposit in Online Payment"
-msgstr "オンライン決済に返金可能なデポジットを含める"
+msgstr "ă‚Şăłă©ă‚¤ăłć±şć¸ă«čż”é‡‘ĺŹŻč˝ăŞă‡ăťă‚¸ăăă‚’ĺ«ă‚ă‚‹"
 
 #: includes/admin.php
 msgid "When enabled, card and bank transfer payments are charged including refundable deposit."
-msgstr "有効にすると、カード決済と銀行振込の請求額に返金可能なデポジットが含まれます。"
+msgstr "ćś‰ĺŠąă«ă™ă‚‹ă¨ă€ă‚«ăĽă‰ć±şć¸ă¨éŠ€čˇŚćŚŻčľĽă®č«‹ć±‚éˇŤă«čż”é‡‘ĺŹŻč˝ăŞă‡ăťă‚¸ăăăŚĺ«ăľă‚Śăľă™ă€‚"
 
 #: includes/admin.php
 msgid "All apartments (global)"
-msgstr "すべてのアパートメント（グローバル）"
+msgstr "ă™ăąă¦ă®ă‚˘ă‘ăĽăăˇăłăďĽă‚°ă­ăĽăă«ďĽ‰"
 
 #: includes/admin.php
 msgid "Choose All apartments to create a global rate. Apartment-specific matching rates override global rates."
-msgstr "すべてのアパートメントを選択すると、グローバル料金を作成できます。一致するアパートメント固有のルールは、グローバルルールより優先されます。"
+msgstr "ă™ăąă¦ă®ă‚˘ă‘ăĽăăˇăłăă‚’é¸ćŠžă™ă‚‹ă¨ă€ă‚°ă­ăĽăă«ć–™é‡‘ă‚’ä˝śćă§ăŤăľă™ă€‚ä¸€č‡´ă™ă‚‹ă‚˘ă‘ăĽăăˇăłăĺ›şćś‰ă®ă«ăĽă«ăŻă€ă‚°ă­ăĽăă«ă«ăĽă«ă‚ă‚Šĺ„Şĺ…ă•ă‚Śăľă™ă€‚"
 
 #: includes/admin.php
 msgid "All apartments"
-msgstr "すべてのアパートメント"
+msgstr "ă™ăąă¦ă®ă‚˘ă‘ăĽăăˇăłă"
 
 #: includes/admin.php
 msgid "Enabled"
-msgstr "有効"
+msgstr "ćś‰ĺŠą"
 
 #: includes/admin.php
 msgid "Disabled"
-msgstr "無効"
+msgstr "ç„ˇĺŠą"
 
 #: includes/admin.php
 msgid "Disable to pause this rate without deleting it."
-msgstr "削除せずにこの料金を一時停止するには無効にします。"
+msgstr "ĺ‰Šé™¤ă›ăšă«ă“ă®ć–™é‡‘ă‚’ä¸€ć™‚ĺść­˘ă™ă‚‹ă«ăŻç„ˇĺŠąă«ă—ăľă™ă€‚"
 
 #: includes/admin.php
 msgid "Always"
-msgstr "常時"
+msgstr "ĺ¸¸ć™‚"
 
 #: includes/admin.php
 msgid "Clone"
-msgstr "複製"
+msgstr "č¤‡čŁ˝"
 
 #: includes/admin.php
 msgid "Disable"
-msgstr "無効化"
+msgstr "ç„ˇĺŠąĺŚ–"
 
 #: includes/admin.php
 msgid "Enable"
-msgstr "有効化"
+msgstr "ćś‰ĺŠąĺŚ–"
 
 #: includes/admin.php
 msgid "Rate group enabled."
-msgstr "料金グループを有効にしました。"
+msgstr "ć–™é‡‘ă‚°ă«ăĽă—ă‚’ćś‰ĺŠąă«ă—ăľă—ăźă€‚"
 
 #: includes/admin.php
 msgid "Rate group disabled."
-msgstr "料金グループを無効にしました。"
+msgstr "ć–™é‡‘ă‚°ă«ăĽă—ă‚’ç„ˇĺŠąă«ă—ăľă—ăźă€‚"
 
 #: includes/admin.php
 msgid "Rate group cloned as disabled. Edit it and enable it when ready."
-msgstr "料金グループを無効状態で複製しました。編集して、準備ができたら有効にしてください。"
+msgstr "ć–™é‡‘ă‚°ă«ăĽă—ă‚’ç„ˇĺŠąçŠ¶ć…‹ă§č¤‡čŁ˝ă—ăľă—ăźă€‚ç·¨é›†ă—ă¦ă€ćş–ĺ‚™ăŚă§ăŤăźă‚‰ćś‰ĺŠąă«ă—ă¦ăŹă ă•ă„ă€‚"
 
 #: includes/admin.php
 msgid "copy"
-msgstr "コピー"
+msgstr "ă‚łă”ăĽ"
 
 #: includes/cpt.php includes/shortcodes.php
 msgid "Closed / Not Available Periods"
-msgstr "休業 / 利用不可期間"
+msgstr "äĽ‘ćĄ­ / ĺ©ç”¨ä¸ŤĺŹŻćśźé–“"
 
 #: includes/cpt.php includes/shortcodes.php
 msgid "Use these rules for seasons when the apartment cannot be rented, for example winter closure."
-msgstr "冬季休業など、アパートを貸し出せない期間にこれらのルールを使用します。"
+msgstr "ĺ†¬ĺ­ŁäĽ‘ćĄ­ăŞă©ă€ă‚˘ă‘ăĽăă‚’č˛¸ă—ĺ‡şă›ăŞă„ćśźé–“ă«ă“ă‚Śă‚‰ă®ă«ăĽă«ă‚’ä˝żç”¨ă—ăľă™ă€‚"
 
 #: includes/cpt.php includes/shortcodes.php
 msgid "Specific date ranges"
-msgstr "特定の日付範囲"
+msgstr "ç‰ąĺ®šă®ć—Ąä»çŻ„ĺ›˛"
 
 #: includes/cpt.php includes/shortcodes.php
 msgid "Closed months every year"
-msgstr "毎年休業する月"
+msgstr "ćŻŽĺą´äĽ‘ćĄ­ă™ă‚‹ćś"
 
 #: includes/cpt.php includes/shortcodes.php
 msgid "Recurring day ranges every year"
-msgstr "毎年繰り返す日付範囲"
+msgstr "ćŻŽĺą´çą°ă‚Ščż”ă™ć—Ąä»çŻ„ĺ›˛"
 
 #: includes/cpt.php includes/shortcodes.php
 msgid "Enter month and day as MM-DD, for example 12-20 to 03-15. Ranges may cross New Year."
-msgstr "月日を MM-DD 形式で入力します。例: 12-20 から 03-15。範囲は年をまたぐことができます。"
+msgstr "ćść—Ąă‚’ MM-DD ĺ˝˘ĺĽŹă§ĺ…ĄĺŠ›ă—ăľă™ă€‚äľ‹: 12-20 ă‹ă‚‰ 03-15ă€‚çŻ„ĺ›˛ăŻĺą´ă‚’ăľăźăă“ă¨ăŚă§ăŤăľă™ă€‚"
 
 #: includes/cpt.php includes/shortcodes.php
 msgid "Closed"
-msgstr "休業"
+msgstr "äĽ‘ćĄ­"
 
 #: includes/admin.php
 msgid "Select at least one weekday."
-msgstr "曜日を少なくとも1つ選択してください。"
+msgstr "ć›ść—Ąă‚’ĺ°‘ăŞăŹă¨ă‚‚1ă¤é¸ćŠžă—ă¦ăŹă ă•ă„ă€‚"
 
 #: includes/admin.php
 msgid "Fill at least one valid annual date or date range."
-msgstr "有効な毎年の日付または日付範囲を少なくとも1つ入力してください。"
+msgstr "ćś‰ĺŠąăŞćŻŽĺą´ă®ć—Ąä»ăľăźăŻć—Ąä»çŻ„ĺ›˛ă‚’ĺ°‘ăŞăŹă¨ă‚‚1ă¤ĺ…ĄĺŠ›ă—ă¦ăŹă ă•ă„ă€‚"
 
 #: includes/admin.php
 msgid "Selected weekdays"
-msgstr "選択した曜日"
+msgstr "é¸ćŠžă—ăźć›ść—Ą"
 
 #: includes/admin.php
 msgid "Annual dates or ranges"
-msgstr "毎年の日付または範囲"
+msgstr "ćŻŽĺą´ă®ć—Ąä»ăľăźăŻçŻ„ĺ›˛"
 
 #: includes/admin.php
 msgid "Weekdays"
-msgstr "曜日"
+msgstr "ć›ść—Ą"
 
 #: includes/admin.php
 msgid "Mon"
-msgstr "月"
+msgstr "ćś"
 
 #: includes/admin.php
 msgid "Tue"
-msgstr "火"
+msgstr "ç«"
 
 #: includes/admin.php
 msgid "Wed"
-msgstr "水"
+msgstr "ć°´"
 
 #: includes/admin.php
 msgid "Thu"
-msgstr "木"
+msgstr "ćś¨"
 
 #: includes/admin.php
 msgid "Fri"
-msgstr "金"
+msgstr "é‡‘"
 
 #: includes/admin.php
 msgid "Sat"
-msgstr "土"
+msgstr "ĺśź"
 
 #: includes/admin.php
 msgid "Sun"
-msgstr "日"
+msgstr "ć—Ą"
 
 #: includes/admin.php
 msgid "Applies by the start date of each billed night."
-msgstr "請求対象となる各宿泊日の開始日に基づいて適用されます。"
+msgstr "č«‹ć±‚ĺŻľč±ˇă¨ăŞă‚‹ĺ„ĺ®żćłŠć—Ąă®é–‹ĺ§‹ć—Ąă«ĺźşăĄă„ă¦é©ç”¨ă•ă‚Śăľă™ă€‚"
 
 #: includes/admin.php
 msgid "1.5., 8.5., 24.12.-26.12."
@@ -2439,12 +2445,245 @@ msgstr "1.5., 8.5., 24.12.-26.12."
 
 #: includes/admin.php
 msgid "Use day.month dates without a year. Separate multiple dates or ranges with commas or new lines."
-msgstr "年なしの日.月形式の日付を使用してください。複数の日付または範囲はカンマまたは改行で区切ってください。"
+msgstr "ĺą´ăŞă—ă®ć—Ą.ćśĺ˝˘ĺĽŹă®ć—Ąä»ă‚’ä˝żç”¨ă—ă¦ăŹă ă•ă„ă€‚č¤‡ć•°ă®ć—Ąä»ăľăźăŻçŻ„ĺ›˛ăŻă‚«ăłăžăľăźăŻć”ąčˇŚă§ĺŚşĺ‡ăŁă¦ăŹă ă•ă„ă€‚"
 
 #: includes/admin.php
 msgid "Weekdays:"
-msgstr "曜日:"
+msgstr "ć›ść—Ą:"
 
 #: includes/admin.php
 msgid "Annual dates:"
-msgstr "毎年の日付:"
+msgstr "ćŻŽĺą´ă®ć—Ąä»:"
+
+
+
+
+
+msgid "Apartment Content"
+msgstr "アパートメントの内容"
+
+msgid "Apartment Content Templates"
+msgstr "アパートメントのコンテンツ テンプレート"
+
+msgid "How to use apartment content templates"
+msgstr "アパートメント コンテンツ テンプレートの使用方法"
+
+msgid "Create one or more reusable templates below for descriptions, amenities, and arrival instructions."
+msgstr "説明、アメニティ、到着手順などを記載する再利用可能なテンプレートを以下に 1 つ以上作成します。"
+
+msgid "Use placeholders such as {{apartment_name}}, {{checkin_time}}, {{door_pin}}, or {{wifi_password}} inside template text."
+msgstr "テンプレート テキスト内で、{{apartment_name}}、{{checkin_time}}、{{door_pin}}、または {{wifi_password}} などのプレースホルダーを使用します。"
+
+msgid "Open Apartments"
+msgstr "オープンアパートメント"
+
+msgid "Templates are shared; apartment placeholders and overrides are edited on each apartment."
+msgstr "テンプレートは共有されます。アパートメントのプレースホルダーとオーバーライドは、各アパートメントで編集されます。"
+
+msgid "Guest-facing Apartment Content"
+msgstr "ゲスト用アパートメントのコンテンツ"
+
+msgid "Choose a shared template for reusable descriptions, amenities, and arrival instructions. Then fill only the apartment-specific overrides or private placeholders here."
+msgstr "再利用可能な説明、アメニティ、到着手順などの共有テンプレートを選択します。次に、アパートメント固有のオーバーライドまたはプライベート プレースホルダーのみをここに入力します。"
+
+msgid "Create or edit shared templates in Bookings -> Apartment Content."
+msgstr "[予約] -> [アパートメント コンテンツ] で共有テンプレートを作成または編集します。"
+
+msgid "Assign a template below for this apartment."
+msgstr "このアパートメントに以下のテンプレートを割り当てます。"
+
+msgid "Open an apartment and assign the template in the Guest-facing Apartment Content section."
+msgstr "アパートメントを開き、ゲスト向けアパートメント コンテンツ セクションでテンプレートを割り当てます。"
+
+msgid "Add custom placeholders such as door_pin or wifi_password for values unique to this apartment."
+msgstr "このアパートメントに固有の値として、door_pin や wifi_password などのカスタム プレースホルダーを追加します。"
+
+msgid "Fill language override text only when this apartment should differ from the shared template."
+msgstr "このアパートメントが共有テンプレートと異なる必要がある場合にのみ、言語オーバーライド テキストを入力します。"
+
+msgid "If one apartment needs different wording, fill an apartment-specific language override there. Overrides have priority over the template."
+msgstr "1 つのアパートメントで異なる表現が必要な場合は、そこにアパートメント固有の言語のオーバーライドを入力します。オーバーライドはテンプレートよりも優先されます。"
+
+msgid "For private values such as door PINs or Wi-Fi passwords, define custom placeholders in the apartment editor, not in the shared template."
+msgstr "ドアの PIN や Wi-Fi パスワードなどのプライベート値の場合は、共有テンプレートではなく、アパートメント エディターでカスタム プレースホルダーを定義します。"
+
+msgid "Manage Apartment Content Templates"
+msgstr "アパートメントのコンテンツ テンプレートの管理"
+
+msgid "Template Placeholders"
+msgstr "テンプレートのプレースホルダー"
+
+msgid "Use placeholders in templates and apartment texts as {{placeholder_key}}. Built-in keys include {{apartment_name}}, {{checkin_time}}, {{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, {{guest_name}}, {{date_from}}, and {{date_to}}."
+msgstr "テンプレートおよびアパートメント テキストでプレースホルダーを {{placeholder_key}} として使用します。組み込みキーには、{{apartment_name}}、{{checkin_time}}、{{checkout_time}}、{{capacity}}、{{site_name}}、{{booking_id}}、{{guest_name}}、{{date_from}}、および {{date_to}} が含まれます。"
+
+msgid "Template ID"
+msgstr "テンプレートID"
+
+msgid "Template Name"
+msgstr "テンプレート名"
+
+msgid "Global value"
+msgstr "グローバルな価値"
+
+msgid "Language-specific values"
+msgstr "言語固有の値"
+
+msgid "Add Placeholder"
+msgstr "プレースホルダーを追加"
+
+msgid "Add Template"
+msgstr "テンプレートの追加"
+
+msgid "Save Templates"
+msgstr "テンプレートの保存"
+
+msgid "No template"
+msgstr "テンプレートなし"
+
+msgid "Apartment Description"
+msgstr "アパートメントの説明"
+
+msgid "Apartment Amenities Text"
+msgstr "アパートメントのアメニティテキスト"
+
+msgid "Arrival Instructions"
+msgstr "到着時の注意事項"
+
+msgid "Email arrival instructions automatically before check-in"
+msgstr "チェックイン前に到着案内を自動的にメールで送信"
+
+msgid "Send days before arrival"
+msgstr "到着の数日前に送信"
+
+msgid "Legacy / default text"
+msgstr "レガシー/デフォルトのテキスト"
+
+msgid "Templates can be assigned to multiple apartments. Apartment-specific multilingual text overrides the selected template."
+msgstr "テンプレートは複数のアパートメントに割り当てることができます。アパートメント固有の多言語テキストは、選択したテンプレートをオーバーライドします。"
+
+msgid "Choose an optional global template and override any language directly for this apartment."
+msgstr "オプションのグローバル テンプレートを選択し、このアパートメントの言語を直接オーバーライドします。"
+
+msgid "Arrival Instructions: %s"
+msgstr "到着手順: %s"
+
+msgid "Here are the arrival instructions for your stay."
+msgstr "ご到着までの手順はこちらです。"
+
+msgid "Format: EUR=1,USD=1.08,CZK=24.50. Values are relative to base currency."
+msgstr "形式: EUR=1、USD=1.08、CZK=24.50。値は基本通貨を基準としています。"
+
+msgid "Invoice Prefix"
+msgstr "請求書のプレフィックス"
+
+msgid "Used as {prefix} in invoice number format. Example: INV- or 2026-."
+msgstr "請求書番号形式の {prefix} として使用されます。例: INV- または 2026-。"
+
+msgid "Invoice Number Format"
+msgstr "請求書番号の形式"
+
+msgid "Supported placeholders: {prefix}, {id}, {group_id}, {yyyy}, {yy}, {mm}, {dd}, {date}, {date_dash}."
+msgstr "サポートされているプレースホルダー: {prefix}、{id}、{group_id}、{yyyy}、{yy}、{mm}、{dd}、{date}、{date_dash}。"
+
+msgid "Open Stripe Dashboard -> Developers -> API keys and copy Publishable key (pk_...) and Secret key (sk_...)."
+msgstr "Stripe ダッシュボード -> 開発者 -> API キーを開き、公開可能キー (pk_...) と秘密キー (sk_...) をコピーします。"
+
+msgid "Copy Signing secret (whsec_...) from Stripe webhook details and paste it below."
+msgstr "Stripe Webhook の詳細から署名シークレット (whsec_...) をコピーし、下に貼り付けます。"
+
+msgid "Mollie Gateway"
+msgstr "モリー・ゲートウェイ"
+
+msgid "Mollie API Key"
+msgstr "モリー API キー"
+
+msgid "API key from Mollie Dashboard (test_... or live_...)."
+msgstr "Mollie ダッシュボードからの API キー (test_... または live_...)。"
+
+msgid "Shown after bank transfer booking submission (IBAN, variable symbol, due date, etc.)."
+msgstr "銀行振込予約の送信後に表示されます（IBAN、可変記号、期限など）。"
+
+
+#: includes/cpt.php
+msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions"
+msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions"
+
+#: includes/cpt.php
+msgid "Language code for apartment content (e.g. cs, de, en or cs_CZ). If omitted, the site language is used."
+msgstr "アパートメントコンテンツの言語コード (例: cs、de、en、cs_CZ)。省略するとサイトの言語が使用されます。"
+
+#: includes/cpt.php
+msgid "These shortcodes display the saved apartment description, amenities, or arrival instructions from the assigned content template and apartment-specific overrides."
+msgstr "これらのショートコードは、割り当てられたコンテンツテンプレートとアパートメント固有の上書きから、保存済みの説明、設備、到着案内を表示します。"
+
+#: includes/cpt.php
+msgid "Apartment-specific text has priority over the selected shared template."
+msgstr "アパートメント固有のテキストは、選択した共有テンプレートより優先されます。"
+
+#: includes/cpt.php
+msgid "Shows the apartment description in Czech when available."
+msgstr "利用可能な場合、アパートメントの説明をチェコ語で表示します。"
+
+#: includes/cpt.php
+msgid "Shows the apartment amenities text in German when available."
+msgstr "利用可能な場合、アパートメントの設備テキストをドイツ語で表示します。"
+
+#: includes/cpt.php
+msgid "Shows the apartment arrival instructions in English when available."
+msgstr "利用可能な場合、アパートメントの到着案内を英語で表示します。"
+
+#: includes/cpt.php
+msgid "Frontend shortcodes for this apartment"
+msgstr "このアパートメントのフロントエンドショートコード"
+
+#: includes/cpt.php
+msgid "Use these examples on pages where you want to show the saved apartment content. Add language=\"CODE\" to force a specific language."
+msgstr "保存済みのアパートメントコンテンツを表示したいページで、これらの例を使用してください。特定の言語を指定するには language=\"CODE\" を追加します。"
+
+msgid "Create one or more reusable templates below for descriptions, amenities, arrival instructions, and bank transfer instructions."
+msgstr "説明、設備、到着案内、銀行振込案内用の再利用可能なテンプレートを下に1つ以上作成します。"
+
+msgid "Use placeholders such as {{apartment_name}}, {{invoice_number}}, {{payment_amount}}, {{payment_currency}}, {{door_pin}}, or {{wifi_password}} inside template text."
+msgstr "テンプレート本文では、{{apartment_name}}、{{invoice_number}}、{{payment_amount}}、{{payment_currency}}、{{door_pin}}、{{wifi_password}} などのプレースホルダーを使用できます。"
+
+msgid "Choose a shared template for reusable descriptions, amenities, arrival instructions, and bank transfer instructions. Then fill only the apartment-specific overrides or private placeholders here."
+msgstr "再利用可能な説明、設備、到着案内、銀行振込案内用の共有テンプレートを選択します。その後、このアパート固有の上書きや非公開プレースホルダーのみをここに入力します。"
+
+msgid "Shown to guests after choosing bank transfer. Supports placeholders such as {{invoice_number}}, {{payment_amount}}, and {{payment_currency}}."
+msgstr "銀行振込を選択したゲストに表示されます。{{invoice_number}}、{{payment_amount}}、{{payment_currency}} などのプレースホルダーに対応しています。"
+
+msgid "Clone Apartment"
+msgstr "アパートメントを複製"
+
+msgid "Clone"
+msgstr "複製"
+
+msgid "Could not clone apartment."
+msgstr "アパートメントを複製できませんでした。"
+
+msgid "Sorry, you are not allowed to clone this apartment."
+msgstr "申し訳ございませんが、このアパートメントを複製することはできません。"
+
+msgid "Apartment cloned as a draft. Review it and publish when ready."
+msgstr "アパートメントがドラフトとして複製されました。確認して準備ができたら公開してください。"
+
+msgid "Signing secret from Stripe webhook endpoint (whsec_...)."
+msgstr "Stripe Webhookエンドポイントの署名シークレット (whsec_...)。"
+
+msgid "Stripe Cancel URL"
+msgstr "Stripe キャンセル URL"
+
+msgid "Stripe Success URL"
+msgstr "Stripe 成功 URL"
+
+msgid "Optional. Leave empty to use current booking page URL."
+msgstr "オプション。現在の予約ページのURLを使用する場合は空のままにします。"
+
+msgid "Webhook URL"
+msgstr "Webhook URL"
+
+msgid "— All Apartments —"
+msgstr "— すべてのアパートメント —"
+
+msgid "— select —"
+msgstr "— 選択 —"

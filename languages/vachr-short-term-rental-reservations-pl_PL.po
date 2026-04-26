@@ -1,4 +1,4 @@
-﻿#
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Vachr Short-Term Rental Reservations\n"
@@ -526,6 +526,12 @@ msgstr "Udogodnienie"
 
 msgid "Apartment Details"
 msgstr "Szczegóły apartamentu"
+
+msgid "Basic Apartment Settings"
+msgstr "Podstawowe ustawienia apartamentu"
+
+msgid "Advanced Apartment Settings"
+msgstr "Zaawansowane ustawienia apartamentu"
 
 msgid "Pricing (Base)"
 msgstr "Cennik (podstawa)"
@@ -1954,6 +1960,9 @@ msgstr "Przelew bankowy"
 msgid "Bank Transfer Instructions"
 msgstr "Instrukcje przelewu bankowego"
 
+msgid "Shown to guests after choosing bank transfer. Supports placeholders such as {{invoice_number}}, {{payment_amount}}, and {{payment_currency}}."
+msgstr "Wyświetlane gościom po wybraniu przelewu bankowego. Obsługuje symbole zastępcze, takie jak {{invoice_number}}, {{payment_amount}} i {{payment_currency}}."
+
 msgid "Bank Webhook Token"
 msgstr "Token webhooka banku"
 
@@ -2510,3 +2519,231 @@ msgstr "Dni tygodnia:"
 #: includes/admin.php
 msgid "Annual dates:"
 msgstr "Daty roczne:"
+
+
+
+msgid "Apartment Content"
+msgstr "Zawartość mieszkania"
+
+msgid "Apartment Content Templates"
+msgstr "Szablony zawartości mieszkania"
+
+msgid "How to use apartment content templates"
+msgstr "Jak korzystać z szablonów treści mieszkania"
+
+msgid "Create one or more reusable templates below for descriptions, amenities, and arrival instructions."
+msgstr "Utwórz poniżej jeden lub więcej szablonów wielokrotnego użytku, aby wyświetlić opisy, udogodnienia i instrukcje dotyczące przyjazdu."
+
+msgid "Create one or more reusable templates below for descriptions, amenities, arrival instructions, and bank transfer instructions."
+msgstr "Utwórz poniżej jeden lub więcej szablonów wielokrotnego użytku dla opisów, udogodnień, instrukcji przyjazdu i instrukcji przelewu bankowego."
+
+msgid "Use placeholders such as {{apartment_name}}, {{checkin_time}}, {{door_pin}}, or {{wifi_password}} inside template text."
+msgstr "Użyj symboli zastępczych, takich jak {{apartment_name}}, {{checkin_time}}, {{door_pin}} lub {{wifi_password}} w tekście szablonu."
+
+msgid "Use placeholders such as {{apartment_name}}, {{invoice_number}}, {{payment_amount}}, {{payment_currency}}, {{door_pin}}, or {{wifi_password}} inside template text."
+msgstr "Użyj w tekście szablonu symboli zastępczych, takich jak {{apartment_name}}, {{invoice_number}}, {{payment_amount}}, {{payment_currency}}, {{door_pin}} lub {{wifi_password}}."
+
+msgid "Open Apartments"
+msgstr "Otwarte apartamenty"
+
+msgid "Templates are shared; apartment placeholders and overrides are edited on each apartment."
+msgstr "Szablony są udostępniane; Obiekty zastępcze i zastąpienia mieszkań są edytowane w każdym mieszkaniu."
+
+msgid "Guest-facing Apartment Content"
+msgstr "Zawartość apartamentu skierowanego do gości"
+
+msgid "Choose a shared template for reusable descriptions, amenities, and arrival instructions. Then fill only the apartment-specific overrides or private placeholders here."
+msgstr "Wybierz udostępniony szablon dla opisów, udogodnień i instrukcji przyjazdu do wielokrotnego użytku. Następnie wypełnij tutaj tylko zastąpienia specyficzne dla mieszkania lub prywatne symbole zastępcze."
+
+msgid "Choose a shared template for reusable descriptions, amenities, arrival instructions, and bank transfer instructions. Then fill only the apartment-specific overrides or private placeholders here."
+msgstr "Wybierz wspólny szablon dla opisów, udogodnień, instrukcji przyjazdu i instrukcji przelewu bankowego. Następnie wypełnij tutaj tylko nadpisania dla tego apartamentu lub prywatne symbole zastępcze."
+
+msgid "Create or edit shared templates in Bookings -> Apartment Content."
+msgstr "Twórz lub edytuj udostępnione szablony w Rezerwacje -> Zawartość apartamentu."
+
+msgid "Assign a template below for this apartment."
+msgstr "Przypisz poniżej szablon dla tego mieszkania."
+
+msgid "Open an apartment and assign the template in the Guest-facing Apartment Content section."
+msgstr "Otwórz mieszkanie i przypisz szablon w sekcji Zawartość apartamentu skierowanego do gości."
+
+msgid "Add custom placeholders such as door_pin or wifi_password for values unique to this apartment."
+msgstr "Dodaj niestandardowe symbole zastępcze, takie jak pin_do drzwi lub hasło_wifi, dla wartości unikalnych dla tego mieszkania."
+
+msgid "Fill language override text only when this apartment should differ from the shared template."
+msgstr "Wypełnij tekst zmiany języka tylko wtedy, gdy to mieszkanie powinno różnić się od udostępnionego szablonu."
+
+msgid "If one apartment needs different wording, fill an apartment-specific language override there. Overrides have priority over the template."
+msgstr "Jeśli jedno mieszkanie wymaga innego sformułowania, wypełnij tam zastąpienie języka specyficznego dla mieszkania. Zastąpienia mają pierwszeństwo przed szablonem."
+
+msgid "For private values such as door PINs or Wi-Fi passwords, define custom placeholders in the apartment editor, not in the shared template."
+msgstr "W przypadku wartości prywatnych, takich jak kody PIN do drzwi lub hasła Wi-Fi, zdefiniuj niestandardowe symbole zastępcze w edytorze apartamentów, a nie w udostępnionym szablonie."
+
+msgid "Manage Apartment Content Templates"
+msgstr "Zarządzaj szablonami zawartości mieszkania"
+
+msgid "Template Placeholders"
+msgstr "Elementy zastępcze szablonów"
+
+msgid "Use placeholders in templates and apartment texts as {{placeholder_key}}. Built-in keys include {{apartment_name}}, {{checkin_time}}, {{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, {{guest_name}}, {{date_from}}, and {{date_to}}."
+msgstr "Używaj symboli zastępczych w szablonach i tekstach mieszkań jako {{placeholder_key}}. Wbudowane klucze to: {{apartment_name}}, {{checkin_time}}, {{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, {{guest_name}}, {{date_from}} i {{date_to}}."
+
+msgid "Template ID"
+msgstr "Identyfikator szablonu"
+
+msgid "Template Name"
+msgstr "Nazwa szablonu"
+
+msgid "Global value"
+msgstr "Wartość globalna"
+
+msgid "Language-specific values"
+msgstr "Wartości specyficzne dla języka"
+
+msgid "Add Placeholder"
+msgstr "Dodaj element zastępczy"
+
+msgid "Add Template"
+msgstr "Dodaj szablon"
+
+msgid "Save Templates"
+msgstr "Zapisz szablony"
+
+msgid "No template"
+msgstr "Brak szablonu"
+
+msgid "Apartment Description"
+msgstr "Opis mieszkania"
+
+msgid "Apartment Amenities Text"
+msgstr "Tekst dotyczący wyposażenia apartamentu"
+
+msgid "Arrival Instructions"
+msgstr "Instrukcje przyjazdu"
+
+msgid "Email arrival instructions automatically before check-in"
+msgstr "Instrukcje przyjazdu zostaną przesłane automatycznie e-mailem przed zameldowaniem"
+
+msgid "Send days before arrival"
+msgstr "Wyślij dni przed przyjazdem"
+
+msgid "Legacy / default text"
+msgstr "Starszy/domyślny tekst"
+
+msgid "Templates can be assigned to multiple apartments. Apartment-specific multilingual text overrides the selected template."
+msgstr "Szablony można przypisać do wielu mieszkań. Wielojęzyczny tekst specyficzny dla apartamentu zastępuje wybrany szablon."
+
+msgid "Choose an optional global template and override any language directly for this apartment."
+msgstr "Wybierz opcjonalny szablon globalny i zastąp dowolny język bezpośrednio dla tego mieszkania."
+
+msgid "Arrival Instructions: %s"
+msgstr "Instrukcje przyjazdu: %s"
+
+msgid "Here are the arrival instructions for your stay."
+msgstr "Oto instrukcje dotyczące przyjazdu i pobytu."
+
+msgid "Format: EUR=1,USD=1.08,CZK=24.50. Values are relative to base currency."
+msgstr "Format: EUR=1, USD=1,08, CZK=24,50. Wartości odnoszą się do waluty bazowej."
+
+msgid "Invoice Prefix"
+msgstr "Prefiks faktury"
+
+msgid "Used as {prefix} in invoice number format. Example: INV- or 2026-."
+msgstr "Używany jako {przedrostek} w formacie numeru faktury. Przykład: INV- lub 2026-."
+
+msgid "Invoice Number Format"
+msgstr "Format numeru faktury"
+
+msgid "Supported placeholders: {prefix}, {id}, {group_id}, {yyyy}, {yy}, {mm}, {dd}, {date}, {date_dash}."
+msgstr "Obsługiwane symbole zastępcze: {prefix}, {id}, {group_id}, {yyyy}, {yy}, {mm}, {dd}, {data}, {date_dash}."
+
+msgid "Open Stripe Dashboard -> Developers -> API keys and copy Publishable key (pk_...) and Secret key (sk_...)."
+msgstr "Otwórz Stripe Dashboard -> Programiści -> Klucze API i skopiuj klucz do publikacji (pk_...) i klucz tajny (sk_...)."
+
+msgid "Copy Signing secret (whsec_...) from Stripe webhook details and paste it below."
+msgstr "Skopiuj sekret podpisywania (whsec_...) ze szczegółów webhooka Stripe i wklej go poniżej."
+
+msgid "Mollie Gateway"
+msgstr "Brama Mollie"
+
+msgid "Mollie API Key"
+msgstr "Klucz API Mollie"
+
+msgid "API key from Mollie Dashboard (test_... or live_...)."
+msgstr "Klucz API z Mollie Dashboard (test_... lub live_...)."
+
+msgid "Shown after bank transfer booking submission (IBAN, variable symbol, due date, etc.)."
+msgstr "Wyświetlane po złożeniu rezerwacji przelewu bankowego (IBAN, symbol zmienny, termin płatności itp.)."
+
+#: includes/cpt.php
+msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions"
+msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions"
+
+#: includes/cpt.php
+msgid "Language code for apartment content (e.g. cs, de, en or cs_CZ). If omitted, the site language is used."
+msgstr "Kod języka treści apartamentu (np. cs, de, en lub cs_CZ). Jeśli zostanie pominięty, użyty zostanie język witryny."
+
+#: includes/cpt.php
+msgid "These shortcodes display the saved apartment description, amenities, or arrival instructions from the assigned content template and apartment-specific overrides."
+msgstr "Te shortcody wyświetlają zapisany opis apartamentu, udogodnienia lub instrukcje przyjazdu z przypisanego szablonu treści oraz nadpisań dla konkretnego apartamentu."
+
+#: includes/cpt.php
+msgid "Apartment-specific text has priority over the selected shared template."
+msgstr "Tekst dla konkretnego apartamentu ma pierwszeństwo przed wybranym szablonem wspólnym."
+
+#: includes/cpt.php
+msgid "Shows the apartment description in Czech when available."
+msgstr "Wyświetla opis apartamentu po czesku, jeśli jest dostępny."
+
+#: includes/cpt.php
+msgid "Shows the apartment amenities text in German when available."
+msgstr "Wyświetla tekst udogodnień apartamentu po niemiecku, jeśli jest dostępny."
+
+#: includes/cpt.php
+msgid "Shows the apartment arrival instructions in English when available."
+msgstr "Wyświetla instrukcje przyjazdu po angielsku, jeśli są dostępne."
+
+#: includes/cpt.php
+msgid "Frontend shortcodes for this apartment"
+msgstr "Shortcody frontendowe dla tego apartamentu"
+
+#: includes/cpt.php
+msgid "Use these examples on pages where you want to show the saved apartment content. Add language=\"CODE\" to force a specific language."
+msgstr "Użyj tych przykładów na stronach, na których chcesz wyświetlić zapisane treści apartamentu. Dodaj language=\"CODE\", aby wymusić konkretny język."
+
+msgid "Clone Apartment"
+msgstr "Klonuj apartament"
+
+msgid "Clone"
+msgstr "Klonuj"
+
+msgid "Could not clone apartment."
+msgstr "Nie można było sklonować apartamentu."
+
+msgid "Sorry, you are not allowed to clone this apartment."
+msgstr "Przepraszam, nie masz uprawnień do klonowania tego apartamentu."
+
+msgid "Apartment cloned as a draft. Review it and publish when ready."
+msgstr "Apartament sklonowany jako szkic. Przejrzyj go i opublikuj, gdy będzie gotowy."
+
+msgid "Signing secret from Stripe webhook endpoint (whsec_...)."
+msgstr "Tajny klucz podpisu z punktu końcowego webhook Stripe (whsec_...)."
+
+msgid "Stripe Cancel URL"
+msgstr "Adres URL anulowania Stripe"
+
+msgid "Stripe Success URL"
+msgstr "Adres URL powodzenia Stripe"
+
+msgid "Optional. Leave empty to use current booking page URL."
+msgstr "Opcjonalnie. Pozostaw puste, aby użyć bieżącego adresu URL strony rezerwacji."
+
+msgid "Webhook URL"
+msgstr "Adres URL webhooka"
+
+msgid "— All Apartments —"
+msgstr "— Wszystkie apartamenty —"
+
+msgid "— select —"
+msgstr "— wybierz —"
+

@@ -1,4 +1,4 @@
-﻿#
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Vachr Short-Term Rental Reservations\n"
@@ -526,6 +526,12 @@ msgstr "Ausstattung"
 
 msgid "Apartment Details"
 msgstr "Apartment Details"
+
+msgid "Basic Apartment Settings"
+msgstr "Grundeinstellungen für Apartment"
+
+msgid "Advanced Apartment Settings"
+msgstr "Erweiterte Apartment-Einstellungen"
 
 msgid "Pricing (Base)"
 msgstr "Preise (Basis)"
@@ -2518,3 +2524,233 @@ msgstr "Wochentage:"
 #: includes/admin.php
 msgid "Annual dates:"
 msgstr "Jährliche Daten:"
+
+
+msgid "Apartment Content"
+msgstr "Wohnungsinhalt"
+
+msgid "Apartment Content Templates"
+msgstr "Vorlagen für Wohnungsinhalte"
+
+msgid "How to use apartment content templates"
+msgstr "So verwenden Sie Apartment-Inhaltsvorlagen"
+
+msgid "Create one or more reusable templates below for descriptions, amenities, and arrival instructions."
+msgstr "Erstellen Sie unten eine oder mehrere wiederverwendbare Vorlagen für Beschreibungen, Annehmlichkeiten und Anreisehinweise."
+
+msgid "Use placeholders such as {{apartment_name}}, {{checkin_time}}, {{door_pin}}, or {{wifi_password}} inside template text."
+msgstr "Verwenden Sie Platzhalter wie {{apartment_name}}, {{checkin_time}}, {{door_pin}} oder {{wifi_password}} im Vorlagentext."
+
+msgid "Open Apartments"
+msgstr "Offene Wohnungen"
+
+msgid "Templates are shared; apartment placeholders and overrides are edited on each apartment."
+msgstr "Vorlagen werden geteilt; Apartment-Platzhalter und Überschreibungen werden für jedes Apartment bearbeitet."
+
+msgid "Guest-facing Apartment Content"
+msgstr "Apartment-Inhalte für Gäste"
+
+msgid "Choose a shared template for reusable descriptions, amenities, and arrival instructions. Then fill only the apartment-specific overrides or private placeholders here."
+msgstr "Wählen Sie eine gemeinsame Vorlage für wiederverwendbare Beschreibungen, Annehmlichkeiten und Anreisehinweise. Dann füllen Sie hier nur die wohnungsspezifischen Überschreibungen oder privaten Platzhalter aus."
+
+msgid "Create or edit shared templates in Bookings -> Apartment Content."
+msgstr "Erstellen oder bearbeiten Sie freigegebene Vorlagen unter Buchungen -> Apartmentinhalt."
+
+msgid "Assign a template below for this apartment."
+msgstr "Weisen Sie dieser Wohnung unten eine Vorlage zu."
+
+msgid "Open an apartment and assign the template in the Guest-facing Apartment Content section."
+msgstr "Öffnen Sie ein Apartment und weisen Sie die Vorlage im Abschnitt „Inhalt des gastorientierten Apartments“ zu."
+
+msgid "Add custom placeholders such as door_pin or wifi_password for values unique to this apartment."
+msgstr "Fügen Sie benutzerdefinierte Platzhalter wie door_pin oder wifi_password für Werte hinzu, die für diese Wohnung eindeutig sind."
+
+msgid "Fill language override text only when this apartment should differ from the shared template."
+msgstr "Füllen Sie den Sprachüberschreibungstext nur dann aus, wenn sich dieses Apartment von der freigegebenen Vorlage unterscheiden soll."
+
+msgid "If one apartment needs different wording, fill an apartment-specific language override there. Overrides have priority over the template."
+msgstr "Wenn für eine Wohnung ein anderer Wortlaut erforderlich ist, geben Sie dort eine wohnungsspezifische Sprachüberschreibung ein. Überschreibungen haben Vorrang vor der Vorlage."
+
+msgid "For private values such as door PINs or Wi-Fi passwords, define custom placeholders in the apartment editor, not in the shared template."
+msgstr "Definieren Sie für private Werte wie Tür-PINs oder WLAN-Passwörter benutzerdefinierte Platzhalter im Apartment-Editor, nicht in der freigegebenen Vorlage."
+
+msgid "Manage Apartment Content Templates"
+msgstr "Verwalten Sie Apartment-Inhaltsvorlagen"
+
+msgid "Template Placeholders"
+msgstr "Vorlagenplatzhalter"
+
+msgid "Use placeholders in templates and apartment texts as {{placeholder_key}}. Built-in keys include {{apartment_name}}, {{checkin_time}}, {{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, {{guest_name}}, {{date_from}}, and {{date_to}}."
+msgstr "Platzhalter in Vorlagen und Wohnungstexten als {{placeholder_key}} verwenden. Zu den integrierten Schlüsseln gehören {{apartment_name}}, {{checkin_time}}, {{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, {{guest_name}}, {{date_from}} und {{date_to}}."
+
+msgid "Template ID"
+msgstr "Vorlagen-ID"
+
+msgid "Template Name"
+msgstr "Vorlagenname"
+
+msgid "Global value"
+msgstr "Globaler Wert"
+
+msgid "Language-specific values"
+msgstr "Sprachspezifische Werte"
+
+msgid "Add Placeholder"
+msgstr "Platzhalter hinzufügen"
+
+msgid "Add Template"
+msgstr "Vorlage hinzufügen"
+
+msgid "Save Templates"
+msgstr "Speichern Sie Vorlagen"
+
+msgid "No template"
+msgstr "Keine Vorlage"
+
+msgid "Apartment Description"
+msgstr "Wohnungsbeschreibung"
+
+msgid "Apartment Amenities Text"
+msgstr "Text zur Apartmentausstattung"
+
+msgid "Arrival Instructions"
+msgstr "Anreisehinweise"
+
+msgid "Email arrival instructions automatically before check-in"
+msgstr "Senden Sie vor dem Check-in automatisch Anweisungen zur Anreise per E-Mail"
+
+msgid "Send days before arrival"
+msgstr "Senden Sie Tage vor der Ankunft"
+
+msgid "Legacy / default text"
+msgstr "Legacy-/Standardtext"
+
+msgid "Templates can be assigned to multiple apartments. Apartment-specific multilingual text overrides the selected template."
+msgstr "Vorlagen können mehreren Wohnungen zugewiesen werden. Wohnungsspezifischer mehrsprachiger Text überschreibt die ausgewählte Vorlage."
+
+msgid "Choose an optional global template and override any language directly for this apartment."
+msgstr "Wählen Sie eine optionale globale Vorlage und überschreiben Sie eine beliebige Sprache direkt für dieses Apartment."
+
+msgid "Arrival Instructions: %s"
+msgstr "Ankunftsanweisungen: %s"
+
+msgid "Here are the arrival instructions for your stay."
+msgstr "Hier finden Sie die Anreisehinweise für Ihren Aufenthalt."
+
+msgid "Format: EUR=1,USD=1.08,CZK=24.50. Values are relative to base currency."
+msgstr "Format: EUR=1,USD=1,08,CZK=24,50. Die Werte beziehen sich auf die Basiswährung."
+
+msgid "Invoice Prefix"
+msgstr "Rechnungspräfix"
+
+msgid "Used as {prefix} in invoice number format. Example: INV- or 2026-."
+msgstr "Wird als {Präfix} im Rechnungsnummernformat verwendet. Beispiel: INV- oder 2026-."
+
+msgid "Invoice Number Format"
+msgstr "Rechnungsnummernformat"
+
+msgid "Supported placeholders: {prefix}, {id}, {group_id}, {yyyy}, {yy}, {mm}, {dd}, {date}, {date_dash}."
+msgstr "Unterstützte Platzhalter: {prefix}, {id}, {group_id}, {yyyy}, {yy}, {mm}, {dd}, {date}, {date_dash}."
+
+msgid "Open Stripe Dashboard -> Developers -> API keys and copy Publishable key (pk_...) and Secret key (sk_...)."
+msgstr "Öffnen Sie Stripe Dashboard -> Entwickler -> API-Schlüssel und kopieren Sie den veröffentlichbaren Schlüssel (pk_...) und den geheimen Schlüssel (sk_...)."
+
+msgid "Copy Signing secret (whsec_...) from Stripe webhook details and paste it below."
+msgstr "Kopieren Sie das Signaturgeheimnis (whsec_...) aus den Stripe-Webhook-Details und fügen Sie es unten ein."
+
+msgid "Mollie Gateway"
+msgstr "Mollie Gateway"
+
+msgid "Mollie API Key"
+msgstr "Mollie-API-Schlüssel"
+
+msgid "API key from Mollie Dashboard (test_... or live_...)."
+msgstr "API-Schlüssel vom Mollie Dashboard (test_... oder live_...)."
+
+msgid "Shown after bank transfer booking submission (IBAN, variable symbol, due date, etc.)."
+msgstr "Wird nach der Übermittlung der Banküberweisungsbuchung angezeigt (IBAN, Variablensymbol, Fälligkeitsdatum usw.)."
+
+
+#: includes/cpt.php
+msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions"
+msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions"
+
+#: includes/cpt.php
+msgid "Language code for apartment content (e.g. cs, de, en or cs_CZ). If omitted, the site language is used."
+msgstr "Sprachcode fuer Apartment-Inhalte (z. B. cs, de, en oder cs_CZ). Wenn er weggelassen wird, wird die Website-Sprache verwendet."
+
+#: includes/cpt.php
+msgid "These shortcodes display the saved apartment description, amenities, or arrival instructions from the assigned content template and apartment-specific overrides."
+msgstr "Diese Shortcodes zeigen die gespeicherte Apartment-Beschreibung, Ausstattung oder Anreisehinweise aus der zugewiesenen Inhaltsvorlage und den apartment-spezifischen Ueberschreibungen an."
+
+#: includes/cpt.php
+msgid "Apartment-specific text has priority over the selected shared template."
+msgstr "Apartment-spezifischer Text hat Vorrang vor der ausgewaehlten gemeinsamen Vorlage."
+
+#: includes/cpt.php
+msgid "Shows the apartment description in Czech when available."
+msgstr "Zeigt die Apartment-Beschreibung auf Tschechisch an, wenn verfuegbar."
+
+#: includes/cpt.php
+msgid "Shows the apartment amenities text in German when available."
+msgstr "Zeigt den Ausstattungstext des Apartments auf Deutsch an, wenn verfuegbar."
+
+#: includes/cpt.php
+msgid "Shows the apartment arrival instructions in English when available."
+msgstr "Zeigt die Anreisehinweise des Apartments auf Englisch an, wenn verfuegbar."
+
+#: includes/cpt.php
+msgid "Frontend shortcodes for this apartment"
+msgstr "Frontend-Shortcodes fuer dieses Apartment"
+
+#: includes/cpt.php
+msgid "Use these examples on pages where you want to show the saved apartment content. Add language=\"CODE\" to force a specific language."
+msgstr "Verwenden Sie diese Beispiele auf Seiten, auf denen Sie die gespeicherten Apartment-Inhalte anzeigen moechten. Fuegen Sie language=\"CODE\" hinzu, um eine bestimmte Sprache zu erzwingen."
+
+msgid "Create one or more reusable templates below for descriptions, amenities, arrival instructions, and bank transfer instructions."
+msgstr "Erstellen Sie unten eine oder mehrere wiederverwendbare Vorlagen für Beschreibungen, Ausstattung, Anreisehinweise und Anweisungen zur Banküberweisung."
+
+msgid "Use placeholders such as {{apartment_name}}, {{invoice_number}}, {{payment_amount}}, {{payment_currency}}, {{door_pin}}, or {{wifi_password}} inside template text."
+msgstr "Verwenden Sie im Vorlagentext Platzhalter wie {{apartment_name}}, {{invoice_number}}, {{payment_amount}}, {{payment_currency}}, {{door_pin}} oder {{wifi_password}}."
+
+msgid "Choose a shared template for reusable descriptions, amenities, arrival instructions, and bank transfer instructions. Then fill only the apartment-specific overrides or private placeholders here."
+msgstr "Wählen Sie eine gemeinsame Vorlage für wiederverwendbare Beschreibungen, Ausstattung, Anreisehinweise und Anweisungen zur Banküberweisung. Füllen Sie hier dann nur die apartment-spezifischen Überschreibungen oder privaten Platzhalter aus."
+
+msgid "Shown to guests after choosing bank transfer. Supports placeholders such as {{invoice_number}}, {{payment_amount}}, and {{payment_currency}}."
+msgstr "Wird Gästen nach Auswahl der Banküberweisung angezeigt. Unterstützt Platzhalter wie {{invoice_number}}, {{payment_amount}} und {{payment_currency}}."
+
+msgid "Clone Apartment"
+msgstr "Apartment klonen"
+
+msgid "Clone"
+msgstr "Klonen"
+
+msgid "Could not clone apartment."
+msgstr "Das Apartment konnte nicht geklont werden."
+
+msgid "Sorry, you are not allowed to clone this apartment."
+msgstr "Entschuldigung, Sie dürfen dieses Apartment nicht klonen."
+
+msgid "Apartment cloned as a draft. Review it and publish when ready."
+msgstr "Apartment wurde als Entwurf geklont. Überprüfen Sie es und veröffentlichen Sie es, wenn es bereit ist."
+
+msgid "Signing secret from Stripe webhook endpoint (whsec_...)."
+msgstr "Signaturgeheimnis vom Stripe-Webhook-Endpunkt (whsec_...)."
+
+msgid "Stripe Cancel URL"
+msgstr "Stripe-Abbruch-URL"
+
+msgid "Stripe Success URL"
+msgstr "Stripe-Erfolgs-URL"
+
+msgid "Optional. Leave empty to use current booking page URL."
+msgstr "Optional. Lassen Sie das Feld leer, um die aktuelle URL der Buchungsseite zu verwenden."
+
+msgid "Webhook URL"
+msgstr "Webhook-URL"
+
+msgid "— All Apartments —"
+msgstr "— Alle Apartments —"
+
+msgid "— select —"
+msgstr "— auswählen —"

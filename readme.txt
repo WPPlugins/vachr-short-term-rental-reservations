@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.7.9
+Stable tag: 1.9.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ Video tutorial: https://www.youtube.com/watch?v=ss2JD-JexpM
 
 This plugin is a complete powerhouse that handles everything from initial booking to guest registration. It features a highly flexible pricing engine for creating complex discounts and seasonal rates, fully customizable registration forms with custom fields, and the ability to offer additional services with their own pricing. The entire system is translatable and allows you to tailor the visual appearance of your forms to perfectly match your website's brand.
 
-This plugin is completely free to use. However, if you find it helpful and would like to support its further development, any small donation (even just a few Euros) is greatly appreciated. Your support will help me implement upcoming features like automated arrival reminders and many others. You can manage an unlimited number of apartments, everything is fully translatable, and it offers all the essential tools without limitations. I use it myself and can personally vouch for its reliability and effectiveness.
+This plugin is completely free to use. However, if you find it helpful and would like to support its further development, any small donation (even just a few Euros) is greatly appreciated. Your support will help me implement upcoming features and improvements. You can manage an unlimited number of apartments, everything is fully translatable, and it offers all the essential tools without limitations. I use it myself and can personally vouch for its reliability and effectiveness.
 
 Need help with setup? I offer one-time WordPress setup for short-term rentals, including connection to Booking.com, Airbnb, and more for 100 EUR, plus optional yearly light support for 20 EUR.
 
@@ -28,9 +28,12 @@ Need help with setup? I offer one-time WordPress setup for short-term rentals, i
 * **Ultimate All-in-One Tool:** Manage everything from bookings and pricing to guest registration and custom services in one intuitive interface.
 * **Flexible Discounts & Pricing:** Create advanced seasonal pricing, weekend rates, and dynamic discounts based on stay duration or specific conditions.
 * **Rental Season Control:** Close apartments for exact date ranges, recurring months, or recurring day ranges when the property is not available.
-* **Stripe Payments & Flexible Checkout:** Accept online card payments via Stripe, and optionally enable bank transfer or cash payment methods.
+* **Online Payments & Flexible Checkout:** Accept online card payments via Stripe or Mollie, and optionally enable bank transfer or cash payment methods.
+* **Invoices & Transactions:** Keep payment records, invoice numbers, billing details, payment status, and paid timestamps connected to each booking.
 * **Custom Registration Forms:** Build your own registration forms with custom fields to collect exactly the guest data you need.
 * **Custom Services with Pricing:** Offer and manage additional services (like cleaning, breakfast, or bike rentals) with their own configurable prices.
+* **Multilingual Apartment Content:** Manage reusable templates for apartment descriptions, amenities, and arrival instructions, with per-apartment overrides.
+* **Automated Arrival Instructions:** Send arrival instructions to confirmed guests a configurable number of days before check-in.
 * **Total Visual Control:** Easily customize the look and feel of your booking calendars and forms to match your site's design.
 * **Two-Way iCal Integration:** Automatic synchronization with major travel agencies (Airbnb, Booking.com, VRBO) to eliminate the risk of overbooking.
 * **Fully Translatable:** Ready for international guests with multi-language support and easy translation management.
@@ -53,8 +56,10 @@ Need help with setup? I offer one-time WordPress setup for short-term rentals, i
 13. Public guest registration form for collecting tourist tax data.
 14. Admin - Payment methods configuration.
 15. Admin - Invoice management.
-16. Booking form - payment form.
-17. Payment page via Stripe.
+16. Booking form - payment options.
+17. Hosted payment page via Stripe or Mollie.
+18. Admin - Multilingual apartment content templates.
+19. Admin - Apartment-specific arrival instructions and content overrides.
 
 == Installation ==
 
@@ -78,8 +83,26 @@ Optional parameters:
 * `grid="N"` - number of month columns in the calendar grid (default: `1`).
 * `currency="CODE"` - currency code used in the price breakdown (default: `EUR`).
 * `language="CODE"` - two-letter language code (e.g. `cs`, `de`, `en`) used for services, contact field labels, and the price quote. If omitted, the language of the current page (reflected in the `<html lang>` attribute, set automatically by multilingual plugins) is used; the visitor's browser language serves as a last resort fallback.
+* `enable_stripe="1"` - show card payment via Stripe. Configure Stripe keys and webhook secret in **Apartments -> Settings -> Payments & Invoices**.
+* `enable_mollie="1"` - show card payment via Mollie. Configure the Mollie API key and use the displayed Mollie webhook URL in **Apartments -> Settings -> Payments & Invoices**.
+* `enable_bank_transfer="1"` - show bank transfer payment. Configure default bank instructions in **Apartments -> Settings -> Payments & Invoices**, or translated per-apartment instructions in **Bookings -> Apartment Content**.
+* `enable_cash="1"` - show cash payment.
 
 Example: `[vstrb_booking_form unit="YOUR_ID" language="de"]`
+
+Payment example with Mollie and bank transfer:
+`[vstrb_booking_form unit="YOUR_ID" enable_mollie="1" enable_bank_transfer="1" enable_cash="1"]`
+
+Payment example with all payment methods:
+`[vstrb_booking_form unit="YOUR_ID" enable_stripe="1" enable_mollie="1" enable_bank_transfer="1" enable_cash="1"]`
+
+= How do I enable Mollie payments? =
+1. Go to **Apartments -> Settings -> Payments & Invoices**.
+2. Enter your Mollie API key (`test_...` or `live_...`).
+3. Copy the displayed **Mollie Webhook URL** into your Mollie dashboard webhook settings.
+4. Add `enable_mollie="1"` to your booking form shortcode.
+
+Example: `[vstrb_booking_form unit="YOUR_ID" enable_mollie="1"]`
 
 = How do I display the availability calendar? =
 Use the shortcode `[vstrb_availability_calendar unit="YOUR_ID" months="3"]`.
@@ -93,6 +116,92 @@ Optional parameters:
 * `language="LOCALE"` - locale code (e.g. `cs_CZ`, `de_DE`, `en_US`) to render the form labels in a specific language. If omitted, the current site language is used.
 
 Example: `[vstrb_guest_registration unit="YOUR_ID" title="Apartment Modry Dum" language="cs_CZ"]`
+
+= How do I manage multilingual apartment descriptions, amenities, arrival instructions, and bank transfer instructions? =
+Create reusable content templates under **Bookings -> Apartment Content**. Each template can contain translated apartment descriptions, amenities text, arrival instructions, and bank transfer payment instructions for the languages configured in **Bookings -> Settings**.
+
+Then open an apartment and use the **Guest-facing Apartment Content** section in the apartment details. You can assign a template and optionally override any language directly for that apartment.
+
+Template texts support placeholders in double braces. Built-in placeholders include:
+
+* `{{apartment_name}}`
+* `{{apartment_id}}`
+* `{{site_name}}`
+* `{{checkin_time}}`
+* `{{checkout_time}}`
+* `{{capacity}}`
+* `{{booking_id}}` - available in arrival instruction emails.
+* `{{guest_name}}` - available in arrival instruction emails.
+* `{{date_from}}` and `{{date_to}}` - available in arrival instruction emails.
+* `{{invoice_number}}`, `{{payment_amount}}`, and `{{payment_currency}}` - available in bank transfer instructions after booking submission.
+
+Bank transfer callbacks use the generic **Bank Notify URL** from settings. The endpoint accepts JSON, form-encoded payloads, and simple XML bodies. It recognizes common wrapper keys such as `transaction`, `payment`, `data`, `entry`, or `accountStatement`, and common aliases:
+
+* token: `token`, `webhook_token`, `secret`, `shared_secret`, `api_key`, or the `X-VSTRB-Token`, `X-Webhook-Token`, or `Authorization: Bearer ...` header.
+* booking: `booking_id`, `bookingId`, `reservation_id`, or `order_id`.
+* invoice: `invoice_number`, `invoiceNumber`, `invoice_no`, `invoice`, or `bill_number`.
+* reference / variable symbol: `reference`, `payment_reference`, `variable_symbol`, `variableSymbol`, `vs`, `transaction_id`, `bank_reference`, `endToEndId`, `remittanceInformation`, `message`, `note`, or `userIdentification`.
+* amount and currency: `amount`, `value`, `transaction_amount`, `castka`, `sum`, `currency`, `ccy`, or `mena`.
+
+The plugin matches payments by booking ID first, then invoice number, then exact reference/variable-symbol match against stored payment references or invoice numbers. It does not connect directly to a specific bank API by itself; a bank export, external automation, or middleware can call the endpoint in one of the supported shapes.
+
+You can also define custom placeholders in the apartment editor, for example `door_pin`, `wifi_password`, or `parking_note`. Custom placeholders can have one global value or language-specific values. Use them as `{{door_pin}}` or with a fallback like `{{door_pin|provided before arrival}}`.
+
+Example: door PIN and Wi-Fi password
+
+1. Open **Apartments -> Edit Apartment**.
+2. In **Guest-facing Apartment Content -> Template Placeholders**, add:
+   * Key: `door_pin`
+   * Global value: `123456`
+3. Add another placeholder:
+   * Key: `wifi_password`
+   * Global value: `MySecureWifiPassword`
+4. Use these placeholders in an arrival instruction template:
+
+`
+Your apartment is {{apartment_name}}.
+Check-in is possible from {{checkin_time}}.
+The entrance door PIN is {{door_pin}}.
+The Wi-Fi password is {{wifi_password}}.
+`
+
+Example: translated custom placeholder
+
+If a placeholder contains text that should be translated, fill the language-specific values:
+
+* Key: `parking_note`
+* Global value: `Parking is available behind the house.`
+* CS value: `Parkovani je mozne za domem.`
+* DE value: `Parken ist hinter dem Haus moeglich.`
+
+Then use it in a template:
+
+`
+{{parking_note}}
+`
+
+When the content is displayed or emailed in Czech, the CS value is used. In German, the DE value is used. If no matching language value exists, the global value is used.
+
+Example: fallback text when a value is missing
+
+`
+Door PIN: {{door_pin|provided before arrival}}
+`
+
+If `door_pin` is empty, the guest will see `provided before arrival` instead of a blank value.
+
+You can display the saved content with these shortcodes:
+
+* `[vstrb_unit_description unit="YOUR_ID" language="cs"]`
+* `[vstrb_unit_amenities unit="YOUR_ID" language="cs"]`
+* `[vstrb_unit_arrival_instructions unit="YOUR_ID" language="cs"]`
+
+If the `language` attribute is omitted, the site language is used. Apartment-specific text has priority over the selected template.
+
+= How do automated arrival instruction emails work? =
+In the apartment editor, enable **Email arrival instructions automatically before check-in** and set **Send days before arrival**.
+
+The daily WordPress cron checks confirmed bookings with a customer email address. If arrival instructions exist for the apartment, the guest receives an email with the apartment description, amenities, and arrival instructions in the saved booking language when available. Each booking is marked after sending so the instructions are not sent repeatedly.
 
 = Can I pre-fill the guest registration form from a URL? =
 Yes. The `[vstrb_guest_registration]` shortcode reads the following GET parameters and pre-fills the corresponding form fields:
@@ -110,6 +219,35 @@ Example URL:
 This is useful when sending a registration link directly from a booking confirmation email.
 
 == Changelog ==
+
+= 1.9.1 =
+* Added apartment cloning - duplicate any apartment as a draft directly from the admin list.
+
+= 1.9.0 =
+* Added multilingual bank transfer instructions through Apartment Content templates and per-apartment overrides.
+* Added tolerant bank payment notification matching for common JSON, form, and simple XML payload shapes.
+* Added support for bank payment placeholders such as `{{invoice_number}}`, `{{payment_amount}}`, and `{{payment_currency}}`.
+
+= 1.8.3 =
+* Improved booking notification emails with the same detailed price breakdown shown in the frontend booking form.
+* Stored a booking price snapshot for new direct bookings, including nights, accommodation, services, discounts, surcharges, refundable deposit, and final total.
+* Filtered internal booking/payment/invoice metadata out of the custom contact fields section in notification emails.
+
+= 1.8.2 =
+* Added template placeholder support for multilingual apartment content and arrival instruction emails.
+* Added built-in placeholders for apartment details, site name, booking details, guest name, and stay dates.
+* Added apartment-level custom placeholders with global and language-specific values, useful for door PINs, Wi-Fi passwords, parking notes, and similar reusable details.
+
+= 1.8.1 =
+* Added reusable multilingual apartment content templates for descriptions, amenities, and arrival instructions.
+* Added apartment-level multilingual overrides for descriptions, amenities, and arrival instructions.
+* Added shortcodes for displaying apartment description, amenities, and arrival instructions on frontend pages.
+* Added optional automated arrival instruction emails for confirmed bookings, configurable per apartment by number of days before check-in.
+* Stored the booking form language with new direct bookings so arrival instruction emails can use the guest's language when available.
+
+= 1.8.0 =
+* Added extended card payment diagnostics for Stripe and Mollie payments, including gateway status, gateway payment status, payment method type, safe card details, and provider timestamps where available.
+* Displayed extended payment details in the bookings list and Invoices & Transactions admin page.
 
 = 1.7.9 =
 * Fixed Mollie webhook handling for webhook test events such as `hook.ping`, returning HTTP 200 instead of treating event IDs as payment IDs.

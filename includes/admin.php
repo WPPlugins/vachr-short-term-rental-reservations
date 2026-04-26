@@ -645,6 +645,7 @@ class VSTRB_Admin {
 		add_submenu_page('vstrb', __('Calendar', 'vachr-short-term-rental-reservations'), __('Calendar', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-calendar', [__CLASS__, 'page_calendar']);
 		add_submenu_page('vstrb', __('Rates', 'vachr-short-term-rental-reservations'), __('Rates', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-rates', [__CLASS__, 'page_rates']);
         add_submenu_page('vstrb', __('Services', 'vachr-short-term-rental-reservations'), __('Services', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-services', [__CLASS__, 'page_services']);
+		add_submenu_page('vstrb', __('Apartment Content', 'vachr-short-term-rental-reservations'), __('Apartment Content', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-unit-content', [__CLASS__, 'page_unit_content']);
 		add_submenu_page('vstrb', __('Contact Fields', 'vachr-short-term-rental-reservations'), __('Contact Fields', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-contacts', [__CLASS__, 'page_contact_fields']);
         add_submenu_page('vstrb', __('iCal Imports', 'vachr-short-term-rental-reservations'), __('iCal Imports', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-ical', [__CLASS__, 'page_ical']);
         add_submenu_page('vstrb', __('Styling', 'vachr-short-term-rental-reservations'), __('Styling', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-styling', [__CLASS__, 'page_styling']);
@@ -1079,7 +1080,7 @@ class VSTRB_Admin {
 				if (!empty($t['payments'])) {
 					$payment_rows = $wpdb->get_results(
 						$wpdb->prepare(
-							"SELECT id, booking_id, invoice_id, method, provider, status, amount, currency, provider_reference, gateway_session_id, paid_at
+							"SELECT id, booking_id, invoice_id, method, provider, status, amount, currency, provider_reference, gateway_session_id, gateway_status, gateway_payment_status, payment_method_type, card_brand, card_last4, card_country, gateway_created_at, gateway_paid_at, paid_at
 							 FROM {$t['payments']}
 							 WHERE booking_id IN ({$booking_id_placeholders})
 							 ORDER BY id DESC", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
@@ -1364,6 +1365,26 @@ class VSTRB_Admin {
 				$payment_method_text = trim((string) (($payment_row['method'] ?? '') . ' ' . ($payment_row['provider'] ?? '')));
 				if ($payment_method_text !== '') {
 					echo '<span style="font-size:11px">' . esc_html($payment_method_text) . '</span>';
+				}
+				$gateway_status_text = trim((string) (($payment_row['gateway_status'] ?? '') . ' ' . ($payment_row['gateway_payment_status'] ?? '')));
+				if ($gateway_status_text !== '') {
+					echo '<br><span style="font-size:11px">' . esc_html__('Gateway:', 'vachr-short-term-rental-reservations') . ' ' . esc_html($gateway_status_text) . '</span>';
+				}
+				$card_bits = [];
+				if (!empty($payment_row['payment_method_type'])) {
+					$card_bits[] = (string) $payment_row['payment_method_type'];
+				}
+				if (!empty($payment_row['card_brand'])) {
+					$card_bits[] = (string) $payment_row['card_brand'];
+				}
+				if (!empty($payment_row['card_last4'])) {
+					$card_bits[] = '**** ' . (string) $payment_row['card_last4'];
+				}
+				if (!empty($payment_row['card_country'])) {
+					$card_bits[] = (string) $payment_row['card_country'];
+				}
+				if (!empty($card_bits)) {
+					echo '<br><span style="font-size:11px">' . esc_html(implode(' / ', $card_bits)) . '</span>';
 				}
 			} else {
 				$fallback_payment_status = '';
@@ -1912,6 +1933,142 @@ class VSTRB_Admin {
 		exit;
 	}
 
+	private static function sanitize_unit_content_templates_from_post() {
+		$posted = self::post_array('vstrb_content_templates');
+		$langs = array_keys(self::get_language_options(false));
+		$out = [];
+		foreach ($posted as $idx => $row) {
+			if (!is_array($row)) {
+				continue;
+			}
+			$id = sanitize_key($row['id'] ?? '');
+			if ($id === '') {
+				$id = 'template_' . (int) $idx;
+			}
+			$title = sanitize_text_field((string) ($row['title'] ?? ''));
+			if ($title === '') {
+				continue;
+			}
+			$out[$id] = [
+				'title' => $title,
+				'description' => [],
+				'amenities' => [],
+				'instructions' => [],
+				'bank_transfer_instructions' => [],
+			];
+			foreach (['description', 'amenities', 'instructions', 'bank_transfer_instructions'] as $field) {
+				$values = isset($row[$field]) && is_array($row[$field]) ? $row[$field] : [];
+				foreach ($values as $lang => $value) {
+					$lang = self::normalize_language_code($lang);
+					if ($lang === '' || !in_array($lang, $langs, true) || is_array($value)) {
+						continue;
+					}
+					$text = wp_kses_post(html_entity_decode((string) $value, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+					if (trim(wp_strip_all_tags($text)) !== '') {
+						$out[$id][$field][$lang] = $text;
+					}
+				}
+			}
+		}
+		return $out;
+	}
+
+	private static function render_template_i18n_cells($idx, $field, $values, $rows = 3) {
+		$values = is_array($values) ? $values : [];
+		foreach (self::get_language_options(false) as $lang => $label) {
+			echo '<label style="display:block;margin:6px 0"><strong>' . esc_html($label) . '</strong><br>';
+			echo '<textarea name="vstrb_content_templates[' . esc_attr($idx) . '][' . esc_attr($field) . '][' . esc_attr($lang) . ']" rows="' . (int) $rows . '" style="width:100%">' . esc_textarea($values[$lang] ?? '') . '</textarea>';
+			echo '</label>';
+		}
+	}
+
+	public static function page_unit_content() {
+		echo '<div class="wrap"><h1>' . esc_html__('Apartment Content Templates', 'vachr-short-term-rental-reservations') . '</h1>';
+		if (isset($_POST['vstrb_save_unit_content'])) {
+			check_admin_referer('vstrb_unit_content', 'vstrb_unit_content_nonce');
+			update_option('vstrb_unit_content_templates', self::sanitize_unit_content_templates_from_post());
+			echo '<div class="notice notice-success"><p>' . esc_html__('Templates saved.', 'vachr-short-term-rental-reservations') . '</p></div>';
+		}
+
+		$templates = get_option('vstrb_unit_content_templates', []);
+		$templates = is_array($templates) ? $templates : [];
+		if (!$templates) {
+			$templates = [
+				'default' => [
+					'title' => __('Default template', 'vachr-short-term-rental-reservations'),
+					'description' => [],
+					'amenities' => [],
+					'instructions' => [],
+					'bank_transfer_instructions' => [],
+				],
+			];
+		}
+		?>
+		<div style="background:#fff;border:1px solid #ccd0d4;border-left:4px solid #2271b1;padding:14px 16px;margin:12px 0 18px 0;max-width:1100px">
+			<h2 style="margin:0 0 8px 0;font-size:16px"><?php esc_html_e('How to use apartment content templates', 'vachr-short-term-rental-reservations'); ?></h2>
+			<ol style="margin:8px 0 0 20px">
+				<li><?php esc_html_e('Create one or more reusable templates below for descriptions, amenities, arrival instructions, and bank transfer instructions.', 'vachr-short-term-rental-reservations'); ?></li>
+				<li><?php esc_html_e('Use placeholders such as {{apartment_name}}, {{invoice_number}}, {{payment_amount}}, {{payment_currency}}, {{door_pin}}, or {{wifi_password}} inside template text.', 'vachr-short-term-rental-reservations'); ?></li>
+				<li><?php esc_html_e('Open an apartment and assign the template in the Guest-facing Apartment Content section.', 'vachr-short-term-rental-reservations'); ?></li>
+				<li><?php esc_html_e('If one apartment needs different wording, fill an apartment-specific language override there. Overrides have priority over the template.', 'vachr-short-term-rental-reservations'); ?></li>
+				<li><?php esc_html_e('For private values such as door PINs or Wi-Fi passwords, define custom placeholders in the apartment editor, not in the shared template.', 'vachr-short-term-rental-reservations'); ?></li>
+			</ol>
+			<p style="margin:10px 0 0 0">
+				<a class="button button-secondary" href="<?php echo esc_url(admin_url('edit.php?post_type=vstrb_unit')); ?>"><?php esc_html_e('Open Apartments', 'vachr-short-term-rental-reservations'); ?></a>
+				<span style="color:#666;margin-left:8px"><?php esc_html_e('Templates are shared; apartment placeholders and overrides are edited on each apartment.', 'vachr-short-term-rental-reservations'); ?></span>
+			</p>
+		</div>
+		<p><?php esc_html_e('Templates can be assigned to multiple apartments. Apartment-specific multilingual text overrides the selected template.', 'vachr-short-term-rental-reservations'); ?></p>
+		<form method="post" action="<?php echo esc_url(admin_url('admin.php?page=vstrb-unit-content')); ?>">
+			<?php wp_nonce_field('vstrb_unit_content', 'vstrb_unit_content_nonce'); ?>
+			<div id="vstrb-content-templates">
+				<?php $idx = 0; foreach ($templates as $template_id => $template): ?>
+					<div class="vstrb-content-template" style="background:#fff;border:1px solid #ccd0d4;padding:14px;margin:0 0 16px 0">
+						<div style="display:grid;grid-template-columns:minmax(160px,220px) 1fr auto;gap:10px;align-items:end">
+							<label><?php esc_html_e('Template ID', 'vachr-short-term-rental-reservations'); ?><br><input type="text" name="vstrb_content_templates[<?php echo (int) $idx; ?>][id]" value="<?php echo esc_attr($template_id); ?>" style="width:100%"></label>
+							<label><?php esc_html_e('Template Name', 'vachr-short-term-rental-reservations'); ?><br><input type="text" name="vstrb_content_templates[<?php echo (int) $idx; ?>][title]" value="<?php echo esc_attr((string) ($template['title'] ?? '')); ?>" style="width:100%"></label>
+							<button type="button" class="button" onclick="this.closest('.vstrb-content-template').remove()"><?php esc_html_e('Remove', 'vachr-short-term-rental-reservations'); ?></button>
+						</div>
+						<details open style="margin-top:10px"><summary><strong><?php esc_html_e('Description', 'vachr-short-term-rental-reservations'); ?></strong></summary><?php self::render_template_i18n_cells($idx, 'description', $template['description'] ?? [], 4); ?></details>
+						<details style="margin-top:10px"><summary><strong><?php esc_html_e('Amenities', 'vachr-short-term-rental-reservations'); ?></strong></summary><?php self::render_template_i18n_cells($idx, 'amenities', $template['amenities'] ?? [], 3); ?></details>
+						<details style="margin-top:10px"><summary><strong><?php esc_html_e('Arrival Instructions', 'vachr-short-term-rental-reservations'); ?></strong></summary><?php self::render_template_i18n_cells($idx, 'instructions', $template['instructions'] ?? [], 5); ?></details>
+						<details style="margin-top:10px"><summary><strong><?php esc_html_e('Bank Transfer Instructions', 'vachr-short-term-rental-reservations'); ?></strong></summary><?php self::render_template_i18n_cells($idx, 'bank_transfer_instructions', $template['bank_transfer_instructions'] ?? [], 5); ?></details>
+					</div>
+				<?php $idx++; endforeach; ?>
+			</div>
+			<p>
+				<button type="button" class="button" onclick="vstrbAddContentTemplate()"><?php esc_html_e('Add Template', 'vachr-short-term-rental-reservations'); ?></button>
+				<button type="submit" name="vstrb_save_unit_content" class="button button-primary"><?php esc_html_e('Save Templates', 'vachr-short-term-rental-reservations'); ?></button>
+			</p>
+		</form>
+		</div>
+		<?php
+		$langs_json = wp_json_encode(self::get_language_options(false));
+		self::add_inline_admin_script("
+			window.vstrbAddContentTemplate = function() {
+				const wrap = document.getElementById('vstrb-content-templates');
+				if (!wrap) return;
+				const idx = Date.now();
+				const langs = {$langs_json} || {};
+				const langAreas = function(field, rows) {
+					return Object.entries(langs).map(function(entry) {
+						return '<label style=\"display:block;margin:6px 0\"><strong>' + entry[1] + '</strong><br><textarea name=\"vstrb_content_templates[' + idx + '][' + field + '][' + entry[0] + ']\" rows=\"' + rows + '\" style=\"width:100%\"></textarea></label>';
+					}).join('');
+				};
+				const div = document.createElement('div');
+				div.className = 'vstrb-content-template';
+				div.style = 'background:#fff;border:1px solid #ccd0d4;padding:14px;margin:0 0 16px 0';
+				div.innerHTML = '<div style=\"display:grid;grid-template-columns:minmax(160px,220px) 1fr auto;gap:10px;align-items:end\"><label>" . esc_js(__('Template ID', 'vachr-short-term-rental-reservations')) . "<br><input type=\"text\" name=\"vstrb_content_templates[' + idx + '][id]\" value=\"template_' + idx + '\" style=\"width:100%\"></label><label>" . esc_js(__('Template Name', 'vachr-short-term-rental-reservations')) . "<br><input type=\"text\" name=\"vstrb_content_templates[' + idx + '][title]\" value=\"\" style=\"width:100%\"></label><button type=\"button\" class=\"button\" onclick=\"this.closest(\\'.vstrb-content-template\\').remove()\">" . esc_js(__('Remove', 'vachr-short-term-rental-reservations')) . "</button></div>' +
+					'<details open style=\"margin-top:10px\"><summary><strong>" . esc_js(__('Description', 'vachr-short-term-rental-reservations')) . "</strong></summary>' + langAreas('description', 4) + '</details>' +
+					'<details style=\"margin-top:10px\"><summary><strong>" . esc_js(__('Amenities', 'vachr-short-term-rental-reservations')) . "</strong></summary>' + langAreas('amenities', 3) + '</details>' +
+					'<details style=\"margin-top:10px\"><summary><strong>" . esc_js(__('Arrival Instructions', 'vachr-short-term-rental-reservations')) . "</strong></summary>' + langAreas('instructions', 5) + '</details>' +
+					'<details style=\"margin-top:10px\"><summary><strong>" . esc_js(__('Bank Transfer Instructions', 'vachr-short-term-rental-reservations')) . "</strong></summary>' + langAreas('bank_transfer_instructions', 5) + '</details>';
+				wrap.appendChild(div);
+			};
+		");
+		self::render_donation_box();
+	}
+
 	public static function page_transactions() {
 		global $wpdb;
 		$t = VSTRB_DB::tables();
@@ -2155,7 +2312,15 @@ class VSTRB_Admin {
 				p.amount AS payment_amount,
 				p.currency AS payment_currency,
 				p.paid_at AS payment_paid_at,
-				p.provider_reference
+				p.provider_reference,
+				p.gateway_status,
+				p.gateway_payment_status,
+				p.payment_method_type,
+				p.card_brand,
+				p.card_last4,
+				p.card_country,
+				p.gateway_created_at,
+				p.gateway_paid_at
 			FROM {$invoice_table} i
 			LEFT JOIN {$t['bookings']} b ON b.id = i.booking_id
 			LEFT JOIN {$wpdb->posts} u ON u.ID = b.unit_id
@@ -2204,7 +2369,32 @@ class VSTRB_Admin {
 				if (!empty($row['payment_id'])) {
 					$payment_text = '#' . (int) $row['payment_id'] . ' ' . trim((string) ($row['payment_method'] ?? '') . ' ' . (string) ($row['payment_provider'] ?? ''));
 				}
-				echo '<td>' . ($payment_text !== '' ? esc_html($payment_text) : '-') . '</td>';
+				echo '<td>';
+				echo ($payment_text !== '' ? esc_html($payment_text) : '-');
+				$gateway_status_text = trim((string) (($row['gateway_status'] ?? '') . ' ' . ($row['gateway_payment_status'] ?? '')));
+				if ($gateway_status_text !== '') {
+					echo '<br><small>' . esc_html__('Gateway:', 'vachr-short-term-rental-reservations') . ' ' . esc_html($gateway_status_text) . '</small>';
+				}
+				$card_bits = [];
+				if (!empty($row['payment_method_type'])) {
+					$card_bits[] = (string) $row['payment_method_type'];
+				}
+				if (!empty($row['card_brand'])) {
+					$card_bits[] = (string) $row['card_brand'];
+				}
+				if (!empty($row['card_last4'])) {
+					$card_bits[] = '**** ' . (string) $row['card_last4'];
+				}
+				if (!empty($row['card_country'])) {
+					$card_bits[] = (string) $row['card_country'];
+				}
+				if (!empty($card_bits)) {
+					echo '<br><small>' . esc_html(implode(' / ', $card_bits)) . '</small>';
+				}
+				if (!empty($row['provider_reference'])) {
+					echo '<br><small>' . esc_html__('Reference:', 'vachr-short-term-rental-reservations') . ' ' . esc_html((string) $row['provider_reference']) . '</small>';
+				}
+				echo '</td>';
 				$payment_status = (string) ($row['payment_status'] ?? '');
 				if ($payment_status === '') {
 					$payment_status = '-';
