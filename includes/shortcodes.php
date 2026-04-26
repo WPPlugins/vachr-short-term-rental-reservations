@@ -116,19 +116,56 @@ class VSTRB_Shortcodes {
 
 		$contains_matches = [];
 		foreach ((array) $units as $unit_id) {
-			$title = self::normalize_unit_lookup_name(get_the_title((int) $unit_id));
-			if ($title === '') {
-				continue;
+			$names = [get_the_title((int) $unit_id)];
+			$aliases = (string) get_post_meta((int) $unit_id, '_vstrb_public_lookup_names', true);
+			if ($aliases !== '') {
+				$names = array_merge($names, preg_split('/\r\n|\r|\n/', $aliases));
 			}
-			if ($title === $needle) {
-				return (int) $unit_id;
-			}
-			if ($match === 'contains' && (strpos($title, $needle) !== false || strpos($needle, $title) !== false)) {
-				$contains_matches[] = (int) $unit_id;
+
+			foreach ($names as $public_name) {
+				$public_name = self::normalize_unit_lookup_name($public_name);
+				if ($public_name === '') {
+					continue;
+				}
+				if ($public_name === $needle) {
+					return (int) $unit_id;
+				}
+				if ($match === 'contains' && (strpos($public_name, $needle) !== false || strpos($needle, $public_name) !== false)) {
+					$contains_matches[(int) $unit_id] = (int) $unit_id;
+				}
 			}
 		}
 
-		return count($contains_matches) === 1 ? (int) $contains_matches[0] : 0;
+		return count($contains_matches) === 1 ? (int) reset($contains_matches) : 0;
+	}
+
+	private static function normalize_unit_lookup_code($code) {
+		$code = strtolower(trim((string) $code));
+		return preg_replace('/[^a-z0-9_\-]/', '', $code);
+	}
+
+	private static function find_unit_by_public_code($code) {
+		$code = self::normalize_unit_lookup_code($code);
+		if ($code === '') {
+			return 0;
+		}
+
+		$units = get_posts([
+			'post_type' => 'vstrb_unit',
+			'post_status' => ['publish', 'private', 'draft', 'pending', 'future'],
+			'posts_per_page' => 2,
+			'fields' => 'ids',
+			'no_found_rows' => true,
+			'meta_query' => [
+				[
+					'key' => '_vstrb_public_lookup_code',
+					'value' => $code,
+					'compare' => '=',
+				],
+			],
+		]);
+
+		return count((array) $units) === 1 ? (int) $units[0] : 0;
 	}
 
 	private static function build_unit_placeholder_values($unit_id, $locale = '', $context = []) {
@@ -262,6 +299,7 @@ class VSTRB_Shortcodes {
 		add_shortcode('vstrb_unit_amenities', [__CLASS__, 'unit_amenities']);
 		add_shortcode('vstrb_unit_arrival_instructions', [__CLASS__, 'unit_arrival_instructions']);
 		add_shortcode('vstrb_unit_arrival_instructions_by_name', [__CLASS__, 'unit_arrival_instructions_by_name']);
+		add_shortcode('vstrb_unit_arrival_instructions_by_code', [__CLASS__, 'unit_arrival_instructions_by_code']);
 		add_shortcode('vstrb_unit_bank_transfer_instructions', [__CLASS__, 'unit_bank_transfer_instructions']);
 	}
 
@@ -452,6 +490,39 @@ class VSTRB_Shortcodes {
 		}
 
 		$out = '<div class="vstrb-unit-arrival-instructions vstrb-unit-arrival-instructions-by-name">';
+		if (self::parse_bool_shortcode_att($atts['show_title'], false)) {
+			$out .= '<h3>' . esc_html(get_the_title($unit_id)) . '</h3>';
+		}
+		$out .= wp_kses_post(wpautop($content)) . '</div>';
+		return $out;
+	}
+
+	public static function unit_arrival_instructions_by_code($atts) {
+		$atts = shortcode_atts([
+			'param' => 'unit_code',
+			'code' => '',
+			'language' => '',
+			'show_title' => '0',
+			'fallback' => '',
+		], $atts, 'vstrb_unit_arrival_instructions_by_code');
+
+		$code = self::normalize_unit_lookup_code((string) $atts['code']);
+		if ($code === '') {
+			$code = self::normalize_unit_lookup_code(self::get_text_query_param((string) $atts['param']));
+		}
+
+		$unit_id = self::find_unit_by_public_code($code);
+		if ($unit_id <= 0) {
+			$fallback = (string) $atts['fallback'];
+			return $fallback !== '' ? '<div class="vstrb-unit-arrival-instructions vstrb-unit-arrival-instructions-missing">' . wp_kses_post(wpautop($fallback)) . '</div>' : '';
+		}
+
+		$content = self::resolve_unit_content($unit_id, 'instructions', sanitize_text_field($atts['language']));
+		if ($content === '') {
+			return '';
+		}
+
+		$out = '<div class="vstrb-unit-arrival-instructions vstrb-unit-arrival-instructions-by-code">';
 		if (self::parse_bool_shortcode_att($atts['show_title'], false)) {
 			$out .= '<h3>' . esc_html(get_the_title($unit_id)) . '</h3>';
 		}
@@ -1308,11 +1379,28 @@ class VSTRB_Shortcodes {
 	}
 
 	public static function guest_registration_form($atts) {
-		$atts = shortcode_atts(['unit' => 0, 'title' => '', 'language' => ''], $atts, 'vstrb_guest_registration');
+		$atts = shortcode_atts([
+			'unit' => 0,
+			'title' => '',
+			'language' => '',
+			'param' => 'accommodation',
+			'name' => '',
+			'match' => 'exact',
+			'fallback' => '',
+		], $atts, 'vstrb_guest_registration');
 		$unit_id = (int) $atts['unit'];
+		if ($unit_id <= 0) {
+			$name = (string) $atts['name'];
+			if ($name === '') {
+				$name = self::get_text_query_param((string) $atts['param']);
+			}
+			$match = strtolower(sanitize_key((string) $atts['match'])) === 'contains' ? 'contains' : 'exact';
+			$unit_id = self::find_unit_by_public_name($name, $match);
+		}
 
 		if (!$unit_id || !VSTRB_DB::unit_exists($unit_id)) {
-			return '<p>' . esc_html__('Invalid or missing apartment.', 'vachr-short-term-rental-reservations') . '</p>';
+			$fallback = (string) $atts['fallback'];
+			return $fallback !== '' ? '<p>' . esc_html($fallback) . '</p>' : '<p>' . esc_html__('Invalid or missing apartment.', 'vachr-short-term-rental-reservations') . '</p>';
 		}
 
 		$locale = sanitize_text_field($atts['language']);

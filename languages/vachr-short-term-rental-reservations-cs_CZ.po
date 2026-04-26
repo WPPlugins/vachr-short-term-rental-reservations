@@ -2944,35 +2944,91 @@ msgstr "Hoste prijizdeji dne %1$s do %2$s."
 
 #: includes/cpt.php
 msgid "Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title."
-msgstr "Zobrazi instrukce k prijezdu podle shody nazvu ubytovani z parametru URL s nazvem apartmanu."
+msgstr "Zobrazí instrukce k příjezdu podle shody názvu ubytování z parametru URL s názvem apartmánu."
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title or aliases."
+msgstr "Zobrazí instrukce k příjezdu podle shody názvu ubytování z parametru URL s názvem apartmánu nebo aliasy."
 
 #: includes/cpt.php
 msgid "Use [vstrb_unit_arrival_instructions_by_name] on a public page when an external channel can only send the accommodation name in the URL."
-msgstr "Pouzijte [vstrb_unit_arrival_instructions_by_name] na verejne strance, kdyz externi kanal umi v URL poslat pouze nazev ubytovani."
+msgstr "Použijte [vstrb_unit_arrival_instructions_by_name] na veřejné stránce, když externí kanál umí v URL poslat pouze název ubytování."
+
+#: includes/cpt.php
+msgid "Use [vstrb_unit_arrival_instructions_by_code] when you can put a stable apartment code into an external channel URL."
+msgstr "Použijte [vstrb_unit_arrival_instructions_by_code], když můžete do URL v externím kanálu vložit stabilní kód apartmánu."
+
+#: includes/cpt.php
+msgid "Use [vstrb_unit_arrival_instructions_by_name] only when the external channel can send only an accommodation name; add that exact external name to the apartment aliases."
+msgstr "Použijte [vstrb_unit_arrival_instructions_by_name] jen tehdy, když externí kanál umí poslat pouze název ubytování; tento přesný externí název přidejte do aliasů apartmánu."
 
 #: includes/cpt.php
 msgid "Shows arrival instructions by matching the accommodation URL parameter to an apartment title."
-msgstr "Zobrazi instrukce k prijezdu podle shody parametru ubytovani v URL s nazvem apartmanu."
+msgstr "Zobrazí instrukce k příjezdu podle shody parametru ubytování v URL s názvem apartmánu."
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching the accommodation URL parameter to an apartment title or alias."
+msgstr "Zobrazí instrukce k příjezdu podle shody parametru ubytování v URL s názvem apartmánu nebo aliasem."
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching a public apartment code from a URL parameter."
+msgstr "Zobrazí instrukce k příjezdu podle veřejného kódu apartmánu z parametru URL."
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching the unit_code URL parameter to a public apartment code."
+msgstr "Zobrazí instrukce k příjezdu podle shody parametru unit_code v URL s veřejným kódem apartmánu."
 
 #: includes/cpt.php
 msgid "Shows the apartment bank transfer instructions in Czech when available."
-msgstr "Zobrazi instrukce k bankovnimu prevodu pro apartman v cestine, pokud jsou dostupne."
+msgstr "Zobrazí instrukce k bankovnímu převodu pro apartmán v češtině, pokud jsou dostupné."
 
 #: includes/cpt.php
 msgid "These shortcodes display the saved apartment description, amenities, arrival instructions, or bank transfer instructions from the assigned content template and apartment-specific overrides."
-msgstr "Tyto shortcody zobrazuji ulozeny popis apartmanu, vybaveni, instrukce k prijezdu nebo instrukce k bankovnimu prevodu z prirazene sablony obsahu a prepisu pro konkretni apartman."
+msgstr "Tyto shortcody zobrazují uložený popis apartmánu, vybavení, instrukce k příjezdu nebo instrukce k bankovnímu převodu z přiřazené šablony obsahu a přepisů pro konkrétní apartmán."
 
 #: includes/cpt.php
 msgid "Text shown when no unique apartment title is matched."
-msgstr "Text zobrazeny, kdyz se nenajde zadny jednoznacny nazev apartmanu."
+msgstr "Text zobrazený, když se nenajde žádný jednoznačný název apartmánu."
+
+#: includes/cpt.php
+msgid "Text shown when no unique apartment is matched."
+msgstr "Text zobrazený, když se nenajde žádný jednoznačný apartmán."
+
+#: includes/cpt.php
+msgid "Resolve the apartment from a URL parameter, useful for Booking.com links with [PROPERTY_NAME]."
+msgstr "Najde apartmán podle parametru v URL, užitečné pro odkazy Booking.com s [PROPERTY_NAME]."
+
+#: includes/cpt.php
+msgid "Guest registration form resolved from a Booking.com [PROPERTY_NAME] URL parameter."
+msgstr "Registrační formulář hosta určený podle parametru URL Booking.com [PROPERTY_NAME]."
 
 #: includes/cpt.php
 msgid "Allow one unique partial match when the external channel sends a longer or shorter name."
-msgstr "Povoli jednu jednoznacnou castecnou shodu, kdyz externi kanal posle delsi nebo kratsi nazev."
+msgstr "Povolí jednu jednoznačnou částečnou shodu, když externí kanál pošle delší nebo kratší název."
 
 #: includes/cpt.php
 msgid "GET parameter that contains the accommodation name. Default is unit_name."
-msgstr "GET parametr obsahujici nazev ubytovani. Vychozi hodnota je unit_name."
+msgstr "GET parametr obsahující název ubytování. Výchozí hodnota je unit_name."
+
+#: includes/cpt.php
+msgid "GET parameter that contains the public code or accommodation name."
+msgstr "GET parametr obsahující veřejný kód nebo název ubytování."
+
+#: includes/cpt.php
+msgid "Public apartment code"
+msgstr "Veřejný kód apartmánu"
+
+#: includes/cpt.php
+msgid "Use this stable code in external arrival-instruction links, for example ?unit_code=blue-house."
+msgstr "Tento stabilní kód použijte v externích odkazech na instrukce k příjezdu, například ?unit_code=blue-house."
+
+#: includes/cpt.php
+msgid "External accommodation names / aliases"
+msgstr "Externí názvy ubytování / aliasy"
+
+#: includes/cpt.php
+msgid "One name per line. Used when an external channel sends its own accommodation name instead of your WordPress apartment title."
+msgstr "Jeden název na řádek. Používá se, když externí kanál posílá vlastní název ubytování místo názvu apartmánu ve WordPressu."
 
 #: includes/cpt.php
 msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"

@@ -2945,3 +2945,59 @@ msgstr "カード決済が完了していない場合は、このリンクをご
 #: includes/shortcodes.php
 msgid "Booking was created, but the card payment link could not be created. Please contact us."
 msgstr "予約は作成されましたが、カード決済リンクを作成できませんでした。お問い合わせください。"
+
+#: includes/cpt.php
+msgid "Resolve the apartment from a URL parameter, useful for Booking.com links with [PROPERTY_NAME]."
+msgstr "URLパラメータからアパートメントを特定します。Booking.com の [PROPERTY_NAME] を使ったリンクに便利です。"
+
+#: includes/cpt.php
+msgid "Guest registration form resolved from a Booking.com [PROPERTY_NAME] URL parameter."
+msgstr "Booking.com の [PROPERTY_NAME] URLパラメータから特定されるゲスト登録フォーム。"
+
+#: includes/cpt.php
+msgid "Text shown when no unique apartment is matched."
+msgstr "一意のアパートメントが見つからない場合に表示されるテキスト。"
+
+#: includes/cpt.php
+msgid "Use [vstrb_unit_arrival_instructions_by_code] when you can put a stable apartment code into an external channel URL."
+msgstr "外部チャネルのURLに安定したアパートメントコードを入れられる場合は [vstrb_unit_arrival_instructions_by_code] を使用します。"
+
+#: includes/cpt.php
+msgid "Use [vstrb_unit_arrival_instructions_by_name] only when the external channel can send only an accommodation name; add that exact external name to the apartment aliases."
+msgstr "外部チャネルが宿泊施設名しか送信できない場合のみ [vstrb_unit_arrival_instructions_by_name] を使用し、その正確な外部名をアパートメントのエイリアスに追加します。"
+
+#: includes/cpt.php
+msgid "GET parameter that contains the public code or accommodation name."
+msgstr "公開コードまたは宿泊施設名を含むGETパラメータ。"
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching a public apartment code from a URL parameter."
+msgstr "URLパラメータの公開アパートメントコードと照合して到着案内を表示します。"
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title or aliases."
+msgstr "URLパラメータの宿泊施設名をアパートメントのタイトルまたはエイリアスと照合して到着案内を表示します。"
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching the unit_code URL parameter to a public apartment code."
+msgstr "unit_code URLパラメータを公開アパートメントコードと照合して到着案内を表示します。"
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching the accommodation URL parameter to an apartment title or alias."
+msgstr "accommodation URLパラメータをアパートメントのタイトルまたはエイリアスと照合して到着案内を表示します。"
+
+#: includes/cpt.php
+msgid "Public apartment code"
+msgstr "公開アパートメントコード"
+
+#: includes/cpt.php
+msgid "Use this stable code in external arrival-instruction links, for example ?unit_code=blue-house."
+msgstr "この安定したコードを外部の到着案内リンクで使用します。例: ?unit_code=blue-house。"
+
+#: includes/cpt.php
+msgid "External accommodation names / aliases"
+msgstr "外部の宿泊施設名 / エイリアス"
+
+#: includes/cpt.php
+msgid "One name per line. Used when an external channel sends its own accommodation name instead of your WordPress apartment title."
+msgstr "1行に1つの名前を入力します。外部チャネルがWordPressのアパートメントタイトルではなく独自の宿泊施設名を送信する場合に使用します。"

@@ -3006,3 +3006,59 @@ msgstr "Если оплата картой не была завершена, и�
 #: includes/shortcodes.php
 msgid "Booking was created, but the card payment link could not be created. Please contact us."
 msgstr "Бронирование создано, но ссылку для оплаты картой создать не удалось. Пожалуйста, свяжитесь с нами."
+
+#: includes/cpt.php
+msgid "Resolve the apartment from a URL parameter, useful for Booking.com links with [PROPERTY_NAME]."
+msgstr "Определяет апартамент по параметру URL, полезно для ссылок Booking.com с [PROPERTY_NAME]."
+
+#: includes/cpt.php
+msgid "Guest registration form resolved from a Booking.com [PROPERTY_NAME] URL parameter."
+msgstr "Форма регистрации гостей, определенная по параметру URL Booking.com [PROPERTY_NAME]."
+
+#: includes/cpt.php
+msgid "Text shown when no unique apartment is matched."
+msgstr "Текст, показываемый, когда не найден один однозначный апартамент."
+
+#: includes/cpt.php
+msgid "Use [vstrb_unit_arrival_instructions_by_code] when you can put a stable apartment code into an external channel URL."
+msgstr "Используйте [vstrb_unit_arrival_instructions_by_code], когда можно добавить стабильный код апартамента в URL внешнего канала."
+
+#: includes/cpt.php
+msgid "Use [vstrb_unit_arrival_instructions_by_name] only when the external channel can send only an accommodation name; add that exact external name to the apartment aliases."
+msgstr "Используйте [vstrb_unit_arrival_instructions_by_name] только когда внешний канал может отправить только название жилья; добавьте это точное внешнее название в алиасы апартамента."
+
+#: includes/cpt.php
+msgid "GET parameter that contains the public code or accommodation name."
+msgstr "GET-параметр, содержащий публичный код или название жилья."
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching a public apartment code from a URL parameter."
+msgstr "Показывает инструкции по прибытию, сопоставляя публичный код апартамента из параметра URL."
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title or aliases."
+msgstr "Показывает инструкции по прибытию, сопоставляя название жилья из параметра URL с названием апартамента или алиасами."
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching the unit_code URL parameter to a public apartment code."
+msgstr "Показывает инструкции по прибытию, сопоставляя параметр URL unit_code с публичным кодом апартамента."
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching the accommodation URL parameter to an apartment title or alias."
+msgstr "Показывает инструкции по прибытию, сопоставляя параметр URL accommodation с названием апартамента или алиасом."
+
+#: includes/cpt.php
+msgid "Public apartment code"
+msgstr "Публичный код апартамента"
+
+#: includes/cpt.php
+msgid "Use this stable code in external arrival-instruction links, for example ?unit_code=blue-house."
+msgstr "Используйте этот стабильный код во внешних ссылках на инструкции по прибытию, например ?unit_code=blue-house."
+
+#: includes/cpt.php
+msgid "External accommodation names / aliases"
+msgstr "Внешние названия жилья / алиасы"
+
+#: includes/cpt.php
+msgid "One name per line. Used when an external channel sends its own accommodation name instead of your WordPress apartment title."
+msgstr "Одно название в строке. Используется, когда внешний канал отправляет свое название жилья вместо названия апартамента в WordPress."

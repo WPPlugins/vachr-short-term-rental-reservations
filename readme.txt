@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.9.7
+Stable tag: 1.9.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -115,8 +115,19 @@ Optional parameters:
 
 * `title="TEXT"` - custom heading displayed above the form. If omitted, the apartment name is used as the heading.
 * `language="LOCALE"` - locale code (e.g. `cs_CZ`, `de_DE`, `en_US`) to render the form labels in a specific language. If omitted, the current site language is used.
+* `param="accommodation"` - resolve the apartment from a URL parameter instead of a fixed `unit` ID. This is useful for Booking.com links with `[PROPERTY_NAME]`.
+* `match="contains"` - allow one unique partial match when Booking.com sends a longer or shorter property name.
+* `fallback="TEXT"` - text shown when no unique apartment is matched.
 
 Example: `[vstrb_guest_registration unit="YOUR_ID" title="Apartment Modry Dum" language="cs_CZ"]`
+
+Booking.com example page shortcode:
+`[vstrb_guest_registration param="accommodation" language="en_US" fallback="Accommodation not found. Please contact us."]`
+
+Booking.com message URL:
+`https://example.com/accommodation-registration-tourist-tax/?accommodation=[PROPERTY_NAME]&source=booking_com`
+
+Add the exact Booking.com property name to **External accommodation names / aliases** in the matching apartment editor. One alias per line is supported. Matching ignores case, accents, and extra punctuation.
 
 = How do I manage multilingual apartment descriptions, amenities, arrival instructions, and bank transfer instructions? =
 Create reusable content templates under **Bookings -> Apartment Content**. Each template can contain translated apartment descriptions, amenities text, arrival instructions, and bank transfer payment instructions for the languages configured in **Bookings -> Settings**.
@@ -196,26 +207,30 @@ You can display the saved content with these shortcodes:
 * `[vstrb_unit_description unit="YOUR_ID" language="cs"]`
 * `[vstrb_unit_amenities unit="YOUR_ID" language="cs"]`
 * `[vstrb_unit_arrival_instructions unit="YOUR_ID" language="cs"]`
-* `[vstrb_unit_arrival_instructions_by_name param="unit_name" language="cs"]`
+* `[vstrb_unit_arrival_instructions_by_code param="unit_code" language="cs"]`
+* `[vstrb_unit_arrival_instructions_by_name param="accommodation" language="cs"]`
 
 If the `language` attribute is omitted, the site language is used. Apartment-specific text has priority over the selected template.
 
-To show arrival instructions without exposing an internal apartment ID, use `[vstrb_unit_arrival_instructions_by_name]`. It reads the accommodation name from a GET parameter and matches it to the apartment title. Matching ignores case, accents, and extra punctuation.
+To show arrival instructions without exposing an internal apartment ID, prefer `[vstrb_unit_arrival_instructions_by_code]`. Set a **Public apartment code** in the apartment editor and put that code into the external channel link. This is more reliable than matching a name sent by Booking.com, Airbnb, or another channel.
 
 Example page shortcode:
-`[vstrb_unit_arrival_instructions_by_name param="accommodation" language="cs" fallback="Accommodation not found. Please contact us."]`
+`[vstrb_unit_arrival_instructions_by_code param="unit_code" language="cs" fallback="Accommodation not found. Please contact us."]`
 
 Example guest URL:
-`https://example.com/arrival/?accommodation=Chata%20U%20Lesa`
+`https://example.com/arrival/?unit_code=blue-house`
+
+If an external channel can only send the accommodation name, use `[vstrb_unit_arrival_instructions_by_name]` and add the exact channel-specific names to **External accommodation names / aliases** in the apartment editor. The shortcode matches the URL value against the apartment title and these aliases. Matching ignores case, accents, and extra punctuation.
 
 Optional parameters:
 
-* `param="NAME"` - GET parameter containing the accommodation name. Default: `unit_name`.
-* `name="TEXT"` - use a fixed accommodation name instead of a GET parameter, useful for testing.
+* `param="NAME"` - GET parameter containing the public code or accommodation name. Defaults: `unit_code` for the code shortcode, `unit_name` for the name shortcode.
+* `code="TEXT"` - use a fixed public apartment code instead of a GET parameter, useful for testing.
+* `name="TEXT"` - use a fixed accommodation name or alias instead of a GET parameter, useful for testing.
 * `match="exact"` - default exact normalized title match.
-* `match="contains"` - allow one unique partial match when Booking.com sends a longer or shorter name.
+* `match="contains"` - name shortcode only: allow one unique partial match when an external channel sends a longer or shorter name.
 * `show_title="1"` - show the matched apartment title above the instructions.
-* `fallback="TEXT"` - text shown when no unique apartment title is matched.
+* `fallback="TEXT"` - text shown when no unique apartment is matched.
 
 = How do automated arrival instruction emails work? =
 In the apartment editor, enable **Email arrival instructions automatically before check-in** and set **Send days before arrival**.
@@ -231,9 +246,10 @@ Yes. The `[vstrb_guest_registration]` shortcode reads the following GET paramete
 * `last_name` - guest's last name (pre-fills the first guest block)
 * `source` - booking source; accepted values: `booking_com`, `airbnb`, `vrbo`, `expedia`, `direct`, `other`
 * `booking_ref` - booking reference number
+* `accommodation` - external accommodation name used to resolve the apartment when `[vstrb_guest_registration param="accommodation"]` is used
 
 Example URL:
-`https://bayernrelax.eu/en/accommodation-registration-tourist-tax/?date_from=2026-07-01&date_to=2026-07-07&first_name=John&last_name=Doe&source=booking_com&booking_ref=1234567890`
+`https://bayernrelax.eu/en/accommodation-instructions/?accommodation=[PROPERTY_NAME]&date_from=2026-07-01&date_to=2026-07-07&first_name=John&last_name=Doe&source=booking_com&booking_ref=1234567890`
 
 This is useful when sending a registration link directly from a booking confirmation email.
 
@@ -301,6 +317,11 @@ Optional shortcode parameters:
 * `status="all"` - include cancelled and blocked bookings too.
 
 == Changelog ==
+
+= 1.9.8 =
+* Added `[vstrb_guest_registration param="accommodation"]` support for resolving a Booking.com `[PROPERTY_NAME]` URL parameter to a WordPress apartment title or alias.
+* Added `[vstrb_unit_arrival_instructions_by_code]` shortcode for showing arrival instructions via a stable public apartment code.
+* Added external accommodation name aliases for `[vstrb_unit_arrival_instructions_by_name]`.
 
 = 1.9.7 =
 * Added `[vstrb_unit_arrival_instructions_by_name]` shortcode for showing arrival instructions by matching an accommodation name from a URL parameter to the apartment title.
