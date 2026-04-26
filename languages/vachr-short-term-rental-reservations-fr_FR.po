@@ -2759,3 +2759,174 @@ msgstr "— Tous les appartements —"
 
 msgid "— select —"
 msgstr "— sélectionner —"
+
+#: includes/admin.php includes/shortcodes.php includes/staff-access.php
+msgid "Notifications"
+msgstr "Notifications"
+
+#: includes/admin.php includes/shortcodes.php includes/staff-access.php
+msgid "No staff access rule found for this email."
+msgstr "Aucune regle d'acces du personnel trouvee pour cet e-mail."
+
+#: includes/admin.php includes/shortcodes.php includes/staff-access.php
+msgid "Available fields: unit, dates, guests, status, source, customer, contact, price, note, booking_reference, guest_names. Use \"all\" to allow everything."
+msgstr "Champs disponibles : unit, dates, guests, status, source, customer, contact, price, note, booking_reference, guest_names. Utilisez \"all\" pour tout autoriser."
+
+#: includes/admin.php includes/shortcodes.php includes/staff-access.php
+msgid "Staff Access Rules"
+msgstr "Regles d'acces du personnel"
+
+#: includes/admin.php includes/shortcodes.php includes/staff-access.php
+msgid "One rule per line: email|fields. These fields control both email notifications and the staff shortcode."
+msgstr "Une regle par ligne : email|fields. Ces champs controlent a la fois les notifications par e-mail et le shortcode du personnel."
+
+#: includes/admin.php includes/shortcodes.php includes/staff-access.php
+msgid "cleaner@example.com|unit,dates,guests"
+msgstr "cleaner@example.com|unit,dates,guests"
+
+#: includes/admin.php includes/shortcodes.php includes/staff-access.php
+msgid "Staff page shortcode example:"
+msgstr "Exemple de shortcode pour la page du personnel :"
+
+#: includes/admin.php includes/shortcodes.php includes/staff-access.php
+msgid "Guest Names"
+msgstr "Noms des voyageurs"
+
+
+#: includes/emails.php
+msgid "Departure Tomorrow: %s"
+msgstr "Depart demain : %s"
+
+#: includes/emails.php
+msgid "Guests are checking out tomorrow for %s."
+msgstr "Les voyageurs quittent %s demain."
+
+
+#: includes/admin.php includes/emails.php
+msgid "Available events: new_booking, registration, arrival, departure. Use \"all\" to receive every staff email."
+msgstr "Evenements disponibles : new_booking, registration, arrival, departure. Utilisez \"all\" pour recevoir tous les e-mails du personnel."
+
+#: includes/admin.php includes/emails.php
+msgid "Guests are arriving tomorrow for %s."
+msgstr "Les voyageurs arrivent demain a %s."
+
+#: includes/admin.php includes/emails.php
+msgid "Arrival Tomorrow: %s"
+msgstr "Arrivee demain : %s"
+
+#: includes/admin.php includes/emails.php
+msgid "cleaner@example.com|unit,dates,guests|departure"
+msgstr "cleaner@example.com|unit,dates,guests|departure"
+
+#: includes/admin.php includes/emails.php
+msgid "One rule per line: email|fields|events. Fields control visible information; events control which emails are sent. The staff shortcode uses the fields part."
+msgstr "Une regle par ligne : email|fields|events. Les champs controlent les informations visibles ; les evenements controlent les e-mails envoyes. Le shortcode du personnel utilise la partie champs."
+
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Mollie Webhook URL"
+msgstr "URL du webhook Mollie"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Seasonal prices (Christmas, New Year, weekend...) can be set in the \"Apartments -> Rates\" menu."
+msgstr "Les prix saisonniers (Noel, Nouvel An, week-end...) peuvent etre configures dans le menu \"Apartments -> Rates\"."
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "You do not have sufficient permissions to access this page."
+msgstr "Vous n avez pas les autorisations suffisantes pour acceder a cette page."
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Stay To"
+msgstr "Sejour au"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Reference:"
+msgstr "Reference :"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Default template"
+msgstr "Modele par defaut"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Shows the booking form in USD with Stripe, Mollie, bank transfer, and cash payments enabled, displayed as a one-column grid for 3 months."
+msgstr "Affiche le formulaire de reservation en USD avec Stripe, Mollie, virement bancaire et paiement en especes actives, sous forme de grille a une colonne pour 3 mois."
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Mollie Success URL"
+msgstr "URL de succes Mollie"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Stay From"
+msgstr "Sejour du"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Template"
+msgstr "Modele"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Showing guest registrations for booking #%d"
+msgstr "Affichage des inscriptions voyageurs pour la reservation n° %d"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "State"
+msgstr "Etat/Region"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Gateway:"
+msgstr "Passerelle :"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Templates saved."
+msgstr "Modeles enregistres."
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Use this link to sync THIS apartment to other channels (Airbnb, Booking.com, etc):"
+msgstr "Utilisez ce lien pour synchroniser CET appartement avec d autres canaux (Airbnb, Booking.com, etc.) :"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Payment card (Mollie)"
+msgstr "Carte de paiement (Mollie)"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Enable credit card payments via Mollie."
+msgstr "Activer les paiements par carte via Mollie."
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Export to CSV"
+msgstr "Exporter en CSV"
+
+
+#: includes/admin.php
+msgid "guests"
+msgstr "voyageurs"
+
+
+msgid "cleaner@example.com|unit,dates,guests|departure|cs_CZ"
+msgstr "cleaner@example.com|unit,dates,guests|departure|cs_CZ"
+
+msgid "One rule per line: email|fields|events|language. Fields control visible information; events control which emails are sent. The optional language controls staff email language."
+msgstr "Une regle par ligne : email|fields|events|language. Les champs controlent les informations visibles ; les evenements controlent les e-mails envoyes. La langue facultative controle la langue des e-mails du personnel."
+
+msgid "Language is optional; use locale codes such as cs_CZ, de_DE, or en_US. If omitted, the site language is used."
+msgstr "La langue est facultative ; utilisez des codes de locale comme cs_CZ, de_DE ou en_US. Si elle est omise, la langue du site est utilisee."
+
+msgid "cleaner@example.com|unit,dates,guests|departure|cs_CZ|1"
+msgstr "cleaner@example.com|unit,dates,guests|departure|cs_CZ|1"
+
+msgid "One rule per line: email|fields|events|language|days_before. Fields control visible information; events control which emails are sent. The optional language controls staff email language."
+msgstr "Une regle par ligne : email|fields|events|language|days_before. Les champs controlent les informations visibles ; les evenements controlent les e-mails envoyes. La langue facultative controle la langue des e-mails du personnel."
+
+msgid "Days before is optional and applies to arrival/departure reminders; use 0 for the same day, 1 for one day before, 3 for three days before, etc."
+msgstr "Le nombre de jours avant est facultatif et s applique aux rappels d arrivee/depart ; utilisez 0 pour le meme jour, 1 pour la veille, 3 pour trois jours avant, etc."
+
+msgid "Departure Reminder: %s"
+msgstr "Rappel de depart : %s"
+
+msgid "Guests are checking out on %1$s for %2$s."
+msgstr "Les clients partent le %1$s de %2$s."
+
+msgid "Arrival Reminder: %s"
+msgstr "Rappel d arrivee : %s"
+
+msgid "Guests are arriving on %1$s for %2$s."
+msgstr "Les clients arrivent le %1$s a %2$s."

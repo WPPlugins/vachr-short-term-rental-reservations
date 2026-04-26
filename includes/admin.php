@@ -1675,6 +1675,9 @@ class VSTRB_Admin {
 			}
 			update_option('vstrb_cal_price_mode', $cal_price_mode_input);
 
+			$staff_notification_rules = VSTRB_Staff_Access::sanitize_rules_text(wp_unslash($_POST['vstrb_staff_notification_rules'] ?? ''));
+			update_option('vstrb_staff_notification_rules', $staff_notification_rules);
+
 			$invoice_prefix_input = sanitize_text_field(wp_unslash($_POST['vstrb_invoice_prefix'] ?? 'INV-'));
 			$invoice_prefix = self::sanitize_invoice_prefix($invoice_prefix_input);
 			update_option('vstrb_invoice_prefix', $invoice_prefix);
@@ -1715,6 +1718,7 @@ class VSTRB_Admin {
 		$base_currency = self::get_base_currency($currencies);
 		$rates_string = (string) get_option('vstrb_currency_rates', '');
 		$languages = self::get_configured_language_codes();
+		$staff_notification_rules = VSTRB_Staff_Access::get_rules_text();
 		$invoice_prefix = self::sanitize_invoice_prefix((string) get_option('vstrb_invoice_prefix', 'INV-'));
 		$invoice_number_format = self::sanitize_invoice_number_format((string) get_option('vstrb_invoice_number_format', '{prefix}{yyyy}{mm}{dd}-{id}'));
 		$stripe_publishable_key = (string) get_option('vstrb_payment_stripe_publishable_key', '');
@@ -1769,6 +1773,22 @@ class VSTRB_Admin {
 					<td>
 						<input type="text" name="vstrb_currency_rates" value="<?php echo esc_attr($rates_string); ?>" class="regular-text">
 						<p class="description"><?php esc_html_e('Format: EUR=1,USD=1.08,CZK=24.50. Values are relative to base currency.', 'vachr-short-term-rental-reservations'); ?></p>
+					</td>
+				</tr>
+				<tr>
+					<th colspan="2" style="padding-top:18px;border-top:1px solid #dcdcde"><?php esc_html_e('Notifications', 'vachr-short-term-rental-reservations'); ?></th>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e('Staff Access Rules', 'vachr-short-term-rental-reservations'); ?></th>
+					<td>
+						<textarea name="vstrb_staff_notification_rules" rows="7" class="large-text" placeholder="<?php esc_attr_e('cleaner@example.com|unit,dates,guests|departure|cs_CZ|1', 'vachr-short-term-rental-reservations'); ?>"><?php echo esc_textarea($staff_notification_rules); ?></textarea>
+						<p class="description"><?php esc_html_e('One rule per line: email|fields|events|language|days_before. Fields control visible information; events control which emails are sent. The optional language controls staff email language.', 'vachr-short-term-rental-reservations'); ?></p>
+						<p class="description"><?php esc_html_e('Available fields: unit, dates, guests, status, source, customer, contact, price, note, booking_reference, guest_names. Use "all" to allow everything.', 'vachr-short-term-rental-reservations'); ?></p>
+						<p class="description"><?php esc_html_e('Available events: new_booking, registration, arrival, departure. Use "all" to receive every staff email.', 'vachr-short-term-rental-reservations'); ?></p>
+						<p class="description"><?php esc_html_e('Language is optional; use locale codes such as cs_CZ, de_DE, or en_US. If omitted, the site language is used.', 'vachr-short-term-rental-reservations'); ?></p>
+						<p class="description"><?php esc_html_e('Days before is optional and applies to arrival/departure reminders; use 0 for the same day, 1 for one day before, 3 for three days before, etc.', 'vachr-short-term-rental-reservations'); ?></p>
+						<p class="description"><code>cleaner@example.com|unit,dates,guests|departure|cs_CZ|1</code><br><code>reception@example.com|unit,dates,guests,contact|arrival|de_DE|3</code><br><code>manager@example.com|all|all|en_US|1</code></p>
+						<p class="description"><?php esc_html_e('Staff page shortcode example:', 'vachr-short-term-rental-reservations'); ?> <code>[vstrb_staff_bookings email="cleaner@example.com" days="30"]</code></p>
 					</td>
 				</tr>
 				<tr>

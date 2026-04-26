@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Vachr Short-Term Rental Reservations
  * Description: A professional short-term rental booking engine for WordPress. Includes advanced seasonal pricing (Summer, Winter, Holidays), dynamic discounts, and multi-currency support. Sync effortlessly with Airbnb, Booking.com, and more via two-way iCal integration. Features a responsive frontend calendar, customizable contact fields, additional services (cleaning, parking, etc.), and automated email notifications. Lightweight, collision-protected, and fully translatable.
- * Version: 1.9.1
+ * Version: 1.9.6
  * Author: Radomir Vachr
  * Author URI: https://vachr.cz
  * License: GPLv2 or later
@@ -23,12 +23,27 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('VSTRB_VERSION', '1.9.1');
+define('VSTRB_VERSION', '1.9.6');
 define('VSTRB_PLUGIN_FILE', __FILE__);
 define('VSTRB_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('VSTRB_PLUGIN_URL', plugin_dir_url(__FILE__));
 
+add_action('init', function() {
+	$domain = 'vachr-short-term-rental-reservations';
+	$locale = determine_locale();
+	$mofile = VSTRB_PLUGIN_DIR . 'languages/' . $domain . '-' . $locale . '.mo';
+
+	if (is_readable($mofile)) {
+		unload_textdomain($domain, true);
+		load_textdomain($domain, $mofile);
+		return;
+	}
+
+	load_plugin_textdomain($domain, false, dirname(plugin_basename(VSTRB_PLUGIN_FILE)) . '/languages');
+}, 0);
+
 require_once VSTRB_PLUGIN_DIR . 'includes/db.php';
+require_once VSTRB_PLUGIN_DIR . 'includes/staff-access.php';
 require_once VSTRB_PLUGIN_DIR . 'includes/cpt.php';
 require_once VSTRB_PLUGIN_DIR . 'includes/shortcodes.php';
 require_once VSTRB_PLUGIN_DIR . 'includes/rest.php';

@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.9.1
+Stable tag: 1.9.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,7 @@ Need help with setup? I offer one-time WordPress setup for short-term rentals, i
 * **Custom Services with Pricing:** Offer and manage additional services (like cleaning, breakfast, or bike rentals) with their own configurable prices.
 * **Multilingual Apartment Content:** Manage reusable templates for apartment descriptions, amenities, and arrival instructions, with per-apartment overrides.
 * **Automated Arrival Instructions:** Send arrival instructions to confirmed guests a configurable number of days before check-in.
+* **Staff Access Rules:** Send limited booking or registration details to cleaners and staff, and expose the same limited data through a password-protected page shortcode.
 * **Total Visual Control:** Easily customize the look and feel of your booking calendars and forms to match your site's design.
 * **Two-Way iCal Integration:** Automatic synchronization with major travel agencies (Airbnb, Booking.com, VRBO) to eliminate the risk of overbooking.
 * **Fully Translatable:** Ready for international guests with multi-language support and easy translation management.
@@ -218,7 +219,90 @@ Example URL:
 
 This is useful when sending a registration link directly from a booking confirmation email.
 
+= How do I show limited booking details to cleaners or staff? =
+Go to **Apartments -> Settings -> Notifications** and add one staff access rule per line:
+
+`
+cleaner@example.com|unit,dates,guests|departure|cs_CZ|1
+reception@example.com|unit,dates,guests,contact|arrival|de_DE|3
+manager@example.com|all|all|en_US|1
+`
+
+The format is `email|fields|events|language|days_before`.
+
+The fields part controls visible information in staff emails and the staff frontend shortcode. The events part controls which staff emails are sent. The optional language part controls the language of staff emails for that address; use locale codes such as `cs_CZ`, `de_DE`, or `en_US`. If it is omitted, the site language is used. The optional days_before part controls how many days before an arrival or departure reminder is sent. Use `0` for the same day, `1` for one day before, `3` for three days before, etc. If you want days_before without a language, use either `email|fields|events||3` or the shorthand `email|fields|events|3`.
+
+Available fields:
+
+* `unit` - apartment name.
+* `dates` - stay dates.
+* `guests` - guest count.
+* `status` - booking status.
+* `source` - booking source.
+* `customer` - customer name.
+* `contact` - customer email and phone.
+* `price` - booking total and currency.
+* `note` - booking note.
+* `booking_reference` - external booking reference on guest registrations.
+* `guest_names` - names submitted in guest registrations.
+* `all` - allow all fields.
+
+Available events:
+
+* `new_booking` - email when a new booking is created.
+* `registration` - email when guest registration details are submitted.
+* `arrival` - email before check-in, using the rule's days_before value.
+* `departure` - email before checkout, using the rule's days_before value.
+* `all` - receive all staff emails.
+
+For a cleaner who should not see prices or guest contact details and should only receive checkout reminders, use:
+
+`
+cleaner@example.com|unit,dates,guests|departure|cs_CZ|1
+`
+
+For a reception or handover person who should only receive arrival reminders, use:
+
+`
+reception@example.com|unit,dates,guests,contact|arrival|de_DE|3
+`
+
+Then create a WordPress page or post, optionally protect it with a WordPress password, and add:
+
+`
+[vstrb_staff_bookings email="cleaner@example.com" days="30"]
+`
+
+Optional shortcode parameters:
+
+* `email="EMAIL"` - staff rule to use.
+* `days="N"` - number of upcoming days to display (default: `30`).
+* `unit="ID"` - limit to one apartment.
+* `limit="N"` - maximum number of bookings (default: `50`).
+* `include_registrations="0"` - hide guest registration groups.
+* `status="all"` - include cancelled and blocked bookings too.
+
 == Changelog ==
+
+= 1.9.6 =
+* Added optional per-staff days-before scheduling for arrival and departure reminders using the `email|fields|events|language|days_before` rule format.
+* Staff reminder send tracking is now stored per event and per email address so different staff rules can use different reminder timing.
+
+= 1.9.5 =
+* Added optional per-staff email language selection using the `email|fields|events|language` rule format.
+* Updated bundled translations and documentation for staff notification language settings.
+
+= 1.9.4 =
+* Added per-staff notification event selection so each email can receive only new booking, registration, arrival, or departure notices.
+* Added staff arrival reminders one day before check-in.
+
+= 1.9.3 =
+* Added automatic staff departure reminders one day before checkout, using the same per-email field permissions.
+
+= 1.9.2 =
+* Added staff access rules for per-email field permissions in booking and guest registration notifications.
+* Added `[vstrb_staff_bookings]` shortcode for password-protected staff pages that respect the same per-email permissions.
+* Added Czech and bundled translation updates for staff access settings and labels.
 
 = 1.9.1 =
 * Added apartment cloning - duplicate any apartment as a draft directly from the admin list.

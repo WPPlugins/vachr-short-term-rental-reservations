@@ -2687,3 +2687,170 @@ msgstr "— すべてのアパートメント —"
 
 msgid "— select —"
 msgstr "— 選択 —"
+
+#: includes/admin.php includes/shortcodes.php includes/staff-access.php
+msgid "Notifications"
+msgstr "通知"
+
+#: includes/admin.php includes/shortcodes.php includes/staff-access.php
+msgid "No staff access rule found for this email."
+msgstr "このメールアドレスのスタッフアクセスルールが見つかりません。"
+
+#: includes/admin.php includes/shortcodes.php includes/staff-access.php
+msgid "Available fields: unit, dates, guests, status, source, customer, contact, price, note, booking_reference, guest_names. Use \"all\" to allow everything."
+msgstr "利用可能なフィールド: unit, dates, guests, status, source, customer, contact, price, note, booking_reference, guest_names。すべてを許可するには \"all\" を使用してください。"
+
+#: includes/admin.php includes/shortcodes.php includes/staff-access.php
+msgid "Staff Access Rules"
+msgstr "スタッフアクセスルール"
+
+#: includes/admin.php includes/shortcodes.php includes/staff-access.php
+msgid "One rule per line: email|fields. These fields control both email notifications and the staff shortcode."
+msgstr "1行に1つのルールを email|fields の形式で入力します。これらのフィールドは、メール通知とスタッフ用ショートコードの両方を制御します。"
+
+#: includes/admin.php includes/shortcodes.php includes/staff-access.php
+msgid "cleaner@example.com|unit,dates,guests"
+msgstr "cleaner@example.com|unit,dates,guests"
+
+#: includes/admin.php includes/shortcodes.php includes/staff-access.php
+msgid "Staff page shortcode example:"
+msgstr "スタッフページのショートコード例:"
+
+#: includes/admin.php includes/shortcodes.php includes/staff-access.php
+msgid "Guest Names"
+msgstr "宿泊者名"
+
+
+#: includes/emails.php
+msgid "Departure Tomorrow: %s"
+msgstr "明日のチェックアウト: %s"
+
+#: includes/emails.php
+msgid "Guests are checking out tomorrow for %s."
+msgstr "%s のゲストは明日チェックアウトします。"
+
+
+#: includes/admin.php includes/emails.php
+msgid "Available events: new_booking, registration, arrival, departure. Use \"all\" to receive every staff email."
+msgstr "利用可能なイベント: new_booking, registration, arrival, departure。すべてのスタッフメールを受け取るには \"all\" を使用してください。"
+
+#: includes/admin.php includes/emails.php
+msgid "Guests are arriving tomorrow for %s."
+msgstr "%s にゲストが明日到着します。"
+
+#: includes/admin.php includes/emails.php
+msgid "Arrival Tomorrow: %s"
+msgstr "明日の到着: %s"
+
+#: includes/admin.php includes/emails.php
+msgid "cleaner@example.com|unit,dates,guests|departure"
+msgstr "cleaner@example.com|unit,dates,guests|departure"
+
+#: includes/admin.php includes/emails.php
+msgid "One rule per line: email|fields|events. Fields control visible information; events control which emails are sent. The staff shortcode uses the fields part."
+msgstr "1行に1つのルールを email|fields|events の形式で入力します。fields は表示情報を制御し、events は送信するメールを制御します。スタッフ用ショートコードは fields 部分を使用します。"
+
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Mollie Webhook URL"
+msgstr "Mollie Webhook URL"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Seasonal prices (Christmas, New Year, weekend...) can be set in the \"Apartments -> Rates\" menu."
+msgstr "季節料金 (クリスマス、年末年始、週末など) は \"Apartments -> Rates\" メニューで設定できます。"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "You do not have sufficient permissions to access this page."
+msgstr "このページにアクセスするための十分な権限がありません。"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Stay To"
+msgstr "宿泊終了"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Reference:"
+msgstr "参照:"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Default template"
+msgstr "デフォルトテンプレート"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Shows the booking form in USD with Stripe, Mollie, bank transfer, and cash payments enabled, displayed as a one-column grid for 3 months."
+msgstr "Stripe、Mollie、銀行振込、現金支払いを有効にした USD の予約フォームを、3か月分の1列グリッドで表示します。"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Mollie Success URL"
+msgstr "Mollie 成功 URL"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Stay From"
+msgstr "宿泊開始"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Template"
+msgstr "テンプレート"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Showing guest registrations for booking #%d"
+msgstr "予約 #%d の宿泊者登録を表示しています"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "State"
+msgstr "州/地域"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Gateway:"
+msgstr "ゲートウェイ:"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Templates saved."
+msgstr "テンプレートを保存しました。"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Payment card (Mollie)"
+msgstr "支払いカード (Mollie)"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Enable credit card payments via Mollie."
+msgstr "Mollie によるクレジットカード決済を有効にします。"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Export to CSV"
+msgstr "CSV にエクスポート"
+
+
+#: includes/admin.php
+msgid "guests"
+msgstr "宿泊者"
+
+
+msgid "cleaner@example.com|unit,dates,guests|departure|cs_CZ"
+msgstr "cleaner@example.com|unit,dates,guests|departure|cs_CZ"
+
+msgid "One rule per line: email|fields|events|language. Fields control visible information; events control which emails are sent. The optional language controls staff email language."
+msgstr "1行に1つのルールを email|fields|events|language の形式で入力します。fields は表示情報を制御し、events は送信するメールを制御します。任意の language はスタッフ用メールの言語を制御します。"
+
+msgid "Language is optional; use locale codes such as cs_CZ, de_DE, or en_US. If omitted, the site language is used."
+msgstr "language は任意です。cs_CZ、de_DE、en_US などの locale コードを使用してください。省略するとサイトの言語が使用されます。"
+
+msgid "cleaner@example.com|unit,dates,guests|departure|cs_CZ|1"
+msgstr "cleaner@example.com|unit,dates,guests|departure|cs_CZ|1"
+
+msgid "One rule per line: email|fields|events|language|days_before. Fields control visible information; events control which emails are sent. The optional language controls staff email language."
+msgstr "1行に1つのルールを email|fields|events|language|days_before の形式で入力します。fields は表示情報を制御し、events は送信するメールを制御します。任意の language はスタッフ用メールの言語を制御します。"
+
+msgid "Days before is optional and applies to arrival/departure reminders; use 0 for the same day, 1 for one day before, 3 for three days before, etc."
+msgstr "days_before は任意で、到着/出発リマインダーに適用されます。当日は 0、1日前は 1、3日前は 3 などを使用してください。"
+
+msgid "Departure Reminder: %s"
+msgstr "出発リマインダー: %s"
+
+msgid "Guests are checking out on %1$s for %2$s."
+msgstr "ゲストは %1$s に %2$s をチェックアウトします。"
+
+msgid "Arrival Reminder: %s"
+msgstr "到着リマインダー: %s"
+
+msgid "Guests are arriving on %1$s for %2$s."
+msgstr "ゲストは %1$s に %2$s へ到着します。"

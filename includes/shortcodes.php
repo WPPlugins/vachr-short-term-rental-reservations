@@ -203,10 +203,152 @@ class VSTRB_Shortcodes {
 		add_shortcode('vstrb_booking_form', [__CLASS__, 'booking_form']);
 		add_shortcode('vstrb_availability_calendar', [__CLASS__, 'availability_calendar']);
 		add_shortcode('vstrb_guest_registration', [__CLASS__, 'guest_registration_form']);
+		add_shortcode('vstrb_staff_bookings', [__CLASS__, 'staff_bookings']);
 		add_shortcode('vstrb_unit_description', [__CLASS__, 'unit_description']);
 		add_shortcode('vstrb_unit_amenities', [__CLASS__, 'unit_amenities']);
 		add_shortcode('vstrb_unit_arrival_instructions', [__CLASS__, 'unit_arrival_instructions']);
 		add_shortcode('vstrb_unit_bank_transfer_instructions', [__CLASS__, 'unit_bank_transfer_instructions']);
+	}
+
+	private static function render_staff_line_list(array $lines) {
+		if (empty($lines)) {
+			return '';
+		}
+		$out = '<dl class="vstrb-staff-lines">';
+		foreach ($lines as $label => $value) {
+			$out .= '<div><dt>' . esc_html($label) . '</dt><dd>' . esc_html((string) $value) . '</dd></div>';
+		}
+		$out .= '</dl>';
+		return $out;
+	}
+
+	private static function staff_bookings_styles() {
+		return '<style>
+			.vstrb-staff-view{display:grid;gap:18px}
+			.vstrb-staff-list{display:grid;gap:10px}
+			.vstrb-staff-card{border:1px solid #dcdcde;border-radius:6px;padding:12px;background:#fff}
+			.vstrb-staff-card h4{margin:0 0 8px;font-size:16px}
+			.vstrb-staff-lines{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px 14px;margin:0}
+			.vstrb-staff-lines div{min-width:0}
+			.vstrb-staff-lines dt{font-weight:600;font-size:12px;color:#555;margin:0}
+			.vstrb-staff-lines dd{margin:2px 0 0}
+		</style>';
+	}
+
+	public static function staff_bookings($atts) {
+		global $wpdb;
+		$atts = shortcode_atts([
+			'email' => '',
+			'unit' => 0,
+			'days' => 30,
+			'limit' => 50,
+			'include_registrations' => '1',
+			'status' => 'active',
+		], $atts, 'vstrb_staff_bookings');
+
+		$email = sanitize_email((string) $atts['email']);
+		$rule = VSTRB_Staff_Access::get_rule($email);
+		if (!$rule) {
+			return '<p>' . esc_html__('No staff access rule found for this email.', 'vachr-short-term-rental-reservations') . '</p>';
+		}
+
+		$t = VSTRB_DB::tables();
+		$unit_id = max(0, (int) $atts['unit']);
+		$days = max(1, min(365, (int) $atts['days']));
+		$limit = max(1, min(200, (int) $atts['limit']));
+		$today = current_time('Y-m-d');
+		$date_to = gmdate('Y-m-d', strtotime($today . ' +' . $days . ' days'));
+
+		$where = ['date_to >= %s', 'date_from <= %s'];
+		$params = [$today, $date_to];
+		if ($unit_id > 0) {
+			$where[] = 'unit_id = %d';
+			$params[] = $unit_id;
+		}
+		if ((string) $atts['status'] === 'active') {
+			$where[] = "status NOT IN ('cancelled','blocked')";
+		}
+		$where_sql = implode(' AND ', $where);
+		$bookings = $wpdb->get_results($wpdb->prepare(
+			"SELECT * FROM {$t['bookings']} WHERE {$where_sql} ORDER BY date_from ASC, id ASC LIMIT %d",
+			...array_merge($params, [$limit])
+		));
+
+		$include_registrations = self::parse_bool_shortcode_att($atts['include_registrations'], true);
+		$registration_groups = [];
+		if ($include_registrations) {
+			$reg_where = ['date_to >= %s', 'date_from <= %s'];
+			$reg_params = [$today, $date_to];
+			if ($unit_id > 0) {
+				$reg_where[] = 'unit_id = %d';
+				$reg_params[] = $unit_id;
+			}
+			$reg_rows = $wpdb->get_results($wpdb->prepare(
+				"SELECT * FROM {$t['guest_registrations']} WHERE " . implode(' AND ', $reg_where) . " ORDER BY date_from ASC, unit_id ASC, id ASC LIMIT %d",
+				...array_merge($reg_params, [$limit * 5])
+			));
+			foreach ((array) $reg_rows as $row) {
+				$key = !empty($row->booking_reference)
+					? 'ref:' . (int) $row->unit_id . ':' . (string) $row->booking_reference
+					: 'stay:' . (int) $row->unit_id . ':' . (string) $row->date_from . ':' . (string) $row->date_to . ':' . (string) $row->email;
+				if (!isset($registration_groups[$key])) {
+					$registration_groups[$key] = [];
+				}
+				$registration_groups[$key][] = $row;
+			}
+		}
+
+		$out = self::staff_bookings_styles();
+		$out .= '<div class="vstrb vstrb-staff-view">';
+		$out .= '<section><h3>' . esc_html__('Bookings', 'vachr-short-term-rental-reservations') . '</h3>';
+		if (empty($bookings)) {
+			$out .= '<p>' . esc_html__('No bookings found.', 'vachr-short-term-rental-reservations') . '</p>';
+		} else {
+			$out .= '<div class="vstrb-staff-list">';
+			foreach ($bookings as $booking) {
+				$title = get_the_title((int) ($booking->unit_id ?? 0));
+				$out .= '<article class="vstrb-staff-card"><h4>' . esc_html($title) . '</h4>';
+				$out .= self::render_staff_line_list(VSTRB_Staff_Access::booking_lines($booking, $rule));
+				$out .= '</article>';
+			}
+			$out .= '</div>';
+		}
+		$out .= '</section>';
+
+		if ($include_registrations) {
+			$out .= '<section><h3>' . esc_html__('Guest Registrations', 'vachr-short-term-rental-reservations') . '</h3>';
+			if (empty($registration_groups)) {
+				$out .= '<p>' . esc_html__('No registrations found.', 'vachr-short-term-rental-reservations') . '</p>';
+			} else {
+				$out .= '<div class="vstrb-staff-list">';
+				foreach ($registration_groups as $group) {
+					$rep = $group[0];
+					$guest_names = [];
+					foreach ($group as $guest) {
+						$guest_names[] = trim((string) ($guest->first_name ?? '') . ' ' . (string) ($guest->last_name ?? ''));
+					}
+					$title = get_the_title((int) ($rep->unit_id ?? 0));
+					$lines = VSTRB_Staff_Access::registration_group_lines(
+						(int) ($rep->unit_id ?? 0),
+						count($group),
+						(string) ($rep->date_from ?? ''),
+						(string) ($rep->date_to ?? ''),
+						(string) ($rep->email ?? ''),
+						(string) ($rep->source ?? ''),
+						(string) ($rep->booking_reference ?? ''),
+						$guest_names,
+						$rule
+					);
+					$out .= '<article class="vstrb-staff-card"><h4>' . esc_html($title) . '</h4>';
+					$out .= self::render_staff_line_list($lines);
+					$out .= '</article>';
+				}
+				$out .= '</div>';
+			}
+			$out .= '</section>';
+		}
+		$out .= '</div>';
+		return $out;
 	}
 
 	public static function unit_description($atts) {

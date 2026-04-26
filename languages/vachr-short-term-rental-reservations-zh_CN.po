@@ -2682,3 +2682,170 @@ msgstr "— 所有公寓 —"
 
 msgid "— select —"
 msgstr "— 选择 —"
+
+#: includes/admin.php includes/shortcodes.php includes/staff-access.php
+msgid "Notifications"
+msgstr "通知"
+
+#: includes/admin.php includes/shortcodes.php includes/staff-access.php
+msgid "No staff access rule found for this email."
+msgstr "未找到此电子邮件的员工访问规则。"
+
+#: includes/admin.php includes/shortcodes.php includes/staff-access.php
+msgid "Available fields: unit, dates, guests, status, source, customer, contact, price, note, booking_reference, guest_names. Use \"all\" to allow everything."
+msgstr "可用字段：unit, dates, guests, status, source, customer, contact, price, note, booking_reference, guest_names。使用 \"all\" 可允许全部字段。"
+
+#: includes/admin.php includes/shortcodes.php includes/staff-access.php
+msgid "Staff Access Rules"
+msgstr "员工访问规则"
+
+#: includes/admin.php includes/shortcodes.php includes/staff-access.php
+msgid "One rule per line: email|fields. These fields control both email notifications and the staff shortcode."
+msgstr "每行一条规则：email|fields。这些字段同时控制电子邮件通知和员工短代码。"
+
+#: includes/admin.php includes/shortcodes.php includes/staff-access.php
+msgid "cleaner@example.com|unit,dates,guests"
+msgstr "cleaner@example.com|unit,dates,guests"
+
+#: includes/admin.php includes/shortcodes.php includes/staff-access.php
+msgid "Staff page shortcode example:"
+msgstr "员工页面短代码示例："
+
+#: includes/admin.php includes/shortcodes.php includes/staff-access.php
+msgid "Guest Names"
+msgstr "客人姓名"
+
+
+#: includes/emails.php
+msgid "Departure Tomorrow: %s"
+msgstr "明日退房：%s"
+
+#: includes/emails.php
+msgid "Guests are checking out tomorrow for %s."
+msgstr "%s 的客人将于明天退房。"
+
+
+#: includes/admin.php includes/emails.php
+msgid "Available events: new_booking, registration, arrival, departure. Use \"all\" to receive every staff email."
+msgstr "可用事件：new_booking, registration, arrival, departure。使用 \"all\" 接收所有员工邮件。"
+
+#: includes/admin.php includes/emails.php
+msgid "Guests are arriving tomorrow for %s."
+msgstr "%s 的客人将于明天入住。"
+
+#: includes/admin.php includes/emails.php
+msgid "Arrival Tomorrow: %s"
+msgstr "明日入住：%s"
+
+#: includes/admin.php includes/emails.php
+msgid "cleaner@example.com|unit,dates,guests|departure"
+msgstr "cleaner@example.com|unit,dates,guests|departure"
+
+#: includes/admin.php includes/emails.php
+msgid "One rule per line: email|fields|events. Fields control visible information; events control which emails are sent. The staff shortcode uses the fields part."
+msgstr "每行一条规则：email|fields|events。fields 控制可见信息；events 控制发送哪些邮件。员工短代码使用 fields 部分。"
+
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Mollie Webhook URL"
+msgstr "Mollie Webhook URL"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Seasonal prices (Christmas, New Year, weekend...) can be set in the \"Apartments -> Rates\" menu."
+msgstr "季节价格（圣诞节、新年、周末等）可在 \"Apartments -> Rates\" 菜单中设置。"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "You do not have sufficient permissions to access this page."
+msgstr "您没有足够的权限访问此页面。"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Stay To"
+msgstr "入住结束"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Reference:"
+msgstr "参考："
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Default template"
+msgstr "默认模板"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Shows the booking form in USD with Stripe, Mollie, bank transfer, and cash payments enabled, displayed as a one-column grid for 3 months."
+msgstr "显示美元预订表单，启用 Stripe、Mollie、银行转账和现金付款，并以单列网格显示 3 个月。"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Mollie Success URL"
+msgstr "Mollie 成功 URL"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Stay From"
+msgstr "入住开始"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Template"
+msgstr "模板"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Showing guest registrations for booking #%d"
+msgstr "正在显示预订 #%d 的客人登记"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "State"
+msgstr "州/省"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Gateway:"
+msgstr "支付网关："
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Templates saved."
+msgstr "模板已保存。"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Payment card (Mollie)"
+msgstr "支付卡 (Mollie)"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Enable credit card payments via Mollie."
+msgstr "启用通过 Mollie 的信用卡付款。"
+
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Export to CSV"
+msgstr "导出为 CSV"
+
+
+#: includes/admin.php
+msgid "guests"
+msgstr "客人"
+
+
+msgid "cleaner@example.com|unit,dates,guests|departure|cs_CZ"
+msgstr "cleaner@example.com|unit,dates,guests|departure|cs_CZ"
+
+msgid "One rule per line: email|fields|events|language. Fields control visible information; events control which emails are sent. The optional language controls staff email language."
+msgstr "每行一条规则：email|fields|events|language。fields 控制可见信息；events 控制发送哪些邮件。可选的 language 控制员工邮件语言。"
+
+msgid "Language is optional; use locale codes such as cs_CZ, de_DE, or en_US. If omitted, the site language is used."
+msgstr "language 为可选项；请使用 cs_CZ、de_DE 或 en_US 等 locale 代码。如未填写，将使用站点语言。"
+
+msgid "cleaner@example.com|unit,dates,guests|departure|cs_CZ|1"
+msgstr "cleaner@example.com|unit,dates,guests|departure|cs_CZ|1"
+
+msgid "One rule per line: email|fields|events|language|days_before. Fields control visible information; events control which emails are sent. The optional language controls staff email language."
+msgstr "每行一条规则：email|fields|events|language|days_before。fields 控制可见信息；events 控制发送哪些邮件。可选的 language 控制员工邮件语言。"
+
+msgid "Days before is optional and applies to arrival/departure reminders; use 0 for the same day, 1 for one day before, 3 for three days before, etc."
+msgstr "days_before 为可选项，适用于到达/离开提醒；0 表示当天，1 表示提前一天，3 表示提前三天，依此类推。"
+
+msgid "Departure Reminder: %s"
+msgstr "离店提醒：%s"
+
+msgid "Guests are checking out on %1$s for %2$s."
+msgstr "客人将于 %1$s 从 %2$s 离店。"
+
+msgid "Arrival Reminder: %s"
+msgstr "到店提醒：%s"
+
+msgid "Guests are arriving on %1$s for %2$s."
+msgstr "客人将于 %1$s 到达 %2$s。"

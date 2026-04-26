@@ -41,6 +41,7 @@ class VSTRB_DB {
 	public static function deactivate() {
 		wp_clear_scheduled_hook('vstrb_ical_import_cron');
 		wp_clear_scheduled_hook('vstrb_arrival_instructions_cron');
+		wp_clear_scheduled_hook('vstrb_staff_departure_notifications_cron');
 	}
 
 	public static function schedule_cron() {
@@ -49,6 +50,9 @@ class VSTRB_DB {
 		}
 		if (!wp_next_scheduled('vstrb_arrival_instructions_cron')) {
 			wp_schedule_event(time() + 600, 'daily', 'vstrb_arrival_instructions_cron');
+		}
+		if (!wp_next_scheduled('vstrb_staff_departure_notifications_cron')) {
+			wp_schedule_event(time() + 900, 'daily', 'vstrb_staff_departure_notifications_cron');
 		}
 	}
 

@@ -488,10 +488,206 @@ class VSTRB_Emails {
 		return $has_summary_content ? rtrim($summary) : '';
 	}
 
+	private static function notify_staff_new_booking($booking) {
+		if (!$booking || empty($booking->id)) {
+			return;
+		}
+		$rules = VSTRB_Staff_Access::get_rules();
+		if (empty($rules)) {
+			return;
+		}
+
+		foreach ($rules as $rule) {
+			if (!VSTRB_Staff_Access::wants_event($rule, 'new_booking')) {
+				continue;
+			}
+			$switched_locale = self::maybe_switch_staff_locale($rule);
+			$unit_title = get_the_title((int) $booking->unit_id);
+			/* translators: %s: apartment title */
+			$subject = sprintf(__('New Booking: %s', 'vachr-short-term-rental-reservations'), $unit_title);
+			$message = sprintf(__('New booking received for %s', 'vachr-short-term-rental-reservations'), $unit_title) . "\n\n";
+			foreach (VSTRB_Staff_Access::booking_lines($booking, $rule) as $label => $value) {
+				$message .= $label . ': ' . $value . "\n";
+			}
+			wp_mail($rule['email'], $subject, $message);
+			self::maybe_restore_staff_locale($switched_locale);
+		}
+	}
+
+	private static function maybe_switch_staff_locale($rule) {
+		$locale = VSTRB_Staff_Access::locale($rule);
+		if ($locale !== '' && function_exists('switch_to_locale') && switch_to_locale($locale)) {
+			return true;
+		}
+		return false;
+	}
+
+	private static function maybe_restore_staff_locale($switched) {
+		if ($switched && function_exists('restore_previous_locale')) {
+			restore_previous_locale();
+		}
+	}
+
+	private static function staff_event_sent_meta_key($event, $email) {
+		$event = sanitize_key((string) $event);
+		$email = strtolower(sanitize_email((string) $email));
+		if ($event === '' || $email === '') {
+			return '';
+		}
+		return 'staff_' . $event . '_notification_sent_' . md5($email);
+	}
+
+	private static function has_staff_event_been_sent($booking_id, $event, $email) {
+		$meta_key = self::staff_event_sent_meta_key($event, $email);
+		if ($meta_key === '') {
+			return false;
+		}
+		if (self::get_booking_meta_value((int) $booking_id, $meta_key) !== '') {
+			return true;
+		}
+		$legacy_key = $event === 'arrival' ? 'staff_arrival_notification_sent_at' : 'staff_departure_notification_sent_at';
+		return self::get_booking_meta_value((int) $booking_id, $legacy_key) !== '';
+	}
+
+	private static function mark_staff_event_sent($booking_id, $event, $email) {
+		$meta_key = self::staff_event_sent_meta_key($event, $email);
+		if ($meta_key === '') {
+			return false;
+		}
+		return self::add_booking_meta_value((int) $booking_id, $meta_key, current_time('mysql'));
+	}
+
+	private static function staff_event_is_due($booking, $event, $rule, $today) {
+		$date_field = $event === 'arrival' ? 'date_from' : 'date_to';
+		$event_date = (string) ($booking->{$date_field} ?? '');
+		if ($event_date === '' || $event_date < $today) {
+			return false;
+		}
+		$days_before = VSTRB_Staff_Access::days_before($rule);
+		$send_date = gmdate('Y-m-d', strtotime($event_date . ' -' . $days_before . ' days'));
+		return $send_date <= $today;
+	}
+
+	private static function staff_max_days_before($rules, $event) {
+		$max = 1;
+		foreach ((array) $rules as $rule) {
+			if (VSTRB_Staff_Access::wants_event($rule, $event)) {
+				$max = max($max, VSTRB_Staff_Access::days_before($rule));
+			}
+		}
+		return max(0, min(365, $max));
+	}
+
+	private static function notify_staff_departure($booking, $today = '') {
+		if (!$booking || empty($booking->id)) {
+			return false;
+		}
+		$rules = VSTRB_Staff_Access::get_rules();
+		if (empty($rules)) {
+			return false;
+		}
+
+		$today = $today !== '' ? $today : current_time('Y-m-d');
+		$sent_any = false;
+		foreach ($rules as $rule) {
+			if (!VSTRB_Staff_Access::wants_event($rule, 'departure')) {
+				continue;
+			}
+			if (!self::staff_event_is_due($booking, 'departure', $rule, $today) || self::has_staff_event_been_sent((int) $booking->id, 'departure', $rule['email'])) {
+				continue;
+			}
+			$switched_locale = self::maybe_switch_staff_locale($rule);
+			$unit_title = get_the_title((int) $booking->unit_id);
+			/* translators: %s: apartment title */
+			$subject = sprintf(__('Departure Reminder: %s', 'vachr-short-term-rental-reservations'), $unit_title);
+			/* translators: 1: checkout date, 2: apartment title */
+			$message = sprintf(__('Guests are checking out on %1$s for %2$s.', 'vachr-short-term-rental-reservations'), self::safe_text($booking->date_to ?? ''), $unit_title) . "\n\n";
+			foreach (VSTRB_Staff_Access::booking_lines($booking, $rule) as $label => $value) {
+				$message .= $label . ': ' . $value . "\n";
+			}
+			$sent = wp_mail($rule['email'], $subject, $message);
+			if ($sent) {
+				self::mark_staff_event_sent((int) $booking->id, 'departure', $rule['email']);
+			}
+			$sent_any = $sent || $sent_any;
+			self::maybe_restore_staff_locale($switched_locale);
+		}
+		return $sent_any;
+	}
+
+	private static function notify_staff_arrival($booking, $today = '') {
+		if (!$booking || empty($booking->id)) {
+			return false;
+		}
+		$rules = VSTRB_Staff_Access::get_rules();
+		if (empty($rules)) {
+			return false;
+		}
+
+		$today = $today !== '' ? $today : current_time('Y-m-d');
+		$sent_any = false;
+		foreach ($rules as $rule) {
+			if (!VSTRB_Staff_Access::wants_event($rule, 'arrival')) {
+				continue;
+			}
+			if (!self::staff_event_is_due($booking, 'arrival', $rule, $today) || self::has_staff_event_been_sent((int) $booking->id, 'arrival', $rule['email'])) {
+				continue;
+			}
+			$switched_locale = self::maybe_switch_staff_locale($rule);
+			$unit_title = get_the_title((int) $booking->unit_id);
+			/* translators: %s: apartment title */
+			$subject = sprintf(__('Arrival Reminder: %s', 'vachr-short-term-rental-reservations'), $unit_title);
+			/* translators: 1: check-in date, 2: apartment title */
+			$message = sprintf(__('Guests are arriving on %1$s for %2$s.', 'vachr-short-term-rental-reservations'), self::safe_text($booking->date_from ?? ''), $unit_title) . "\n\n";
+			foreach (VSTRB_Staff_Access::booking_lines($booking, $rule) as $label => $value) {
+				$message .= $label . ': ' . $value . "\n";
+			}
+			$sent = wp_mail($rule['email'], $subject, $message);
+			if ($sent) {
+				self::mark_staff_event_sent((int) $booking->id, 'arrival', $rule['email']);
+			}
+			$sent_any = $sent || $sent_any;
+			self::maybe_restore_staff_locale($switched_locale);
+		}
+		return $sent_any;
+	}
+
+	private static function notify_staff_guest_registration_group($unit_id, array $regs, $date_from, $date_to, $email) {
+		$rules = VSTRB_Staff_Access::get_rules();
+		if (empty($rules)) {
+			return;
+		}
+
+		$guest_count = count($regs);
+		$source = !empty($regs) ? (string) ($regs[0]->source ?? '') : '';
+		$booking_reference = !empty($regs) ? (string) ($regs[0]->booking_reference ?? '') : '';
+		$guest_names = [];
+		foreach ($regs as $reg) {
+			$guest_names[] = trim((string) ($reg->first_name ?? '') . ' ' . (string) ($reg->last_name ?? ''));
+		}
+		foreach ($rules as $rule) {
+			if (!VSTRB_Staff_Access::wants_event($rule, 'registration')) {
+				continue;
+			}
+			$switched_locale = self::maybe_switch_staff_locale($rule);
+			$unit_title = get_the_title((int) $unit_id);
+			/* translators: %s: apartment title */
+			$subject = sprintf(__('New Guest Registration: %s', 'vachr-short-term-rental-reservations'), $unit_title);
+			/* translators: 1: count, 2: apartment title */
+			$message = sprintf(_n('New guest registration received for %2$s (%1$d guest)', 'New guest registration received for %2$s (%1$d guests)', (int) $guest_count, 'vachr-short-term-rental-reservations'), (int) $guest_count, $unit_title) . "\n\n";
+			foreach (VSTRB_Staff_Access::registration_group_lines($unit_id, $guest_count, $date_from, $date_to, $email, $source, $booking_reference, $guest_names, $rule) as $label => $value) {
+				$message .= $label . ': ' . $value . "\n";
+			}
+			wp_mail($rule['email'], $subject, $message);
+			self::maybe_restore_staff_locale($switched_locale);
+		}
+	}
+
 	public static function notify_admin_new_booking($booking_id) {
 		$booking = self::get_booking_cached($booking_id);
 
 		if (!$booking) return;
+		self::notify_staff_new_booking($booking);
 
 		$admin_email = self::safe_email_recipient(get_option('admin_email'));
 		if ($admin_email === '') return;
@@ -657,6 +853,45 @@ class VSTRB_Emails {
 			}
 		}
 	}
+
+	public static function send_due_staff_departure_notifications() {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+		$rules = VSTRB_Staff_Access::get_rules();
+		if (empty($rules)) {
+			return;
+		}
+		$today = current_time('Y-m-d');
+		$departure_until = gmdate('Y-m-d', strtotime($today . ' +' . self::staff_max_days_before($rules, 'departure') . ' days'));
+		$rows = $wpdb->get_results($wpdb->prepare(
+			"SELECT b.*
+			 FROM {$t['bookings']} b
+			 WHERE b.status NOT IN ('cancelled', 'blocked')
+			   AND b.date_to BETWEEN %s AND %s
+			 ORDER BY b.date_to ASC, b.id ASC
+			 LIMIT 200",
+			$today,
+			$departure_until
+		));
+		foreach ((array) $rows as $booking) {
+			self::notify_staff_departure($booking, $today);
+		}
+
+		$arrival_until = gmdate('Y-m-d', strtotime($today . ' +' . self::staff_max_days_before($rules, 'arrival') . ' days'));
+		$rows = $wpdb->get_results($wpdb->prepare(
+			"SELECT b.*
+			 FROM {$t['bookings']} b
+			 WHERE b.status NOT IN ('cancelled', 'blocked')
+			   AND b.date_from BETWEEN %s AND %s
+			 ORDER BY b.date_from ASC, b.id ASC
+			 LIMIT 200",
+			$today,
+			$arrival_until
+		));
+		foreach ((array) $rows as $booking) {
+			self::notify_staff_arrival($booking, $today);
+		}
+	}
 	private static function get_registrations_by_ids(array $ids) {
 		global $wpdb;
 		$t = VSTRB_DB::tables();
@@ -670,6 +905,7 @@ class VSTRB_Emails {
 
 	public static function notify_admin_guest_registration_group($unit_id, array $ids, $date_from, $date_to, $email) {
 		$regs       = self::get_registrations_by_ids($ids);
+		self::notify_staff_guest_registration_group($unit_id, $regs, $date_from, $date_to, $email);
 		$admin_mail = self::safe_email_recipient(get_option('admin_email'));
 		if ($admin_mail === '') return;
 		$unit_title = get_the_title($unit_id);
@@ -803,3 +1039,4 @@ class VSTRB_Emails {
 }
 
 add_action('vstrb_arrival_instructions_cron', ['VSTRB_Emails', 'send_due_arrival_instructions']);
+add_action('vstrb_staff_departure_notifications_cron', ['VSTRB_Emails', 'send_due_staff_departure_notifications']);
