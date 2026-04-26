@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.9.8
+Stable tag: 1.9.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -318,10 +318,13 @@ Optional shortcode parameters:
 
 == Changelog ==
 
+= 1.9.9 =
+* Preserved URL query parameters after submitting a WordPress password-protected page password.
+
 = 1.9.8 =
-* Added `[vstrb_guest_registration param="accommodation"]` support for resolving a Booking.com `[PROPERTY_NAME]` URL parameter to a WordPress apartment title or alias.
 * Added `[vstrb_unit_arrival_instructions_by_code]` shortcode for showing arrival instructions via a stable public apartment code.
 * Added external accommodation name aliases for `[vstrb_unit_arrival_instructions_by_name]`.
+* Added `[vstrb_guest_registration param="accommodation"]` support for resolving a Booking.com `[PROPERTY_NAME]` URL parameter to a WordPress apartment title or alias.
 
 = 1.9.7 =
 * Added `[vstrb_unit_arrival_instructions_by_name]` shortcode for showing arrival instructions by matching an accommodation name from a URL parameter to the apartment title.

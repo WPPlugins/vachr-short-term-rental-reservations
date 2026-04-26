@@ -291,6 +291,9 @@ class VSTRB_Shortcodes {
 	}
 
 	public static function register() {
+		add_filter('the_password_form', [__CLASS__, 'preserve_password_form_query']);
+		add_action('login_form_postpass', [__CLASS__, 'prepare_postpass_redirect'], 0);
+
 		add_shortcode('vstrb_booking_form', [__CLASS__, 'booking_form']);
 		add_shortcode('vstrb_availability_calendar', [__CLASS__, 'availability_calendar']);
 		add_shortcode('vstrb_guest_registration', [__CLASS__, 'guest_registration_form']);
@@ -301,6 +304,72 @@ class VSTRB_Shortcodes {
 		add_shortcode('vstrb_unit_arrival_instructions_by_name', [__CLASS__, 'unit_arrival_instructions_by_name']);
 		add_shortcode('vstrb_unit_arrival_instructions_by_code', [__CLASS__, 'unit_arrival_instructions_by_code']);
 		add_shortcode('vstrb_unit_bank_transfer_instructions', [__CLASS__, 'unit_bank_transfer_instructions']);
+	}
+
+	private static function current_request_url_with_query() {
+		$request_uri = isset($_SERVER['REQUEST_URI']) ? (string) wp_unslash($_SERVER['REQUEST_URI']) : '';
+		if ($request_uri === '' || strpos($request_uri, '?') === false || preg_match('/[\r\n]/', $request_uri)) {
+			return '';
+		}
+		return home_url($request_uri);
+	}
+
+	public static function preserve_password_form_query($form) {
+		$redirect_url = self::current_request_url_with_query();
+		if ($redirect_url === '') {
+			return $form;
+		}
+
+		$hidden_referer = '<input type="hidden" name="_wp_http_referer" value="' . esc_attr($redirect_url) . '" />';
+		$hidden_redirect = '<input type="hidden" name="redirect_to" value="' . esc_attr($redirect_url) . '" />';
+		$form = (string) $form;
+
+		$form = (string) preg_replace_callback('/\saction=([\'"])([^\'"]*action=postpass[^\'"]*)\1/i', static function($m) use ($redirect_url) {
+			$quote = (string) $m[1];
+			$action = html_entity_decode((string) $m[2], ENT_QUOTES | ENT_HTML5, 'UTF-8');
+			$action = add_query_arg('redirect_to', $redirect_url, $action);
+			return ' action=' . $quote . esc_url($action) . $quote;
+		}, $form, 1);
+
+		if (strpos($form, 'name="_wp_http_referer"') !== false || strpos($form, "name='_wp_http_referer'") !== false) {
+			$form = (string) preg_replace_callback('/<input[^>]+name=[\'"]_wp_http_referer[\'"][^>]*>/i', static function() use ($hidden_referer) {
+				return $hidden_referer;
+			}, $form, 1);
+		} else {
+			$form = self::insert_hidden_before_form_end($form, $hidden_referer);
+		}
+
+		if (strpos($form, 'name="redirect_to"') !== false || strpos($form, "name='redirect_to'") !== false) {
+			return (string) preg_replace_callback('/<input[^>]+name=[\'"]redirect_to[\'"][^>]*>/i', static function() use ($hidden_redirect) {
+				return $hidden_redirect;
+			}, $form, 1);
+		}
+
+		return self::insert_hidden_before_form_end($form, $hidden_redirect);
+	}
+
+	private static function insert_hidden_before_form_end($form, $hidden) {
+		if (stripos((string) $form, '</form>') !== false) {
+			return (string) preg_replace_callback('/<\/form>/i', static function() use ($hidden) {
+				return $hidden . '</form>';
+			}, (string) $form, 1);
+		}
+		return (string) $form . (string) $hidden;
+	}
+
+	public static function prepare_postpass_redirect() {
+		$redirect_to = isset($_REQUEST['redirect_to']) ? (string) wp_unslash($_REQUEST['redirect_to']) : '';
+		if ($redirect_to === '' || preg_match('/[\r\n]/', $redirect_to)) {
+			return;
+		}
+
+		$redirect_to = wp_validate_redirect(esc_url_raw($redirect_to), '');
+		if ($redirect_to === '') {
+			return;
+		}
+
+		$_POST['_wp_http_referer'] = $redirect_to;
+		$_SERVER['HTTP_REFERER'] = $redirect_to;
 	}
 
 	private static function render_staff_line_list(array $lines) {
