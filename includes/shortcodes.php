@@ -28,40 +28,40 @@ class VSTRB_Shortcodes {
 		?>
 		<div class="vstrb-row">
 			<div class="vstrb-field">
-				<label><?php echo esc_html__('Billing Name', 'vachr-short-term-rental-reservations') . esc_html($required_mark); ?></label>
-				<input type="text" class="<?php echo esc_attr($class_prefix); ?>billing-name" name="<?php echo esc_attr($name_prefix); ?>name"<?php echo $required_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static required attribute marker. ?>>
+				<label><?php esc_html_e('Billing Name', 'vachr-short-term-rental-reservations'); ?></label>
+				<input type="text" class="<?php echo esc_attr($class_prefix); ?>billing-name" name="<?php echo esc_attr($name_prefix); ?>name" autocomplete="section-vstrb-billing organization">
 			</div>
 		</div>
 		<div class="vstrb-row vstrb-row-half">
 			<div class="vstrb-field">
 				<label><?php esc_html_e('Company ID', 'vachr-short-term-rental-reservations'); ?></label>
-				<input type="text" class="<?php echo esc_attr($class_prefix); ?>billing-company-id" name="<?php echo esc_attr($name_prefix); ?>company_id">
+				<input type="text" class="<?php echo esc_attr($class_prefix); ?>billing-company-id" name="<?php echo esc_attr($name_prefix); ?>ico" aria-label="ICO" inputmode="numeric" pattern="[0-9]*">
 			</div>
 			<div class="vstrb-field">
 				<label><?php esc_html_e('VAT ID', 'vachr-short-term-rental-reservations'); ?></label>
-				<input type="text" class="<?php echo esc_attr($class_prefix); ?>billing-vat-id" name="<?php echo esc_attr($name_prefix); ?>vat_id">
+				<input type="text" class="<?php echo esc_attr($class_prefix); ?>billing-vat-id" name="<?php echo esc_attr($name_prefix); ?>vat_id" autocomplete="section-vstrb-billing tax-id">
 			</div>
 		</div>
 		<div class="vstrb-row">
 			<div class="vstrb-field">
 				<label><?php echo esc_html__('Billing Street', 'vachr-short-term-rental-reservations') . esc_html($required_mark); ?></label>
-				<input type="text" class="<?php echo esc_attr($class_prefix); ?>billing-street" name="<?php echo esc_attr($name_prefix); ?>street"<?php echo $required_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static required attribute marker. ?>>
+				<input type="text" class="<?php echo esc_attr($class_prefix); ?>billing-street" name="<?php echo esc_attr($name_prefix); ?>street" autocomplete="section-vstrb-billing street-address"<?php echo $required_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static required attribute marker. ?>>
 			</div>
 		</div>
 		<div class="vstrb-row vstrb-row-half">
 			<div class="vstrb-field">
 				<label><?php echo esc_html__('Billing City', 'vachr-short-term-rental-reservations') . esc_html($required_mark); ?></label>
-				<input type="text" class="<?php echo esc_attr($class_prefix); ?>billing-city" name="<?php echo esc_attr($name_prefix); ?>city"<?php echo $required_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static required attribute marker. ?>>
+				<input type="text" class="<?php echo esc_attr($class_prefix); ?>billing-city" name="<?php echo esc_attr($name_prefix); ?>city" autocomplete="section-vstrb-billing address-level2"<?php echo $required_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static required attribute marker. ?>>
 			</div>
 			<div class="vstrb-field">
 				<label><?php echo esc_html__('ZIP Code', 'vachr-short-term-rental-reservations') . esc_html($required_mark); ?></label>
-				<input type="text" class="<?php echo esc_attr($class_prefix); ?>billing-zip" name="<?php echo esc_attr($name_prefix); ?>zip"<?php echo $required_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static required attribute marker. ?>>
+				<input type="text" class="<?php echo esc_attr($class_prefix); ?>billing-zip" name="<?php echo esc_attr($name_prefix); ?>zip" autocomplete="section-vstrb-billing postal-code"<?php echo $required_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static required attribute marker. ?>>
 			</div>
 		</div>
 		<div class="vstrb-row">
 			<div class="vstrb-field" style="max-width:calc(50% - 8px)">
 				<label><?php echo esc_html__('Billing Country', 'vachr-short-term-rental-reservations') . esc_html($required_mark); ?></label>
-				<input type="text" class="<?php echo esc_attr($class_prefix); ?>billing-country" name="<?php echo esc_attr($name_prefix); ?>country"<?php echo $required_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static required attribute marker. ?>>
+				<input type="text" class="<?php echo esc_attr($class_prefix); ?>billing-country" name="<?php echo esc_attr($name_prefix); ?>country" autocomplete="section-vstrb-billing country-name"<?php echo $required_attr; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Static required attribute marker. ?>>
 			</div>
 		</div>
 		<?php
@@ -75,6 +75,60 @@ class VSTRB_Shortcodes {
 			return $m[1];
 		}
 		return '';
+	}
+
+	private static function normalize_unit_lookup_name($name) {
+		$name = wp_strip_all_tags((string) $name);
+		$name = html_entity_decode($name, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+		$name = remove_accents($name);
+		$name = strtolower($name);
+		$name = preg_replace('/[^a-z0-9]+/', ' ', $name);
+		return trim((string) preg_replace('/\s+/', ' ', (string) $name));
+	}
+
+	private static function get_text_query_param($param) {
+		$param = preg_replace('/[^a-zA-Z0-9_\-]/', '', (string) $param);
+		if ($param === '' || !isset($_GET[$param])) {
+			return '';
+		}
+		$value = wp_unslash($_GET[$param]);
+		if (is_array($value)) {
+			$value = reset($value);
+		}
+		return sanitize_text_field((string) $value);
+	}
+
+	private static function find_unit_by_public_name($name, $match = 'exact') {
+		$needle = self::normalize_unit_lookup_name($name);
+		if ($needle === '') {
+			return 0;
+		}
+
+		$units = get_posts([
+			'post_type' => 'vstrb_unit',
+			'post_status' => ['publish', 'private', 'draft', 'pending', 'future'],
+			'posts_per_page' => -1,
+			'fields' => 'ids',
+			'orderby' => 'title',
+			'order' => 'ASC',
+			'no_found_rows' => true,
+		]);
+
+		$contains_matches = [];
+		foreach ((array) $units as $unit_id) {
+			$title = self::normalize_unit_lookup_name(get_the_title((int) $unit_id));
+			if ($title === '') {
+				continue;
+			}
+			if ($title === $needle) {
+				return (int) $unit_id;
+			}
+			if ($match === 'contains' && (strpos($title, $needle) !== false || strpos($needle, $title) !== false)) {
+				$contains_matches[] = (int) $unit_id;
+			}
+		}
+
+		return count($contains_matches) === 1 ? (int) $contains_matches[0] : 0;
 	}
 
 	private static function build_unit_placeholder_values($unit_id, $locale = '', $context = []) {
@@ -207,6 +261,7 @@ class VSTRB_Shortcodes {
 		add_shortcode('vstrb_unit_description', [__CLASS__, 'unit_description']);
 		add_shortcode('vstrb_unit_amenities', [__CLASS__, 'unit_amenities']);
 		add_shortcode('vstrb_unit_arrival_instructions', [__CLASS__, 'unit_arrival_instructions']);
+		add_shortcode('vstrb_unit_arrival_instructions_by_name', [__CLASS__, 'unit_arrival_instructions_by_name']);
 		add_shortcode('vstrb_unit_bank_transfer_instructions', [__CLASS__, 'unit_bank_transfer_instructions']);
 	}
 
@@ -369,6 +424,41 @@ class VSTRB_Shortcodes {
 		return $content !== '' ? '<div class="vstrb-unit-arrival-instructions">' . wp_kses_post(wpautop($content)) . '</div>' : '';
 	}
 
+	public static function unit_arrival_instructions_by_name($atts) {
+		$atts = shortcode_atts([
+			'param' => 'unit_name',
+			'name' => '',
+			'language' => '',
+			'match' => 'exact',
+			'show_title' => '0',
+			'fallback' => '',
+		], $atts, 'vstrb_unit_arrival_instructions_by_name');
+
+		$name = (string) $atts['name'];
+		if ($name === '') {
+			$name = self::get_text_query_param((string) $atts['param']);
+		}
+
+		$match = strtolower(sanitize_key((string) $atts['match'])) === 'contains' ? 'contains' : 'exact';
+		$unit_id = self::find_unit_by_public_name($name, $match);
+		if ($unit_id <= 0) {
+			$fallback = (string) $atts['fallback'];
+			return $fallback !== '' ? '<div class="vstrb-unit-arrival-instructions vstrb-unit-arrival-instructions-missing">' . wp_kses_post(wpautop($fallback)) . '</div>' : '';
+		}
+
+		$content = self::resolve_unit_content($unit_id, 'instructions', sanitize_text_field($atts['language']));
+		if ($content === '') {
+			return '';
+		}
+
+		$out = '<div class="vstrb-unit-arrival-instructions vstrb-unit-arrival-instructions-by-name">';
+		if (self::parse_bool_shortcode_att($atts['show_title'], false)) {
+			$out .= '<h3>' . esc_html(get_the_title($unit_id)) . '</h3>';
+		}
+		$out .= wp_kses_post(wpautop($content)) . '</div>';
+		return $out;
+	}
+
 	public static function unit_bank_transfer_instructions($atts) {
 		$atts = shortcode_atts(['unit' => 0, 'language' => ''], $atts, 'vstrb_unit_bank_transfer_instructions');
 		$content = self::resolve_unit_content((int) $atts['unit'], 'bank_transfer_instructions', sanitize_text_field($atts['language']));
@@ -431,6 +521,9 @@ class VSTRB_Shortcodes {
 				'placeholder' => true,
 				'required' => true,
 				'autocomplete' => true,
+				'inputmode' => true,
+				'pattern' => true,
+				'aria-label' => true,
 				'tabindex' => true,
 				'readonly' => true,
 				'data-field' => true,
@@ -955,11 +1048,11 @@ class VSTRB_Shortcodes {
 		  <div class="vstrb-row vstrb-row-half">
 			<div class="vstrb-field">
 			  <label><?php esc_html_e('First Name', 'vachr-short-term-rental-reservations'); ?> *</label>
-			  <input type="text" class="vstrb-name" required />
+			  <input type="text" class="vstrb-name" name="first_name" autocomplete="given-name" required />
 			</div>
 			<div class="vstrb-field">
 			  <label><?php esc_html_e('Last Name', 'vachr-short-term-rental-reservations'); ?> *</label>
-			  <input type="text" class="vstrb-lastname" required />
+			  <input type="text" class="vstrb-lastname" name="last_name" autocomplete="family-name" required />
 			</div>
 		  </div>
 		  <div class="vstrb-row">
@@ -972,7 +1065,7 @@ class VSTRB_Shortcodes {
 		  </div>
 		  <div class="vstrb-row">
 			<label><?php esc_html_e('Email', 'vachr-short-term-rental-reservations'); ?> *</label>
-			<input type="email" class="vstrb-email" required />
+			<input type="email" class="vstrb-email" name="email" autocomplete="email" required />
 		  </div>
 		  <div class="vstrb-row">
 			<label><?php esc_html_e('Phone', 'vachr-short-term-rental-reservations'); ?> *</label>
@@ -992,7 +1085,7 @@ class VSTRB_Shortcodes {
 				<option value="+32">+32 (BE)</option>
 				<option value="+41">+41 (CH)</option>
 			  </select>
-			  <input type="text" class="vstrb-phone" required style="flex: 1;" />
+			  <input type="text" class="vstrb-phone" name="phone" autocomplete="tel-national" required style="flex: 1;" />
 			</div>
 		  </div>
 
@@ -1046,7 +1139,7 @@ class VSTRB_Shortcodes {
 			<a href="https://wordpress.org/plugins/vachr-short-term-rental-reservations/" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;"><?php esc_html_e('Vachr Short-Term Rental Reservations', 'vachr-short-term-rental-reservations'); ?></a>
 		  </div>
 		</div>
-		<div class="vstrb-thanks" style="display:none; text-align:center; padding: 40px 20px;">
+		<div class="vstrb-thanks vstrb-booking-thanks" style="display:none; text-align:center; padding: 40px 20px;">
 		   <h3 style="color: #2c3e50;"><?php esc_html_e('Thank You!', 'vachr-short-term-rental-reservations'); ?></h3>
 		   <p style="font-size: 1.1em; color: #7f8c8d;"><?php esc_html_e('We have received your booking request. We are looking forward to your visit and will contact you shortly.', 'vachr-short-term-rental-reservations'); ?></p>
            <div style="font-size: 3em; margin-top: 20px;">&#127968;&#10024;</div>
@@ -1097,6 +1190,9 @@ class VSTRB_Shortcodes {
 				'missingContact' => esc_html__('Fill in all required fields (indicated by *).', 'vachr-short-term-rental-reservations'),
 				'missingBilling' => esc_html__('Fill in billing details for selected payment method.', 'vachr-short-term-rental-reservations'),
 				'paymentRedirecting' => esc_html__('Redirecting to payment gateway...', 'vachr-short-term-rental-reservations'),
+				'paymentInstructionsTitle' => esc_html__('Payment instructions', 'vachr-short-term-rental-reservations'),
+				'paymentInstructionsMissing' => esc_html__('Booking was created, but bank transfer instructions are not configured. Please contact us.', 'vachr-short-term-rental-reservations'),
+				'paymentLinkFailed' => esc_html__('Booking was created, but the card payment link could not be created. Please contact us.', 'vachr-short-term-rental-reservations'),
 				'paymentSuccessReturn' => esc_html__('Payment has been successfully completed. Thank you!', 'vachr-short-term-rental-reservations'),
 				'paymentFailedReturn' => esc_html__('There was a problem with payment confirmation. Please try again or contact us.', 'vachr-short-term-rental-reservations'),
 				'checkout' => esc_html__('Check-out', 'vachr-short-term-rental-reservations'),
@@ -1434,7 +1530,7 @@ class VSTRB_Shortcodes {
 					billing: {
 						enabled:      !!(billingBox && billingBox.style.display !== 'none'),
 						name:         (form.querySelector('[name="billing_name"]') || {}).value ? form.querySelector('[name="billing_name"]').value.trim() : '',
-						company_id:   (form.querySelector('[name="billing_company_id"]') || {}).value ? form.querySelector('[name="billing_company_id"]').value.trim() : '',
+						company_id:   (form.querySelector('[name="billing_ico"],[name="billing_company_id"]') || {}).value ? form.querySelector('[name="billing_ico"],[name="billing_company_id"]').value.trim() : '',
 						vat_id:       (form.querySelector('[name="billing_vat_id"]') || {}).value ? form.querySelector('[name="billing_vat_id"]').value.trim() : '',
 						street:       (form.querySelector('[name="billing_street"]') || {}).value ? form.querySelector('[name="billing_street"]').value.trim() : '',
 						city:         (form.querySelector('[name="billing_city"]') || {}).value ? form.querySelector('[name="billing_city"]').value.trim() : '',

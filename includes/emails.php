@@ -338,6 +338,7 @@ class VSTRB_Emails {
 			'payment_gateway_error',
 			'payment_gateway_intent_id',
 			'payment_gateway_session_id',
+			'payment_gateway_url',
 			'payment_method',
 			'payment_paid_at',
 			'payment_provider',
@@ -426,6 +427,39 @@ class VSTRB_Emails {
 		}
 
 		return rtrim($block);
+	}
+
+	private static function build_payment_instructions_block($booking, array $meta_map) {
+		$payment_method = self::safe_text($meta_map['payment_method'] ?? '');
+		$payment_status = self::safe_text($meta_map['payment_status'] ?? '');
+		if ($payment_method === 'card') {
+			if ($payment_status === 'paid') {
+				return '';
+			}
+			$payment_url = esc_url_raw((string) ($meta_map['payment_gateway_url'] ?? ''));
+			if ($payment_url === '') {
+				return '';
+			}
+			$amount = self::safe_text($meta_map['payment_amount_due'] ?? '');
+			$currency = self::safe_text($meta_map['payment_currency'] ?? ($booking->currency ?? ''));
+			$block = __('Payment Instructions', 'vachr-short-term-rental-reservations') . ":\n";
+			if ($amount !== '') {
+				$block .= __('Amount to pay:', 'vachr-short-term-rental-reservations') . ' ' . $amount . ($currency !== '' ? ' ' . $currency : '') . "\n";
+			}
+			$block .= __('If the card payment was not completed, use this link:', 'vachr-short-term-rental-reservations') . "\n";
+			$block .= __('Pay by card:', 'vachr-short-term-rental-reservations') . ' ' . $payment_url . "\n";
+			return rtrim($block);
+		}
+
+		if ($payment_method === 'bank_transfer') {
+			$locale = (string) ($meta_map['customer_locale'] ?? '');
+			$bank_instructions = self::resolve_unit_content((int) $booking->unit_id, 'bank_transfer_instructions', $locale, $booking);
+			if ($bank_instructions !== '') {
+				return __('Bank Transfer Instructions', 'vachr-short-term-rental-reservations') . ":\n" . $bank_instructions;
+			}
+		}
+
+		return '';
 	}
 
 	private static function build_summary_block($booking) {
@@ -735,6 +769,12 @@ class VSTRB_Emails {
 		if ($summary_block !== '') {
 			$message .= "\n" . $summary_block . "\n";
 		}
+		$details = self::get_booking_details_cached((int) $booking->id);
+		$meta_map = self::booking_meta_map($details['meta'] ?? []);
+		$payment_block = self::build_payment_instructions_block($booking, $meta_map);
+		if ($payment_block !== '') {
+			$message .= "\n" . $payment_block . "\n";
+		}
 		$message .= "\n";
 		$message .= __("Thank you!", 'vachr-short-term-rental-reservations');
 
@@ -765,12 +805,9 @@ class VSTRB_Emails {
 		}
 		$details = self::get_booking_details_cached((int) $booking->id);
 		$meta_map = self::booking_meta_map($details['meta'] ?? []);
-		if (($meta_map['payment_method'] ?? '') === 'bank_transfer') {
-			$locale = (string) ($meta_map['customer_locale'] ?? '');
-			$bank_instructions = self::resolve_unit_content((int) $booking->unit_id, 'bank_transfer_instructions', $locale, $booking);
-			if ($bank_instructions !== '') {
-				$message .= "\n" . __('Bank Transfer Instructions', 'vachr-short-term-rental-reservations') . ":\n" . $bank_instructions . "\n";
-			}
+		$payment_block = self::build_payment_instructions_block($booking, $meta_map);
+		if ($payment_block !== '') {
+			$message .= "\n" . $payment_block . "\n";
 		}
 		$message .= "\n";
 		$message .= __('Thank you!', 'vachr-short-term-rental-reservations');

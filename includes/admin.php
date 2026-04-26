@@ -271,6 +271,47 @@ class VSTRB_Admin {
 		return (trim($msgid_safe) !== '') ? $msgid_safe : (string) $msgid;
 	}
 
+	private static function admin_code_label($value, $type = 'status') {
+		$value = strtolower(trim((string) $value));
+		if ($value === '') {
+			return '';
+		}
+
+		$status_labels = [
+			'pending' => ['Pending', ['cs' => 'Čekající']],
+			'confirmed' => ['Confirmed', ['cs' => 'Potvrzeno']],
+			'cancelled' => ['Cancelled', ['cs' => 'Zrušeno']],
+			'blocked' => ['Blocked', ['cs' => 'Blokováno']],
+			'issued' => ['Issued', ['cs' => 'Vystaveno']],
+			'paid' => ['Paid', ['cs' => 'Zaplaceno']],
+			'failed' => ['Failed', ['cs' => 'Selhalo']],
+			'refunded' => ['Refunded', ['cs' => 'Vráceno']],
+		];
+		$method_labels = [
+			'card' => ['Card', ['cs' => 'Karta']],
+			'card_stripe' => ['Payment card (Stripe)', ['cs' => 'Platební karta (Stripe)']],
+			'card_mollie' => ['Payment card (Mollie)', ['cs' => 'Platební karta (Mollie)']],
+			'bank_transfer' => ['Bank transfer', ['cs' => 'Bankovní převod']],
+			'cash' => ['Cash', ['cs' => 'Hotově']],
+			'manual' => ['Manual', ['cs' => 'Ručně']],
+		];
+
+		$labels = ($type === 'method') ? $method_labels : $status_labels;
+		if (isset($labels[$value])) {
+			return self::i18n_with_locale_fallback($labels[$value][0], $labels[$value][1]);
+		}
+
+		return ucwords(str_replace('_', ' ', $value));
+	}
+
+	private static function admin_status_label($status) {
+		return self::admin_code_label($status, 'status');
+	}
+
+	private static function admin_payment_method_label($method) {
+		return self::admin_code_label($method, 'method');
+	}
+
 	private static function is_valid_ymd($value) {
 		if (!is_string($value) || !preg_match('/^\d{4}-\d{2}-\d{2}$/', $value)) {
 			return false;
@@ -866,7 +907,7 @@ class VSTRB_Admin {
 				echo '</select></label></div>';
 				echo '<div><label>' . esc_html__('Status', 'vachr-short-term-rental-reservations') . '<br><select name="status" style="width:100%">';
 				foreach (['pending', 'confirmed', 'cancelled', 'blocked'] as $st) {
-					printf('<option value="%1$s" %2$s>%3$s</option>', esc_attr($st), selected((string) $edit_booking['status'], $st, false), esc_html($st));
+					printf('<option value="%1$s" %2$s>%3$s</option>', esc_attr($st), selected((string) $edit_booking['status'], $st, false), esc_html(self::admin_status_label($st)));
 				}
 				echo '</select></label></div>';
 				echo '<div><label>' . esc_html__('Source', 'vachr-short-term-rental-reservations') . '<br><input type="text" name="source" value="' . esc_attr((string) ($edit_booking['source'] ?? '')) . '" style="width:100%"></label></div>';
@@ -1052,6 +1093,9 @@ class VSTRB_Admin {
 		$field_label_global = [];
 		$invoice_map = [];
 		$payment_map = [];
+		$service_label_locale = [];
+		$service_label_global = [];
+		$admin_lang = self::normalize_language_code(get_user_locale());
 
 		if (!empty($rows)) {
 			$booking_ids = array_values(array_unique(array_map('intval', array_column($rows, 'id'))));
@@ -1121,14 +1165,44 @@ class VSTRB_Admin {
 					),
 					ARRAY_A
 				);
+				$service_ids = array_values(array_unique(array_filter(array_map(static function($row) {
+					return (int) ($row['service_id'] ?? 0);
+				}, (array) $service_rows))));
+				if (!empty($service_ids)) {
+					$service_id_placeholders = implode(', ', array_fill(0, count($service_ids), '%d'));
+					$service_meta_rows = $wpdb->get_results(
+						$wpdb->prepare(
+							"SELECT service_id, meta_value, locale
+							 FROM {$t['service_meta']}
+							 WHERE meta_key IN ('label', 'name') AND service_id IN ({$service_id_placeholders})
+							 ORDER BY id ASC", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+							...$service_ids
+						),
+						ARRAY_A
+					);
+					foreach ($service_meta_rows as $smr) {
+						$sid = (int) ($smr['service_id'] ?? 0);
+						$name = sanitize_text_field((string) ($smr['meta_value'] ?? ''));
+						if ($sid <= 0 || $name === '') {
+							continue;
+						}
+						$meta_lang = self::normalize_language_code($smr['locale'] ?? '');
+						if ($admin_lang !== '' && $meta_lang === $admin_lang && !isset($service_label_locale[$sid])) {
+							$service_label_locale[$sid] = $name;
+						} elseif ($meta_lang === '' && !isset($service_label_global[$sid])) {
+							$service_label_global[$sid] = $name;
+						}
+					}
+				}
 				foreach ($service_rows as $sr) {
 					$booking_id = (int) $sr['booking_id'];
+					$service_id = (int) $sr['service_id'];
 					if (!isset($service_rows_map[$booking_id])) {
 						$service_rows_map[$booking_id] = [];
 					}
 					$service_rows_map[$booking_id][] = [
-						'service_id' => (int) $sr['service_id'],
-						'service_name' => $sr['service_name'],
+						'service_id' => $service_id,
+						'service_name' => $service_label_locale[$service_id] ?? ($service_label_global[$service_id] ?? $sr['service_name']),
 						'qty' => (float) $sr['qty'],
 						'price' => (float) $sr['price'],
 					];
@@ -1184,7 +1258,7 @@ class VSTRB_Admin {
 					$field_ids = array_values(array_unique($field_ids));
 					if (!empty($field_ids)) {
 						$field_id_placeholders = implode(', ', array_fill(0, count($field_ids), '%d'));
-						$user_lang = substr(get_user_locale(), 0, 2);
+						$user_lang = $admin_lang;
 
 						$label_locale_rows = $wpdb->get_results(
 							$wpdb->prepare(
@@ -1311,7 +1385,7 @@ class VSTRB_Admin {
 
 			echo '<tr>';
 			echo '<td>' . esc_html($r['id']) . '</td>';
-			echo '<td>' . esc_html($r['status']) . '</td>';
+			echo '<td>' . esc_html(self::admin_status_label($r['status'])) . '</td>';
 			echo '<td>' . wp_kses_post($source_display) . '</td>';
 			echo '<td>' . esc_html($r['unit_title'] ?: $r['unit_id']) . '</td>';
 			echo '<td>' . esc_html($r['date_from']) . '</td>';
@@ -1354,15 +1428,16 @@ class VSTRB_Admin {
 			echo '<td>';
 			if (is_array($invoice_row)) {
 				echo '<strong>' . esc_html((string) ($invoice_row['invoice_number'] ?? '')) . '</strong><br>';
-				echo '<span style="font-size:11px">' . esc_html((string) ($invoice_row['status'] ?? 'issued')) . '</span>';
+				echo '<span style="font-size:11px">' . esc_html(self::admin_status_label((string) ($invoice_row['status'] ?? 'issued'))) . '</span>';
 			} else {
 				echo '-';
 			}
 			echo '</td>';
 			echo '<td>';
 			if (is_array($payment_row)) {
-				echo '<strong>' . esc_html((string) ($payment_row['status'] ?? 'pending')) . '</strong><br>';
-				$payment_method_text = trim((string) (($payment_row['method'] ?? '') . ' ' . ($payment_row['provider'] ?? '')));
+				echo '<strong>' . esc_html(self::admin_status_label((string) ($payment_row['status'] ?? 'pending'))) . '</strong><br>';
+				$payment_method = trim((string) ($payment_row['method'] ?? ''));
+				$payment_method_text = trim(self::admin_payment_method_label($payment_method) . ' ' . (string) ($payment_row['provider'] ?? ''));
 				if ($payment_method_text !== '') {
 					echo '<span style="font-size:11px">' . esc_html($payment_method_text) . '</span>';
 				}
@@ -1394,7 +1469,7 @@ class VSTRB_Admin {
 						$fallback_payment_status = (string) ($mr_status['meta_value'] ?? '');
 					}
 				}
-				echo ($fallback_payment_status !== '' ? esc_html($fallback_payment_status) : '-');
+				echo ($fallback_payment_status !== '' ? esc_html(self::admin_status_label($fallback_payment_status)) : '-');
 			}
 			echo '</td>';
 			echo '<td>' . ($r['total_price'] ? esc_html($r['total_price'] . ' ' . $r['currency']) : '-') . '</td>';
@@ -2229,7 +2304,7 @@ class VSTRB_Admin {
 			echo '<div><label>' . esc_html__('Invoice Number', 'vachr-short-term-rental-reservations') . '<br><input type="text" name="invoice_number" value="' . esc_attr((string) ($edit_invoice['invoice_number'] ?? '')) . '" style="width:100%"></label></div>';
 			echo '<div><label>' . esc_html__('Status', 'vachr-short-term-rental-reservations') . '<br><select name="invoice_status" style="width:100%">';
 			foreach (['issued', 'paid', 'cancelled'] as $st) {
-				printf('<option value="%1$s" %2$s>%3$s</option>', esc_attr($st), selected((string) ($edit_invoice['status'] ?? 'issued'), $st, false), esc_html($st));
+				printf('<option value="%1$s" %2$s>%3$s</option>', esc_attr($st), selected((string) ($edit_invoice['status'] ?? 'issued'), $st, false), esc_html(self::admin_status_label($st)));
 			}
 			echo '</select></label></div>';
 			echo '<div><label>' . esc_html__('Total Amount', 'vachr-short-term-rental-reservations') . '<br><input type="text" name="invoice_total_amount" value="' . esc_attr((string) ($edit_invoice['total_amount'] ?? '0.00')) . '" style="width:100%"></label></div>';
@@ -2267,13 +2342,13 @@ class VSTRB_Admin {
 		echo '<div><label>' . esc_html__('Invoice Status', 'vachr-short-term-rental-reservations') . '<br><select name="filter_status" style="width:100%">';
 		echo '<option value="">' . esc_html__('All statuses', 'vachr-short-term-rental-reservations') . '</option>';
 		foreach (['issued', 'paid', 'cancelled'] as $st) {
-			printf('<option value="%1$s" %2$s>%3$s</option>', esc_attr($st), selected($filter_status, $st, false), esc_html($st));
+			printf('<option value="%1$s" %2$s>%3$s</option>', esc_attr($st), selected($filter_status, $st, false), esc_html(self::admin_status_label($st)));
 		}
 		echo '</select></label></div>';
 		echo '<div><label>' . esc_html__('Payment Method', 'vachr-short-term-rental-reservations') . '<br><select name="filter_payment_method" style="width:100%">';
 		echo '<option value="">' . esc_html__('All methods', 'vachr-short-term-rental-reservations') . '</option>';
 		foreach (['card', 'bank_transfer', 'cash', 'manual'] as $method) {
-			printf('<option value="%1$s" %2$s>%3$s</option>', esc_attr($method), selected($filter_payment_method, $method, false), esc_html($method));
+			printf('<option value="%1$s" %2$s>%3$s</option>', esc_attr($method), selected($filter_payment_method, $method, false), esc_html(self::admin_payment_method_label($method)));
 		}
 		echo '</select></label></div>';
 		echo '<div><label>' . esc_html__('Booking ID', 'vachr-short-term-rental-reservations') . '<br><input type="number" min="0" name="filter_booking_id" value="' . esc_attr((string) $filter_booking_id) . '" style="width:100%"></label></div>';
@@ -2379,15 +2454,15 @@ class VSTRB_Admin {
 				echo '<tr>';
 				echo '<td>' . (int) $row['invoice_id'] . '</td>';
 				echo '<td><strong>' . esc_html((string) ($row['invoice_number'] ?? '')) . '</strong><br><small>' . esc_html((string) ($row['issued_at'] ?? '')) . '</small></td>';
-				echo '<td><a href="' . esc_url($booking_url) . '">#' . (int) $row['booking_id'] . '</a><br><small>' . esc_html((string) ($row['booking_status'] ?? '')) . '</small></td>';
+				echo '<td><a href="' . esc_url($booking_url) . '">#' . (int) $row['booking_id'] . '</a><br><small>' . esc_html(self::admin_status_label((string) ($row['booking_status'] ?? ''))) . '</small></td>';
 				echo '<td>' . esc_html((string) ($row['unit_title'] ?: $row['unit_id'])) . '</td>';
 				$customer = trim((string) ($row['customer_name'] ?? '') . ' ' . (string) ($row['customer_lastname'] ?? ''));
 				echo '<td>' . esc_html($customer) . '<br><small>' . esc_html((string) ($row['customer_email'] ?? '')) . '</small></td>';
-				echo '<td>' . esc_html((string) ($row['invoice_status'] ?? '')) . '</td>';
+				echo '<td>' . esc_html(self::admin_status_label((string) ($row['invoice_status'] ?? ''))) . '</td>';
 				echo '<td>' . esc_html(number_format_i18n((float) ($row['total_amount'] ?? 0), 2) . ' ' . (string) ($row['invoice_currency'] ?? '')) . '</td>';
 				$payment_text = '';
 				if (!empty($row['payment_id'])) {
-					$payment_text = '#' . (int) $row['payment_id'] . ' ' . trim((string) ($row['payment_method'] ?? '') . ' ' . (string) ($row['payment_provider'] ?? ''));
+					$payment_text = '#' . (int) $row['payment_id'] . ' ' . trim(self::admin_payment_method_label((string) ($row['payment_method'] ?? '')) . ' ' . (string) ($row['payment_provider'] ?? ''));
 				}
 				echo '<td>';
 				echo ($payment_text !== '' ? esc_html($payment_text) : '-');
@@ -2419,7 +2494,7 @@ class VSTRB_Admin {
 				if ($payment_status === '') {
 					$payment_status = '-';
 				}
-				echo '<td>' . esc_html($payment_status) . (!empty($row['payment_paid_at']) ? '<br><small>' . esc_html((string) $row['payment_paid_at']) . '</small>' : '') . '</td>';
+				echo '<td>' . esc_html($payment_status === '-' ? $payment_status : self::admin_status_label($payment_status)) . (!empty($row['payment_paid_at']) ? '<br><small>' . esc_html((string) $row['payment_paid_at']) . '</small>' : '') . '</td>';
 				echo '<td><a class="button button-small" href="' . esc_url($edit_url) . '">' . esc_html__('Edit Invoice', 'vachr-short-term-rental-reservations') . '</a></td>';
 				echo '</tr>';
 			}

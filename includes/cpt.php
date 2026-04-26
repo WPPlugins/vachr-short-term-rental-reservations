@@ -233,6 +233,8 @@ class VSTRB_CPT {
 			echo '<code style="display:block;margin-bottom:2px;font-size:10px;user-select:all">' . esc_html(sprintf('[vstrb_unit_description unit="%d"]', (int)$post_id)) . '</code>';
 			echo '<code style="display:block;margin-bottom:2px;font-size:10px;user-select:all">' . esc_html(sprintf('[vstrb_unit_amenities unit="%d"]', (int)$post_id)) . '</code>';
 			echo '<code style="display:block;margin-bottom:2px;font-size:10px;user-select:all">' . esc_html(sprintf('[vstrb_unit_arrival_instructions unit="%d"]', (int)$post_id)) . '</code>';
+			echo '<code style="display:block;margin-bottom:2px;font-size:10px;user-select:all">' . esc_html(sprintf('[vstrb_unit_bank_transfer_instructions unit="%d"]', (int)$post_id)) . '</code>';
+			echo '<code style="display:block;margin-bottom:2px;font-size:10px;user-select:all">' . esc_html(sprintf('[vstrb_unit_arrival_instructions_by_name name="%s"]', get_the_title((int) $post_id))) . '</code>';
 			echo '</div>';
 		}
 	}
@@ -260,11 +262,16 @@ class VSTRB_CPT {
 				<li><code>title="TEXT"</code> - <?php esc_html_e('Custom heading shown above the form. If omitted, the apartment name is used.', 'vachr-short-term-rental-reservations'); ?></li>
 				<li><code>language="LOCALE"</code> - <?php esc_html_e('Locale code for the form language (e.g. cs_CZ, de_DE, en_US). If omitted, the site language is used.', 'vachr-short-term-rental-reservations'); ?></li>
 			</ul>
-			<p style="margin:0 0 3px 0"><strong><?php esc_html_e('vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions', 'vachr-short-term-rental-reservations'); ?></strong></p>
+			<p style="margin:0 0 3px 0"><strong><?php esc_html_e('vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions', 'vachr-short-term-rental-reservations'); ?></strong></p>
 			<ul style="list-style:disc;margin-left:20px;margin-bottom:15px">
 				<li><code>language="CODE"</code> - <?php esc_html_e('Language code for apartment content (e.g. cs, de, en or cs_CZ). If omitted, the site language is used.', 'vachr-short-term-rental-reservations'); ?></li>
-				<li><?php esc_html_e('These shortcodes display the saved apartment description, amenities, or arrival instructions from the assigned content template and apartment-specific overrides.', 'vachr-short-term-rental-reservations'); ?></li>
+				<li><?php esc_html_e('These shortcodes display the saved apartment description, amenities, arrival instructions, or bank transfer instructions from the assigned content template and apartment-specific overrides.', 'vachr-short-term-rental-reservations'); ?></li>
 				<li><?php esc_html_e('Apartment-specific text has priority over the selected shared template.', 'vachr-short-term-rental-reservations'); ?></li>
+				<li><?php esc_html_e('Use [vstrb_unit_arrival_instructions_by_name] on a public page when an external channel can only send the accommodation name in the URL.', 'vachr-short-term-rental-reservations'); ?></li>
+				<li><code>param="NAME"</code> - <?php esc_html_e('GET parameter that contains the accommodation name. Default is unit_name.', 'vachr-short-term-rental-reservations'); ?></li>
+				<li><code>match="contains"</code> - <?php esc_html_e('Allow one unique partial match when the external channel sends a longer or shorter name.', 'vachr-short-term-rental-reservations'); ?></li>
+				<li><code>fallback="TEXT"</code> - <?php esc_html_e('Text shown when no unique apartment title is matched.', 'vachr-short-term-rental-reservations'); ?></li>
+				<li><code>[vstrb_unit_arrival_instructions_by_name param="accommodation" language="cs"]</code> - <?php esc_html_e('Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title.', 'vachr-short-term-rental-reservations'); ?></li>
 			</ul>
 			<strong><?php esc_html_e('Examples:', 'vachr-short-term-rental-reservations'); ?></strong><br>
 			<div style="background:#f0f0f1;padding:10px;margin-top:5px;border:1px solid #ddd">
@@ -274,7 +281,9 @@ class VSTRB_CPT {
 				<code>[vstrb_guest_registration unit="123" title="Apartment Blue House" language="en_US"]</code> <span style="color:#666"> - <?php esc_html_e('Guest registration form with a custom heading in English.', 'vachr-short-term-rental-reservations'); ?></span><br>
 				<code>[vstrb_unit_description unit="123" language="cs"]</code> <span style="color:#666"> - <?php esc_html_e('Shows the apartment description in Czech when available.', 'vachr-short-term-rental-reservations'); ?></span><br>
 				<code>[vstrb_unit_amenities unit="123" language="de"]</code> <span style="color:#666"> - <?php esc_html_e('Shows the apartment amenities text in German when available.', 'vachr-short-term-rental-reservations'); ?></span><br>
-				<code>[vstrb_unit_arrival_instructions unit="123" language="en"]</code> <span style="color:#666"> - <?php esc_html_e('Shows the apartment arrival instructions in English when available.', 'vachr-short-term-rental-reservations'); ?></span>
+				<code>[vstrb_unit_arrival_instructions unit="123" language="en"]</code> <span style="color:#666"> - <?php esc_html_e('Shows the apartment arrival instructions in English when available.', 'vachr-short-term-rental-reservations'); ?></span><br>
+				<code>[vstrb_unit_bank_transfer_instructions unit="123" language="cs"]</code> <span style="color:#666"> - <?php esc_html_e('Shows the apartment bank transfer instructions in Czech when available.', 'vachr-short-term-rental-reservations'); ?></span><br>
+				<code>[vstrb_unit_arrival_instructions_by_name param="accommodation" language="cs" fallback="Accommodation not found. Please contact us."]</code> <span style="color:#666"> - <?php esc_html_e('Shows arrival instructions by matching the accommodation URL parameter to an apartment title.', 'vachr-short-term-rental-reservations'); ?></span>
 			</div>
 		</div>
 		<?php
@@ -643,7 +652,8 @@ class VSTRB_CPT {
 		echo '<code style="display:block;margin-bottom:3px;user-select:all">' . esc_html(sprintf('[vstrb_unit_description unit="%d" language="cs"]', (int) $post->ID)) . '</code>';
 		echo '<code style="display:block;margin-bottom:3px;user-select:all">' . esc_html(sprintf('[vstrb_unit_amenities unit="%d" language="cs"]', (int) $post->ID)) . '</code>';
 		echo '<code style="display:block;margin-bottom:3px;user-select:all">' . esc_html(sprintf('[vstrb_unit_arrival_instructions unit="%d" language="cs"]', (int) $post->ID)) . '</code>';
-		echo '<code style="display:block;user-select:all">' . esc_html(sprintf('[vstrb_unit_bank_transfer_instructions unit="%d" language="cs"]', (int) $post->ID)) . '</code>';
+		echo '<code style="display:block;margin-bottom:3px;user-select:all">' . esc_html(sprintf('[vstrb_unit_bank_transfer_instructions unit="%d" language="cs"]', (int) $post->ID)) . '</code>';
+		echo '<code style="display:block;user-select:all">' . esc_html(sprintf('[vstrb_unit_arrival_instructions_by_name name="%s" language="cs"]', get_the_title((int) $post->ID))) . '</code>';
 		echo '</div>';
 		echo '</div>';
 		self::render_content_placeholders($content_placeholders);

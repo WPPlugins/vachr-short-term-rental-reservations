@@ -66,6 +66,27 @@ msgstr "Cancelada"
 msgid "Blocked"
 msgstr "Bloqueada"
 
+msgid "Issued"
+msgstr "Emitida"
+
+msgid "Paid"
+msgstr "Paga"
+
+msgid "Failed"
+msgstr "Falhou"
+
+msgid "Refunded"
+msgstr "Reembolsada"
+
+msgid "issued"
+msgstr "emitida"
+
+msgid "paid"
+msgstr "paga"
+
+msgid "bank_transfer"
+msgstr "transferência bancária"
+
 msgid "Source"
 msgstr "Fonte"
 
@@ -2004,6 +2025,12 @@ msgstr "CalendĂˇrio"
 msgid "Cash"
 msgstr "Dinheiro"
 
+msgid "Card"
+msgstr "Cartão"
+
+msgid "Manual"
+msgstr "Manual"
+
 msgid "Clear Filters"
 msgstr "Limpar filtros"
 
@@ -2919,3 +2946,67 @@ msgstr "Lembrete de chegada: %s"
 
 msgid "Guests are arriving on %1$s for %2$s."
 msgstr "Os hospedes chegam em %1$s a %2$s."
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title."
+msgstr "Mostra as instrucoes de chegada ao corresponder o nome do alojamento de um parametro do URL ao titulo do apartamento."
+
+#: includes/cpt.php
+msgid "Use [vstrb_unit_arrival_instructions_by_name] on a public page when an external channel can only send the accommodation name in the URL."
+msgstr "Use [vstrb_unit_arrival_instructions_by_name] numa pagina publica quando um canal externo so consegue enviar o nome do alojamento no URL."
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching the accommodation URL parameter to an apartment title."
+msgstr "Mostra as instrucoes de chegada ao corresponder o parametro de alojamento do URL ao titulo de um apartamento."
+
+#: includes/cpt.php
+msgid "Shows the apartment bank transfer instructions in Czech when available."
+msgstr "Mostra as instrucoes de transferencia bancaria do apartamento em checo quando disponiveis."
+
+#: includes/cpt.php
+msgid "These shortcodes display the saved apartment description, amenities, arrival instructions, or bank transfer instructions from the assigned content template and apartment-specific overrides."
+msgstr "Estes shortcodes mostram a descricao guardada do apartamento, comodidades, instrucoes de chegada ou instrucoes de transferencia bancaria a partir do modelo de conteudo atribuido e das substituicoes especificas do apartamento."
+
+#: includes/cpt.php
+msgid "Text shown when no unique apartment title is matched."
+msgstr "Texto mostrado quando nao e encontrado um titulo de apartamento unico."
+
+#: includes/cpt.php
+msgid "Allow one unique partial match when the external channel sends a longer or shorter name."
+msgstr "Permite uma unica correspondencia parcial quando o canal externo envia um nome mais longo ou mais curto."
+
+#: includes/cpt.php
+msgid "GET parameter that contains the accommodation name. Default is unit_name."
+msgstr "Parametro GET que contem o nome do alojamento. A predefinicao e unit_name."
+
+#: includes/cpt.php
+msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+
+#: includes/emails.php
+msgid "Payment Instructions"
+msgstr "Instruções de pagamento"
+
+#: includes/shortcodes.php
+msgid "Payment instructions"
+msgstr "Instruções de pagamento"
+
+#: includes/shortcodes.php
+msgid "Booking was created, but bank transfer instructions are not configured. Please contact us."
+msgstr "A reserva foi criada, mas as instruções de transferência bancária não estão configuradas. Contacte-nos."
+
+#: includes/emails.php
+msgid "Amount to pay:"
+msgstr "Valor a pagar:"
+
+#: includes/emails.php
+msgid "Pay by card:"
+msgstr "Pagar com cartão:"
+
+#: includes/emails.php
+msgid "If the card payment was not completed, use this link:"
+msgstr "Se o pagamento por cartão não foi concluído, use este link:"
+
+#: includes/shortcodes.php
+msgid "Booking was created, but the card payment link could not be created. Please contact us."
+msgstr "A reserva foi criada, mas não foi possível criar o link de pagamento por cartão. Contacte-nos."

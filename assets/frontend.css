@@ -65,6 +65,29 @@
     white-space: pre-line;
 }
 
+.vstrb-payment-result {
+    border: 1px solid var(--vstrb-current-border, #d1d5db);
+    border-radius: var(--vstrb-current-radius, 8px);
+    padding: 18px;
+    margin: 16px 0;
+    background: #f9fafb;
+}
+
+.vstrb-payment-result h3 {
+    margin: 0 0 8px;
+    color: var(--vstrb-current-primary, #111827);
+}
+
+.vstrb-payment-result p {
+    margin: 0 0 12px;
+}
+
+.vstrb-payment-result-text {
+    white-space: pre-line;
+    font-size: 15px;
+    color: var(--vstrb-current-text, #1f2937);
+}
+
 .vstrb .vstrb-gr-divider {
     border: none;
     border-top: 1px solid var(--vstrb-current-border, #e5e7eb);

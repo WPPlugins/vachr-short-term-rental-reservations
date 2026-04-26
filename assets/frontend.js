@@ -114,6 +114,33 @@
     box.style.display = paymentNeedsBilling(method) ? 'block' : 'none';
   }
 
+  function contactFullName(firstName, lastName) {
+    return [firstName, lastName].map(v => String(v || '').trim()).filter(Boolean).join(' ');
+  }
+
+  function fillBillingNameFromContact(root, firstName, lastName) {
+    const billingNameInput = qs(root, '.vstrb-book-billing-name');
+    const companyIdInput = qs(root, '.vstrb-book-billing-company-id');
+    if (!billingNameInput || billingNameInput.value.trim() || (companyIdInput && companyIdInput.value.trim())) return;
+    billingNameInput.value = contactFullName(firstName, lastName);
+  }
+
+  function fixCompanyIdAutofill(root, firstName = '', lastName = '') {
+    const billingNameInput = qs(root, '.vstrb-book-billing-name');
+    const companyIdInput = qs(root, '.vstrb-book-billing-company-id');
+    if (!billingNameInput || !companyIdInput) return;
+
+    const companyId = companyIdInput.value.trim();
+    if (!companyId || !/[^\d\s]/.test(companyId)) return;
+
+    const contactName = contactFullName(firstName, lastName);
+    const billingName = billingNameInput.value.trim();
+    if (!billingName || billingName === contactName) {
+      billingNameInput.value = companyId;
+    }
+    companyIdInput.value = '';
+  }
+
   function getPaymentReturnState() {
     try {
       const params = new URLSearchParams(window.location.search || '');
@@ -441,6 +468,10 @@
     const paymentMethod = selectedPaymentMethod(root) || 'cash';
     const hasPaymentMethods = root.dataset.hasPaymentMethods === '1';
     const billingEnabled = hasPaymentMethods && paymentNeedsBilling(paymentMethod);
+    if (billingEnabled) {
+      fixCompanyIdAutofill(root, name, lastname);
+      fillBillingNameFromContact(root, name, lastname);
+    }
     const billing = {
       enabled: billingEnabled,
       name: qs(root, '.vstrb-book-billing-name')?.value?.trim?.() || '',
@@ -475,7 +506,7 @@
       msg.textContent = window.VSTRB?.i18n?.missingContact || 'Fill in all required fields.';
       return;
     }
-    if (billingEnabled && (!billing.name || !billing.street || !billing.city || !billing.zip || !billing.country)) {
+    if (billingEnabled && (!(billing.name || billing.company_id) || !billing.street || !billing.city || !billing.zip || !billing.country)) {
       msg.textContent = window.VSTRB?.i18n?.missingBilling || 'Fill in billing details for selected payment method.';
       return;
     }
@@ -493,13 +524,21 @@
         return;
       }
       if (res?.payment_instructions) {
-        msg.textContent = `${window.VSTRB?.i18n?.success || 'Done.'} #${res.booking_id}. ${res.payment_instructions}`;
+        showPaymentInstructions(root, res);
+        return;
+      }
+      if (res?.payment_instructions_missing && paymentMethod === 'bank_transfer') {
+        msg.textContent = `${window.VSTRB?.i18n?.paymentInstructionsMissing || 'Booking was created, but bank transfer instructions are not configured. Please contact us.'} #${res.booking_id}.`;
+        return;
+      }
+      if (res?.payment_error && paymentNeedsBilling(paymentMethod)) {
+        msg.textContent = `${window.VSTRB?.i18n?.paymentLinkFailed || 'Booking was created, but the card payment link could not be created. Please contact us.'} (${res.payment_error})`;
         return;
       }
 
       // Success: Hide form and show thanks message
       root.style.display = 'none';
-      const thanks = root.parentNode.querySelector('.vstrb-thanks');
+      const thanks = root.parentNode.querySelector('.vstrb-booking-thanks');
       if (thanks) {
         thanks.style.display = 'block';
         thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -521,6 +560,31 @@
         msg.textContent += ' (' + e.data.error + ')';
       }
     }
+  }
+
+  function showPaymentInstructions(root, res) {
+    const existing = root.parentNode.querySelector('.vstrb-payment-result');
+    if (existing) existing.remove();
+
+    const box = document.createElement('div');
+    box.className = 'vstrb-payment-result';
+
+    const title = document.createElement('h3');
+    title.textContent = window.VSTRB?.i18n?.paymentInstructionsTitle || 'Payment instructions';
+    box.appendChild(title);
+
+    const intro = document.createElement('p');
+    intro.textContent = `${window.VSTRB?.i18n?.success || 'Done.'} #${res.booking_id}.`;
+    box.appendChild(intro);
+
+    const instructions = document.createElement('div');
+    instructions.className = 'vstrb-payment-result-text';
+    instructions.textContent = res.payment_instructions || '';
+    box.appendChild(instructions);
+
+    root.parentNode.insertBefore(box, root.nextSibling);
+    root.style.display = 'none';
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 
   function initBooking() {
@@ -557,7 +621,14 @@
         });
       });
       root.addEventListener('change', (e) => {
-        if (e.target.matches('.vstrb-payment-method')) toggleBookingBillingBox(root);
+        if (e.target.matches('.vstrb-payment-method')) {
+          toggleBookingBillingBox(root);
+          setTimeout(() => fixCompanyIdAutofill(root), 300);
+        }
+        if (e.target.matches('.vstrb-book-billing-company-id,.vstrb-book-billing-name')) fixCompanyIdAutofill(root);
+      });
+      root.addEventListener('input', (e) => {
+        if (e.target.matches('.vstrb-book-billing-company-id')) fixCompanyIdAutofill(root);
       });
 
       const btn = qs(root, '.vstrb-submit');

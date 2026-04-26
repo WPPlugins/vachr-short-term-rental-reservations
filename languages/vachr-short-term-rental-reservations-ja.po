@@ -66,6 +66,27 @@ msgstr "ă‚­ăŁăłă‚»ă«ć¸ăż"
 msgid "Blocked"
 msgstr "ă–ă­ăă‚Żä¸­"
 
+msgid "Issued"
+msgstr "発行済み"
+
+msgid "Paid"
+msgstr "支払い済み"
+
+msgid "Failed"
+msgstr "失敗"
+
+msgid "Refunded"
+msgstr "返金済み"
+
+msgid "issued"
+msgstr "発行済み"
+
+msgid "paid"
+msgstr "支払い済み"
+
+msgid "bank_transfer"
+msgstr "銀行振込"
+
 msgid "Source"
 msgstr "ă‚˝ăĽă‚ą"
 
@@ -1953,6 +1974,12 @@ msgstr "ă‚«ă¬ăłă€ăĽ"
 msgid "Cash"
 msgstr "çŹľé‡‘"
 
+msgid "Card"
+msgstr "カード"
+
+msgid "Manual"
+msgstr "手動"
+
 msgid "Clear Filters"
 msgstr "ă•ă‚Łă«ă‚żăĽă‚’ă‚ŻăŞă‚˘ă™ă‚‹"
 
@@ -2854,3 +2881,67 @@ msgstr "到着リマインダー: %s"
 
 msgid "Guests are arriving on %1$s for %2$s."
 msgstr "ゲストは %1$s に %2$s へ到着します。"
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title."
+msgstr "URLパラメータの宿泊施設名をアパートメントのタイトルと照合して、到着案内を表示します。"
+
+#: includes/cpt.php
+msgid "Use [vstrb_unit_arrival_instructions_by_name] on a public page when an external channel can only send the accommodation name in the URL."
+msgstr "外部チャネルがURLで宿泊施設名しか送信できない場合は、公開ページで [vstrb_unit_arrival_instructions_by_name] を使用します。"
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching the accommodation URL parameter to an apartment title."
+msgstr "URLの宿泊施設パラメータをアパートメントタイトルと照合して到着案内を表示します。"
+
+#: includes/cpt.php
+msgid "Shows the apartment bank transfer instructions in Czech when available."
+msgstr "利用可能な場合、アパートメントの銀行振込案内をチェコ語で表示します。"
+
+#: includes/cpt.php
+msgid "These shortcodes display the saved apartment description, amenities, arrival instructions, or bank transfer instructions from the assigned content template and apartment-specific overrides."
+msgstr "これらのショートコードは、割り当てられたコンテンツテンプレートとアパートメント固有の上書きから、保存済みの説明、設備、到着案内、または銀行振込案内を表示します。"
+
+#: includes/cpt.php
+msgid "Text shown when no unique apartment title is matched."
+msgstr "一意のアパートメントタイトルが一致しない場合に表示されるテキスト。"
+
+#: includes/cpt.php
+msgid "Allow one unique partial match when the external channel sends a longer or shorter name."
+msgstr "外部チャネルが長い名前または短い名前を送信した場合に、1つの一意な部分一致を許可します。"
+
+#: includes/cpt.php
+msgid "GET parameter that contains the accommodation name. Default is unit_name."
+msgstr "宿泊施設名を含むGETパラメータ。デフォルトは unit_name です。"
+
+#: includes/cpt.php
+msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+
+#: includes/emails.php
+msgid "Payment Instructions"
+msgstr "お支払い手順"
+
+#: includes/shortcodes.php
+msgid "Payment instructions"
+msgstr "お支払い手順"
+
+#: includes/shortcodes.php
+msgid "Booking was created, but bank transfer instructions are not configured. Please contact us."
+msgstr "予約は作成されましたが、銀行振込の案内が設定されていません。お問い合わせください。"
+
+#: includes/emails.php
+msgid "Amount to pay:"
+msgstr "お支払い金額:"
+
+#: includes/emails.php
+msgid "Pay by card:"
+msgstr "カードで支払う:"
+
+#: includes/emails.php
+msgid "If the card payment was not completed, use this link:"
+msgstr "カード決済が完了していない場合は、このリンクをご利用ください:"
+
+#: includes/shortcodes.php
+msgid "Booking was created, but the card payment link could not be created. Please contact us."
+msgstr "予約は作成されましたが、カード決済リンクを作成できませんでした。お問い合わせください。"

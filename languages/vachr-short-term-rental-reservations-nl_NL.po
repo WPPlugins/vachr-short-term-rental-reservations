@@ -66,6 +66,27 @@ msgstr "Geannuleerd"
 msgid "Blocked"
 msgstr "Geblokkeerd"
 
+msgid "Issued"
+msgstr "Uitgegeven"
+
+msgid "Paid"
+msgstr "Betaald"
+
+msgid "Failed"
+msgstr "Mislukt"
+
+msgid "Refunded"
+msgstr "Terugbetaald"
+
+msgid "issued"
+msgstr "uitgegeven"
+
+msgid "paid"
+msgstr "betaald"
+
+msgid "bank_transfer"
+msgstr "bankoverschrijving"
+
 msgid "Source"
 msgstr "Bron"
 
@@ -2004,6 +2025,12 @@ msgstr "Kalender"
 msgid "Cash"
 msgstr "Contant geld"
 
+msgid "Card"
+msgstr "Kaart"
+
+msgid "Manual"
+msgstr "Handmatig"
+
 msgid "Clear Filters"
 msgstr "Filters wissen"
 
@@ -2917,3 +2944,67 @@ msgstr "Aankomstherinnering: %s"
 
 msgid "Guests are arriving on %1$s for %2$s."
 msgstr "Gasten arriveren op %1$s bij %2$s."
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title."
+msgstr "Toont aankomstinstructies door een accommodatienaam uit een URL-parameter te koppelen aan de titel van het appartement."
+
+#: includes/cpt.php
+msgid "Use [vstrb_unit_arrival_instructions_by_name] on a public page when an external channel can only send the accommodation name in the URL."
+msgstr "Gebruik [vstrb_unit_arrival_instructions_by_name] op een openbare pagina wanneer een extern kanaal alleen de accommodatienaam in de URL kan meesturen."
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching the accommodation URL parameter to an apartment title."
+msgstr "Toont aankomstinstructies door de accommodatieparameter in de URL te koppelen aan een appartementstitel."
+
+#: includes/cpt.php
+msgid "Shows the apartment bank transfer instructions in Czech when available."
+msgstr "Toont de bankoverschrijvingsinstructies van het appartement in het Tsjechisch wanneer beschikbaar."
+
+#: includes/cpt.php
+msgid "These shortcodes display the saved apartment description, amenities, arrival instructions, or bank transfer instructions from the assigned content template and apartment-specific overrides."
+msgstr "Deze shortcodes tonen de opgeslagen appartementbeschrijving, voorzieningen, aankomstinstructies of bankoverschrijvingsinstructies uit de toegewezen inhoudssjabloon en appartementspecifieke overschrijvingen."
+
+#: includes/cpt.php
+msgid "Text shown when no unique apartment title is matched."
+msgstr "Tekst die wordt getoond wanneer geen unieke appartementstitel wordt gevonden."
+
+#: includes/cpt.php
+msgid "Allow one unique partial match when the external channel sends a longer or shorter name."
+msgstr "Sta een unieke gedeeltelijke match toe wanneer het externe kanaal een langere of kortere naam stuurt."
+
+#: includes/cpt.php
+msgid "GET parameter that contains the accommodation name. Default is unit_name."
+msgstr "GET-parameter die de accommodatienaam bevat. Standaard is unit_name."
+
+#: includes/cpt.php
+msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+
+#: includes/emails.php
+msgid "Payment Instructions"
+msgstr "Betaalinstructies"
+
+#: includes/shortcodes.php
+msgid "Payment instructions"
+msgstr "Betaalinstructies"
+
+#: includes/shortcodes.php
+msgid "Booking was created, but bank transfer instructions are not configured. Please contact us."
+msgstr "De boeking is aangemaakt, maar de instructies voor bankoverschrijving zijn niet ingesteld. Neem contact met ons op."
+
+#: includes/emails.php
+msgid "Amount to pay:"
+msgstr "Te betalen bedrag:"
+
+#: includes/emails.php
+msgid "Pay by card:"
+msgstr "Betalen met kaart:"
+
+#: includes/emails.php
+msgid "If the card payment was not completed, use this link:"
+msgstr "Als de kaartbetaling niet is voltooid, gebruik dan deze link:"
+
+#: includes/shortcodes.php
+msgid "Booking was created, but the card payment link could not be created. Please contact us."
+msgstr "De boeking is aangemaakt, maar de link voor kaartbetaling kon niet worden gemaakt. Neem contact met ons op."

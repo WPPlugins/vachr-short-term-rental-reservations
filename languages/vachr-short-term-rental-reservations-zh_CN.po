@@ -66,6 +66,27 @@ msgstr "已取消"
 msgid "Blocked"
 msgstr "已屏蔽"
 
+msgid "Issued"
+msgstr "已开具"
+
+msgid "Paid"
+msgstr "已支付"
+
+msgid "Failed"
+msgstr "失败"
+
+msgid "Refunded"
+msgstr "已退款"
+
+msgid "issued"
+msgstr "已开具"
+
+msgid "paid"
+msgstr "已支付"
+
+msgid "bank_transfer"
+msgstr "银行转账"
+
 msgid "Source"
 msgstr "来源"
 
@@ -1952,6 +1973,12 @@ msgstr "日历"
 msgid "Cash"
 msgstr "现金"
 
+msgid "Card"
+msgstr "银行卡"
+
+msgid "Manual"
+msgstr "手动"
+
 msgid "Clear Filters"
 msgstr "清除过滤器"
 
@@ -2849,3 +2876,67 @@ msgstr "到店提醒：%s"
 
 msgid "Guests are arriving on %1$s for %2$s."
 msgstr "客人将于 %1$s 到达 %2$s。"
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title."
+msgstr "通过将 URL 参数中的住宿名称与公寓标题匹配来显示到达说明。"
+
+#: includes/cpt.php
+msgid "Use [vstrb_unit_arrival_instructions_by_name] on a public page when an external channel can only send the accommodation name in the URL."
+msgstr "当外部渠道只能在 URL 中发送住宿名称时，请在公开页面使用 [vstrb_unit_arrival_instructions_by_name]。"
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching the accommodation URL parameter to an apartment title."
+msgstr "通过将 URL 中的住宿参数与公寓标题匹配来显示到达说明。"
+
+#: includes/cpt.php
+msgid "Shows the apartment bank transfer instructions in Czech when available."
+msgstr "可用时以捷克语显示公寓银行转账说明。"
+
+#: includes/cpt.php
+msgid "These shortcodes display the saved apartment description, amenities, arrival instructions, or bank transfer instructions from the assigned content template and apartment-specific overrides."
+msgstr "这些短代码会显示来自指定内容模板和公寓专属覆盖内容的已保存公寓描述、设施、到达说明或银行转账说明。"
+
+#: includes/cpt.php
+msgid "Text shown when no unique apartment title is matched."
+msgstr "未匹配到唯一公寓标题时显示的文本。"
+
+#: includes/cpt.php
+msgid "Allow one unique partial match when the external channel sends a longer or shorter name."
+msgstr "当外部渠道发送更长或更短的名称时，允许一个唯一的部分匹配。"
+
+#: includes/cpt.php
+msgid "GET parameter that contains the accommodation name. Default is unit_name."
+msgstr "包含住宿名称的 GET 参数。默认值为 unit_name。"
+
+#: includes/cpt.php
+msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+
+#: includes/emails.php
+msgid "Payment Instructions"
+msgstr "付款说明"
+
+#: includes/shortcodes.php
+msgid "Payment instructions"
+msgstr "付款说明"
+
+#: includes/shortcodes.php
+msgid "Booking was created, but bank transfer instructions are not configured. Please contact us."
+msgstr "预订已创建，但尚未配置银行转账说明。请联系我们。"
+
+#: includes/emails.php
+msgid "Amount to pay:"
+msgstr "应付金额:"
+
+#: includes/emails.php
+msgid "Pay by card:"
+msgstr "用银行卡支付:"
+
+#: includes/emails.php
+msgid "If the card payment was not completed, use this link:"
+msgstr "如果银行卡付款未完成，请使用此链接:"
+
+#: includes/shortcodes.php
+msgid "Booking was created, but the card payment link could not be created. Please contact us."
+msgstr "预订已创建，但无法创建银行卡付款链接。请联系我们。"

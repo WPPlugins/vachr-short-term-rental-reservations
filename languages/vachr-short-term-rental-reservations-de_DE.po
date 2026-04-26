@@ -66,6 +66,27 @@ msgstr "Storniert"
 msgid "Blocked"
 msgstr "Blockiert"
 
+msgid "Issued"
+msgstr "Ausgestellt"
+
+msgid "Paid"
+msgstr "Bezahlt"
+
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+msgid "Refunded"
+msgstr "Erstattet"
+
+msgid "issued"
+msgstr "ausgestellt"
+
+msgid "paid"
+msgstr "bezahlt"
+
+msgid "bank_transfer"
+msgstr "Banküberweisung"
+
 msgid "Source"
 msgstr "Quelle"
 
@@ -2005,6 +2026,12 @@ msgstr "Kalender"
 msgid "Cash"
 msgstr "Kasse"
 
+msgid "Card"
+msgstr "Karte"
+
+msgid "Manual"
+msgstr "Manuell"
+
 msgid "Clear Filters"
 msgstr "Filter löschen"
 
@@ -2921,3 +2948,67 @@ msgstr "Anreise-Erinnerung: %s"
 
 msgid "Guests are arriving on %1$s for %2$s."
 msgstr "Gaste reisen am %1$s in %2$s an."
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title."
+msgstr "Zeigt Anreiseanweisungen an, indem ein Unterkunftsname aus einem URL-Parameter mit dem Apartmenttitel abgeglichen wird."
+
+#: includes/cpt.php
+msgid "Use [vstrb_unit_arrival_instructions_by_name] on a public page when an external channel can only send the accommodation name in the URL."
+msgstr "Verwenden Sie [vstrb_unit_arrival_instructions_by_name] auf einer oeffentlichen Seite, wenn ein externer Kanal nur den Unterkunftsnamen in der URL senden kann."
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching the accommodation URL parameter to an apartment title."
+msgstr "Zeigt Anreiseanweisungen an, indem der Unterkunftsparameter in der URL mit einem Apartmenttitel abgeglichen wird."
+
+#: includes/cpt.php
+msgid "Shows the apartment bank transfer instructions in Czech when available."
+msgstr "Zeigt die Bankueberweisungsanweisungen des Apartments auf Tschechisch an, wenn verfuegbar."
+
+#: includes/cpt.php
+msgid "These shortcodes display the saved apartment description, amenities, arrival instructions, or bank transfer instructions from the assigned content template and apartment-specific overrides."
+msgstr "Diese Shortcodes zeigen die gespeicherte Apartmentbeschreibung, Ausstattung, Anreiseanweisungen oder Bankueberweisungsanweisungen aus der zugewiesenen Inhaltsvorlage und apartmentspezifischen Ueberschreibungen an."
+
+#: includes/cpt.php
+msgid "Text shown when no unique apartment title is matched."
+msgstr "Text, der angezeigt wird, wenn kein eindeutiger Apartmenttitel gefunden wird."
+
+#: includes/cpt.php
+msgid "Allow one unique partial match when the external channel sends a longer or shorter name."
+msgstr "Erlaubt einen eindeutigen Teiltreffer, wenn der externe Kanal einen laengeren oder kuerzeren Namen sendet."
+
+#: includes/cpt.php
+msgid "GET parameter that contains the accommodation name. Default is unit_name."
+msgstr "GET-Parameter, der den Unterkunftsnamen enthaelt. Standard ist unit_name."
+
+#: includes/cpt.php
+msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+
+#: includes/emails.php
+msgid "Payment Instructions"
+msgstr "Zahlungsanweisungen"
+
+#: includes/shortcodes.php
+msgid "Payment instructions"
+msgstr "Zahlungsanweisungen"
+
+#: includes/shortcodes.php
+msgid "Booking was created, but bank transfer instructions are not configured. Please contact us."
+msgstr "Die Buchung wurde erstellt, aber die Anweisungen für die Banküberweisung sind nicht konfiguriert. Bitte kontaktieren Sie uns."
+
+#: includes/emails.php
+msgid "Amount to pay:"
+msgstr "Zu zahlender Betrag:"
+
+#: includes/emails.php
+msgid "Pay by card:"
+msgstr "Mit Karte bezahlen:"
+
+#: includes/emails.php
+msgid "If the card payment was not completed, use this link:"
+msgstr "Wenn die Kartenzahlung nicht abgeschlossen wurde, verwenden Sie diesen Link:"
+
+#: includes/shortcodes.php
+msgid "Booking was created, but the card payment link could not be created. Please contact us."
+msgstr "Die Buchung wurde erstellt, aber der Link zur Kartenzahlung konnte nicht erstellt werden. Bitte kontaktieren Sie uns."

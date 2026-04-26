@@ -2622,6 +2622,9 @@ class VSTRB_REST {
 			'billing_zip'        => self::sanitize_scalar_text($billing_raw['zip'] ?? ''),
 			'billing_country'    => self::sanitize_scalar_text($billing_raw['country'] ?? ''),
 		];
+		if ($billing['billing_name'] === '' && $billing['billing_company_id'] === '') {
+			$billing['billing_name'] = trim($name . ' ' . $lastname);
+		}
 
 		if (!VSTRB_DB::unit_exists($unit_id)) {
 			return new WP_REST_Response(['error'=>'unit_not_found'], 404);
@@ -2651,7 +2654,7 @@ class VSTRB_REST {
 		}
 		if (in_array($payment_method, ['card', 'bank_transfer'], true)) {
 			if (
-				$billing['billing_name'] === '' ||
+				($billing['billing_name'] === '' && $billing['billing_company_id'] === '') ||
 				$billing['billing_street'] === '' ||
 				$billing['billing_city'] === '' ||
 				$billing['billing_zip'] === '' ||
@@ -2884,16 +2887,10 @@ class VSTRB_REST {
 			wp_cache_incr('vstrb_v_' . $unit_id, 1, 'vstrb_calendar');
 		}
 
-		// Email Notification
-		VSTRB_Emails::notify_admin_new_booking($booking_id);
-		if ($status === 'confirmed') {
-			VSTRB_Emails::notify_customer_confirmed($booking_id);
-		} else {
-			VSTRB_Emails::notify_customer_booking_received($booking_id);
-		}
-
 		$payment_redirect_url = '';
 		$payment_instructions = '';
+		$payment_instructions_missing = false;
+		$payment_gateway_error = '';
 		if ($payment_method === 'card' && $payment_provider === 'stripe') {
 			$referer_url = self::get_request_referer_url($req);
 			$success_url = (string) get_option('vstrb_payment_stripe_success_url', '');
@@ -2930,8 +2927,10 @@ class VSTRB_REST {
 					self::stripe_payment_gateway_details($stripe_session)
 				);
 				$payment_redirect_url = esc_url_raw((string) $stripe_session['url']);
+				self::booking_meta_upsert($booking_id, 'payment_gateway_url', $payment_redirect_url);
 			} else {
-				self::booking_meta_upsert($booking_id, 'payment_gateway_error', self::sanitize_scalar_text($stripe_session['error'] ?? 'stripe_session_failed'));
+				$payment_gateway_error = self::sanitize_scalar_text($stripe_session['error'] ?? 'stripe_session_failed');
+				self::booking_meta_upsert($booking_id, 'payment_gateway_error', $payment_gateway_error);
 			}
 		} elseif ($payment_method === 'card' && $payment_provider === 'mollie') {
 			$referer_url = self::get_request_referer_url($req);
@@ -2968,8 +2967,10 @@ class VSTRB_REST {
 					]
 				);
 				$payment_redirect_url = esc_url_raw((string) $mollie_payment['url']);
+				self::booking_meta_upsert($booking_id, 'payment_gateway_url', $payment_redirect_url);
 			} else {
-				self::booking_meta_upsert($booking_id, 'payment_gateway_error', self::sanitize_scalar_text($mollie_payment['error'] ?? 'mollie_payment_failed'));
+				$payment_gateway_error = self::sanitize_scalar_text($mollie_payment['error'] ?? 'mollie_payment_failed');
+				self::booking_meta_upsert($booking_id, 'payment_gateway_error', $payment_gateway_error);
 			}
 		} elseif ($payment_method === 'bank_transfer') {
 			$payment_instructions = self::resolve_unit_content($unit_id, 'bank_transfer_instructions', $locale, [
@@ -2988,6 +2989,15 @@ class VSTRB_REST {
 				'date_from' => $date_from,
 				'date_to' => $date_to,
 			]);
+			$payment_instructions_missing = ($payment_instructions === '');
+		}
+
+		// Email notifications are sent after payment setup so card payment links can be included.
+		VSTRB_Emails::notify_admin_new_booking($booking_id);
+		if ($status === 'confirmed') {
+			VSTRB_Emails::notify_customer_confirmed($booking_id);
+		} else {
+			VSTRB_Emails::notify_customer_booking_received($booking_id);
 		}
 
 		return new WP_REST_Response([
@@ -3004,6 +3014,8 @@ class VSTRB_REST {
 			'invoice_number' => $invoice_number !== '' ? $invoice_number : null,
 			'payment_redirect_url' => ($payment_redirect_url !== '' ? $payment_redirect_url : null),
 			'payment_instructions' => ($payment_instructions !== '' ? $payment_instructions : null),
+			'payment_instructions_missing' => $payment_instructions_missing,
+			'payment_error' => ($payment_gateway_error !== '' ? $payment_gateway_error : null),
 		], 201);
 	}
 

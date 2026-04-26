@@ -66,6 +66,27 @@ msgstr "Annulé"
 msgid "Blocked"
 msgstr "Bloqué"
 
+msgid "Issued"
+msgstr "Émise"
+
+msgid "Paid"
+msgstr "Payée"
+
+msgid "Failed"
+msgstr "Échec"
+
+msgid "Refunded"
+msgstr "Remboursée"
+
+msgid "issued"
+msgstr "émise"
+
+msgid "paid"
+msgstr "payée"
+
+msgid "bank_transfer"
+msgstr "virement bancaire"
+
 msgid "Source"
 msgstr "Source"
 
@@ -2009,6 +2030,12 @@ msgstr "Calendrier"
 msgid "Cash"
 msgstr "Espèces"
 
+msgid "Card"
+msgstr "Carte"
+
+msgid "Manual"
+msgstr "Manuel"
+
 msgid "Clear Filters"
 msgstr "Effacer les filtres"
 
@@ -2930,3 +2957,67 @@ msgstr "Rappel d arrivee : %s"
 
 msgid "Guests are arriving on %1$s for %2$s."
 msgstr "Les clients arrivent le %1$s a %2$s."
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title."
+msgstr "Affiche les instructions d'arrivee en associant le nom de l'hebergement d'un parametre d'URL au titre de l'appartement."
+
+#: includes/cpt.php
+msgid "Use [vstrb_unit_arrival_instructions_by_name] on a public page when an external channel can only send the accommodation name in the URL."
+msgstr "Utilisez [vstrb_unit_arrival_instructions_by_name] sur une page publique lorsqu un canal externe ne peut envoyer que le nom de l hebergement dans l URL."
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching the accommodation URL parameter to an apartment title."
+msgstr "Affiche les instructions d arrivee en associant le parametre d hebergement de l URL au titre d un appartement."
+
+#: includes/cpt.php
+msgid "Shows the apartment bank transfer instructions in Czech when available."
+msgstr "Affiche les instructions de virement bancaire de l appartement en tcheque lorsqu elles sont disponibles."
+
+#: includes/cpt.php
+msgid "These shortcodes display the saved apartment description, amenities, arrival instructions, or bank transfer instructions from the assigned content template and apartment-specific overrides."
+msgstr "Ces shortcodes affichent la description enregistree de l appartement, les equipements, les instructions d arrivee ou les instructions de virement bancaire a partir du modele de contenu assigne et des remplacements propres a l appartement."
+
+#: includes/cpt.php
+msgid "Text shown when no unique apartment title is matched."
+msgstr "Texte affiche lorsqu aucun titre d appartement unique ne correspond."
+
+#: includes/cpt.php
+msgid "Allow one unique partial match when the external channel sends a longer or shorter name."
+msgstr "Autorise une seule correspondance partielle unique lorsque le canal externe envoie un nom plus long ou plus court."
+
+#: includes/cpt.php
+msgid "GET parameter that contains the accommodation name. Default is unit_name."
+msgstr "Parametre GET contenant le nom de l hebergement. La valeur par defaut est unit_name."
+
+#: includes/cpt.php
+msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+
+#: includes/emails.php
+msgid "Payment Instructions"
+msgstr "Instructions de paiement"
+
+#: includes/shortcodes.php
+msgid "Payment instructions"
+msgstr "Instructions de paiement"
+
+#: includes/shortcodes.php
+msgid "Booking was created, but bank transfer instructions are not configured. Please contact us."
+msgstr "La réservation a été créée, mais les instructions de virement bancaire ne sont pas configurées. Veuillez nous contacter."
+
+#: includes/emails.php
+msgid "Amount to pay:"
+msgstr "Montant à payer :"
+
+#: includes/emails.php
+msgid "Pay by card:"
+msgstr "Payer par carte :"
+
+#: includes/emails.php
+msgid "If the card payment was not completed, use this link:"
+msgstr "Si le paiement par carte n’a pas été finalisé, utilisez ce lien :"
+
+#: includes/shortcodes.php
+msgid "Booking was created, but the card payment link could not be created. Please contact us."
+msgstr "La réservation a été créée, mais le lien de paiement par carte n’a pas pu être créé. Veuillez nous contacter."

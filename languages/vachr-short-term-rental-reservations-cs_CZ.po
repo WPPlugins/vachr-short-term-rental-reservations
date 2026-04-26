@@ -66,6 +66,27 @@ msgstr "Zrušeno"
 msgid "Blocked"
 msgstr "Blokováno"
 
+msgid "Issued"
+msgstr "Vystaveno"
+
+msgid "Paid"
+msgstr "Zaplaceno"
+
+msgid "Failed"
+msgstr "Selhalo"
+
+msgid "Refunded"
+msgstr "Vráceno"
+
+msgid "issued"
+msgstr "vystaveno"
+
+msgid "paid"
+msgstr "zaplaceno"
+
+msgid "bank_transfer"
+msgstr "bankovní převod"
+
 msgid "Source"
 msgstr "Zdroj"
 
@@ -2157,6 +2178,12 @@ msgstr "Kalendář"
 msgid "Cash"
 msgstr "Hotově"
 
+msgid "Card"
+msgstr "Karta"
+
+msgid "Manual"
+msgstr "Ručně"
+
 msgid "Clear Filters"
 msgstr "Vymazat filtry"
 
@@ -2914,3 +2941,67 @@ msgstr "Pripomenuti prijezdu: %s"
 
 msgid "Guests are arriving on %1$s for %2$s."
 msgstr "Hoste prijizdeji dne %1$s do %2$s."
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title."
+msgstr "Zobrazi instrukce k prijezdu podle shody nazvu ubytovani z parametru URL s nazvem apartmanu."
+
+#: includes/cpt.php
+msgid "Use [vstrb_unit_arrival_instructions_by_name] on a public page when an external channel can only send the accommodation name in the URL."
+msgstr "Pouzijte [vstrb_unit_arrival_instructions_by_name] na verejne strance, kdyz externi kanal umi v URL poslat pouze nazev ubytovani."
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching the accommodation URL parameter to an apartment title."
+msgstr "Zobrazi instrukce k prijezdu podle shody parametru ubytovani v URL s nazvem apartmanu."
+
+#: includes/cpt.php
+msgid "Shows the apartment bank transfer instructions in Czech when available."
+msgstr "Zobrazi instrukce k bankovnimu prevodu pro apartman v cestine, pokud jsou dostupne."
+
+#: includes/cpt.php
+msgid "These shortcodes display the saved apartment description, amenities, arrival instructions, or bank transfer instructions from the assigned content template and apartment-specific overrides."
+msgstr "Tyto shortcody zobrazuji ulozeny popis apartmanu, vybaveni, instrukce k prijezdu nebo instrukce k bankovnimu prevodu z prirazene sablony obsahu a prepisu pro konkretni apartman."
+
+#: includes/cpt.php
+msgid "Text shown when no unique apartment title is matched."
+msgstr "Text zobrazeny, kdyz se nenajde zadny jednoznacny nazev apartmanu."
+
+#: includes/cpt.php
+msgid "Allow one unique partial match when the external channel sends a longer or shorter name."
+msgstr "Povoli jednu jednoznacnou castecnou shodu, kdyz externi kanal posle delsi nebo kratsi nazev."
+
+#: includes/cpt.php
+msgid "GET parameter that contains the accommodation name. Default is unit_name."
+msgstr "GET parametr obsahujici nazev ubytovani. Vychozi hodnota je unit_name."
+
+#: includes/cpt.php
+msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+
+#: includes/emails.php
+msgid "Payment Instructions"
+msgstr "Platební pokyny"
+
+#: includes/shortcodes.php
+msgid "Payment instructions"
+msgstr "Platební pokyny"
+
+#: includes/shortcodes.php
+msgid "Booking was created, but bank transfer instructions are not configured. Please contact us."
+msgstr "Rezervace byla vytvořena, ale pokyny k bankovnímu převodu nejsou nastavené. Kontaktujte nás prosím."
+
+#: includes/emails.php
+msgid "Amount to pay:"
+msgstr "Částka k úhradě:"
+
+#: includes/emails.php
+msgid "Pay by card:"
+msgstr "Zaplatit kartou:"
+
+#: includes/emails.php
+msgid "If the card payment was not completed, use this link:"
+msgstr "Pokud platba kartou nebyla dokončena, použijte tento odkaz:"
+
+#: includes/shortcodes.php
+msgid "Booking was created, but the card payment link could not be created. Please contact us."
+msgstr "Rezervace byla vytvořena, ale nepodařilo se vytvořit odkaz pro platbu kartou. Kontaktujte nás prosím."

@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.9.6
+Stable tag: 1.9.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -196,8 +196,26 @@ You can display the saved content with these shortcodes:
 * `[vstrb_unit_description unit="YOUR_ID" language="cs"]`
 * `[vstrb_unit_amenities unit="YOUR_ID" language="cs"]`
 * `[vstrb_unit_arrival_instructions unit="YOUR_ID" language="cs"]`
+* `[vstrb_unit_arrival_instructions_by_name param="unit_name" language="cs"]`
 
 If the `language` attribute is omitted, the site language is used. Apartment-specific text has priority over the selected template.
+
+To show arrival instructions without exposing an internal apartment ID, use `[vstrb_unit_arrival_instructions_by_name]`. It reads the accommodation name from a GET parameter and matches it to the apartment title. Matching ignores case, accents, and extra punctuation.
+
+Example page shortcode:
+`[vstrb_unit_arrival_instructions_by_name param="accommodation" language="cs" fallback="Accommodation not found. Please contact us."]`
+
+Example guest URL:
+`https://example.com/arrival/?accommodation=Chata%20U%20Lesa`
+
+Optional parameters:
+
+* `param="NAME"` - GET parameter containing the accommodation name. Default: `unit_name`.
+* `name="TEXT"` - use a fixed accommodation name instead of a GET parameter, useful for testing.
+* `match="exact"` - default exact normalized title match.
+* `match="contains"` - allow one unique partial match when Booking.com sends a longer or shorter name.
+* `show_title="1"` - show the matched apartment title above the instructions.
+* `fallback="TEXT"` - text shown when no unique apartment title is matched.
 
 = How do automated arrival instruction emails work? =
 In the apartment editor, enable **Email arrival instructions automatically before check-in** and set **Send days before arrival**.
@@ -283,6 +301,9 @@ Optional shortcode parameters:
 * `status="all"` - include cancelled and blocked bookings too.
 
 == Changelog ==
+
+= 1.9.7 =
+* Added `[vstrb_unit_arrival_instructions_by_name]` shortcode for showing arrival instructions by matching an accommodation name from a URL parameter to the apartment title.
 
 = 1.9.6 =
 * Added optional per-staff days-before scheduling for arrival and departure reminders using the `email|fields|events|language|days_before` rule format.

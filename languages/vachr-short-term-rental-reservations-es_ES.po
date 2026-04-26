@@ -66,6 +66,27 @@ msgstr "Cancelada"
 msgid "Blocked"
 msgstr "Bloqueada"
 
+msgid "Issued"
+msgstr "Emitida"
+
+msgid "Paid"
+msgstr "Pagada"
+
+msgid "Failed"
+msgstr "Fallido"
+
+msgid "Refunded"
+msgstr "Reembolsada"
+
+msgid "issued"
+msgstr "emitida"
+
+msgid "paid"
+msgstr "pagada"
+
+msgid "bank_transfer"
+msgstr "transferencia bancaria"
+
 msgid "Source"
 msgstr "Origen"
 
@@ -2010,6 +2031,12 @@ msgstr "Calendario"
 msgid "Cash"
 msgstr "Dinero"
 
+msgid "Card"
+msgstr "Tarjeta"
+
+msgid "Manual"
+msgstr "Manual"
+
 msgid "Clear Filters"
 msgstr "Borrar filtros"
 
@@ -2933,3 +2960,67 @@ msgstr "Recordatorio de llegada: %s"
 
 msgid "Guests are arriving on %1$s for %2$s."
 msgstr "Los huespedes llegan el %1$s a %2$s."
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title."
+msgstr "Muestra las instrucciones de llegada comparando el nombre del alojamiento de un parametro de URL con el titulo del apartamento."
+
+#: includes/cpt.php
+msgid "Use [vstrb_unit_arrival_instructions_by_name] on a public page when an external channel can only send the accommodation name in the URL."
+msgstr "Usa [vstrb_unit_arrival_instructions_by_name] en una pagina publica cuando un canal externo solo pueda enviar el nombre del alojamiento en la URL."
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching the accommodation URL parameter to an apartment title."
+msgstr "Muestra las instrucciones de llegada comparando el parametro de alojamiento de la URL con el titulo de un apartamento."
+
+#: includes/cpt.php
+msgid "Shows the apartment bank transfer instructions in Czech when available."
+msgstr "Muestra las instrucciones de transferencia bancaria del apartamento en checo cuando estan disponibles."
+
+#: includes/cpt.php
+msgid "These shortcodes display the saved apartment description, amenities, arrival instructions, or bank transfer instructions from the assigned content template and apartment-specific overrides."
+msgstr "Estos shortcodes muestran la descripcion guardada del apartamento, los servicios, las instrucciones de llegada o las instrucciones de transferencia bancaria desde la plantilla de contenido asignada y las sustituciones especificas del apartamento."
+
+#: includes/cpt.php
+msgid "Text shown when no unique apartment title is matched."
+msgstr "Texto mostrado cuando no se encuentra un titulo de apartamento unico."
+
+#: includes/cpt.php
+msgid "Allow one unique partial match when the external channel sends a longer or shorter name."
+msgstr "Permite una unica coincidencia parcial cuando el canal externo envia un nombre mas largo o mas corto."
+
+#: includes/cpt.php
+msgid "GET parameter that contains the accommodation name. Default is unit_name."
+msgstr "Parametro GET que contiene el nombre del alojamiento. El valor predeterminado es unit_name."
+
+#: includes/cpt.php
+msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+
+#: includes/emails.php
+msgid "Payment Instructions"
+msgstr "Instrucciones de pago"
+
+#: includes/shortcodes.php
+msgid "Payment instructions"
+msgstr "Instrucciones de pago"
+
+#: includes/shortcodes.php
+msgid "Booking was created, but bank transfer instructions are not configured. Please contact us."
+msgstr "La reserva se ha creado, pero las instrucciones de transferencia bancaria no están configuradas. Póngase en contacto con nosotros."
+
+#: includes/emails.php
+msgid "Amount to pay:"
+msgstr "Importe a pagar:"
+
+#: includes/emails.php
+msgid "Pay by card:"
+msgstr "Pagar con tarjeta:"
+
+#: includes/emails.php
+msgid "If the card payment was not completed, use this link:"
+msgstr "Si el pago con tarjeta no se completó, use este enlace:"
+
+#: includes/shortcodes.php
+msgid "Booking was created, but the card payment link could not be created. Please contact us."
+msgstr "La reserva se ha creado, pero no se pudo crear el enlace de pago con tarjeta. Póngase en contacto con nosotros."

@@ -66,6 +66,27 @@ msgstr "Annullato"
 msgid "Blocked"
 msgstr "Bloccato"
 
+msgid "Issued"
+msgstr "Emessa"
+
+msgid "Paid"
+msgstr "Pagata"
+
+msgid "Failed"
+msgstr "Non riuscito"
+
+msgid "Refunded"
+msgstr "Rimborsata"
+
+msgid "issued"
+msgstr "emessa"
+
+msgid "paid"
+msgstr "pagata"
+
+msgid "bank_transfer"
+msgstr "bonifico bancario"
+
 msgid "Source"
 msgstr "Fonte"
 
@@ -2008,6 +2029,12 @@ msgstr "Calendario"
 msgid "Cash"
 msgstr "Contanti"
 
+msgid "Card"
+msgstr "Carta"
+
+msgid "Manual"
+msgstr "Manuale"
+
 msgid "Clear Filters"
 msgstr "Cancella filtri"
 
@@ -2923,3 +2950,67 @@ msgstr "Promemoria arrivo: %s"
 
 msgid "Guests are arriving on %1$s for %2$s."
 msgstr "Gli ospiti arrivano il %1$s a %2$s."
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title."
+msgstr "Mostra le istruzioni di arrivo abbinando il nome dell'alloggio da un parametro URL al titolo dell'appartamento."
+
+#: includes/cpt.php
+msgid "Use [vstrb_unit_arrival_instructions_by_name] on a public page when an external channel can only send the accommodation name in the URL."
+msgstr "Usa [vstrb_unit_arrival_instructions_by_name] su una pagina pubblica quando un canale esterno puo inviare nell URL solo il nome dell alloggio."
+
+#: includes/cpt.php
+msgid "Shows arrival instructions by matching the accommodation URL parameter to an apartment title."
+msgstr "Mostra le istruzioni di arrivo abbinando il parametro dell alloggio nell URL al titolo di un appartamento."
+
+#: includes/cpt.php
+msgid "Shows the apartment bank transfer instructions in Czech when available."
+msgstr "Mostra le istruzioni per il bonifico bancario dell appartamento in ceco quando disponibili."
+
+#: includes/cpt.php
+msgid "These shortcodes display the saved apartment description, amenities, arrival instructions, or bank transfer instructions from the assigned content template and apartment-specific overrides."
+msgstr "Questi shortcode mostrano la descrizione salvata dell appartamento, i servizi, le istruzioni di arrivo o le istruzioni per il bonifico bancario dal modello di contenuto assegnato e dalle sostituzioni specifiche dell appartamento."
+
+#: includes/cpt.php
+msgid "Text shown when no unique apartment title is matched."
+msgstr "Testo mostrato quando non viene trovato un titolo di appartamento univoco."
+
+#: includes/cpt.php
+msgid "Allow one unique partial match when the external channel sends a longer or shorter name."
+msgstr "Consente una sola corrispondenza parziale univoca quando il canale esterno invia un nome piu lungo o piu corto."
+
+#: includes/cpt.php
+msgid "GET parameter that contains the accommodation name. Default is unit_name."
+msgstr "Parametro GET che contiene il nome dell alloggio. Il valore predefinito e unit_name."
+
+#: includes/cpt.php
+msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+
+#: includes/emails.php
+msgid "Payment Instructions"
+msgstr "Istruzioni di pagamento"
+
+#: includes/shortcodes.php
+msgid "Payment instructions"
+msgstr "Istruzioni di pagamento"
+
+#: includes/shortcodes.php
+msgid "Booking was created, but bank transfer instructions are not configured. Please contact us."
+msgstr "La prenotazione è stata creata, ma le istruzioni per il bonifico bancario non sono configurate. Contattaci."
+
+#: includes/emails.php
+msgid "Amount to pay:"
+msgstr "Importo da pagare:"
+
+#: includes/emails.php
+msgid "Pay by card:"
+msgstr "Paga con carta:"
+
+#: includes/emails.php
+msgid "If the card payment was not completed, use this link:"
+msgstr "Se il pagamento con carta non è stato completato, usa questo link:"
+
+#: includes/shortcodes.php
+msgid "Booking was created, but the card payment link could not be created. Please contact us."
+msgstr "La prenotazione è stata creata, ma non è stato possibile creare il link per il pagamento con carta. Contattaci."
