@@ -2032,6 +2032,20 @@ class VSTRB_REST {
 		return false;
 	}
 
+	private static function rate_unit_override_slot($rate) {
+		$operation = (string) ($rate['operation'] ?? 'replace');
+		$rule = (string) ($rate['rule'] ?? '');
+		$stay_ops = ['discount_amount_stay', 'discount_percent_stay', 'surcharge_amount_stay', 'surcharge_percent_stay'];
+
+		if ($operation === 'replace') {
+			return 'replace|' . $rule;
+		}
+		if (in_array($operation, $stay_ops, true)) {
+			return 'stay_adjust|' . $operation . '|' . $rule;
+		}
+		return 'day_adjust|' . $operation . '|' . $rule;
+	}
+
 	private static function base_price($unit_id, $date_from, $date_to, $guests, $currency = 'EUR', $cal_only = false, $ignore_min_nights = false, $locale = '') {
 		// MVP pricing:
 		// - base mode from post meta
@@ -2186,7 +2200,7 @@ class VSTRB_REST {
 			$matched_replace = null;
 			$matched_adjust_day = null;
 			$day_rates = [];
-			$has_unit_specific_day_rate = false;
+			$unit_specific_slots = [];
 
 			foreach ($eligible_rates as $r) {
 				if (!self::rate_matches_temporal_scope($day, $r)) continue;
@@ -2194,13 +2208,16 @@ class VSTRB_REST {
 
 				$day_rates[] = $r;
 				if ((int) ($r['unit_id'] ?? 0) === (int) $unit_id) {
-					$has_unit_specific_day_rate = true;
+					$unit_specific_slots[self::rate_unit_override_slot($r)] = true;
 				}
 			}
 
-			if ($has_unit_specific_day_rate) {
-				$day_rates = array_values(array_filter($day_rates, static function ($rate) use ($unit_id) {
-					return (int) ($rate['unit_id'] ?? 0) === (int) $unit_id;
+			if (!empty($unit_specific_slots)) {
+				$day_rates = array_values(array_filter($day_rates, static function ($rate) use ($unit_id, $unit_specific_slots) {
+					if ((int) ($rate['unit_id'] ?? 0) === (int) $unit_id) {
+						return true;
+					}
+					return empty($unit_specific_slots[self::rate_unit_override_slot($rate)]);
 				}));
 			}
 
