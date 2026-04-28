@@ -3064,3 +3064,88 @@ msgstr "Externe accommodatienamen / aliassen"
 #: includes/cpt.php
 msgid "One name per line. Used when an external channel sends its own accommodation name instead of your WordPress apartment title."
 msgstr "Een naam per regel. Wordt gebruikt wanneer een extern kanaal zijn eigen accommodatienaam stuurt in plaats van je WordPress-appartementtitel."
+
+#: includes/admin.php includes/emails.php
+msgid "Unable to generate the price offer."
+msgstr "Unable to generate the price offer."
+
+#: includes/admin.php includes/emails.php
+msgid "Price offer saved and sent to the guest."
+msgstr "Price offer saved and sent to the guest."
+
+#: includes/admin.php includes/emails.php
+msgid "Price offer was saved, but the email could not be sent. Check the guest email address."
+msgstr "Price offer was saved, but the email could not be sent. Check the guest email address."
+
+#: includes/admin.php includes/emails.php
+msgid "Price offer saved."
+msgstr "Price offer saved."
+
+#: includes/admin.php includes/emails.php
+msgid "Manual discount"
+msgstr "Manual discount"
+
+#: includes/admin.php includes/emails.php
+msgid "Price offer"
+msgstr "Price offer"
+
+#: includes/admin.php includes/emails.php
+msgid "Generate a price from the current reservation dates, apply an optional one-time manual discount, and send the offer to the guest by email."
+msgstr "Generate a price from the current reservation dates, apply an optional one-time manual discount, and send the offer to the guest by email."
+
+#: includes/admin.php includes/emails.php
+msgid "No discount"
+msgstr "No discount"
+
+#: includes/admin.php includes/emails.php
+msgid "Fixed amount"
+msgstr "Fixed amount"
+
+#: includes/admin.php includes/emails.php
+msgid "Percent"
+msgstr "Percent"
+
+#: includes/admin.php includes/emails.php
+msgid "Discount value"
+msgstr "Discount value"
+
+#: includes/admin.php includes/emails.php
+msgid "Current offer total"
+msgstr "Current offer total"
+
+#: includes/admin.php includes/emails.php
+msgid "Not generated yet"
+msgstr "Not generated yet"
+
+#: includes/admin.php includes/emails.php
+msgid "Applied manual discount"
+msgstr "Applied manual discount"
+
+#: includes/admin.php includes/emails.php
+msgid "Offer note for email"
+msgstr "Offer note for email"
+
+#: includes/admin.php includes/emails.php
+msgid "Generate price offer"
+msgstr "Generate price offer"
+
+#: includes/admin.php includes/emails.php
+msgid "Generate and send by email"
+msgstr "Generate and send by email"
+
+#: includes/admin.php includes/emails.php
+msgid "Offer"
+msgstr "Offer"
+
+#: includes/admin.php includes/emails.php
+msgid "Price Offer: %s"
+msgstr "Price Offer: %s"
+
+#: includes/admin.php includes/emails.php
+msgid "we are sending you the price offer for your stay."
+msgstr "we are sending you the price offer for your stay."
+
+#: includes/admin.php includes/emails.php
+msgid "Guests:"
+msgstr "Guests:"
+

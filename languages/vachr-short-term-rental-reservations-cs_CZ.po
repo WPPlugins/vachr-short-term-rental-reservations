@@ -3061,3 +3061,84 @@ msgstr "Pokud platba kartou nebyla dokončena, použijte tento odkaz:"
 #: includes/shortcodes.php
 msgid "Booking was created, but the card payment link could not be created. Please contact us."
 msgstr "Rezervace byla vytvořena, ale nepodařilo se vytvořit odkaz pro platbu kartou. Kontaktujte nás prosím."
+
+#: includes/admin.php includes/emails.php
+msgid "Unable to generate the price offer."
+msgstr "Cenovou nabídku se nepodařilo vygenerovat."
+
+#: includes/admin.php includes/emails.php
+msgid "Price offer saved and sent to the guest."
+msgstr "Cenová nabídka byla uložena a odeslána hostovi."
+
+#: includes/admin.php includes/emails.php
+msgid "Price offer was saved, but the email could not be sent. Check the guest email address."
+msgstr "Cenová nabídka byla uložena, ale email se nepodařilo odeslat. Zkontrolujte emailovou adresu hosta."
+
+#: includes/admin.php includes/emails.php
+msgid "Price offer saved."
+msgstr "Cenová nabídka byla uložena."
+
+#: includes/admin.php includes/emails.php
+msgid "Manual discount"
+msgstr "Ruční sleva"
+
+#: includes/admin.php includes/emails.php
+msgid "Price offer"
+msgstr "Cenová nabídka"
+
+#: includes/admin.php includes/emails.php
+msgid "Generate a price from the current reservation dates, apply an optional one-time manual discount, and send the offer to the guest by email."
+msgstr "Vygenerujte cenu podle aktuálních dat rezervace, přidejte volitelnou jednorázovou ruční slevu a odešlete nabídku hostovi emailem."
+
+#: includes/admin.php includes/emails.php
+msgid "No discount"
+msgstr "Bez slevy"
+
+#: includes/admin.php includes/emails.php
+msgid "Fixed amount"
+msgstr "Pevná částka"
+
+#: includes/admin.php includes/emails.php
+msgid "Percent"
+msgstr "Procenta"
+
+#: includes/admin.php includes/emails.php
+msgid "Discount value"
+msgstr "Hodnota slevy"
+
+#: includes/admin.php includes/emails.php
+msgid "Current offer total"
+msgstr "Aktuální cena nabídky"
+
+#: includes/admin.php includes/emails.php
+msgid "Not generated yet"
+msgstr "Zatím nevygenerováno"
+
+#: includes/admin.php includes/emails.php
+msgid "Applied manual discount"
+msgstr "Použitá ruční sleva"
+
+#: includes/admin.php includes/emails.php
+msgid "Offer note for email"
+msgstr "Poznámka nabídky do emailu"
+
+#: includes/admin.php includes/emails.php
+msgid "Generate price offer"
+msgstr "Vygenerovat cenovou nabídku"
+
+#: includes/admin.php includes/emails.php
+msgid "Generate and send by email"
+msgstr "Vygenerovat a odeslat emailem"
+
+#: includes/admin.php includes/emails.php
+msgid "Offer"
+msgstr "Nabídka"
+
+#: includes/admin.php includes/emails.php
+msgid "Price Offer: %s"
+msgstr "Cenová nabídka: %s"
+
+#: includes/admin.php includes/emails.php
+msgid "we are sending you the price offer for your stay."
+msgstr "posíláme vám cenovou nabídku pro váš pobyt."
+

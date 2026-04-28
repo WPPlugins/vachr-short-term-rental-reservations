@@ -345,6 +345,9 @@ class VSTRB_Emails {
 			'payment_reference',
 			'payment_status',
 			'price_breakdown',
+			'price_offer_note',
+			'price_offer_sent_at',
+			'price_offer_updated_at',
 			'refundable_deposit',
 			'total_with_deposit',
 		];
@@ -814,6 +817,48 @@ class VSTRB_Emails {
 		$message .= __('Thank you!', 'vachr-short-term-rental-reservations');
 
 		wp_mail($customer_email, $subject, $message);
+	}
+
+	public static function notify_customer_price_offer($booking_id) {
+		$booking = self::get_booking_cached($booking_id);
+
+		if (!$booking || empty($booking->customer_email)) {
+			return false;
+		}
+		$customer_email = self::safe_email_recipient($booking->customer_email);
+		if ($customer_email === '') {
+			return false;
+		}
+
+		$unit_title = get_the_title((int) $booking->unit_id);
+		/* translators: %s: apartment title */
+		$subject = sprintf(__('Price Offer: %s', 'vachr-short-term-rental-reservations'), $unit_title);
+		$guest_name = trim((string) ($booking->customer_name ?? ''));
+		$message = ($guest_name !== '')
+			/* translators: %s: customer first name */
+			? sprintf(__('Hello %s,', 'vachr-short-term-rental-reservations'), $guest_name) . "\n\n"
+			: __('Hello,', 'vachr-short-term-rental-reservations') . "\n\n";
+		$message .= __('we are sending you the price offer for your stay.', 'vachr-short-term-rental-reservations') . "\n\n";
+		$message .= __('Details:', 'vachr-short-term-rental-reservations') . "\n";
+		$message .= __('Unit:', 'vachr-short-term-rental-reservations') . ' ' . $unit_title . "\n";
+		$message .= __('Dates:', 'vachr-short-term-rental-reservations') . ' ' . self::safe_text($booking->date_from ?? '') . ' to ' . self::safe_text($booking->date_to ?? '') . "\n";
+		$message .= __('Guests:', 'vachr-short-term-rental-reservations') . ' ' . (int) ($booking->guests ?? 1) . "\n";
+		$message .= __('Total Price:', 'vachr-short-term-rental-reservations') . ' ' . self::format_money($booking->total_price ?? 0, $booking->currency ?? '') . "\n";
+		$summary_block = self::build_summary_block($booking);
+		if ($summary_block !== '') {
+			$message .= "\n" . $summary_block . "\n";
+		}
+		$note = self::get_booking_meta_value((int) $booking->id, 'price_offer_note');
+		if (trim($note) !== '') {
+			$message .= "\n" . __('Note:', 'vachr-short-term-rental-reservations') . "\n" . self::safe_text($note) . "\n";
+		}
+		$message .= "\n" . __('Thank you!', 'vachr-short-term-rental-reservations');
+
+		$sent = wp_mail($customer_email, $subject, $message);
+		if ($sent) {
+			self::add_booking_meta_value((int) $booking->id, 'price_offer_sent_at', current_time('mysql'));
+		}
+		return (bool) $sent;
 	}
 
 	public static function notify_customer_arrival_instructions($booking_id) {

@@ -2130,15 +2130,15 @@ class VSTRB_REST {
 
 		if (!$eligible_rates) return [$base, $nights, 0, 0, ['highlight' => false], [], []];
 		usort($eligible_rates, static function ($a, $b) use ($ignore_min_nights) {
+			$aw = self::rate_rule_specificity_weight($a);
+			$bw = self::rate_rule_specificity_weight($b);
+			if ($aw !== $bw) return $aw <=> $bw;
+
 			if (!$ignore_min_nights) {
 				$amin = isset($a['min_nights']) ? (int)$a['min_nights'] : 0;
 				$bmin = isset($b['min_nights']) ? (int)$b['min_nights'] : 0;
 				if ($amin !== $bmin) return $bmin <=> $amin;
 			}
-
-			$aw = self::rate_rule_specificity_weight($a);
-			$bw = self::rate_rule_specificity_weight($b);
-			if ($aw !== $bw) return $aw <=> $bw;
 
 			$aprio = isset($a['priority']) ? (int)$a['priority'] : 100;
 			$bprio = isset($b['priority']) ? (int)$b['priority'] : 100;
@@ -2536,6 +2536,59 @@ class VSTRB_REST {
 			restore_current_locale();
 		}
 		return [$sum, $line];
+	}
+
+	public static function calculate_price_snapshot($unit_id, $date_from, $date_to, $guests, $currency = 'EUR', $services = [], $locale = '') {
+		$unit_id = (int) $unit_id;
+		$date_from = self::sanitize_scalar_text($date_from);
+		$date_to = self::sanitize_scalar_text($date_to);
+		$guests = max(1, (int) $guests);
+		$currency = self::sanitize_currency_code($currency);
+		$locale = self::sanitize_scalar_text($locale);
+		$services = is_array($services) ? $services : [];
+
+		if (!VSTRB_DB::unit_exists($unit_id) || !self::is_valid_ymd($date_from) || !self::is_valid_ymd($date_to) || strtotime($date_to) <= strtotime($date_from)) {
+			return null;
+		}
+
+		$get_meta = function($key) use ($unit_id, $currency) {
+			$val = get_post_meta($unit_id, $key . '_' . $currency, true);
+			if ($val === '' && $currency !== 'EUR') {
+				$val = get_post_meta($unit_id, $key . '_EUR', true);
+			}
+			if ($val === '') {
+				$val = get_post_meta($unit_id, $key, true);
+			}
+			return (float) $val;
+		};
+
+		[$base, $nights, $discount_total, $surcharge_total, , $discount_breakdown, $discount_lines, $surcharge_lines] = self::base_price($unit_id, $date_from, $date_to, $guests, $currency, false, false, $locale);
+		[$svc_sum, $svc_lines] = self::services_price($unit_id, $services, $date_from, $date_to, $guests, $currency, $locale);
+		$display_base = $base + $discount_total - $surcharge_total;
+		$total = round($base + $svc_sum, 2);
+		$refundable_deposit = max(0, $get_meta('_vstrb_refundable_deposit'));
+		$total_with_deposit = round($total + $refundable_deposit, 2);
+		$discount_breakdown = is_array($discount_breakdown) ? $discount_breakdown : [];
+
+		return [
+			'nights' => $nights,
+			'base' => round($display_base, 2),
+			'discount_total' => round($discount_total, 2),
+			'discount_kind' => (string) ($discount_breakdown['kind'] ?? 'none'),
+			'discount_amount_nights' => (int) ($discount_breakdown['amount_nights'] ?? 0),
+			'discount_amount_stays' => (int) ($discount_breakdown['amount_stays'] ?? 0),
+			'discount_percent_nights' => (int) ($discount_breakdown['percent_nights'] ?? 0),
+			'discount_percent_stays' => (int) ($discount_breakdown['percent_stays'] ?? 0),
+			'discount_lines' => is_array($discount_lines) ? $discount_lines : [],
+			'surcharge_total' => round($surcharge_total, 2),
+			'surcharge_lines' => is_array($surcharge_lines) ? $surcharge_lines : [],
+			'refundable_deposit' => round($refundable_deposit, 2),
+			'services' => $svc_lines,
+			'services_total' => round($svc_sum, 2),
+			'total' => $total,
+			'total_with_deposit' => $total_with_deposit,
+			'currency' => $currency,
+		];
 	}
 
 	public static function quote($req) {

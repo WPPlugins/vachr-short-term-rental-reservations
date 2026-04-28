@@ -243,6 +243,114 @@ class VSTRB_Admin {
 		return false !== $wpdb->insert($t['booking_meta'], ['booking_id' => $booking_id, 'meta_key' => $meta_key, 'meta_value' => (string) $meta_value], ['%d', '%s', '%s']);
 	}
 
+	private static function booking_meta_value($booking_id, $meta_key, $default = '') {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+		$booking_id = (int) $booking_id;
+		$meta_key = sanitize_text_field((string) $meta_key);
+		if ($booking_id <= 0 || $meta_key === '') {
+			return (string) $default;
+		}
+		$value = $wpdb->get_var($wpdb->prepare(
+			"SELECT meta_value FROM {$t['booking_meta']} WHERE booking_id=%d AND meta_key=%s ORDER BY id DESC LIMIT 1",
+			$booking_id,
+			$meta_key
+		));
+		return null === $value ? (string) $default : (string) $value;
+	}
+
+	private static function booking_service_ids($booking_id) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+		$booking_id = (int) $booking_id;
+		if ($booking_id <= 0) {
+			return [];
+		}
+		return array_map('intval', (array) $wpdb->get_col($wpdb->prepare(
+			"SELECT service_id FROM {$t['booking_services']} WHERE booking_id=%d ORDER BY service_id ASC",
+			$booking_id
+		)));
+	}
+
+	private static function apply_manual_discount_to_snapshot(array $snapshot, $discount_type, $discount_value) {
+		$discount_type = in_array($discount_type, ['none', 'amount', 'percent'], true) ? $discount_type : 'none';
+		$discount_value = max(0, (float) $discount_value);
+		$subtotal = max(0, (float) ($snapshot['total'] ?? 0));
+		$manual_discount = 0.0;
+
+		if ($discount_type === 'amount') {
+			$manual_discount = min($subtotal, $discount_value);
+		} elseif ($discount_type === 'percent') {
+			$manual_discount = min($subtotal, round($subtotal * min(100, $discount_value) / 100, 2));
+		}
+
+		$snapshot['manual_discount_type'] = $discount_type;
+		$snapshot['manual_discount_value'] = round($discount_value, 2);
+		$snapshot['manual_discount_total'] = round($manual_discount, 2);
+		$snapshot['total_before_manual_discount'] = round($subtotal, 2);
+		$snapshot['total'] = round(max(0, $subtotal - $manual_discount), 2);
+		$snapshot['total_with_deposit'] = round((float) $snapshot['total'] + max(0, (float) ($snapshot['refundable_deposit'] ?? 0)), 2);
+		if ($manual_discount > 0) {
+			if (!isset($snapshot['discount_lines']) || !is_array($snapshot['discount_lines'])) {
+				$snapshot['discount_lines'] = [];
+			}
+			$snapshot['discount_lines'][] = [
+				'label' => __('Manual discount', 'vachr-short-term-rental-reservations'),
+				'amount' => round($manual_discount, 2),
+			];
+			$snapshot['discount_total'] = round((float) ($snapshot['discount_total'] ?? 0) + $manual_discount, 2);
+		}
+
+		return $snapshot;
+	}
+
+	private static function refresh_booking_price_offer($booking, $discount_type, $discount_value, $note = '') {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+		$booking_id = (int) ($booking['id'] ?? 0);
+		$currency = strtoupper((string) ($booking['currency'] ?? 'EUR'));
+		if (!preg_match('/^[A-Z]{3}$/', $currency)) {
+			$currency = 'EUR';
+		}
+		$services = self::booking_service_ids($booking_id);
+		$locale = self::booking_meta_value($booking_id, 'customer_locale', '');
+		$snapshot = VSTRB_REST::calculate_price_snapshot(
+			(int) ($booking['unit_id'] ?? 0),
+			(string) ($booking['date_from'] ?? ''),
+			(string) ($booking['date_to'] ?? ''),
+			(int) ($booking['guests'] ?? 1),
+			$currency,
+			$services,
+			$locale
+		);
+		if (!is_array($snapshot)) {
+			return false;
+		}
+		$snapshot = self::apply_manual_discount_to_snapshot($snapshot, $discount_type, $discount_value);
+
+		$updated = $wpdb->update(
+			$t['bookings'],
+			[
+				'total_price' => (float) $snapshot['total'],
+				'currency' => $currency,
+				'discount_type' => (string) $snapshot['manual_discount_type'],
+				'discount_value' => (float) $snapshot['manual_discount_value'],
+			],
+			['id' => $booking_id],
+			['%f', '%s', '%s', '%f'],
+			['%d']
+		);
+		if (false === $updated) {
+			return false;
+		}
+		self::booking_meta_upsert($booking_id, 'price_breakdown', wp_json_encode($snapshot));
+		self::booking_meta_upsert($booking_id, 'refundable_deposit', number_format((float) ($snapshot['refundable_deposit'] ?? 0), 2, '.', ''));
+		self::booking_meta_upsert($booking_id, 'total_with_deposit', number_format((float) ($snapshot['total_with_deposit'] ?? $snapshot['total']), 2, '.', ''));
+		self::booking_meta_upsert($booking_id, 'price_offer_updated_at', current_time('mysql'));
+		self::booking_meta_upsert($booking_id, 'price_offer_note', sanitize_textarea_field((string) $note));
+		return $snapshot;
+	}
+
 	private static function i18n_with_locale_fallback($msgid, $fallbacks = []) {
 		$locale = function_exists('determine_locale') ? (string) determine_locale() : (string) get_locale();
 		$locale = strtolower($locale);
@@ -741,6 +849,33 @@ class VSTRB_Admin {
 			}
 		}
 
+		if (isset($_POST['vstrb_save_price_offer']) || isset($_POST['vstrb_send_price_offer'])) {
+			check_admin_referer('vstrb_price_offer', 'vstrb_price_offer_nonce');
+			$offer_id = isset($_POST['booking_id']) ? (int) sanitize_text_field(wp_unslash($_POST['booking_id'])) : 0;
+			$editing_booking_id = $offer_id;
+			$booking = $offer_id > 0 ? $wpdb->get_row($wpdb->prepare("SELECT * FROM {$t['bookings']} WHERE id=%d", $offer_id), ARRAY_A) : null; // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			if (!$booking) {
+				echo '<div class="notice notice-error"><p>' . esc_html__('Booking not found.', 'vachr-short-term-rental-reservations') . '</p></div>';
+			} else {
+				$discount_type = sanitize_text_field(wp_unslash($_POST['price_offer_discount_type'] ?? 'none'));
+				$discount_value = self::parse_decimal_input(sanitize_text_field(wp_unslash($_POST['price_offer_discount_value'] ?? '')), 0);
+				$offer_note = sanitize_textarea_field(wp_unslash($_POST['price_offer_note'] ?? ''));
+				$snapshot = self::refresh_booking_price_offer($booking, $discount_type, $discount_value, $offer_note);
+				if (!is_array($snapshot)) {
+					echo '<div class="notice notice-error"><p>' . esc_html__('Unable to generate the price offer.', 'vachr-short-term-rental-reservations') . '</p></div>';
+				} elseif (isset($_POST['vstrb_send_price_offer'])) {
+					$sent = VSTRB_Emails::notify_customer_price_offer($offer_id);
+					if ($sent) {
+						echo '<div class="notice notice-success"><p>' . esc_html__('Price offer saved and sent to the guest.', 'vachr-short-term-rental-reservations') . '</p></div>';
+					} else {
+						echo '<div class="notice notice-error"><p>' . esc_html__('Price offer was saved, but the email could not be sent. Check the guest email address.', 'vachr-short-term-rental-reservations') . '</p></div>';
+					}
+				} else {
+					echo '<div class="notice notice-success"><p>' . esc_html__('Price offer saved.', 'vachr-short-term-rental-reservations') . '</p></div>';
+				}
+			}
+		}
+
 		if (isset($_POST['vstrb_save_booking'])) {
 			check_admin_referer('vstrb_save_booking', 'vstrb_booking_nonce');
 			$save_id = isset($_POST['booking_id']) ? (int) sanitize_text_field(wp_unslash($_POST['booking_id'])) : 0;
@@ -926,6 +1061,41 @@ class VSTRB_Admin {
 				echo '<p><label>' . esc_html__('Note', 'vachr-short-term-rental-reservations') . '<br><textarea name="note" rows="4" style="width:100%">' . esc_textarea((string) ($edit_booking['note'] ?? '')) . '</textarea></label></p>';
 			}
 			echo '<p style="margin-bottom:0"><button type="submit" name="vstrb_save_booking" class="button button-primary">' . esc_html__('Save Changes', 'vachr-short-term-rental-reservations') . '</button> <a class="button" href="' . esc_url($cancel_url) . '">' . esc_html__('Cancel', 'vachr-short-term-rental-reservations') . '</a></p>';
+			echo '</form>';
+
+			$offer_discount_type = (string) ($edit_booking['discount_type'] ?? 'none');
+			if (!in_array($offer_discount_type, ['none', 'amount', 'percent'], true)) {
+				$offer_discount_type = 'none';
+			}
+			$offer_discount_value = (float) ($edit_booking['discount_value'] ?? 0);
+			$offer_note = self::booking_meta_value((int) $edit_booking['id'], 'price_offer_note', '');
+			$offer_snapshot_raw = self::booking_meta_value((int) $edit_booking['id'], 'price_breakdown', '');
+			$offer_snapshot = $offer_snapshot_raw !== '' ? json_decode($offer_snapshot_raw, true) : null;
+			$offer_total = isset($edit_booking['total_price']) ? (float) $edit_booking['total_price'] : 0.0;
+			$offer_currency = (string) ($edit_booking['currency'] ?? 'EUR');
+			$offer_action_url = add_query_arg(
+				['page' => 'vstrb', 'action' => 'edit', 'id' => (int) $edit_booking['id']],
+				admin_url('admin.php')
+			);
+			echo '<form id="vstrb-price-offer" method="post" action="' . esc_url($offer_action_url) . '#vstrb-price-offer" style="background:#fff;padding:15px;margin:15px 0;border:1px solid #ccd0d4;border-left:4px solid #2271b1">';
+			wp_nonce_field('vstrb_price_offer', 'vstrb_price_offer_nonce');
+			echo '<input type="hidden" name="booking_id" value="' . (int) $edit_booking['id'] . '">';
+			echo '<h3 style="margin-top:0;margin-bottom:10px">' . esc_html__('Price offer', 'vachr-short-term-rental-reservations') . '</h3>';
+			echo '<p style="margin-top:0;color:#666">' . esc_html__('Generate a price from the current reservation dates, apply an optional one-time manual discount, and send the offer to the guest by email.', 'vachr-short-term-rental-reservations') . '</p>';
+			echo '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;align-items:end">';
+			echo '<div><label>' . esc_html__('Manual discount', 'vachr-short-term-rental-reservations') . '<br><select name="price_offer_discount_type" style="width:100%">';
+			foreach (['none' => __('No discount', 'vachr-short-term-rental-reservations'), 'amount' => __('Fixed amount', 'vachr-short-term-rental-reservations'), 'percent' => __('Percent', 'vachr-short-term-rental-reservations')] as $dt => $label) {
+				printf('<option value="%1$s" %2$s>%3$s</option>', esc_attr($dt), selected($offer_discount_type, $dt, false), esc_html($label));
+			}
+			echo '</select></label></div>';
+			echo '<div><label>' . esc_html__('Discount value', 'vachr-short-term-rental-reservations') . '<br><input type="text" name="price_offer_discount_value" value="' . esc_attr((string) $offer_discount_value) . '" style="width:100%"></label></div>';
+			echo '<div><strong>' . esc_html__('Current offer total', 'vachr-short-term-rental-reservations') . '</strong><br>' . ($offer_total > 0 ? esc_html(number_format_i18n($offer_total, 2) . ' ' . $offer_currency) : esc_html__('Not generated yet', 'vachr-short-term-rental-reservations')) . '</div>';
+			if (is_array($offer_snapshot) && isset($offer_snapshot['manual_discount_total']) && (float) $offer_snapshot['manual_discount_total'] > 0) {
+				echo '<div><strong>' . esc_html__('Applied manual discount', 'vachr-short-term-rental-reservations') . '</strong><br>-' . esc_html(number_format_i18n((float) $offer_snapshot['manual_discount_total'], 2) . ' ' . $offer_currency) . '</div>';
+			}
+			echo '</div>';
+			echo '<p><label>' . esc_html__('Offer note for email', 'vachr-short-term-rental-reservations') . '<br><textarea name="price_offer_note" rows="3" style="width:100%">' . esc_textarea($offer_note) . '</textarea></label></p>';
+			echo '<p style="margin-bottom:0"><button type="submit" name="vstrb_save_price_offer" class="button">' . esc_html__('Generate price offer', 'vachr-short-term-rental-reservations') . '</button> <button type="submit" name="vstrb_send_price_offer" class="button button-primary">' . esc_html__('Generate and send by email', 'vachr-short-term-rental-reservations') . '</button></p>';
 			echo '</form>';
 		}
 
@@ -1489,6 +1659,7 @@ class VSTRB_Admin {
 				echo '<a href="' . esc_url($markPaidUrl) . '" class="button button-small">' . esc_html__('Mark Paid', 'vachr-short-term-rental-reservations') . '</a> ';
 			}
 			echo '<a href="' . esc_url($editUrl) . '" class="button button-small">' . esc_html($is_imported_row ? __('Edit note', 'vachr-short-term-rental-reservations') : __('Edit', 'vachr-short-term-rental-reservations')) . '</a> ';
+			echo '<a href="' . esc_url($editUrl) . '#vstrb-price-offer" class="button button-small">' . esc_html__('Offer', 'vachr-short-term-rental-reservations') . '</a> ';
 			$registrations_url = admin_url('admin.php?page=vstrb-guests&unit_id=' . (int) $r['unit_id'] . '&booking_id=' . (int) $r['id']);
 			echo '<a href="' . esc_url($registrations_url) . '" class="button button-small" title="' . esc_attr__('View guest registrations', 'vachr-short-term-rental-reservations') . '">' . esc_html_x('R', 'Abbreviation for Registrations button', 'vachr-short-term-rental-reservations') . '</a> ';
 			echo '<a href="' . esc_url($deleteUrl) . '" onclick="return confirm(\''.esc_js(__('Delete this booking?', 'vachr-short-term-rental-reservations')).'\')" class="button button-small button-link-delete" style="color:#a00">' . esc_html__('Delete', 'vachr-short-term-rental-reservations') . '</a>';
