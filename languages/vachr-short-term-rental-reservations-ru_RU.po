@@ -3147,3 +3147,32 @@ msgstr "we are sending you the price offer for your stay."
 msgid "Guests:"
 msgstr "Guests:"
 
+
+#: includes/admin.php includes/emails.php
+msgid "Please enter a valid email address for the price offer."
+msgstr "Please enter a valid email address for the price offer."
+
+#: includes/admin.php includes/emails.php
+msgid "Price offer saved and sent to the selected email address."
+msgstr "Price offer saved and sent to the selected email address."
+
+#: includes/admin.php includes/emails.php
+msgid "Send offer to email"
+msgstr "Send offer to email"
+
+#: includes/admin.php includes/emails.php
+msgid "guest@example.com"
+msgstr "guest@example.com"
+
+#: includes/admin.php includes/emails.php
+msgid "Public price offer link"
+msgstr "Public price offer link"
+
+#: includes/admin.php includes/emails.php
+msgid "Price offer not found."
+msgstr "Price offer not found."
+
+#: includes/admin.php includes/emails.php
+msgid "Price offer link:"
+msgstr "Price offer link:"
+

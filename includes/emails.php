@@ -156,6 +156,25 @@ class VSTRB_Emails {
 		// phpcs:enable WordPress.DB.SlowDBQuery.slow_db_query_meta_key,WordPress.DB.SlowDBQuery.slow_db_query_meta_value
 	}
 
+	private static function upsert_booking_meta_value($booking_id, $meta_key, $meta_value) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+		$booking_id = (int) $booking_id;
+		$meta_key = self::safe_text($meta_key);
+		if ($booking_id <= 0 || $meta_key === '') {
+			return false;
+		}
+		$existing_id = (int) $wpdb->get_var($wpdb->prepare(
+			"SELECT id FROM {$t['booking_meta']} WHERE booking_id=%d AND meta_key=%s ORDER BY id DESC LIMIT 1",
+			$booking_id,
+			$meta_key
+		));
+		if ($existing_id > 0) {
+			return false !== $wpdb->update($t['booking_meta'], ['meta_value' => (string) $meta_value], ['id' => $existing_id], ['%s'], ['%d']);
+		}
+		return self::add_booking_meta_value($booking_id, $meta_key, $meta_value);
+	}
+
 	private static function resolve_unit_content($unit_id, $field, $locale = '', $booking = null) {
 		$unit_id = (int) $unit_id;
 		$lang = self::normalize_locale_code($locale);
@@ -346,7 +365,9 @@ class VSTRB_Emails {
 			'payment_status',
 			'price_breakdown',
 			'price_offer_note',
+			'price_offer_recipient',
 			'price_offer_sent_at',
+			'price_offer_token',
 			'price_offer_updated_at',
 			'refundable_deposit',
 			'total_with_deposit',
@@ -523,6 +544,102 @@ class VSTRB_Emails {
 		}
 
 		return $has_summary_content ? rtrim($summary) : '';
+	}
+
+	private static function get_price_offer_token($booking_id) {
+		$booking_id = (int) $booking_id;
+		if ($booking_id <= 0) {
+			return '';
+		}
+		$token = self::get_booking_meta_value($booking_id, 'price_offer_token');
+		if (preg_match('/^[a-z0-9]{32,64}$/', $token)) {
+			return $token;
+		}
+		$token = strtolower(preg_replace('/[^a-z0-9]/i', '', wp_generate_password(40, false, false)));
+		self::upsert_booking_meta_value($booking_id, 'price_offer_token', $token);
+		return $token;
+	}
+
+	public static function price_offer_url($booking_id) {
+		$booking_id = (int) $booking_id;
+		if ($booking_id <= 0) {
+			return '';
+		}
+		$token = self::get_price_offer_token($booking_id);
+		if ($token === '') {
+			return '';
+		}
+		return add_query_arg(
+			[
+				'vstrb_price_offer' => $booking_id,
+				'token' => $token,
+			],
+			home_url('/')
+		);
+	}
+
+	public static function maybe_render_price_offer_page() {
+		$booking_id = isset($_GET['vstrb_price_offer']) ? (int) sanitize_text_field(wp_unslash($_GET['vstrb_price_offer'])) : 0;
+		$token = isset($_GET['token']) ? sanitize_text_field(wp_unslash($_GET['token'])) : '';
+		if ($booking_id <= 0 || $token === '') {
+			return;
+		}
+		$stored_token = self::get_booking_meta_value($booking_id, 'price_offer_token');
+		if ($stored_token === '' || !hash_equals((string) $stored_token, (string) $token)) {
+			status_header(404);
+			wp_die(esc_html__('Price offer not found.', 'vachr-short-term-rental-reservations'));
+		}
+		$booking = self::get_booking_cached($booking_id);
+		if (!$booking) {
+			status_header(404);
+			wp_die(esc_html__('Price offer not found.', 'vachr-short-term-rental-reservations'));
+		}
+
+		$unit_title = get_the_title((int) $booking->unit_id);
+		$summary_block = self::build_summary_block($booking);
+		$note = self::get_booking_meta_value($booking_id, 'price_offer_note');
+		$title = sprintf(__('Price Offer: %s', 'vachr-short-term-rental-reservations'), $unit_title);
+		status_header(200);
+		nocache_headers();
+		?>
+		<!doctype html>
+		<html <?php language_attributes(); ?>>
+		<head>
+			<meta charset="<?php bloginfo('charset'); ?>">
+			<meta name="viewport" content="width=device-width, initial-scale=1">
+			<title><?php echo esc_html($title); ?></title>
+			<?php wp_head(); ?>
+			<style>
+				body.vstrb-price-offer-page{background:#f6f7f7;color:#1d2327;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0}
+				.vstrb-price-offer-wrap{max-width:760px;margin:32px auto;padding:24px;background:#fff;border:1px solid #dcdcde}
+				.vstrb-price-offer-wrap h1{margin:0 0 16px;font-size:28px;line-height:1.25}
+				.vstrb-price-offer-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}
+				.vstrb-price-offer-meta div,.vstrb-price-offer-summary,.vstrb-price-offer-note{background:#f6f7f7;padding:12px;border:1px solid #dcdcde}
+				.vstrb-price-offer-total{font-size:24px;font-weight:700;margin:20px 0}
+				.vstrb-price-offer-summary pre{white-space:pre-wrap;font-family:inherit;margin:0;line-height:1.55}
+			</style>
+		</head>
+		<body <?php body_class('vstrb-price-offer-page'); ?>>
+			<main class="vstrb-price-offer-wrap">
+				<h1><?php echo esc_html($title); ?></h1>
+				<div class="vstrb-price-offer-meta">
+					<div><strong><?php esc_html_e('Unit:', 'vachr-short-term-rental-reservations'); ?></strong><br><?php echo esc_html($unit_title); ?></div>
+					<div><strong><?php esc_html_e('Dates:', 'vachr-short-term-rental-reservations'); ?></strong><br><?php echo esc_html(self::safe_text($booking->date_from ?? '') . ' - ' . self::safe_text($booking->date_to ?? '')); ?></div>
+					<div><strong><?php esc_html_e('Guests:', 'vachr-short-term-rental-reservations'); ?></strong><br><?php echo (int) ($booking->guests ?? 1); ?></div>
+				</div>
+				<div class="vstrb-price-offer-total"><?php echo esc_html__('Total Price:', 'vachr-short-term-rental-reservations') . ' ' . esc_html(self::format_money($booking->total_price ?? 0, $booking->currency ?? '')); ?></div>
+				<?php if ($summary_block !== '') : ?>
+					<section class="vstrb-price-offer-summary"><pre><?php echo esc_html($summary_block); ?></pre></section>
+				<?php endif; ?>
+				<?php if (trim($note) !== '') : ?>
+					<section class="vstrb-price-offer-note"><strong><?php esc_html_e('Note:', 'vachr-short-term-rental-reservations'); ?></strong><br><?php echo nl2br(esc_html($note)); ?></section>
+				<?php endif; ?>
+			</main>
+			<?php wp_footer(); ?>
+		</body>
+		</html>
+		<?php
+		exit;
 	}
 
 	private static function notify_staff_new_booking($booking) {
@@ -819,13 +936,13 @@ class VSTRB_Emails {
 		wp_mail($customer_email, $subject, $message);
 	}
 
-	public static function notify_customer_price_offer($booking_id) {
+	public static function notify_customer_price_offer($booking_id, $recipient = '') {
 		$booking = self::get_booking_cached($booking_id);
 
-		if (!$booking || empty($booking->customer_email)) {
+		if (!$booking) {
 			return false;
 		}
-		$customer_email = self::safe_email_recipient($booking->customer_email);
+		$customer_email = self::safe_email_recipient($recipient !== '' ? $recipient : ($booking->customer_email ?? ''));
 		if ($customer_email === '') {
 			return false;
 		}
@@ -844,6 +961,10 @@ class VSTRB_Emails {
 		$message .= __('Dates:', 'vachr-short-term-rental-reservations') . ' ' . self::safe_text($booking->date_from ?? '') . ' to ' . self::safe_text($booking->date_to ?? '') . "\n";
 		$message .= __('Guests:', 'vachr-short-term-rental-reservations') . ' ' . (int) ($booking->guests ?? 1) . "\n";
 		$message .= __('Total Price:', 'vachr-short-term-rental-reservations') . ' ' . self::format_money($booking->total_price ?? 0, $booking->currency ?? '') . "\n";
+		$offer_url = self::price_offer_url((int) $booking->id);
+		if ($offer_url !== '') {
+			$message .= __('Price offer link:', 'vachr-short-term-rental-reservations') . ' ' . $offer_url . "\n";
+		}
 		$summary_block = self::build_summary_block($booking);
 		if ($summary_block !== '') {
 			$message .= "\n" . $summary_block . "\n";
@@ -857,6 +978,7 @@ class VSTRB_Emails {
 		$sent = wp_mail($customer_email, $subject, $message);
 		if ($sent) {
 			self::add_booking_meta_value((int) $booking->id, 'price_offer_sent_at', current_time('mysql'));
+			self::upsert_booking_meta_value((int) $booking->id, 'price_offer_recipient', $customer_email);
 		}
 		return (bool) $sent;
 	}
@@ -1123,3 +1245,4 @@ class VSTRB_Emails {
 
 add_action('vstrb_arrival_instructions_cron', ['VSTRB_Emails', 'send_due_arrival_instructions']);
 add_action('vstrb_staff_departure_notifications_cron', ['VSTRB_Emails', 'send_due_staff_departure_notifications']);
+add_action('template_redirect', ['VSTRB_Emails', 'maybe_render_price_offer_page']);

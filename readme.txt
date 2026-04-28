@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.9.12
+Stable tag: 1.9.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -253,6 +253,18 @@ Example URL:
 
 This is useful when sending a registration link directly from a booking confirmation email.
 
+= How do admin price offers work for imported reservations? =
+
+Open **Bookings**, click **Offer** on any reservation, and use the **Price offer** panel. The plugin calculates the price from the current reservation unit, dates, guest count, services, seasonal rates, discounts, surcharges, and refundable deposit settings.
+
+You can add a one-time manual discount as a fixed amount or percentage. The generated result is saved back to the booking total and into the booking price breakdown, so notification emails and admin details show the same final amount.
+
+For imported iCal reservations from e-chalupy.cz, Booking.com, Airbnb, and similar channels, the guest email is often not stored as the booking customer email. In that case you can enter any recipient in **Send offer to email**. If the iCal description contains an email address, the field is prefilled automatically.
+
+Each offer also has a private public link in **Public price offer link**. Copy that URL and send it manually through any channel. The link uses a random token and displays only the price offer page for that booking.
+
+The email sent from the price offer panel includes the offer summary and the same public price offer link.
+
 = How do I show limited booking details to cleaners or staff? =
 Go to **Apartments -> Settings -> Notifications** and add one staff access rule per line:
 
@@ -317,6 +329,11 @@ Optional shortcode parameters:
 * `status="all"` - include cancelled and blocked bookings too.
 
 == Changelog ==
+
+= 1.9.13 =
+* Added manual recipient email support for admin price offers, useful for imported iCal reservations where the channel email is not saved as the customer email.
+* Added private public price offer links with token-based access so admins can copy and send a standalone offer page.
+* Expanded readme documentation for admin price offers, imported reservations, manual discounts, email sending, and public offer links.
 
 = 1.9.12 =
 * Added admin price offers for reservations, including automatic price generation, one-time manual discounts, saving the offer total, and emailing the offer to the guest.

@@ -351,6 +351,27 @@ class VSTRB_Admin {
 		return $snapshot;
 	}
 
+	private static function suggested_price_offer_email(array $booking) {
+		$stored = self::booking_meta_value((int) ($booking['id'] ?? 0), 'price_offer_recipient', '');
+		if (is_email($stored)) {
+			return $stored;
+		}
+		$customer_email = sanitize_email((string) ($booking['customer_email'] ?? ''));
+		if (is_email($customer_email)) {
+			return $customer_email;
+		}
+		foreach (['ical_description', 'ical_summary', 'note'] as $field) {
+			$text = (string) ($booking[$field] ?? '');
+			if ($text !== '' && preg_match('/[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}/i', $text, $m)) {
+				$email = sanitize_email((string) $m[0]);
+				if (is_email($email)) {
+					return $email;
+				}
+			}
+		}
+		return '';
+	}
+
 	private static function i18n_with_locale_fallback($msgid, $fallbacks = []) {
 		$locale = function_exists('determine_locale') ? (string) determine_locale() : (string) get_locale();
 		$locale = strtolower($locale);
@@ -860,17 +881,26 @@ class VSTRB_Admin {
 				$discount_type = sanitize_text_field(wp_unslash($_POST['price_offer_discount_type'] ?? 'none'));
 				$discount_value = self::parse_decimal_input(sanitize_text_field(wp_unslash($_POST['price_offer_discount_value'] ?? '')), 0);
 				$offer_note = sanitize_textarea_field(wp_unslash($_POST['price_offer_note'] ?? ''));
+				$offer_recipient = sanitize_email(wp_unslash($_POST['price_offer_recipient'] ?? ''));
 				$snapshot = self::refresh_booking_price_offer($booking, $discount_type, $discount_value, $offer_note);
 				if (!is_array($snapshot)) {
 					echo '<div class="notice notice-error"><p>' . esc_html__('Unable to generate the price offer.', 'vachr-short-term-rental-reservations') . '</p></div>';
 				} elseif (isset($_POST['vstrb_send_price_offer'])) {
-					$sent = VSTRB_Emails::notify_customer_price_offer($offer_id);
-					if ($sent) {
-						echo '<div class="notice notice-success"><p>' . esc_html__('Price offer saved and sent to the guest.', 'vachr-short-term-rental-reservations') . '</p></div>';
+					if ($offer_recipient === '' || !is_email($offer_recipient)) {
+						echo '<div class="notice notice-error"><p>' . esc_html__('Please enter a valid email address for the price offer.', 'vachr-short-term-rental-reservations') . '</p></div>';
 					} else {
-						echo '<div class="notice notice-error"><p>' . esc_html__('Price offer was saved, but the email could not be sent. Check the guest email address.', 'vachr-short-term-rental-reservations') . '</p></div>';
+						self::booking_meta_upsert($offer_id, 'price_offer_recipient', $offer_recipient);
+						$sent = VSTRB_Emails::notify_customer_price_offer($offer_id, $offer_recipient);
+						if ($sent) {
+							echo '<div class="notice notice-success"><p>' . esc_html__('Price offer saved and sent to the selected email address.', 'vachr-short-term-rental-reservations') . '</p></div>';
+						} else {
+							echo '<div class="notice notice-error"><p>' . esc_html__('Price offer was saved, but the email could not be sent. Check the guest email address.', 'vachr-short-term-rental-reservations') . '</p></div>';
+						}
 					}
 				} else {
+					if ($offer_recipient !== '' && is_email($offer_recipient)) {
+						self::booking_meta_upsert($offer_id, 'price_offer_recipient', $offer_recipient);
+					}
 					echo '<div class="notice notice-success"><p>' . esc_html__('Price offer saved.', 'vachr-short-term-rental-reservations') . '</p></div>';
 				}
 			}
@@ -1073,6 +1103,8 @@ class VSTRB_Admin {
 			$offer_snapshot = $offer_snapshot_raw !== '' ? json_decode($offer_snapshot_raw, true) : null;
 			$offer_total = isset($edit_booking['total_price']) ? (float) $edit_booking['total_price'] : 0.0;
 			$offer_currency = (string) ($edit_booking['currency'] ?? 'EUR');
+			$offer_recipient = self::suggested_price_offer_email($edit_booking);
+			$offer_public_url = VSTRB_Emails::price_offer_url((int) $edit_booking['id']);
 			$offer_action_url = add_query_arg(
 				['page' => 'vstrb', 'action' => 'edit', 'id' => (int) $edit_booking['id']],
 				admin_url('admin.php')
@@ -1089,11 +1121,15 @@ class VSTRB_Admin {
 			}
 			echo '</select></label></div>';
 			echo '<div><label>' . esc_html__('Discount value', 'vachr-short-term-rental-reservations') . '<br><input type="text" name="price_offer_discount_value" value="' . esc_attr((string) $offer_discount_value) . '" style="width:100%"></label></div>';
+			echo '<div><label>' . esc_html__('Send offer to email', 'vachr-short-term-rental-reservations') . '<br><input type="email" name="price_offer_recipient" value="' . esc_attr($offer_recipient) . '" style="width:100%" placeholder="' . esc_attr__('guest@example.com', 'vachr-short-term-rental-reservations') . '"></label></div>';
 			echo '<div><strong>' . esc_html__('Current offer total', 'vachr-short-term-rental-reservations') . '</strong><br>' . ($offer_total > 0 ? esc_html(number_format_i18n($offer_total, 2) . ' ' . $offer_currency) : esc_html__('Not generated yet', 'vachr-short-term-rental-reservations')) . '</div>';
 			if (is_array($offer_snapshot) && isset($offer_snapshot['manual_discount_total']) && (float) $offer_snapshot['manual_discount_total'] > 0) {
 				echo '<div><strong>' . esc_html__('Applied manual discount', 'vachr-short-term-rental-reservations') . '</strong><br>-' . esc_html(number_format_i18n((float) $offer_snapshot['manual_discount_total'], 2) . ' ' . $offer_currency) . '</div>';
 			}
 			echo '</div>';
+			if ($offer_public_url !== '') {
+				echo '<p><label>' . esc_html__('Public price offer link', 'vachr-short-term-rental-reservations') . '<br><input type="url" readonly value="' . esc_attr($offer_public_url) . '" style="width:100%" onclick="this.select()"></label></p>';
+			}
 			echo '<p><label>' . esc_html__('Offer note for email', 'vachr-short-term-rental-reservations') . '<br><textarea name="price_offer_note" rows="3" style="width:100%">' . esc_textarea($offer_note) . '</textarea></label></p>';
 			echo '<p style="margin-bottom:0"><button type="submit" name="vstrb_save_price_offer" class="button">' . esc_html__('Generate price offer', 'vachr-short-term-rental-reservations') . '</button> <button type="submit" name="vstrb_send_price_offer" class="button button-primary">' . esc_html__('Generate and send by email', 'vachr-short-term-rental-reservations') . '</button></p>';
 			echo '</form>';

@@ -3142,3 +3142,32 @@ msgstr "Cenová nabídka: %s"
 msgid "we are sending you the price offer for your stay."
 msgstr "posíláme vám cenovou nabídku pro váš pobyt."
 
+
+#: includes/admin.php includes/emails.php
+msgid "Please enter a valid email address for the price offer."
+msgstr "Zadejte platnou emailovou adresu pro cenovou nabídku."
+
+#: includes/admin.php includes/emails.php
+msgid "Price offer saved and sent to the selected email address."
+msgstr "Cenová nabídka byla uložena a odeslána na zadanou emailovou adresu."
+
+#: includes/admin.php includes/emails.php
+msgid "Send offer to email"
+msgstr "Odeslat nabídku na email"
+
+#: includes/admin.php includes/emails.php
+msgid "guest@example.com"
+msgstr "host@example.com"
+
+#: includes/admin.php includes/emails.php
+msgid "Public price offer link"
+msgstr "Veřejný odkaz na cenovou nabídku"
+
+#: includes/admin.php includes/emails.php
+msgid "Price offer not found."
+msgstr "Cenová nabídka nebyla nalezena."
+
+#: includes/admin.php includes/emails.php
+msgid "Price offer link:"
+msgstr "Odkaz na cenovou nabídku:"
+
