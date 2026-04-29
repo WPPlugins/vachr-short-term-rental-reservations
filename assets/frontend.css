@@ -570,3 +570,38 @@
         min-width: 100%;
     }
 }
+.vstrb-unit-amenity-list ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 8px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vstrb-unit-amenity-list li {
+  position: relative;
+  padding-left: 20px;
+}
+
+.vstrb-unit-amenity-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.vstrb-unit-amenity-list small {
+  display: block;
+  margin-top: 2px;
+  opacity: 0.72;
+}
+
+.vstrb-unit-amenity-group + .vstrb-unit-amenity-group {
+  margin-top: 14px;
+}

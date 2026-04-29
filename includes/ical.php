@@ -221,28 +221,31 @@ class VSTRB_iCal {
 		return (int) $deleted_bookings;
 	}
 
-	public static function cleanup_future_blocks_for_provider($unit_id, $provider, $keep_booking_ids = []) {
+	private static function cleanup_future_blocks_for_sources($unit_id, array $sources, $keep_booking_ids = [], $send_cancellation_notifications = false) {
 		global $wpdb;
 		$t = VSTRB_DB::tables();
 
 		$unit_id = (int) $unit_id;
-		$provider = sanitize_text_field((string) $provider);
-		if ($unit_id <= 0 || $provider === '') {
+		$sources = array_values(array_unique(array_filter(array_map(static function($source) {
+			$source = sanitize_text_field((string) $source);
+			return $source !== '' ? $source : null;
+		}, $sources))));
+		if ($unit_id <= 0 || empty($sources)) {
 			return 0;
 		}
 
-		$source = 'ical_' . $provider;
 		$today = current_time('Y-m-d');
 
 		$keep_ids = array_values(array_unique(array_filter(array_map('intval', (array) $keep_booking_ids), function($id) {
 			return $id > 0;
 		})));
 
-		$params = [$unit_id, $source, $today];
-		$sql = "SELECT id
+		$source_placeholders = implode(', ', array_fill(0, count($sources), '%s'));
+		$params = array_merge([$unit_id], $sources, [$today]);
+		$sql = "SELECT *
 			FROM {$t['bookings']}
 			WHERE unit_id=%d
-			  AND source=%s
+			  AND source IN ({$source_placeholders})
 			  AND status='blocked'
 			  AND date_from >= %s";
 
@@ -252,16 +255,20 @@ class VSTRB_iCal {
 			$params = array_merge($params, $keep_ids);
 		}
 
-		$cache_key = 'vstrb_cleanup_ids_' . md5(wp_json_encode(array($unit_id, $source, $today, $keep_ids)));
-		$ids_to_delete = wp_cache_get($cache_key, 'vstrb_ical');
-		if (false === $ids_to_delete) {
-			$ids_to_delete = $wpdb->get_col($wpdb->prepare($sql, ...$params)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
-			if (!is_array($ids_to_delete)) {
-				$ids_to_delete = array();
+		$cache_key = 'vstrb_cleanup_rows_' . md5(wp_json_encode(array($unit_id, $sources, $today, $keep_ids)));
+		$rows_to_delete = wp_cache_get($cache_key, 'vstrb_ical');
+		if (false === $rows_to_delete) {
+			$rows_to_delete = $wpdb->get_results($wpdb->prepare($sql, ...$params)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+			if (!is_array($rows_to_delete)) {
+				$rows_to_delete = array();
 			}
-			$ids_to_delete = array_values(array_unique(array_map('intval', $ids_to_delete)));
-			wp_cache_set($cache_key, $ids_to_delete, 'vstrb_ical', 300);
+			wp_cache_set($cache_key, $rows_to_delete, 'vstrb_ical', 300);
 		}
+		$ids_to_delete = array_values(array_unique(array_filter(array_map(static function($row) {
+			return (int) ($row->id ?? 0);
+		}, $rows_to_delete), static function($id) {
+			return $id > 0;
+		})));
 		if (empty($ids_to_delete)) {
 			return 0;
 		}
@@ -269,8 +276,27 @@ class VSTRB_iCal {
 		$deleted = self::delete_blocks_by_ids($unit_id, $ids_to_delete);
 		if ($deleted > 0) {
 			wp_cache_delete($cache_key, 'vstrb_ical');
+			if ($send_cancellation_notifications && class_exists('VSTRB_Emails')) {
+				foreach ($rows_to_delete as $booking) {
+					VSTRB_Emails::notify_ical_booking_cancelled($booking);
+				}
+			}
 		}
 		return $deleted;
+	}
+
+	public static function cleanup_future_blocks_for_provider($unit_id, $provider, $keep_booking_ids = [], $send_cancellation_notifications = false) {
+		$provider = sanitize_text_field((string) $provider);
+		if ($provider === '') {
+			return 0;
+		}
+
+		return self::cleanup_future_blocks_for_sources(
+			$unit_id,
+			['ical_' . $provider],
+			$keep_booking_ids,
+			$send_cancellation_notifications
+		);
 	}
 
 	public static function parse_ics_events($ics) {
@@ -634,7 +660,19 @@ class VSTRB_iCal {
 			$count++;
 		}
 
-		self::cleanup_future_blocks_for_provider($unit_id, $provider, array_keys($seen_booking_ids));
+		$cleanup_sources = [$source];
+		if ($source !== 'ical_other') {
+			$active_other_feeds = (int) $wpdb->get_var($wpdb->prepare(
+				"SELECT COUNT(*) FROM {$t['ical_feeds']} WHERE unit_id=%d AND provider=%s AND is_active=1",
+				(int) $unit_id,
+				'other'
+			));
+			if ($active_other_feeds === 0) {
+				$cleanup_sources[] = 'ical_other';
+			}
+		}
+
+		self::cleanup_future_blocks_for_sources($unit_id, $cleanup_sources, array_keys($seen_booking_ids), true);
 
 		return $count;
 	}

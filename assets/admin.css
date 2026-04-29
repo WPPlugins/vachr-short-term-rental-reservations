@@ -49,3 +49,32 @@
     box-shadow: none;
     margin: 0;
 }
+
+.vstrb-admin-amenities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.vstrb-admin-amenity-group {
+    border: 1px solid #dcdcde;
+    background: #fff;
+    padding: 10px 12px;
+    margin: 0;
+}
+
+.vstrb-admin-amenity-group legend {
+    font-weight: 700;
+    padding: 0 4px;
+}
+
+.vstrb-admin-amenity-group label {
+    display: block;
+    margin: 7px 0;
+}
+
+.vstrb-admin-amenity-group small {
+    display: block;
+    margin-left: 24px;
+    color: #646970;
+}

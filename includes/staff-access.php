@@ -35,6 +35,7 @@ class VSTRB_Staff_Access {
 			'registration',
 			'arrival',
 			'departure',
+			'ical_cancelled',
 		];
 	}
 

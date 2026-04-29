@@ -1,3 +1,8 @@
+#: vachr-short-term-rental-reservations.php
+#: includes/cpt.php:120
+#: includes/cpt.php:121
+#: includes/cpt.php:260
+#: includes/admin.php:453
 ﻿#
 msgid ""
 msgstr ""
@@ -207,21 +212,26 @@ msgstr "Úklid"
 msgid "Bed Linen"
 msgstr "Ložní prádlo"
 
+#: includes/db.php amenity seed
 msgid "Towels"
 msgstr "Ručníky"
 
+#: includes/db.php amenity seed
 msgid "Parking"
 msgstr "Parkování"
 
+#: includes/db.php amenity seed
 msgid "Garage"
 msgstr "Garáž"
 
 msgid "Breakfast"
 msgstr "Snídaně"
 
+#: includes/db.php amenity seed
 msgid "Sauna"
 msgstr "Sauna"
 
+#: includes/db.php amenity seed
 msgid "Pool"
 msgstr "Bazén"
 
@@ -478,13 +488,6 @@ msgstr "Odeslat rezervaci"
 msgid "Vachr Short-Term Rental Reservations"
 msgstr "Vachr Short-Term Rental Reservations"
 
-msgid ""
-"We have received your booking request. We are looking forward to your visit "
-"and will contact you shortly."
-msgstr ""
-"Obdrželi jsme vaši žádost o rezervaci. Těšíme se na vaši návštěvu a brzy vás"
-" budeme kontaktovat."
-
 msgid "Temporarily unavailable."
 msgstr "Dočasně nedostupné."
 
@@ -731,20 +734,6 @@ msgstr "Cena za noc"
 msgid "Price per person (one-time)"
 msgstr "Cena za osobu (jednorázově)"
 
-msgid ""
-"Seasonal prices (Christmas, New Year, weekend...) can be set in the "
-"'Apartments → Rates' menu. (MVP: basic UI is simple.)"
-msgstr ""
-"Sezónní ceny (Vánoce, Nový rok, víkendy...) lze nastavit v menu 'Apartmány "
-"→ Ceníky'."
-
-msgid ""
-"Select services available for this unit. You can override price or make them"
-" mandatory."
-msgstr ""
-"Vyberte služby dostupné pro tuto jednotku. Můžete přepsat cenu nebo je "
-"nastavit jako povinné."
-
 msgid "No active services defined."
 msgstr "Nejsou definovány žádné aktivní služby."
 
@@ -871,27 +860,8 @@ msgstr "Zobrazit více"
 msgid "Shortcode Guide & Examples"
 msgstr "Průvodce zkrácenými kódy a příklady"
 
-msgid ""
-"You can customize the calendar/form using these parameters in the shortcode:"
-msgstr ""
-"Můžete přizpůsobit kalendář/formulář pomocí těchto parametrů ve zkráceném "
-"kódu:"
-
 msgid "Number of months to display (e.g. 1, 3, 6, 12). Default is 1."
 msgstr "Počet měsíců k zobrazení (např. 1, 3, 6, 12). Výchozí je 1."
-
-msgid ""
-"How many months to show per row (grid layout). Useful for multi-month views."
-msgstr ""
-"Kolik měsíců zobrazit na řádek (mřížkové rozložení). Užitečné pro vícemě "
-"síční zobrazení."
-
-msgid ""
-"Currency to use for prices (e.g. EUR, USD, CZK). Must be one of the defined "
-"active currencies."
-msgstr ""
-"Měna pro ceny (např. EUR, USD, CZK). Musí být jedna z definovaných aktivních"
-" měn."
 
 msgid "Examples:"
 msgstr "Příklady:"
@@ -904,13 +874,6 @@ msgstr "Zobrazí celoroční kalendář, 4 měsíce na řádek."
 
 msgid "Shows the booking form with prices in USD."
 msgstr "Zobrazí rezervační formulář s cenami v USD."
-
-msgid ""
-"Select custom contact fields to be displayed in the booking form for this "
-"apartment."
-msgstr ""
-"Vyberte vlastní kontaktní pole, která se zobrazí v rezervačním formuláři pro"
-" tento apartmán."
 
 msgid "No active contact fields defined."
 msgstr "Nejsou definována žádná aktivní kontaktní pole."
@@ -1059,13 +1022,6 @@ msgstr "Zobrazit název této sazby v rozpisu kalkulačky"
 msgid "Rate name translations for calculator"
 msgstr "Překlady názvu sazby pro kalkulačku"
 
-msgid ""
-"Used only when 'Show this rate name in calculator breakdown' is enabled. "
-"Empty value = fallback to Name."
-msgstr ""
-"Použije se jen když je zapnuto 'Zobrazit název této sazby v rozpisu "
-"kalkulačky'. Prázdné = použít Název."
-
 msgid "Translated Name"
 msgstr "Přeložený název"
 
@@ -1159,6 +1115,7 @@ msgstr "Turistický poplatek"
 msgid "Air Conditioning"
 msgstr "Klimatizace"
 
+#: includes/db.php amenity seed
 msgid "TV"
 msgstr "TV"
 
@@ -1289,22 +1246,8 @@ msgstr "Vzhled"
 msgid "Booking Received: %s"
 msgstr "Rezervace přijata: %s"
 
-msgid ""
-"We received your booking request. We look forward to your visit and will "
-"contact you soon."
-msgstr ""
-"Obdrželi jsme vaši žádost o rezervaci. Těšíme se na vaši návštěvu a brzy vás"
-" budeme kontaktovat."
-
 msgid "iCal Export Link"
 msgstr "Odkaz pro export iCal"
-
-msgid ""
-"Use this link to sync THIS apartment to other channels (Airbnb, Booking.com,"
-" etc):"
-msgstr ""
-"Použijte tento odkaz pro synchronizaci TOHOTO apartmánu s dalšími kanály "
-"(Airbnb, Booking.com atd.):"
 
 msgid "iCal feed deleted."
 msgstr "iCal feed smazán."
@@ -1341,22 +1284,6 @@ msgstr "Import:"
 
 msgid "Support Developer"
 msgstr "Podpořte vývojáře"
-
-msgid ""
-"If you like this plugin and find it useful, please consider a small donation"
-" to support further development and maintenance. Help me keep it free!"
-msgstr ""
-"Pokud se vám tento plugin líbí a je pro vás užitečný, zvažte prosím malý "
-"příspěvek na podporu dalšího vývoje a údržby. Pomozte mi jej udržet zdarma!"
-
-msgid ""
-"Need help with setup? I offer one-time WordPress setup for short-term "
-"rentals, including connection to Booking.com, Airbnb, and more for 100 EUR, "
-"plus optional yearly light support for 20 EUR."
-msgstr ""
-"Potřebujete pomoct s nastavením? Nabízím jednorázové nastavení WordPressu "
-"pro krátkodobé pronájmy včetně propojení s Booking.com, Airbnb a dalšími za "
-"100 EUR, plus volitelnou drobnou roční podporu za 20 EUR."
 
 msgid "Buy me a coffee"
 msgstr "Kupte mi kávu"
@@ -1418,20 +1345,8 @@ msgstr "Referenční měna používaná pro automatický přepočet."
 msgid "Currency Rates"
 msgstr "Směnné kurzy"
 
-msgid ""
-"Format: EUR=1,USD=1.08,CZK=24.50. Values are relative to base currency."
-msgstr ""
-"Formát: EUR=1,USD=1.08,CZK=24.50. Hodnoty jsou vztažené k základní měně."
-
 msgid "Pricing (Standard Fields)"
 msgstr "Ceny (standardní pole)"
-
-msgid ""
-"Set base price once and optionally auto-calculate currency prices using "
-"rates from General settings."
-msgstr ""
-"Nastavte základní cenu jednou a volitelně automaticky dopočítejte ceny měn "
-"podle kurzů z Obecných nastavení."
 
 msgid "Auto convert prices from base currency"
 msgstr "Automaticky přepočítat ceny ze základní měny"
@@ -1444,13 +1359,6 @@ msgstr "auto"
 
 msgid "Translations (Standard Fields)"
 msgstr "Překlady (standardní pole)"
-
-msgid ""
-"Global Name and Description are above. Fill locale-specific translations "
-"below if needed."
-msgstr ""
-"Globální název a popis jsou výše. Pokud je potřeba, níže vyplňte překlady "
-"pro konkrétní jazyk."
 
 msgid "Locale"
 msgstr "Jazyk"
@@ -1576,6 +1484,7 @@ msgstr "Odebrat"
 msgid "Hello,"
 msgstr "Dobrý den,"
 
+#: includes/emails.php:269
 msgid "New guest registration received for %2$s (%1$d guest)"
 msgstr "Přijata nová registrace hosta pro %2$s (%1$d host)"
 
@@ -1611,11 +1520,6 @@ msgstr "Stát:"
 
 msgid "Thank You!"
 msgstr "Děkujeme!"
-
-msgid ""
-"Your registration has been submitted successfully. We look forward to your "
-"stay!"
-msgstr "Vaše registrace byla úspěšně odeslána. Těšíme se na vaši návštěvu!"
 
 msgid "Show guests"
 msgstr "Zobrazit hosty"
@@ -1658,13 +1562,6 @@ msgstr "Zobrazit cenu za noc"
 
 msgid "Show discount / surcharge only"
 msgstr "Zobrazit pouze slevu / příplatek"
-
-msgid ""
-"Controls what is shown in each calendar day cell. Per-apartment override is "
-"available in the apartment editor."
-msgstr ""
-"Určuje, co se zobrazí v každém dni kalendáře. Přepsání pro konkrétní "
-"apartmán je k dispozici v editoru apartmánu."
 
 msgid "Calendar Price Badge"
 msgstr "Cenový štítek kalendáře"
@@ -1775,12 +1672,6 @@ msgstr "Upravit importovanou poznámku k rezervaci"
 msgid "Booking updated."
 msgstr "Rezervace aktualizována."
 
-#: includes/admin.php:453
-msgid ""
-"Unable to save changes. The selected dates may conflict with another "
-"booking."
-msgstr "Změny nelze uložit. Vybraná data mohou kolidovat s jinou rezervací."
-
 #: includes/admin.php:394
 msgid "Invalid date range."
 msgstr "Neplatné časové období."
@@ -1844,39 +1735,9 @@ msgstr "Reference rezervace:"
 msgid "Booking Source:"
 msgstr "Zdroj rezervace:"
 
-#. translators: 1: count, 2: apartment title
-#: includes/emails.php:269
-msgid "New guest registration received for %2$s (%1$d guest)"
-msgid_plural "New guest registration received for %2$s (%1$d guests)"
-msgstr[0] "Byla přijata nová registrace hosta pro %2$s (%1$d host)"
-msgstr[1] "Byla přijata nová registrace hosta pro %2$s (%1$d hostů)"
-
-#: includes/cpt.php:260
-msgid ""
-"Seasonal prices (Christmas, New Year, weekend...) can be set in the "
-"'Apartments -> Rates' menu."
-msgstr ""
-"Sezónní ceny (Vánoce, Nový rok, víkend...) lze nastavit v menu 'Apartmány "
-"-> Ceny'."
-
 #: includes/cpt.php:128
 msgid "Guest registration form with a custom heading in English."
 msgstr "Registrační formulář pro hosty s vlastním nadpisem v angličtině."
-
-#: includes/cpt.php:121
-msgid ""
-"Locale code for the form language (e.g. cs_CZ, de_DE, en_US). If omitted, "
-"the site language is used."
-msgstr ""
-"Místní kód pro jazyk formuláře (např. cs_CZ, de_DE, en_US). Pokud je "
-"vynechán, použije se jazyk webu."
-
-#: includes/cpt.php:120
-msgid ""
-"Custom heading shown above the form. If omitted, the apartment name is used."
-msgstr ""
-"Vlastní nadpis zobrazený nad formulářem. Pokud je vynechán, použije se název"
-" bytu."
 
 #: includes/cpt.php:118
 msgid "vstrb_guest_registration"
@@ -1984,25 +1845,6 @@ msgstr "https://vachr.cz"
 msgid "Radomir Vachr"
 msgstr "Radomír Vachr"
 
-#. Description of the plugin
-#: vachr-short-term-rental-reservations.php
-msgid ""
-"A professional short-term rental booking engine for WordPress. Includes "
-"advanced seasonal pricing (Summer, Winter, Holidays), dynamic discounts, and"
-" multi-currency support. Sync effortlessly with Airbnb, Booking.com, and "
-"more via two-way iCal integration. Features a responsive frontend calendar, "
-"customizable contact fields, additional services (cleaning, parking, etc.), "
-"and automated email notifications. Lightweight, collision-protected, and "
-"fully translatable."
-msgstr ""
-"Profesionální rezervační systém pro krátkodobý pronájem pro WordPress. "
-"Zahrnuje pokročilé sezónní ceny (léto, zima, svátky), dynamické slevy a "
-"podporu více měn. Synchronizujte bez námahy s Airbnb, Booking.com a dalšími "
-"prostřednictvím obousměrné integrace iCal. Obsahuje responzivní frontendový "
-"kalendář, přizpůsobitelná kontaktní pole, doplňkové služby (úklid, parkování"
-" atd.) a automatická e-mailová upozornění. Lehký, odolný proti kolizi a plně"
-" přeložitelný."
-
 msgid "Add Billing Details"
 msgstr "Přidat fakturační údaje"
 
@@ -2066,13 +1908,6 @@ msgstr "Jednotková cena"
 msgid "Close"
 msgstr "Zavřít"
 
-msgid ""
-"Price not available. Link this registration group to a booking with total "
-"price to print a complete invoice."
-msgstr ""
-"Cena není k dispozici. Pro tisk kompletní faktury propojte tuto registrační "
-"skupinu s rezervací, která má vyplněnou celkovou cenu."
-
 msgid "Please provide a valid email and stay dates."
 msgstr "Zadejte prosím platný e-mail a termín pobytu."
 
@@ -2106,17 +1941,11 @@ msgstr "Upravit hosta"
 msgid "Save guest"
 msgstr "Uložit hosta"
 
-msgid "Actions"
-msgstr "Akce"
-
 msgid "All methods"
 msgstr "Vsechny metody"
 
 msgid "All statuses"
 msgstr "Všechny stavy"
-
-msgid "Apply Filters"
-msgstr "Použít filtry"
 
 msgid "Auto-confirm Booking After Payment"
 msgstr "Automaticky potvrdit rezervaci po platbě"
@@ -2142,23 +1971,8 @@ msgstr "Zobrazí se hostům po zvolení bankovního převodu. Podporuje zástupn
 msgid "Bank Webhook Token"
 msgstr "Token bankovního webhooku"
 
-msgid "Billing City"
-msgstr "Fakturační město"
-
-msgid "Billing Country"
-msgstr "Fakturační země"
-
 msgid "Billing Details"
 msgstr "Fakturační údaje"
-
-msgid "Billing enabled"
-msgstr "Fakturace zapnuta"
-
-msgid "Billing Name"
-msgstr "Fakturační jméno"
-
-msgid "Billing Street"
-msgstr "Fakturační ulice"
 
 msgid "Booking"
 msgstr "Rezervace"
@@ -2172,9 +1986,6 @@ msgstr "Shortcode plateb v rezervačním formuláři"
 msgid "Booking ID"
 msgstr "ID rezervace"
 
-msgid "Calendar"
-msgstr "Kalendář"
-
 msgid "Cash"
 msgstr "Hotově"
 
@@ -2184,25 +1995,6 @@ msgstr "Karta"
 msgid "Manual"
 msgstr "Ručně"
 
-msgid "Clear Filters"
-msgstr "Vymazat filtry"
-
-msgid "Company ID"
-msgstr "IČO"
-
-msgid ""
-"Copy Signing secret (whsec_...) from Stripe webhook details and paste it "
-"below."
-msgstr ""
-"Zkopírujte Signing secret (whsec_...) z detailů Stripe webhooku a vložte jej"
-" níže."
-
-msgid "Currency"
-msgstr "Měna"
-
-msgid "Customer"
-msgstr "Odběratel"
-
 msgid "Edit Invoice"
 msgstr "Upravit fakturu"
 
@@ -2211,18 +2003,6 @@ msgstr "URL endpointu:"
 
 msgid "Fill in billing details for selected payment method."
 msgstr "Vyplňte fakturační údaje pro zvolenou platební metodu."
-
-msgid "Filters"
-msgstr "Filtry"
-
-msgid "Guest Registrations"
-msgstr "Registrace hostů"
-
-msgid "iCal Imports"
-msgstr "iCal importy"
-
-msgid "Invoice"
-msgstr "Faktura"
 
 msgid "Invoice not found."
 msgstr "Faktura nebyla nalezena."
@@ -2254,18 +2034,8 @@ msgstr "Lokalizace a měna"
 msgid "Mark Paid"
 msgstr "Označit jako zaplacené"
 
-msgid "No bookings found."
-msgstr "Nenalezeny žádné rezervace."
-
 msgid "No invoices or payments found."
 msgstr "Nenalezeny žádné faktury ani platby."
-
-msgid ""
-"Open Stripe Dashboard -> Developers -> API keys and copy Publishable key "
-"(pk_...) and Secret key (sk_...)."
-msgstr ""
-"Otevřete Stripe Dashboard -> Vývojáři -> API keys a zkopírujte veřejný klíč "
-"(pk_...) a tajný klíč (sk_...)."
 
 msgid "Open Stripe Dashboard -> Developers -> Webhooks -> Add endpoint."
 msgstr "Otevřete Stripe Dashboard -> Vývojáři -> Webhooks -> Přidat endpoint."
@@ -2316,27 +2086,14 @@ msgstr "Tajný klíč ze Stripe (sk_...)."
 msgid "Select event: checkout.session.completed"
 msgstr "Vyberte událost: checkout.session.completed"
 
-msgid "Services"
-msgstr "Služby"
-
 msgid "Settings"
 msgstr "Nastavení"
 
 msgid "Shared secret token for bank callback endpoint."
 msgstr "Sdílený tajný token pro endpoint bankovního callbacku."
 
-msgid ""
-"Shown after bank transfer booking submission (IBAN, variable symbol, due "
-"date, etc.)."
-msgstr ""
-"Zobrazí se po odeslání rezervace s bankovním převodem (IBAN, variabilní "
-"symbol, datum splatnosti atd.)."
-
 msgid "Signing secret from Stripe webhook endpoint (whsec_...)."
 msgstr "Signing secret z endpointu Stripe webhooku (whsec_...)."
-
-msgid "Status"
-msgstr "Stav"
 
 msgid "Stripe Cancel URL"
 msgstr "Stripe Cancel URL"
@@ -2359,20 +2116,8 @@ msgstr "Stripe URL po úspěchu"
 msgid "Stripe Webhook Secret"
 msgstr "Stripe podpisový secret"
 
-msgid "Signing secret from Stripe webhook endpoint (whsec_...)."
-msgstr "Signing secret z endpointu Stripe webhooku (whsec_...)."
-
 msgid "Webhook URL"
 msgstr "URL webhooku"
-
-msgid "Stripe Success URL"
-msgstr "Stripe URL po úspěchu"
-
-msgid "Optional. Leave empty to use current booking page URL."
-msgstr "Volitelné. Nechte prázdné pro použití aktuální URL rezervační stránky."
-
-msgid "Stripe Cancel URL"
-msgstr "Stripe URL při zrušení"
 
 msgid "Mollie Gateway"
 msgstr "Brána Mollie"
@@ -2383,16 +2128,6 @@ msgstr "Mollie API klíč"
 msgid "API key from Mollie Dashboard (test_... or live_...)."
 msgstr "API klíč z Mollie Dashboardu (test_... nebo live_...)."
 
-msgid "Styling"
-msgstr "Styly"
-
-msgid ""
-"There was a problem with payment confirmation. Please try again or contact "
-"us."
-msgstr ""
-"Došlo k problému s potvrzením platby. Zkuste to prosím znovu nebo nás "
-"kontaktujte."
-
 msgid "Total Amount"
 msgstr "Celková částka"
 
@@ -2402,27 +2137,10 @@ msgstr "Platbu se nepodařilo označit jako zaplacenou."
 msgid "Unable to save invoice."
 msgstr "Fakturu se nepodařilo uložit."
 
-msgid "Unit"
-msgstr "Jednotka"
-
 msgid "Use shortcode attributes to enable/disable payment methods per form."
 msgstr ""
 "Pomocí atributů shortcodu můžete povolit/zakázat platební metody pro "
 "formulář."
-
-msgid "VAT ID"
-msgstr "DIČ"
-
-msgid "Webhook URL"
-msgstr "Webhook URL"
-
-msgid "ZIP Code"
-msgstr "PSČ"
-
-msgid ""
-"Format: EUR=1,USD=1.08,CZK=24.50. Values are relative to base currency."
-msgstr ""
-"Formát: EUR=1,USD=1.08,CZK=24.50. Hodnoty jsou relativní k základní měně."
 
 msgid "Invoice Prefix"
 msgstr "Prefix faktury"
@@ -2434,20 +2152,6 @@ msgstr ""
 msgid "Invoice Number Format"
 msgstr "Formát čísla faktury"
 
-msgid ""
-"Supported placeholders: {prefix}, {id}, {group_id}, {yyyy}, {yy}, {mm}, "
-"{dd}, {date}, {date_dash}."
-msgstr ""
-"Podporované zástupné znaky: {prefix}, {id}, {group_id}, {yyyy}, {yy}, {mm}, "
-"{dd}, {date}, {date_dash}."
-
-msgid ""
-"Controls what is shown in each calendar day cell. Per-apartment override is "
-"available in the apartment editor."
-msgstr ""
-"Určí, co se zobrazuje v každé buňce dne v kalendáři. Pro konkrétní apartmán "
-"lze nastavit výjimku v editoru apartmánu."
-
 msgid "Enable credit card payments via Stripe."
 msgstr "Povolit platby kartou přes Stripe."
 
@@ -2456,13 +2160,6 @@ msgstr "Povolit platby bankovním převodem."
 
 msgid "Enable cash payments."
 msgstr "Povolit platby v hotovosti."
-
-msgid ""
-"Shows the booking form in USD with credit card (Stripe), bank transfer, and "
-"cash payments enabled, displayed as a one-column grid for 3 months."
-msgstr ""
-"Zobrazuje rezervační formulář v USD s povolenými platbami kartou (Stripe), "
-"bankovním převodem a hotově, zobrazený v jednom sloupci na 3 měsíce."
 
 msgid "When should this apply?"
 msgstr "Kdy se to má použít?"
@@ -2816,10 +2513,21 @@ msgstr "Zítřejší odjezd: %s"
 msgid "Guests are checking out tomorrow for %s."
 msgstr "Zítra odjíždějí hosté z %s."
 
-
 #: includes/admin.php includes/emails.php
-msgid "Available events: new_booking, registration, arrival, departure. Use \"all\" to receive every staff email."
-msgstr "Dostupné události: new_booking, registration, arrival, departure. Hodnota „all“ znamená všechny provozní e-maily."
+msgid "Available events: new_booking, registration, arrival, departure, ical_cancelled. Use \"all\" to receive every staff email."
+msgstr "Dostupné události: new_booking, registration, arrival, departure, ical_cancelled. Hodnota „all“ znamená všechny provozní e-maily."
+
+#: includes/emails.php
+msgid "iCal Reservation Cancelled: %s"
+msgstr "Zrušená iCal rezervace: %s"
+
+#: includes/emails.php
+msgid "An imported iCal reservation was cancelled for %s."
+msgstr "Importovaná iCal rezervace pro %s byla zrušena."
+
+#: includes/emails.php
+msgid "iCal Summary:"
+msgstr "iCal souhrn:"
 
 #: includes/admin.php includes/emails.php
 msgid "Guests are arriving tomorrow for %s."
@@ -2836,7 +2544,6 @@ msgstr "uklizecka@example.com|unit,dates,guests|departure"
 #: includes/admin.php includes/emails.php
 msgid "One rule per line: email|fields|events. Fields control visible information; events control which emails are sent. The staff shortcode uses the fields part."
 msgstr "Jedno pravidlo na řádek: email|pole|události. Pole určují viditelné informace; události určují, které e-maily se posílají. Provozní shortcode používá část s poli."
-
 
 #: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
 msgid "Mollie Webhook URL"
@@ -2906,11 +2613,9 @@ msgstr "Povolit platby kartou přes Mollie."
 msgid "Export to CSV"
 msgstr "Exportovat do CSV"
 
-
 #: includes/admin.php
 msgid "guests"
 msgstr "hosté"
-
 
 msgid "cleaner@example.com|unit,dates,guests|departure|cs_CZ"
 msgstr "uklizecka@example.com|unit,dates,guests|departure|cs_CZ"
@@ -3142,7 +2847,6 @@ msgstr "Cenová nabídka: %s"
 msgid "we are sending you the price offer for your stay."
 msgstr "posíláme vám cenovou nabídku pro váš pobyt."
 
-
 #: includes/admin.php includes/emails.php
 msgid "Please enter a valid email address for the price offer."
 msgstr "Zadejte platnou emailovou adresu pro cenovou nabídku."
@@ -3171,3 +2875,792 @@ msgstr "Cenová nabídka nebyla nalezena."
 msgid "Price offer link:"
 msgstr "Odkaz na cenovou nabídku:"
 
+msgid "Translatable Apartment Amenities:"
+msgstr "Přeložitelné vybavení apartmánů:"
+
+msgid "Manage a reusable amenities catalog (Wi-Fi, Netflix, parking, wellness, kitchen equipment, safety items, and more) and assign amenities per apartment."
+msgstr "Spravujte znovupoužitelný katalog vybavení (Wi-Fi, Netflix, parkování, wellness, kuchyňské vybavení, bezpečnostní prvky a další) a přiřazujte vybavení jednotlivým apartmánům."
+
+msgid "Amenity deleted."
+msgstr "Vybavení bylo smazáno."
+
+msgid "Edit Amenity"
+msgstr "Upravit vybavení"
+
+msgid "Add Amenity"
+msgstr "Přidat vybavení"
+
+msgid "No active amenities defined."
+msgstr "Nejsou definována žádná aktivní vybavení."
+
+msgid "Add Amenities"
+msgstr "Přidat vybavení"
+
+msgid "Category"
+msgstr "Kategorie"
+
+msgid "Connectivity"
+msgstr "Připojení"
+
+msgid "Entertainment"
+msgstr "Zábava"
+
+msgid "Comfort"
+msgstr "Komfort"
+
+msgid "Bedroom"
+msgstr "Ložnice"
+
+#: includes/db.php amenity seed
+msgid "Kitchen"
+msgstr "Kuchyně"
+
+msgid "Bathroom"
+msgstr "Koupelna"
+
+msgid "Laundry"
+msgstr "Praní"
+
+msgid "Outdoor"
+msgstr "Venkovní prostor"
+
+msgid "Wellness"
+msgstr "Wellness"
+
+msgid "Access"
+msgstr "Přístup"
+
+msgid "Accessibility"
+msgstr "Bezbariérovost"
+
+msgid "Family"
+msgstr "Rodina"
+
+msgid "Safety"
+msgstr "Bezpečnost"
+
+msgid "Rules"
+msgstr "Pravidla"
+
+msgid "Select amenities available in this apartment. Labels can be translated globally in Bookings -> Amenities."
+msgstr "Vyberte vybavení dostupné v tomto apartmánu. Názvy lze překládat globálně v Rezervace -> Vybavení."
+
+msgid "vstrb_unit_description / vstrb_unit_amenity_list / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgstr "vstrb_unit_description / vstrb_unit_amenity_list / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+
+msgid "Added a translatable apartment amenities catalog with per-apartment amenity selection."
+msgstr "Přidán přeložitelný katalog vybavení apartmánů s výběrem vybavení pro jednotlivé apartmány."
+
+msgid "These shortcodes display the saved apartment description, translated amenity list, arrival instructions, or bank transfer instructions."
+msgstr "Tyto shortcody zobrazují uložený popis apartmánu, přeložený seznam vybavení, instrukce k příjezdu nebo pokyny k bankovnímu převodu."
+
+msgid "Expanded the default amenities catalog with TV, streaming platforms, game consoles, balcony, terrace, pool, sauna, parking, accessibility, family, kitchen, bathroom, safety, and outdoor equipment."
+msgstr "Rozšířen výchozí katalog vybavení o TV, streamovací platformy, herní konzole, balkon, terasu, bazén, saunu, parkování, bezbariérovost, rodinné vybavení, kuchyň, koupelnu, bezpečnost a venkovní vybavení."
+
+msgid "Added `[vstrb_unit_amenity_list]` for displaying translated apartment amenities."
+msgstr "Přidán `[vstrb_unit_amenity_list]` pro zobrazení přeloženého vybavení apartmánu."
+
+msgid "Use the Amenities section in Basic Apartment Settings for the translated amenity list."
+msgstr "Pro přeložený seznam vybavení použijte sekci Vybavení v základním nastavení apartmánu."
+
+msgid "Removed the legacy `[vstrb_unit_amenities]` shortcode from the public shortcode list."
+msgstr "Z veřejného seznamu shortcodů byl odstraněn starý shortcode `[vstrb_unit_amenities]`."
+
+msgid "Shows the translated apartment amenity list in German when available."
+msgstr "Zobrazí přeložený seznam vybavení apartmánu v němčině, pokud je dostupný."
+
+#: includes/db.php amenity seed
+msgid "Accessible-height bed"
+msgstr "Bezbariérová výška postele"
+
+#: includes/db.php amenity seed
+msgid "Accessible bathroom"
+msgstr "Bezbariérová koupelna"
+
+#: includes/db.php amenity seed
+msgid "Air conditioning"
+msgstr "Klimatizace"
+
+#: includes/db.php amenity seed
+msgid "Air fryer"
+msgstr "Horkovzdušná fritéza"
+
+#: includes/db.php amenity seed
+msgid "Air purifier"
+msgstr "Čistička vzduchu"
+
+#: includes/db.php amenity seed
+msgid "Amazon Prime Video"
+msgstr "Amazon Prime Video"
+
+#: includes/db.php amenity seed
+msgid "Apple TV+"
+msgstr "Apple TV+"
+
+#: includes/db.php amenity seed
+msgid "Baby bath"
+msgstr "Dětská vanička"
+
+#: includes/db.php amenity seed
+msgid "Baby cot"
+msgstr "Dětská postýlka"
+
+#: includes/db.php amenity seed
+msgid "Baking sheet"
+msgstr "Plech na pečení"
+
+#: includes/db.php amenity seed
+msgid "Balcony"
+msgstr "Balkon"
+
+#: includes/db.php amenity seed
+msgid "Basic cooking essentials"
+msgstr "Základní suroviny na vaření"
+
+#: includes/db.php amenity seed
+msgid "Basic cookware"
+msgstr "Základní nádobí"
+
+#: includes/db.php amenity seed
+msgid "Bathtub"
+msgstr "Vana"
+
+#: includes/db.php amenity seed
+msgid "Beach essentials"
+msgstr "Vybavení na pláž"
+
+#: includes/db.php amenity seed
+msgid "Bed linen"
+msgstr "Ložní prádlo"
+
+#: includes/db.php amenity seed
+msgid "Bidet"
+msgstr "Bidet"
+
+#: includes/db.php amenity seed
+msgid "Bike parking"
+msgstr "Parkování kol"
+
+#: includes/db.php amenity seed
+msgid "Bike storage"
+msgstr "Úložiště kol"
+
+#: includes/db.php amenity seed
+msgid "Blackout curtains"
+msgstr "Zatemňovací závěsy"
+
+#: includes/db.php amenity seed
+msgid "Blender"
+msgstr "Mixér"
+
+#: includes/db.php amenity seed
+msgid "Bluetooth speaker"
+msgstr "Bluetooth reproduktor"
+
+#: includes/db.php amenity seed
+msgid "Board games"
+msgstr "Stolní hry"
+
+#: includes/db.php amenity seed
+msgid "Books"
+msgstr "Knihy"
+
+#: includes/db.php amenity seed
+msgid "Cable TV"
+msgstr "Kabelová TV"
+
+#: includes/db.php amenity seed
+msgid "Capsule coffee machine"
+msgstr "Kapslový kávovar"
+
+#: includes/db.php amenity seed
+msgid "Carbon monoxide alarm"
+msgstr "Detektor oxidu uhelnatého"
+
+#: includes/db.php amenity seed
+msgid "Carport"
+msgstr "Přístřešek pro auto"
+
+#: includes/db.php amenity seed
+msgid "Cats allowed"
+msgstr "Kočky povoleny"
+
+#: includes/db.php amenity seed
+msgid "Ceiling fan"
+msgstr "Stropní ventilátor"
+
+#: includes/db.php amenity seed
+msgid "Changing table"
+msgstr "Přebalovací pult"
+
+#: includes/db.php amenity seed
+msgid "Children books and toys"
+msgstr "Dětské knihy a hračky"
+
+#: includes/db.php amenity seed
+msgid "Children dinnerware"
+msgstr "Dětské nádobí"
+
+#: includes/db.php amenity seed
+msgid "Children pool"
+msgstr "Dětský bazén"
+
+#: includes/db.php amenity seed
+msgid "Cleaning supplies"
+msgstr "Úklidové prostředky"
+
+#: includes/db.php amenity seed
+msgid "Clothes hangers"
+msgstr "Ramínka"
+
+#: includes/db.php amenity seed
+msgid "Coffee grinder"
+msgstr "Mlýnek na kávu"
+
+#: includes/db.php amenity seed
+msgid "Coffee maker"
+msgstr "Kávovar"
+
+#: includes/db.php amenity seed
+msgid "Conditioner"
+msgstr "Kondicionér"
+
+#: includes/db.php amenity seed
+msgid "Cooktop"
+msgstr "Varná deska"
+
+#: includes/db.php amenity seed
+msgid "Dedicated workspace"
+msgstr "Pracovní místo"
+
+#: includes/db.php amenity seed
+msgid "Desk"
+msgstr "Psací stůl"
+
+#: includes/db.php amenity seed
+msgid "Dining table"
+msgstr "Jídelní stůl"
+
+#: includes/db.php amenity seed
+msgid "Dishes and cutlery"
+msgstr "Nádobí a příbory"
+
+#: includes/db.php amenity seed
+msgid "Dish soap"
+msgstr "Prostředek na nádobí"
+
+#: includes/db.php amenity seed
+msgid "Dishwasher"
+msgstr "Myčka nádobí"
+
+#: includes/db.php amenity seed
+msgid "Disney+"
+msgstr "Disney+"
+
+#: includes/db.php amenity seed
+msgid "Dogs allowed"
+msgstr "Psi povoleni"
+
+#: includes/db.php amenity seed
+msgid "Doorman"
+msgstr "Vrátný"
+
+#: includes/db.php amenity seed
+msgid "Dryer"
+msgstr "Sušička"
+
+#: includes/db.php amenity seed
+msgid "Drying rack"
+msgstr "Sušák na prádlo"
+
+#: includes/db.php amenity seed
+msgid "Elevator"
+msgstr "Výtah"
+
+#: includes/db.php amenity seed
+msgid "Emergency lighting"
+msgstr "Nouzové osvětlení"
+
+#: includes/db.php amenity seed
+msgid "Espresso machine"
+msgstr "Espresso kávovar"
+
+#: includes/db.php amenity seed
+msgid "Ethernet connection"
+msgstr "Ethernet připojení"
+
+#: includes/db.php amenity seed
+msgid "EV charger"
+msgstr "Nabíječka pro elektromobil"
+
+#: includes/db.php amenity seed
+msgid "Events allowed"
+msgstr "Akce povoleny"
+
+#: includes/db.php amenity seed
+msgid "Extra pillows and blankets"
+msgstr "Polštáře a deky navíc"
+
+#: includes/db.php amenity seed
+msgid "Fiber internet"
+msgstr "Optický internet"
+
+#: includes/db.php amenity seed
+msgid "Fire extinguisher"
+msgstr "Hasicí přístroj"
+
+#: includes/db.php amenity seed
+msgid "Fire pit"
+msgstr "Ohniště"
+
+#: includes/db.php amenity seed
+msgid "Fireplace"
+msgstr "Krb"
+
+#: includes/db.php amenity seed
+msgid "First aid kit"
+msgstr "Lékárnička"
+
+#: includes/db.php amenity seed
+msgid "Free parking"
+msgstr "Parkování zdarma"
+
+#: includes/db.php amenity seed
+msgid "Freezer"
+msgstr "Mrazák"
+
+#: includes/db.php amenity seed
+msgid "French press"
+msgstr "French press"
+
+#: includes/db.php amenity seed
+msgid "Game console"
+msgstr "Herní konzole"
+
+#: includes/db.php amenity seed
+msgid "Garden"
+msgstr "Zahrada"
+
+#: includes/db.php amenity seed
+msgid "Gas stove"
+msgstr "Plynový sporák"
+
+#: includes/db.php amenity seed
+msgid "Grab rails"
+msgstr "Madla"
+
+#: includes/db.php amenity seed
+msgid "Grill"
+msgstr "Gril"
+
+#: includes/db.php amenity seed
+msgid "Gym"
+msgstr "Fitness"
+
+#: includes/db.php amenity seed
+msgid "Hair dryer"
+msgstr "Fén"
+
+#: includes/db.php amenity seed
+msgid "Hammock"
+msgstr "Houpací síť"
+
+#: includes/db.php amenity seed
+msgid "HBO Max"
+msgstr "HBO Max"
+
+#: includes/db.php amenity seed
+msgid "Heated pool"
+msgstr "Vyhřívaný bazén"
+
+#: includes/db.php amenity seed
+msgid "Heating"
+msgstr "Topení"
+
+#: includes/db.php amenity seed
+msgid "High-speed internet"
+msgstr "Vysokorychlostní internet"
+
+#: includes/db.php amenity seed
+msgid "High chair"
+msgstr "Dětská židlička"
+
+#: includes/db.php amenity seed
+msgid "Hot tub"
+msgstr "Vířivka"
+
+#: includes/db.php amenity seed
+msgid "Humidifier"
+msgstr "Zvlhčovač vzduchu"
+
+#: includes/db.php amenity seed
+msgid "Indoor pool"
+msgstr "Vnitřní bazén"
+
+#: includes/db.php amenity seed
+msgid "Induction cooktop"
+msgstr "Indukční varná deska"
+
+#: includes/db.php amenity seed
+msgid "Infrared sauna"
+msgstr "Infrasauna"
+
+#: includes/db.php amenity seed
+msgid "International power adapter"
+msgstr "Mezinárodní adaptér"
+
+#: includes/db.php amenity seed
+msgid "Iron"
+msgstr "Žehlička"
+
+#: includes/db.php amenity seed
+msgid "Ironing board"
+msgstr "Žehlicí prkno"
+
+#: includes/db.php amenity seed
+msgid "Jacuzzi"
+msgstr "Jacuzzi"
+
+#: includes/db.php amenity seed
+msgid "Kettle"
+msgstr "Rychlovarná konvice"
+
+#: includes/db.php amenity seed
+msgid "Keypad"
+msgstr "Číselný zámek"
+
+#: includes/db.php amenity seed
+msgid "Kitchenette"
+msgstr "Kuchyňský kout"
+
+#: includes/db.php amenity seed
+msgid "Laundry detergent"
+msgstr "Prací prostředek"
+
+#: includes/db.php amenity seed
+msgid "Lockbox"
+msgstr "Schránka na klíče"
+
+#: includes/db.php amenity seed
+msgid "Long-term stays allowed"
+msgstr "Dlouhodobé pobyty povoleny"
+
+#: includes/db.php amenity seed
+msgid "Luggage drop-off allowed"
+msgstr "Možnost odložení zavazadel"
+
+#: includes/db.php amenity seed
+msgid "Makeup mirror"
+msgstr "Kosmetické zrcátko"
+
+#: includes/db.php amenity seed
+msgid "Massage table"
+msgstr "Masážní lehátko"
+
+#: includes/db.php amenity seed
+msgid "Microwave"
+msgstr "Mikrovlnná trouba"
+
+#: includes/db.php amenity seed
+msgid "Mini fridge"
+msgstr "Mini lednice"
+
+#: includes/db.php amenity seed
+msgid "Monitor"
+msgstr "Monitor"
+
+#: includes/db.php amenity seed
+msgid "Mosquito nets"
+msgstr "Sítě proti hmyzu"
+
+#: includes/db.php amenity seed
+msgid "Motorcycle parking"
+msgstr "Parkování motorek"
+
+#: includes/db.php amenity seed
+msgid "Netflix"
+msgstr "Netflix"
+
+#: includes/db.php amenity seed
+msgid "Nintendo Switch"
+msgstr "Nintendo Switch"
+
+#: includes/db.php amenity seed
+msgid "No smoking"
+msgstr "Zákaz kouření"
+
+#: includes/db.php amenity seed
+msgid "Office chair"
+msgstr "Kancelářská židle"
+
+#: includes/db.php amenity seed
+msgid "Outdoor dining area"
+msgstr "Venkovní stolování"
+
+#: includes/db.php amenity seed
+msgid "Outdoor seating"
+msgstr "Venkovní posezení"
+
+#: includes/db.php amenity seed
+msgid "Outdoor shower"
+msgstr "Venkovní sprcha"
+
+#: includes/db.php amenity seed
+msgid "Outlet covers"
+msgstr "Krytky zásuvek"
+
+#: includes/db.php amenity seed
+msgid "Oven"
+msgstr "Trouba"
+
+#: includes/db.php amenity seed
+msgid "Paid parking"
+msgstr "Placené parkování"
+
+#: includes/db.php amenity seed
+msgid "Patio"
+msgstr "Patio"
+
+#: includes/db.php amenity seed
+msgid "Pets allowed"
+msgstr "Domácí mazlíčci povoleni"
+
+#: includes/db.php amenity seed
+msgid "PlayStation"
+msgstr "PlayStation"
+
+#: includes/db.php amenity seed
+msgid "Portable fan"
+msgstr "Přenosný ventilátor"
+
+#: includes/db.php amenity seed
+msgid "Portable heater"
+msgstr "Přenosné topení"
+
+#: includes/db.php amenity seed
+msgid "Printer"
+msgstr "Tiskárna"
+
+#: includes/db.php amenity seed
+msgid "Private balcony"
+msgstr "Soukromý balkon"
+
+#: includes/db.php amenity seed
+msgid "Private bathroom"
+msgstr "Vlastní koupelna"
+
+#: includes/db.php amenity seed
+msgid "Private garden"
+msgstr "Soukromá zahrada"
+
+#: includes/db.php amenity seed
+msgid "Private parking"
+msgstr "Soukromé parkování"
+
+#: includes/db.php amenity seed
+msgid "Private pool"
+msgstr "Soukromý bazén"
+
+#: includes/db.php amenity seed
+msgid "Private sauna"
+msgstr "Soukromá sauna"
+
+#: includes/db.php amenity seed
+msgid "Private terrace"
+msgstr "Soukromá terasa"
+
+#: includes/db.php amenity seed
+msgid "Reception"
+msgstr "Recepce"
+
+#: includes/db.php amenity seed
+msgid "Refrigerator"
+msgstr "Lednice"
+
+#: includes/db.php amenity seed
+msgid "Rice cooker"
+msgstr "Rýžovar"
+
+#: includes/db.php amenity seed
+msgid "Room-darkening shades"
+msgstr "Zatemnění pokoje"
+
+#: includes/db.php amenity seed
+msgid "Safe"
+msgstr "Trezor"
+
+#: includes/db.php amenity seed
+msgid "Safe deposit box"
+msgstr "Bezpečnostní schránka"
+
+#: includes/db.php amenity seed
+msgid "Salt and pepper"
+msgstr "Sůl a pepř"
+
+#: includes/db.php amenity seed
+msgid "Satellite TV"
+msgstr "Satelitní TV"
+
+#: includes/db.php amenity seed
+msgid "Security cameras outside"
+msgstr "Venkovní bezpečnostní kamery"
+
+#: includes/db.php amenity seed
+msgid "Self check-in"
+msgstr "Samoobslužný check-in"
+
+#: includes/db.php amenity seed
+msgid "Shampoo"
+msgstr "Šampon"
+
+#: includes/db.php amenity seed
+msgid "Shared bathroom"
+msgstr "Sdílená koupelna"
+
+#: includes/db.php amenity seed
+msgid "Shared pool"
+msgstr "Sdílený bazén"
+
+#: includes/db.php amenity seed
+msgid "Shower"
+msgstr "Sprcha"
+
+#: includes/db.php amenity seed
+msgid "Shower chair"
+msgstr "Sprchová židle"
+
+#: includes/db.php amenity seed
+msgid "Shower gel"
+msgstr "Sprchový gel"
+
+#: includes/db.php amenity seed
+msgid "Ski storage"
+msgstr "Úložiště lyží"
+
+#: includes/db.php amenity seed
+msgid "Smart doorbell"
+msgstr "Chytrý zvonek"
+
+#: includes/db.php amenity seed
+msgid "Smart lock"
+msgstr "Chytrý zámek"
+
+#: includes/db.php amenity seed
+msgid "Smart TV"
+msgstr "Smart TV"
+
+#: includes/db.php amenity seed
+msgid "Smoke alarm"
+msgstr "Detektor kouře"
+
+#: includes/db.php amenity seed
+msgid "Smoking allowed"
+msgstr "Kouření povoleno"
+
+#: includes/db.php amenity seed
+msgid "Soap"
+msgstr "Mýdlo"
+
+#: includes/db.php amenity seed
+msgid "Sound system"
+msgstr "Audiosystém"
+
+#: includes/db.php amenity seed
+msgid "Stair gate"
+msgstr "Dětská zábrana na schody"
+
+#: includes/db.php amenity seed
+msgid "Steam room"
+msgstr "Parní lázeň"
+
+#: includes/db.php amenity seed
+msgid "Step-free access"
+msgstr "Bezbariérový přístup"
+
+#: includes/db.php amenity seed
+msgid "Streaming services"
+msgstr "Streamovací služby"
+
+#: includes/db.php amenity seed
+msgid "Street parking"
+msgstr "Parkování na ulici"
+
+#: includes/db.php amenity seed
+msgid "Sun loungers"
+msgstr "Lehátka"
+
+#: includes/db.php amenity seed
+msgid "Terrace"
+msgstr "Terasa"
+
+#: includes/db.php amenity seed
+msgid "Toaster"
+msgstr "Toustovač"
+
+#: includes/db.php amenity seed
+msgid "Toilet paper"
+msgstr "Toaletní papír"
+
+#: includes/db.php amenity seed
+msgid "Towel warmer"
+msgstr "Vyhřívaný žebřík"
+
+#: includes/db.php amenity seed
+msgid "Trash bags"
+msgstr "Odpadkové pytle"
+
+#: includes/db.php amenity seed
+msgid "Underfloor heating"
+msgstr "Podlahové vytápění"
+
+#: includes/db.php amenity seed
+msgid "USB charger"
+msgstr "USB nabíječka"
+
+#: includes/db.php amenity seed
+msgid "Vacuum cleaner"
+msgstr "Vysavač"
+
+#: includes/db.php amenity seed
+msgid "Walk-in shower"
+msgstr "Sprchový kout bez vaničky"
+
+#: includes/db.php amenity seed
+msgid "Wardrobe"
+msgstr "Skříň"
+
+#: includes/db.php amenity seed
+msgid "Washing machine"
+msgstr "Pračka"
+
+#: includes/db.php amenity seed
+msgid "Water filter"
+msgstr "Vodní filtr"
+
+#: includes/db.php amenity seed
+msgid "Wheelchair accessible"
+msgstr "Vhodné pro vozíčkáře"
+
+#: includes/db.php amenity seed
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: includes/db.php amenity seed
+msgid "Wide doorway"
+msgstr "Široké dveře"
+
+#: includes/db.php amenity seed
+msgid "Wine glasses"
+msgstr "Sklenice na víno"
+
+#: includes/db.php amenity seed
+msgid "Wood stove"
+msgstr "Kamna na dřevo"
+
+#: includes/db.php amenity seed
+msgid "Xbox"
+msgstr "Xbox"
+
+#: includes/db.php amenity seed
+msgid "YouTube Premium"
+msgstr "YouTube Premium"

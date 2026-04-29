@@ -311,7 +311,7 @@ class VSTRB_Shortcodes {
 		add_shortcode('vstrb_guest_registration', [__CLASS__, 'guest_registration_form']);
 		add_shortcode('vstrb_staff_bookings', [__CLASS__, 'staff_bookings']);
 		add_shortcode('vstrb_unit_description', [__CLASS__, 'unit_description']);
-		add_shortcode('vstrb_unit_amenities', [__CLASS__, 'unit_amenities']);
+		add_shortcode('vstrb_unit_amenity_list', [__CLASS__, 'unit_amenity_list']);
 		add_shortcode('vstrb_unit_arrival_instructions', [__CLASS__, 'unit_arrival_instructions']);
 		add_shortcode('vstrb_unit_arrival_instructions_by_name', [__CLASS__, 'unit_arrival_instructions_by_name']);
 		add_shortcode('vstrb_unit_arrival_instructions_by_code', [__CLASS__, 'unit_arrival_instructions_by_code']);
@@ -545,10 +545,109 @@ class VSTRB_Shortcodes {
 		return $content !== '' ? '<div class="vstrb-unit-description">' . wp_kses_post(wpautop($content)) . '</div>' : '';
 	}
 
-	public static function unit_amenities($atts) {
-		$atts = shortcode_atts(['unit' => 0, 'language' => ''], $atts, 'vstrb_unit_amenities');
-		$content = self::resolve_unit_content((int) $atts['unit'], 'amenities', sanitize_text_field($atts['language']));
-		return $content !== '' ? '<div class="vstrb-unit-amenities">' . wp_kses_post(wpautop($content)) . '</div>' : '';
+	private static function resolve_unit_amenity_rows($unit_id, $locale = '') {
+		global $wpdb;
+		$unit_id = (int) $unit_id;
+		if (!VSTRB_DB::unit_exists($unit_id)) {
+			return [];
+		}
+		$t = VSTRB_DB::tables();
+		$lang = self::normalize_locale_code($locale);
+		if ($lang === '') {
+			$lang = self::normalize_locale_code(get_locale());
+		}
+		$amenities = $wpdb->get_results($wpdb->prepare(
+			"SELECT a.id, a.name, a.code, a.category, a.description
+			 FROM {$t['amenities']} a
+			 INNER JOIN {$t['unit_amenities']} ua ON ua.amenity_id=a.id
+			 WHERE ua.unit_id=%d AND a.is_active=1
+			 ORDER BY a.sort_order ASC, a.category ASC, a.name ASC",
+			$unit_id
+		), ARRAY_A);
+		if (!$amenities) {
+			return [];
+		}
+
+		$ids = array_map('intval', wp_list_pluck($amenities, 'id'));
+		$placeholders = implode(',', array_fill(0, count($ids), '%d'));
+		$meta_rows = $wpdb->get_results($wpdb->prepare(
+			"SELECT amenity_id, meta_key, meta_value, locale
+			 FROM {$t['amenity_meta']}
+			 WHERE amenity_id IN ({$placeholders})",
+			...$ids
+		), ARRAY_A);
+		$meta = [];
+		foreach ((array) $meta_rows as $row) {
+			$aid = (int) ($row['amenity_id'] ?? 0);
+			$key = strtolower((string) ($row['meta_key'] ?? ''));
+			$loc = self::normalize_locale_code((string) ($row['locale'] ?? ''));
+			if ($aid <= 0 || $key === '' || $loc === '') {
+				continue;
+			}
+			$meta[$aid][$key][$loc] = (string) ($row['meta_value'] ?? '');
+		}
+
+		foreach ($amenities as &$amenity) {
+			$aid = (int) ($amenity['id'] ?? 0);
+			if ($lang !== '' && !empty($meta[$aid]['label'][$lang])) {
+				$amenity['name'] = $meta[$aid]['label'][$lang];
+			} elseif (!empty($amenity['name'])) {
+				// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- Amenity names are seeded/user-defined labels with bundled PO fallbacks.
+				$amenity['name'] = __((string) $amenity['name'], 'vachr-short-term-rental-reservations');
+			}
+			if ($lang !== '' && !empty($meta[$aid]['description'][$lang])) {
+				$amenity['description'] = $meta[$aid]['description'][$lang];
+			}
+		}
+		unset($amenity);
+
+		return $amenities;
+	}
+
+	public static function unit_amenity_list($atts) {
+		$atts = shortcode_atts([
+			'unit' => 0,
+			'language' => '',
+			'show_descriptions' => '0',
+			'grouped' => '0',
+		], $atts, 'vstrb_unit_amenity_list');
+		$rows = self::resolve_unit_amenity_rows((int) $atts['unit'], sanitize_text_field($atts['language']));
+		if (!$rows) {
+			return '';
+		}
+		$show_descriptions = in_array(strtolower((string) $atts['show_descriptions']), ['1', 'yes', 'true'], true);
+		$grouped = in_array(strtolower((string) $atts['grouped']), ['1', 'yes', 'true'], true);
+		$out = '<div class="vstrb-unit-amenity-list">';
+		if ($grouped) {
+			$groups = [];
+			foreach ($rows as $row) {
+				$category = sanitize_key((string) ($row['category'] ?? 'general'));
+				$groups[$category][] = $row;
+			}
+			foreach ($groups as $category => $items) {
+				$out .= '<section class="vstrb-unit-amenity-group" data-category="' . esc_attr($category) . '"><ul>';
+				foreach ($items as $item) {
+					$out .= '<li><span>' . esc_html($item['name']) . '</span>';
+					if ($show_descriptions && !empty($item['description'])) {
+						$out .= '<small>' . esc_html($item['description']) . '</small>';
+					}
+					$out .= '</li>';
+				}
+				$out .= '</ul></section>';
+			}
+		} else {
+			$out .= '<ul>';
+			foreach ($rows as $item) {
+				$out .= '<li><span>' . esc_html($item['name']) . '</span>';
+				if ($show_descriptions && !empty($item['description'])) {
+					$out .= '<small>' . esc_html($item['description']) . '</small>';
+				}
+				$out .= '</li>';
+			}
+			$out .= '</ul>';
+		}
+		$out .= '</div>';
+		return $out;
 	}
 
 	public static function unit_arrival_instructions($atts) {

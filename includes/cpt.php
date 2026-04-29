@@ -179,6 +179,7 @@ class VSTRB_CPT {
 
 		$t = VSTRB_DB::tables();
 		self::clone_unit_table_rows($t['unit_services'], $source_id, $new_id);
+		self::clone_unit_table_rows($t['unit_amenities'], $source_id, $new_id);
 		self::clone_unit_table_rows($t['unit_contact_fields'], $source_id, $new_id);
 		self::clone_unit_table_rows($t['rates'], $source_id, $new_id, ['id', 'created_at', 'updated_at']);
 		self::bump_rates_cache_version();
@@ -231,7 +232,7 @@ class VSTRB_CPT {
 			echo '<code style="display:block;margin-bottom:2px;font-size:10px;user-select:all">' . esc_html(sprintf('[vstrb_availability_calendar unit="%d"]', (int)$post_id)) . '</code>';
 			echo '<code style="display:block;margin-bottom:2px;font-size:10px;user-select:all">' . esc_html(sprintf('[vstrb_guest_registration unit="%d"]', (int)$post_id)) . '</code>';
 			echo '<code style="display:block;margin-bottom:2px;font-size:10px;user-select:all">' . esc_html(sprintf('[vstrb_unit_description unit="%d"]', (int)$post_id)) . '</code>';
-			echo '<code style="display:block;margin-bottom:2px;font-size:10px;user-select:all">' . esc_html(sprintf('[vstrb_unit_amenities unit="%d"]', (int)$post_id)) . '</code>';
+			echo '<code style="display:block;margin-bottom:2px;font-size:10px;user-select:all">' . esc_html(sprintf('[vstrb_unit_amenity_list unit="%d"]', (int)$post_id)) . '</code>';
 			echo '<code style="display:block;margin-bottom:2px;font-size:10px;user-select:all">' . esc_html(sprintf('[vstrb_unit_arrival_instructions unit="%d"]', (int)$post_id)) . '</code>';
 			echo '<code style="display:block;margin-bottom:2px;font-size:10px;user-select:all">' . esc_html(sprintf('[vstrb_unit_bank_transfer_instructions unit="%d"]', (int)$post_id)) . '</code>';
 			echo '<code style="display:block;margin-bottom:2px;font-size:10px;user-select:all">' . esc_html('[vstrb_unit_arrival_instructions_by_code param="unit_code"]') . '</code>';
@@ -265,10 +266,10 @@ class VSTRB_CPT {
 				<li><code>match="contains"</code> - <?php esc_html_e('Allow one unique partial match when the external channel sends a longer or shorter name.', 'vachr-short-term-rental-reservations'); ?></li>
 				<li><code>fallback="TEXT"</code> - <?php esc_html_e('Text shown when no unique apartment is matched.', 'vachr-short-term-rental-reservations'); ?></li>
 			</ul>
-			<p style="margin:0 0 3px 0"><strong><?php esc_html_e('vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions', 'vachr-short-term-rental-reservations'); ?></strong></p>
+			<p style="margin:0 0 3px 0"><strong><?php esc_html_e('vstrb_unit_description / vstrb_unit_amenity_list / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions', 'vachr-short-term-rental-reservations'); ?></strong></p>
 			<ul style="list-style:disc;margin-left:20px;margin-bottom:15px">
 				<li><code>language="CODE"</code> - <?php esc_html_e('Language code for apartment content (e.g. cs, de, en or cs_CZ). If omitted, the site language is used.', 'vachr-short-term-rental-reservations'); ?></li>
-				<li><?php esc_html_e('These shortcodes display the saved apartment description, amenities, arrival instructions, or bank transfer instructions from the assigned content template and apartment-specific overrides.', 'vachr-short-term-rental-reservations'); ?></li>
+				<li><?php esc_html_e('These shortcodes display the saved apartment description, translated amenity list, arrival instructions, or bank transfer instructions.', 'vachr-short-term-rental-reservations'); ?></li>
 				<li><?php esc_html_e('Apartment-specific text has priority over the selected shared template.', 'vachr-short-term-rental-reservations'); ?></li>
 				<li><?php esc_html_e('Use [vstrb_unit_arrival_instructions_by_code] when you can put a stable apartment code into an external channel URL.', 'vachr-short-term-rental-reservations'); ?></li>
 				<li><?php esc_html_e('Use [vstrb_unit_arrival_instructions_by_name] only when the external channel can send only an accommodation name; add that exact external name to the apartment aliases.', 'vachr-short-term-rental-reservations'); ?></li>
@@ -286,7 +287,7 @@ class VSTRB_CPT {
 				<code>[vstrb_guest_registration unit="123" title="Apartment Blue House" language="en_US"]</code> <span style="color:#666"> - <?php esc_html_e('Guest registration form with a custom heading in English.', 'vachr-short-term-rental-reservations'); ?></span><br>
 				<code>[vstrb_guest_registration param="accommodation" language="en_US" fallback="Accommodation not found. Please contact us."]</code> <span style="color:#666"> - <?php esc_html_e('Guest registration form resolved from a Booking.com [PROPERTY_NAME] URL parameter.', 'vachr-short-term-rental-reservations'); ?></span><br>
 				<code>[vstrb_unit_description unit="123" language="cs"]</code> <span style="color:#666"> - <?php esc_html_e('Shows the apartment description in Czech when available.', 'vachr-short-term-rental-reservations'); ?></span><br>
-				<code>[vstrb_unit_amenities unit="123" language="de"]</code> <span style="color:#666"> - <?php esc_html_e('Shows the apartment amenities text in German when available.', 'vachr-short-term-rental-reservations'); ?></span><br>
+				<code>[vstrb_unit_amenity_list unit="123" language="de"]</code> <span style="color:#666"> - <?php esc_html_e('Shows the translated apartment amenity list in German when available.', 'vachr-short-term-rental-reservations'); ?></span><br>
 				<code>[vstrb_unit_arrival_instructions unit="123" language="en"]</code> <span style="color:#666"> - <?php esc_html_e('Shows the apartment arrival instructions in English when available.', 'vachr-short-term-rental-reservations'); ?></span><br>
 				<code>[vstrb_unit_bank_transfer_instructions unit="123" language="cs"]</code> <span style="color:#666"> - <?php esc_html_e('Shows the apartment bank transfer instructions in Czech when available.', 'vachr-short-term-rental-reservations'); ?></span><br>
 				<code>[vstrb_unit_arrival_instructions_by_code param="unit_code" language="cs" fallback="Accommodation not found. Please contact us."]</code> <span style="color:#666"> - <?php esc_html_e('Shows arrival instructions by matching the unit_code URL parameter to a public apartment code.', 'vachr-short-term-rental-reservations'); ?></span><br>
@@ -630,6 +631,8 @@ class VSTRB_CPT {
 		self::render_pricing($post);
 		echo '<hr/><h3>' . esc_html__('Services', 'vachr-short-term-rental-reservations') . '</h3>';
 		self::render_services($post);
+		echo '<hr/><h3>' . esc_html__('Amenities', 'vachr-short-term-rental-reservations') . '</h3>';
+		self::render_amenities($post);
 	}
 
 	public static function render_advanced($post) {
@@ -662,7 +665,7 @@ class VSTRB_CPT {
 		echo '<p style="margin:0 0 6px 0;color:#666">' . esc_html__('Use these examples on pages where you want to show the saved apartment content. Add language="CODE" to force a specific language.', 'vachr-short-term-rental-reservations') . '</p>';
 		echo '<div style="background:#f6f7f7;border:1px solid #dcdcde;padding:8px;margin:0">';
 		echo '<code style="display:block;margin-bottom:3px;user-select:all">' . esc_html(sprintf('[vstrb_unit_description unit="%d" language="cs"]', (int) $post->ID)) . '</code>';
-		echo '<code style="display:block;margin-bottom:3px;user-select:all">' . esc_html(sprintf('[vstrb_unit_amenities unit="%d" language="cs"]', (int) $post->ID)) . '</code>';
+		echo '<code style="display:block;margin-bottom:3px;user-select:all">' . esc_html(sprintf('[vstrb_unit_amenity_list unit="%d" language="cs"]', (int) $post->ID)) . '</code>';
 		echo '<code style="display:block;margin-bottom:3px;user-select:all">' . esc_html(sprintf('[vstrb_unit_arrival_instructions unit="%d" language="cs"]', (int) $post->ID)) . '</code>';
 		echo '<code style="display:block;margin-bottom:3px;user-select:all">' . esc_html(sprintf('[vstrb_unit_bank_transfer_instructions unit="%d" language="cs"]', (int) $post->ID)) . '</code>';
 		$example_code = get_post_meta($post->ID, '_vstrb_public_lookup_code', true);
@@ -707,7 +710,7 @@ class VSTRB_CPT {
 		echo '<p style="color:#666">' . esc_html__('Shown to guests after choosing bank transfer. Supports placeholders such as {{invoice_number}}, {{payment_amount}}, and {{payment_currency}}.', 'vachr-short-term-rental-reservations') . '</p>';
 		self::render_i18n_textareas('vstrb_bank_transfer_instructions_i18n', $bank_transfer_i18n, 5);
 		echo '</details>';
-		echo '<p style="color:#666">'.esc_html__("Set amenities in the 'Amenities' box on the right (tags).", 'vachr-short-term-rental-reservations').'</p>';
+		echo '<p style="color:#666">'.esc_html__('Use the Amenities section in Basic Apartment Settings for the translated amenity list.', 'vachr-short-term-rental-reservations').'</p>';
 
 		echo '<hr/><h3>' . esc_html__('Contact Fields', 'vachr-short-term-rental-reservations') . '</h3>';
 		self::render_contacts($post);
@@ -870,6 +873,72 @@ class VSTRB_CPT {
 		echo '</tbody></table>';
 	}
 
+	private static function amenity_category_labels() {
+		return [
+			'general' => esc_html__('General', 'vachr-short-term-rental-reservations'),
+			'connectivity' => esc_html__('Connectivity', 'vachr-short-term-rental-reservations'),
+			'entertainment' => esc_html__('Entertainment', 'vachr-short-term-rental-reservations'),
+			'comfort' => esc_html__('Comfort', 'vachr-short-term-rental-reservations'),
+			'bedroom' => esc_html__('Bedroom', 'vachr-short-term-rental-reservations'),
+			'kitchen' => esc_html__('Kitchen', 'vachr-short-term-rental-reservations'),
+			'bathroom' => esc_html__('Bathroom', 'vachr-short-term-rental-reservations'),
+			'laundry' => esc_html__('Laundry', 'vachr-short-term-rental-reservations'),
+			'outdoor' => esc_html__('Outdoor', 'vachr-short-term-rental-reservations'),
+			'wellness' => esc_html__('Wellness', 'vachr-short-term-rental-reservations'),
+			'parking' => esc_html__('Parking', 'vachr-short-term-rental-reservations'),
+			'access' => esc_html__('Access', 'vachr-short-term-rental-reservations'),
+			'accessibility' => esc_html__('Accessibility', 'vachr-short-term-rental-reservations'),
+			'family' => esc_html__('Family', 'vachr-short-term-rental-reservations'),
+			'safety' => esc_html__('Safety', 'vachr-short-term-rental-reservations'),
+			'rules' => esc_html__('Rules', 'vachr-short-term-rental-reservations'),
+		];
+	}
+
+	public static function render_amenities($post) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+		$all_amenities = $wpdb->get_results("SELECT * FROM {$t['amenities']} WHERE is_active=1 ORDER BY sort_order ASC, category ASC, name ASC");
+		$my_amenities = array_map('intval', (array) $wpdb->get_col($wpdb->prepare("SELECT amenity_id FROM {$t['unit_amenities']} WHERE unit_id=%d", $post->ID)));
+		$labels = self::amenity_category_labels();
+
+		echo '<p style="color:#666">' . esc_html__('Select amenities available in this apartment. Labels can be translated globally in Bookings -> Amenities.', 'vachr-short-term-rental-reservations') . '</p>';
+		if (!$all_amenities) {
+			echo '<p>' . esc_html__('No active amenities defined.', 'vachr-short-term-rental-reservations') . ' <a href="admin.php?page=vstrb-amenities">' . esc_html__('Add Amenities', 'vachr-short-term-rental-reservations') . '</a></p>';
+			return;
+		}
+
+		$grouped = [];
+		foreach ($all_amenities as $amenity) {
+			$category = sanitize_key((string) ($amenity->category ?? 'general'));
+			if ($category === '') {
+				$category = 'general';
+			}
+			if (!isset($grouped[$category])) {
+				$grouped[$category] = [];
+			}
+			$grouped[$category][] = $amenity;
+		}
+
+		echo '<div class="vstrb-admin-amenities-grid">';
+		foreach ($grouped as $category => $items) {
+			echo '<fieldset class="vstrb-admin-amenity-group">';
+			echo '<legend>' . esc_html($labels[$category] ?? $category) . '</legend>';
+			foreach ($items as $item) {
+				$checked = in_array((int) $item->id, $my_amenities, true) ? 'checked' : '';
+				printf(
+					'<label><input type="checkbox" name="vstrb_amenities[]" value="%d" %s> <span>%s</span> <small><code>%s</code></small></label>',
+					(int) $item->id,
+					esc_attr($checked),
+					// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- Amenity names are seeded/user-defined labels with bundled PO fallbacks.
+					esc_html(__((string) $item->name, 'vachr-short-term-rental-reservations')),
+					esc_html($item->code)
+				);
+			}
+			echo '</fieldset>';
+		}
+		echo '</div>';
+	}
+
 	public static function render_contacts($post) {
 		global $wpdb;
 		$t = VSTRB_DB::tables();
@@ -1020,6 +1089,22 @@ class VSTRB_CPT {
 						'pricing_type' => $pricing_type
 					]);
 				}
+			}
+		}
+
+		// Save Amenities
+		$wpdb->delete($t['unit_amenities'], ['unit_id' => $post_id]);
+		$posted_amenities = self::post_array('vstrb_amenities');
+		if (!empty($posted_amenities)) {
+			foreach ($posted_amenities as $amenity_id) {
+				$amenity_id = (int) $amenity_id;
+				if ($amenity_id <= 0) {
+					continue;
+				}
+				$wpdb->insert($t['unit_amenities'], [
+					'unit_id' => $post_id,
+					'amenity_id' => $amenity_id,
+				]);
 			}
 		}
 

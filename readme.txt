@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.9.13
+Stable tag: 1.9.16
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,7 @@ Need help with setup? I offer one-time WordPress setup for short-term rentals, i
 * **Invoices & Transactions:** Keep payment records, invoice numbers, billing details, payment status, and paid timestamps connected to each booking.
 * **Custom Registration Forms:** Build your own registration forms with custom fields to collect exactly the guest data you need.
 * **Custom Services with Pricing:** Offer and manage additional services (like cleaning, breakfast, or bike rentals) with their own configurable prices.
+* **Translatable Apartment Amenities:** Manage a reusable amenities catalog (Wi-Fi, Netflix, parking, wellness, kitchen equipment, safety items, and more) and assign amenities per apartment.
 * **Multilingual Apartment Content:** Manage reusable templates for apartment descriptions, amenities, and arrival instructions, with per-apartment overrides.
 * **Automated Arrival Instructions:** Send arrival instructions to confirmed guests a configurable number of days before check-in.
 * **Staff Access Rules:** Send limited booking or registration details to cleaners and staff, and expose the same limited data through a password-protected page shortcode.
@@ -205,7 +206,7 @@ If `door_pin` is empty, the guest will see `provided before arrival` instead of 
 You can display the saved content with these shortcodes:
 
 * `[vstrb_unit_description unit="YOUR_ID" language="cs"]`
-* `[vstrb_unit_amenities unit="YOUR_ID" language="cs"]`
+* `[vstrb_unit_amenity_list unit="YOUR_ID" language="cs"]`
 * `[vstrb_unit_arrival_instructions unit="YOUR_ID" language="cs"]`
 * `[vstrb_unit_arrival_instructions_by_code param="unit_code" language="cs"]`
 * `[vstrb_unit_arrival_instructions_by_name param="accommodation" language="cs"]`
@@ -299,6 +300,7 @@ Available events:
 * `registration` - email when guest registration details are submitted.
 * `arrival` - email before check-in, using the rule's days_before value.
 * `departure` - email before checkout, using the rule's days_before value.
+* `ical_cancelled` - email when a future imported iCal reservation disappears from its source feed and is treated as cancelled.
 * `all` - receive all staff emails.
 
 For a cleaner who should not see prices or guest contact details and should only receive checkout reminders, use:
@@ -329,6 +331,20 @@ Optional shortcode parameters:
 * `status="all"` - include cancelled and blocked bookings too.
 
 == Changelog ==
+
+= 1.9.16 =
+* Fixed iCal cleanup for legacy imported blocks stored as `ical_other` after provider normalization.
+* Improved the manual iCal import page so import results and feed timestamps are shown immediately after running an import.
+
+= 1.9.15 =
+* Added a translatable apartment amenities catalog with per-apartment amenity selection.
+* Expanded the default amenities catalog with TV, streaming platforms, game consoles, balcony, terrace, pool, sauna, parking, accessibility, family, kitchen, bathroom, safety, and outdoor equipment.
+* Added `[vstrb_unit_amenity_list]` for displaying translated apartment amenities.
+* Removed the legacy `[vstrb_unit_amenities]` shortcode from the public shortcode list.
+
+= 1.9.14 =
+* Added email notifications when a future imported iCal reservation disappears from the source feed and is treated as cancelled.
+* Added the `ical_cancelled` staff notification event and updated bundled translations.
 
 = 1.9.13 =
 * Added manual recipient email support for admin price offers, useful for imported iCal reservations where the channel email is not saved as the customer email.

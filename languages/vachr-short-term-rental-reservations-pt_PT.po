@@ -1,4 +1,9 @@
-#
+#: vachr-short-term-rental-reservations.php
+#: includes/cpt.php:120
+#: includes/cpt.php:121
+#: includes/cpt.php:260
+#: includes/admin.php:453
+﻿#
 msgid ""
 msgstr ""
 "Project-Id-Version: Vachr Short-Term Rental Reservations\n"
@@ -207,21 +212,26 @@ msgstr "Limpeza"
 msgid "Bed Linen"
 msgstr "Roupa de cama"
 
+#: includes/db.php amenity seed
 msgid "Towels"
 msgstr "Toalhas"
 
+#: includes/db.php amenity seed
 msgid "Parking"
 msgstr "Estacionamento"
 
+#: includes/db.php amenity seed
 msgid "Garage"
 msgstr "Garagem"
 
 msgid "Breakfast"
 msgstr "Pequeno-almoĂ§o"
 
+#: includes/db.php amenity seed
 msgid "Sauna"
 msgstr "Sauna"
 
+#: includes/db.php amenity seed
 msgid "Pool"
 msgstr "Piscina"
 
@@ -475,13 +485,6 @@ msgstr "Enviar Reserva"
 msgid "Vachr Short-Term Rental Reservations"
 msgstr "Vachr Short-Term Rental Reservations"
 
-msgid ""
-"We have received your booking request. We are looking forward to your visit "
-"and will contact you shortly."
-msgstr ""
-"Recebemos o seu pedido de reserva. Esperamos a sua visita e contactĂˇ-lo-emos"
-" em breve."
-
 msgid "Temporarily unavailable."
 msgstr "Temporariamente indisponĂ­vel."
 
@@ -607,20 +610,6 @@ msgstr "PreĂ§o por noite"
 
 msgid "Price per person (one-time)"
 msgstr "PreĂ§o por pessoa (Ăşnico)"
-
-msgid ""
-"Seasonal prices (Christmas, New Year, weekend...) can be set in the "
-"'Apartments â†’ Rates' menu. (MVP: basic UI is simple.)"
-msgstr ""
-"Os preĂ§os sazonais podem ser configurados no menu 'Apartamentos â†’ "
-"Tarifas'."
-
-msgid ""
-"Select services available for this unit. You can override price or make them"
-" mandatory."
-msgstr ""
-"Selecione os serviĂ§os disponĂ­veis. Pode substituir o preĂ§o ou tornĂˇ-los "
-"obrigatĂłrios."
 
 msgid "No active services defined."
 msgstr "Nenhum serviĂ§o ativo definido."
@@ -748,27 +737,8 @@ msgstr "Mostrar mais"
 msgid "Shortcode Guide & Examples"
 msgstr "Guia e Exemplos de Shortcodes"
 
-msgid ""
-"You can customize the calendar/form using these parameters in the shortcode:"
-msgstr ""
-"Pode personalizar o calendĂˇrio/formulĂˇrio usando estes parĂ˘metros no "
-"shortcode:"
-
 msgid "Number of months to display (e.g. 1, 3, 6, 12). Default is 1."
 msgstr "NĂşmero de meses a exibir (ex. 1, 3, 6, 12). O padrĂŁo Ă© 1."
-
-msgid ""
-"How many months to show per row (grid layout). Useful for multi-month views."
-msgstr ""
-"Quantos meses mostrar por linha (layout de grelha). Ăštil para vistas de "
-"vĂˇrios meses."
-
-msgid ""
-"Currency to use for prices (e.g. EUR, USD, CZK). Must be one of the defined "
-"active currencies."
-msgstr ""
-"Moeda a usar para os preĂ§os (ex. EUR, USD, CZK). Deve ser uma das moedas "
-"ativas definidas."
 
 msgid "Examples:"
 msgstr "Exemplos:"
@@ -781,13 +751,6 @@ msgstr "Mostra um calendĂˇrio de um ano inteiro, 4 meses por linha."
 
 msgid "Shows the booking form with prices in USD."
 msgstr "Mostra o formulĂˇrio de reserva com preĂ§os em USD."
-
-msgid ""
-"Select custom contact fields to be displayed in the booking form for this "
-"apartment."
-msgstr ""
-"Selecione campos de contacto personalizados para serem exibidos no "
-"formulĂˇrio de reserva para este apartamento."
 
 msgid "No active contact fields defined."
 msgstr "Nenhum campo de contacto ativo definido."
@@ -993,6 +956,7 @@ msgstr "Taxa turĂ­stica"
 msgid "Air Conditioning"
 msgstr "Ar condicionado"
 
+#: includes/db.php amenity seed
 msgid "TV"
 msgstr "TV"
 
@@ -1129,22 +1093,8 @@ msgstr "Raio da borda"
 msgid "Booking Received: %s"
 msgstr "Reserva recebida: %s"
 
-msgid ""
-"We received your booking request. We look forward to your visit and will "
-"contact you soon."
-msgstr ""
-"Recebemos o seu pedido de reserva. Aguardamos a sua visita e entraremos em "
-"contacto consigo em breve."
-
 msgid "iCal Export Link"
 msgstr "Link de exportaĂ§ĂŁo iCal"
-
-msgid ""
-"Use this link to sync THIS apartment to other channels (Airbnb, Booking.com,"
-" etc):"
-msgstr ""
-"Use este link para sincronizar ESTE apartamento com outros canais (Airbnb, "
-"Booking.com, etc.):"
 
 msgid "iCal feed deleted."
 msgstr "Feed iCal eliminado."
@@ -1181,24 +1131,6 @@ msgstr "ImportaĂ§ĂŁo:"
 
 msgid "Support Developer"
 msgstr "Apoiar o desenvolvedor"
-
-msgid ""
-"If you like this plugin and find it useful, please consider a small donation"
-" to support further development and maintenance. Help me keep it free!"
-msgstr ""
-"Se gosta deste plugin e o acha Ăştil, considere uma pequena doaĂ§ĂŁo para "
-"apoiar o desenvolvimento e manutenĂ§ĂŁo contĂ­nuos. Ajude-me a mantĂŞ-lo "
-"gratuito!"
-
-msgid ""
-"Need help with setup? I offer one-time WordPress setup for short-term "
-"rentals, including connection to Booking.com, Airbnb, and more for 100 EUR, "
-"plus optional yearly light support for 20 EUR."
-msgstr ""
-"Precisa de ajuda com a configuraĂ§ĂŁo? OfereĂ§o uma configuraĂ§ĂŁo Ăşnica do "
-"WordPress para alugueres de curta duraĂ§ĂŁo, incluindo ligaĂ§ĂŁo ao Booking.com,"
-" Airbnb e outros canais por 100 EUR, mais um pequeno suporte anual opcional "
-"por 20 EUR."
 
 msgid "Buy me a coffee"
 msgstr "Pague-me um cafĂ©"
@@ -1260,20 +1192,8 @@ msgstr "Moeda de referĂŞncia usada para conversĂŁo automĂˇtica."
 msgid "Currency Rates"
 msgstr "Taxas de cĂ˘mbio"
 
-msgid ""
-"Format: EUR=1,USD=1.08,CZK=24.50. Values are relative to base currency."
-msgstr ""
-"Formato: EUR=1,USD=1.08,CZK=24.50. Os valores sĂŁo relativos Ă  moeda base."
-
 msgid "Pricing (Standard Fields)"
 msgstr "PreĂ§os (campos padrĂŁo)"
-
-msgid ""
-"Set base price once and optionally auto-calculate currency prices using "
-"rates from General settings."
-msgstr ""
-"Defina o preĂ§o base uma vez e, opcionalmente, calcule automaticamente os "
-"preĂ§os em moeda usando as taxas das ConfiguraĂ§Ăµes gerais."
 
 msgid "Auto convert prices from base currency"
 msgstr "Converter automaticamente os preĂ§os a partir da moeda base"
@@ -1286,13 +1206,6 @@ msgstr "automĂˇtico"
 
 msgid "Translations (Standard Fields)"
 msgstr "TraduĂ§Ăµes (campos padrĂŁo)"
-
-msgid ""
-"Global Name and Description are above. Fill locale-specific translations "
-"below if needed."
-msgstr ""
-"O nome e a descriĂ§ĂŁo globais estĂŁo acima. Se necessĂˇrio, preencha abaixo as "
-"traduĂ§Ăµes especĂ­ficas por idioma."
 
 msgid "Locale"
 msgstr "Idioma"
@@ -1418,6 +1331,7 @@ msgstr "Remover"
 msgid "Hello,"
 msgstr "OlĂˇ,"
 
+#: includes/emails.php:269
 msgid "New guest registration received for %2$s (%1$d guest)"
 msgstr "Novo registo de hĂłspede recebido para %2$s (%1$d hĂłspede)"
 
@@ -1453,12 +1367,6 @@ msgstr "PaĂ­s:"
 
 msgid "Thank You!"
 msgstr "Obrigado!"
-
-msgid ""
-"Your registration has been submitted successfully. We look forward to your "
-"stay!"
-msgstr ""
-"O seu registo foi enviado com sucesso. Aguardamos a sua estadia com prazer!"
 
 msgid "Show guests"
 msgstr "Mostrar hĂłspedes"
@@ -1501,13 +1409,6 @@ msgstr "Mostrar preĂ§o por noite"
 
 msgid "Show discount / surcharge only"
 msgstr "Mostrar apenas desconto / sobretaxa"
-
-msgid ""
-"Controls what is shown in each calendar day cell. Per-apartment override is "
-"available in the apartment editor."
-msgstr ""
-"Controla o que Ă© exibido em cada cĂ©lula do calendĂˇrio. A substituiĂ§ĂŁo por "
-"apartamento estĂˇ disponĂ­vel no editor de apartamento."
 
 msgid "Calendar Price Badge"
 msgstr "Emblema de preĂ§o do calendĂˇrio"
@@ -1618,14 +1519,6 @@ msgstr "Editar nota de reserva importada"
 msgid "Booking updated."
 msgstr "Reserva atualizada."
 
-#: includes/admin.php:453
-msgid ""
-"Unable to save changes. The selected dates may conflict with another "
-"booking."
-msgstr ""
-"NĂŁo foi possĂ­vel salvar as alteraĂ§Ăµes. As datas selecionadas podem entrar em"
-" conflito com outra reserva."
-
 #: includes/admin.php:394
 msgid "Invalid date range."
 msgstr "PerĂ­odo invĂˇlido."
@@ -1689,40 +1582,10 @@ msgstr "ReferĂŞncia de reserva:"
 msgid "Booking Source:"
 msgstr "Fonte de reserva:"
 
-#. translators: 1: count, 2: apartment title
-#: includes/emails.php:269
-msgid "New guest registration received for %2$s (%1$d guest)"
-msgid_plural "New guest registration received for %2$s (%1$d guests)"
-msgstr[0] "Novo registro de convidado recebido para %2$s (%1$d convidado)"
-msgstr[1] "Novo registro de convidado recebido para %2$s (%1$d convidados)"
-
-#: includes/cpt.php:260
-msgid ""
-"Seasonal prices (Christmas, New Year, weekend...) can be set in the "
-"'Apartments -> Rates' menu."
-msgstr ""
-"Os preĂ§os sazonais (Natal, Ano Novo, fim de semana...) podem ser definidos "
-"no menu 'Apartamentos -> Tarifas'."
-
 #: includes/cpt.php:128
 msgid "Guest registration form with a custom heading in English."
 msgstr ""
 "FormulĂˇrio de registro de convidados com cabeĂ§alho personalizado em inglĂŞs."
-
-#: includes/cpt.php:121
-msgid ""
-"Locale code for the form language (e.g. cs_CZ, de_DE, en_US). If omitted, "
-"the site language is used."
-msgstr ""
-"CĂłdigo local para o idioma do formulĂˇrio (por exemplo, cs_CZ, de_DE, en_US)."
-" Se omitido, o idioma do site serĂˇ usado."
-
-#: includes/cpt.php:120
-msgid ""
-"Custom heading shown above the form. If omitted, the apartment name is used."
-msgstr ""
-"TĂ­tulo personalizado mostrado acima do formulĂˇrio. Se omitido, serĂˇ "
-"utilizado o nome do apartamento."
 
 #: includes/cpt.php:118
 msgid "vstrb_guest_registration"
@@ -1831,26 +1694,6 @@ msgstr "https://vachr.cz"
 msgid "Radomir Vachr"
 msgstr "Radomir Vachr"
 
-#. Description of the plugin
-#: vachr-short-term-rental-reservations.php
-msgid ""
-"A professional short-term rental booking engine for WordPress. Includes "
-"advanced seasonal pricing (Summer, Winter, Holidays), dynamic discounts, and"
-" multi-currency support. Sync effortlessly with Airbnb, Booking.com, and "
-"more via two-way iCal integration. Features a responsive frontend calendar, "
-"customizable contact fields, additional services (cleaning, parking, etc.), "
-"and automated email notifications. Lightweight, collision-protected, and "
-"fully translatable."
-msgstr ""
-"Um mecanismo profissional de reserva de aluguel de curto prazo para "
-"WordPress. Inclui preĂ§os sazonais avanĂ§ados (verĂŁo, inverno, feriados), "
-"descontos dinĂ˘micos e suporte para vĂˇrias moedas. Sincronize facilmente com "
-"Airbnb, Booking.com e muito mais atravĂ©s da integraĂ§ĂŁo bidirecional do iCal."
-" Apresenta um calendĂˇrio front-end responsivo, campos de contato "
-"personalizĂˇveis, serviĂ§os adicionais (limpeza, estacionamento, etc.) e "
-"notificaĂ§Ăµes automatizadas por e-mail. Leve, protegido contra colisĂµes e "
-"totalmente traduzĂ­vel."
-
 msgid "Add Billing Details"
 msgstr "Add Billing Details"
 
@@ -1914,13 +1757,6 @@ msgstr "Unit Price"
 msgid "Close"
 msgstr "Close"
 
-msgid ""
-"Price not available. Link this registration group to a booking with total "
-"price to print a complete invoice."
-msgstr ""
-"Price not available. Link this registration group to a booking with total "
-"price to print a complete invoice."
-
 msgid "Please provide a valid email and stay dates."
 msgstr "Please provide a valid email and stay dates."
 
@@ -1954,17 +1790,11 @@ msgstr "Edit guest"
 msgid "Save guest"
 msgstr "Save guest"
 
-msgid "Actions"
-msgstr "AĂ§Ăµes"
-
 msgid "All methods"
 msgstr "Todos os mĂ©todos"
 
 msgid "All statuses"
 msgstr "Todos os status"
-
-msgid "Apply Filters"
-msgstr "Aplicar filtros"
 
 msgid "Auto-confirm Booking After Payment"
 msgstr "Confirmar automaticamente a reserva apĂłs o pagamento"
@@ -1989,23 +1819,8 @@ msgstr "InstruĂ§Ăµes para transferĂŞncia bancĂˇria"
 msgid "Bank Webhook Token"
 msgstr "Token de webhook do banco"
 
-msgid "Billing City"
-msgstr "Cidade de cobranĂ§a"
-
-msgid "Billing Country"
-msgstr "PaĂ­s de cobranĂ§a"
-
 msgid "Billing Details"
 msgstr "Detalhes de cobranĂ§a"
-
-msgid "Billing enabled"
-msgstr "Faturamento ativado"
-
-msgid "Billing Name"
-msgstr "Nome de cobranĂ§a"
-
-msgid "Billing Street"
-msgstr "Rua de cobranĂ§a"
 
 msgid "Booking"
 msgstr "Reserva"
@@ -2019,9 +1834,6 @@ msgstr "CĂłdigo curto de pagamento do formulĂˇrio de reserva"
 msgid "Booking ID"
 msgstr "ID da reserva"
 
-msgid "Calendar"
-msgstr "CalendĂˇrio"
-
 msgid "Cash"
 msgstr "Dinheiro"
 
@@ -2031,25 +1843,6 @@ msgstr "Cartão"
 msgid "Manual"
 msgstr "Manual"
 
-msgid "Clear Filters"
-msgstr "Limpar filtros"
-
-msgid "Company ID"
-msgstr "ID da empresa"
-
-msgid ""
-"Copy Signing secret (whsec_...) from Stripe webhook details and paste it "
-"below."
-msgstr ""
-"Copie o segredo de assinatura (whsec_...) dos detalhes do webhook do Stripe "
-"e cole-o abaixo."
-
-msgid "Currency"
-msgstr "Moeda"
-
-msgid "Customer"
-msgstr "Cliente"
-
 msgid "Edit Invoice"
 msgstr "Editar fatura"
 
@@ -2058,18 +1851,6 @@ msgstr "URL do terminal:"
 
 msgid "Fill in billing details for selected payment method."
 msgstr "Preencha os detalhes de cobranĂ§a da forma de pagamento selecionada."
-
-msgid "Filters"
-msgstr "Filtros"
-
-msgid "Guest Registrations"
-msgstr "Registros de convidados"
-
-msgid "iCal Imports"
-msgstr "ImportaĂ§Ăµes iCal"
-
-msgid "Invoice"
-msgstr "Fatura"
 
 msgid "Invoice not found."
 msgstr "Fatura nĂŁo encontrada."
@@ -2101,18 +1882,8 @@ msgstr "LocalizaĂ§ĂŁo e moeda"
 msgid "Mark Paid"
 msgstr "Marcar como pago"
 
-msgid "No bookings found."
-msgstr "Nenhuma reserva encontrada."
-
 msgid "No invoices or payments found."
 msgstr "Nenhuma fatura ou pagamento encontrado."
-
-msgid ""
-"Open Stripe Dashboard -> Developers -> API keys and copy Publishable key "
-"(pk_...) and Secret key (sk_...)."
-msgstr ""
-"Abra Stripe Dashboard -> Desenvolvedores -> Chaves de API e copie a chave "
-"publicĂˇvel (pk_...) e a chave secreta (sk_...)."
 
 msgid "Open Stripe Dashboard -> Developers -> Webhooks -> Add endpoint."
 msgstr ""
@@ -2163,9 +1934,6 @@ msgstr "Chave secreta do Stripe (sk_...)."
 msgid "Select event: checkout.session.completed"
 msgstr "Selecione o evento: checkout.session.completed"
 
-msgid "Services"
-msgstr "ServiĂ§os"
-
 msgid "Settings"
 msgstr "ConfiguraĂ§Ăµes"
 
@@ -2173,18 +1941,8 @@ msgid "Shared secret token for bank callback endpoint."
 msgstr ""
 "Token secreto compartilhado para endpoint de retorno de chamada bancĂˇria."
 
-msgid ""
-"Shown after bank transfer booking submission (IBAN, variable symbol, due "
-"date, etc.)."
-msgstr ""
-"Apresentado apĂłs o envio da reserva por transferĂŞncia bancĂˇria (IBAN, "
-"sĂ­mbolo variĂˇvel, data de vencimento, etc.)."
-
 msgid "Signing secret from Stripe webhook endpoint (whsec_...)."
 msgstr "Assinando segredo do endpoint do stripe webhook (whsec_...)."
-
-msgid "Status"
-msgstr "Estado"
 
 msgid "Stripe Cancel URL"
 msgstr "URL de cancelamento de faixa"
@@ -2207,16 +1965,6 @@ msgstr "URL de sucesso de distribuiĂ§ĂŁo"
 msgid "Stripe Webhook Secret"
 msgstr "Segredo do Stripe Webhook"
 
-msgid "Styling"
-msgstr "Estilo"
-
-msgid ""
-"There was a problem with payment confirmation. Please try again or contact "
-"us."
-msgstr ""
-"Houve um problema com a confirmaĂ§ĂŁo do pagamento. Por favor, tente novamente"
-" ou entre em contato conosco."
-
 msgid "Total Amount"
 msgstr "Montante total"
 
@@ -2226,22 +1974,13 @@ msgstr "NĂŁo foi possĂ­vel marcar o pagamento como pago."
 msgid "Unable to save invoice."
 msgstr "NĂŁo foi possĂ­vel salvar a fatura."
 
-msgid "Unit"
-msgstr "Unidade"
-
 msgid "Use shortcode attributes to enable/disable payment methods per form."
 msgstr ""
 "Use atributos de shortcode para ativar/desativar mĂ©todos de pagamento por "
 "formulĂˇrio."
 
-msgid "VAT ID"
-msgstr "ID de IVA"
-
 msgid "Webhook URL"
 msgstr "URL do webhook"
-
-msgid "ZIP Code"
-msgstr "CEP"
 
 msgid "Enable credit card payments via Stripe."
 msgstr "Habilite pagamentos com cartĂŁo de crĂ©dito via Stripe."
@@ -2251,14 +1990,6 @@ msgstr "Habilite pagamentos por transferĂŞncia bancĂˇria."
 
 msgid "Enable cash payments."
 msgstr "Habilite pagamentos em dinheiro."
-
-msgid ""
-"Shows the booking form in USD with credit card (Stripe), bank transfer, and "
-"cash payments enabled, displayed as a one-column grid for 3 months."
-msgstr ""
-"Mostra o formulĂˇrio de reserva em dĂłlares americanos com cartĂŁo de crĂ©dito "
-"(Stripe), transferĂŞncia bancĂˇria e pagamentos em dinheiro habilitados, "
-"exibido como uma grade de uma coluna por 3 meses."
 
 msgid "When should this apply?"
 msgstr "Quando deve ser aplicado?"
@@ -2373,13 +2104,6 @@ msgstr "Mostrar este nome de tarifa na discrimina??o da calculadora"
 
 msgid "Rate name translations for calculator"
 msgstr "Tradu??es do nome da tarifa para a calculadora"
-
-msgid ""
-"Used only when 'Show this rate name in calculator breakdown' is enabled. "
-"Empty value = fallback to Name."
-msgstr ""
-"Usado apenas quando 'Mostrar este nome de tarifa na discrimina??o da "
-"calculadora' est? ativo. Valor vazio = usar Nome."
 
 msgid "Translated Name"
 msgstr "Nome traduzido"
@@ -2547,10 +2271,6 @@ msgstr "Dias da semana:"
 msgid "Annual dates:"
 msgstr "Datas anuais:"
 
-
-
-
-
 msgid "Apartment Content"
 msgstr "Conteúdo do apartamento"
 
@@ -2695,7 +2415,6 @@ msgstr "Chave de API do Mollie Dashboard (test_... ou live_...)."
 msgid "Shown after bank transfer booking submission (IBAN, variable symbol, due date, etc.)."
 msgstr "Apresentado após o envio da reserva por transferência bancária (IBAN, símbolo variável, data de vencimento, etc.)."
 
-
 #: includes/cpt.php
 msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions"
 msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions"
@@ -2747,9 +2466,6 @@ msgstr "Apresentado aos hóspedes depois de escolherem transferência bancária.
 msgid "Clone Apartment"
 msgstr "Clonar apartamento"
 
-msgid "Clone"
-msgstr "Clonar"
-
 msgid "Could not clone apartment."
 msgstr "Não foi possível clonar o apartamento."
 
@@ -2758,21 +2474,6 @@ msgstr "Desculpe, você não tem permissão para clonar este apartamento."
 
 msgid "Apartment cloned as a draft. Review it and publish when ready."
 msgstr "Apartamento clonado como rascunho. Revise-o e publique quando estiver pronto."
-
-msgid "Signing secret from Stripe webhook endpoint (whsec_...)."
-msgstr "Segredo de assinatura do ponto de extremidade do webhook do Stripe (whsec_...)."
-
-msgid "Stripe Cancel URL"
-msgstr "URL de cancelamento do Stripe"
-
-msgid "Stripe Success URL"
-msgstr "URL de sucesso do Stripe"
-
-msgid "Optional. Leave empty to use current booking page URL."
-msgstr "Opcional. Deixe em branco para usar a URL atual da página de reserva."
-
-msgid "Webhook URL"
-msgstr "URL do webhook"
 
 msgid "— All Apartments —"
 msgstr "— Todos os apartamentos —"
@@ -2812,7 +2513,6 @@ msgstr "Exemplo de shortcode para a pagina da equipa:"
 msgid "Guest Names"
 msgstr "Nomes dos hospedes"
 
-
 #: includes/emails.php
 msgid "Departure Tomorrow: %s"
 msgstr "Saida amanha: %s"
@@ -2821,10 +2521,21 @@ msgstr "Saida amanha: %s"
 msgid "Guests are checking out tomorrow for %s."
 msgstr "Os hospedes fazem check-out amanha em %s."
 
-
 #: includes/admin.php includes/emails.php
-msgid "Available events: new_booking, registration, arrival, departure. Use \"all\" to receive every staff email."
-msgstr "Eventos disponiveis: new_booking, registration, arrival, departure. Use \"all\" para receber todos os emails da equipa."
+msgid "Available events: new_booking, registration, arrival, departure, ical_cancelled. Use \"all\" to receive every staff email."
+msgstr "Eventos disponiveis: new_booking, registration, arrival, departure, ical_cancelled. Use \"all\" para receber todos os emails da equipa."
+
+#: includes/emails.php
+msgid "iCal Reservation Cancelled: %s"
+msgstr "Reserva iCal cancelada: %s"
+
+#: includes/emails.php
+msgid "An imported iCal reservation was cancelled for %s."
+msgstr "Uma reserva iCal importada para %s foi cancelada."
+
+#: includes/emails.php
+msgid "iCal Summary:"
+msgstr "Resumo iCal:"
 
 #: includes/admin.php includes/emails.php
 msgid "Guests are arriving tomorrow for %s."
@@ -2841,7 +2552,6 @@ msgstr "cleaner@example.com|unit,dates,guests|departure"
 #: includes/admin.php includes/emails.php
 msgid "One rule per line: email|fields|events. Fields control visible information; events control which emails are sent. The staff shortcode uses the fields part."
 msgstr "Uma regra por linha: email|fields|events. Os campos controlam a informacao visivel; os eventos controlam que emails sao enviados. O shortcode da equipa usa a parte dos campos."
-
 
 #: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
 msgid "Mollie Webhook URL"
@@ -2911,11 +2621,9 @@ msgstr "Ativar pagamentos com cartao de credito via Mollie."
 msgid "Export to CSV"
 msgstr "Exportar para CSV"
 
-
 #: includes/admin.php
 msgid "guests"
 msgstr "hospedes"
-
 
 msgid "cleaner@example.com|unit,dates,guests|departure|cs_CZ"
 msgstr "cleaner@example.com|unit,dates,guests|departure|cs_CZ"
@@ -3151,7 +2859,6 @@ msgstr "we are sending you the price offer for your stay."
 msgid "Guests:"
 msgstr "Guests:"
 
-
 #: includes/admin.php includes/emails.php
 msgid "Please enter a valid email address for the price offer."
 msgstr "Please enter a valid email address for the price offer."
@@ -3180,3 +2887,792 @@ msgstr "Price offer not found."
 msgid "Price offer link:"
 msgstr "Price offer link:"
 
+msgid "vstrb_unit_description / vstrb_unit_amenity_list / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgstr "vstrb_unit_description / vstrb_unit_amenity_list / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+
+msgid "Select amenities available in this apartment. Labels can be translated globally in Bookings -> Amenities."
+msgstr "Selecione as comodidades disponíveis neste apartamento. As etiquetas podem ser traduzidas globalmente em Reservas -> Comodidades."
+
+msgid "Connectivity"
+msgstr "Conectividade"
+
+msgid "Amenity deleted."
+msgstr "Comodidade eliminada."
+
+msgid "Family"
+msgstr "Família"
+
+msgid "Category"
+msgstr "Categoria"
+
+msgid "Safety"
+msgstr "Segurança"
+
+msgid "Removed the legacy `[vstrb_unit_amenities]` shortcode from the public shortcode list."
+msgstr "O shortcode antigo `[vstrb_unit_amenities]` foi removido da lista pública de shortcodes."
+
+msgid "Entertainment"
+msgstr "Entretenimento"
+
+msgid "Add Amenities"
+msgstr "Adicionar comodidades"
+
+msgid "Translatable Apartment Amenities:"
+msgstr "Comodidades do apartamento traduzíveis:"
+
+msgid "Outdoor"
+msgstr "Exterior"
+
+msgid "Rules"
+msgstr "Regras"
+
+msgid "These shortcodes display the saved apartment description, translated amenity list, arrival instructions, or bank transfer instructions."
+msgstr "Estes shortcodes apresentam a descrição guardada do apartamento, a lista traduzida de comodidades, as instruções de chegada ou as instruções de transferência bancária."
+
+msgid "Added a translatable apartment amenities catalog with per-apartment amenity selection."
+msgstr "Foi adicionado um catálogo traduzível de comodidades do apartamento com seleção por apartamento."
+
+msgid "Bedroom"
+msgstr "Quarto"
+
+msgid "Expanded the default amenities catalog with TV, streaming platforms, game consoles, balcony, terrace, pool, sauna, parking, accessibility, family, kitchen, bathroom, safety, and outdoor equipment."
+msgstr "O catálogo predefinido de comodidades foi expandido com TV, plataformas de streaming, consolas de jogos, varanda, terraço, piscina, sauna, estacionamento, acessibilidade, família, cozinha, casa de banho, segurança e equipamento exterior."
+
+msgid "Laundry"
+msgstr "Lavandaria"
+
+msgid "Manage a reusable amenities catalog (Wi-Fi, Netflix, parking, wellness, kitchen equipment, safety items, and more) and assign amenities per apartment."
+msgstr "Gira um catálogo reutilizável de comodidades (Wi‑Fi, Netflix, estacionamento, wellness, equipamento de cozinha, itens de segurança e mais) e atribua comodidades por apartamento."
+
+#: includes/db.php amenity seed
+msgid "Kitchen"
+msgstr "Cozinha"
+
+msgid "Added `[vstrb_unit_amenity_list]` for displaying translated apartment amenities."
+msgstr "Foi adicionado `[vstrb_unit_amenity_list]` para apresentar comodidades traduzidas do apartamento."
+
+msgid "Use the Amenities section in Basic Apartment Settings for the translated amenity list."
+msgstr "Use a secção Comodidades nas definições básicas do apartamento para a lista traduzida de comodidades."
+
+msgid "Edit Amenity"
+msgstr "Editar comodidade"
+
+msgid "Comfort"
+msgstr "Conforto"
+
+msgid "Bathroom"
+msgstr "Casa de banho"
+
+msgid "No active amenities defined."
+msgstr "Não existem comodidades ativas definidas."
+
+msgid "Add Amenity"
+msgstr "Adicionar comodidade"
+
+msgid "Accessibility"
+msgstr "Acessibilidade"
+
+msgid "Access"
+msgstr "Acesso"
+
+msgid "Wellness"
+msgstr "Wellness"
+
+msgid "Shows the translated apartment amenity list in German when available."
+msgstr "Mostra a lista traduzida de comodidades do apartamento em alemão quando disponível."
+
+#: includes/db.php amenity seed
+msgid "Accessible-height bed"
+msgstr "Accessible-height bed"
+
+#: includes/db.php amenity seed
+msgid "Accessible bathroom"
+msgstr "Accessible bathroom"
+
+#: includes/db.php amenity seed
+msgid "Air conditioning"
+msgstr "Air conditioning"
+
+#: includes/db.php amenity seed
+msgid "Air fryer"
+msgstr "Air fryer"
+
+#: includes/db.php amenity seed
+msgid "Air purifier"
+msgstr "Air purifier"
+
+#: includes/db.php amenity seed
+msgid "Amazon Prime Video"
+msgstr "Amazon Prime Video"
+
+#: includes/db.php amenity seed
+msgid "Apple TV+"
+msgstr "Apple TV+"
+
+#: includes/db.php amenity seed
+msgid "Baby bath"
+msgstr "Baby bath"
+
+#: includes/db.php amenity seed
+msgid "Baby cot"
+msgstr "Baby cot"
+
+#: includes/db.php amenity seed
+msgid "Baking sheet"
+msgstr "Baking sheet"
+
+#: includes/db.php amenity seed
+msgid "Balcony"
+msgstr "Balcony"
+
+#: includes/db.php amenity seed
+msgid "Basic cooking essentials"
+msgstr "Basic cooking essentials"
+
+#: includes/db.php amenity seed
+msgid "Basic cookware"
+msgstr "Basic cookware"
+
+#: includes/db.php amenity seed
+msgid "Bathtub"
+msgstr "Bathtub"
+
+#: includes/db.php amenity seed
+msgid "Beach essentials"
+msgstr "Beach essentials"
+
+#: includes/db.php amenity seed
+msgid "Bed linen"
+msgstr "Bed linen"
+
+#: includes/db.php amenity seed
+msgid "Bidet"
+msgstr "Bidet"
+
+#: includes/db.php amenity seed
+msgid "Bike parking"
+msgstr "Bike parking"
+
+#: includes/db.php amenity seed
+msgid "Bike storage"
+msgstr "Bike storage"
+
+#: includes/db.php amenity seed
+msgid "Blackout curtains"
+msgstr "Blackout curtains"
+
+#: includes/db.php amenity seed
+msgid "Blender"
+msgstr "Blender"
+
+#: includes/db.php amenity seed
+msgid "Bluetooth speaker"
+msgstr "Bluetooth speaker"
+
+#: includes/db.php amenity seed
+msgid "Board games"
+msgstr "Board games"
+
+#: includes/db.php amenity seed
+msgid "Books"
+msgstr "Books"
+
+#: includes/db.php amenity seed
+msgid "Cable TV"
+msgstr "Cable TV"
+
+#: includes/db.php amenity seed
+msgid "Capsule coffee machine"
+msgstr "Capsule coffee machine"
+
+#: includes/db.php amenity seed
+msgid "Carbon monoxide alarm"
+msgstr "Carbon monoxide alarm"
+
+#: includes/db.php amenity seed
+msgid "Carport"
+msgstr "Carport"
+
+#: includes/db.php amenity seed
+msgid "Cats allowed"
+msgstr "Cats allowed"
+
+#: includes/db.php amenity seed
+msgid "Ceiling fan"
+msgstr "Ceiling fan"
+
+#: includes/db.php amenity seed
+msgid "Changing table"
+msgstr "Changing table"
+
+#: includes/db.php amenity seed
+msgid "Children books and toys"
+msgstr "Children books and toys"
+
+#: includes/db.php amenity seed
+msgid "Children dinnerware"
+msgstr "Children dinnerware"
+
+#: includes/db.php amenity seed
+msgid "Children pool"
+msgstr "Children pool"
+
+#: includes/db.php amenity seed
+msgid "Cleaning supplies"
+msgstr "Cleaning supplies"
+
+#: includes/db.php amenity seed
+msgid "Clothes hangers"
+msgstr "Clothes hangers"
+
+#: includes/db.php amenity seed
+msgid "Coffee grinder"
+msgstr "Coffee grinder"
+
+#: includes/db.php amenity seed
+msgid "Coffee maker"
+msgstr "Coffee maker"
+
+#: includes/db.php amenity seed
+msgid "Conditioner"
+msgstr "Conditioner"
+
+#: includes/db.php amenity seed
+msgid "Cooktop"
+msgstr "Cooktop"
+
+#: includes/db.php amenity seed
+msgid "Dedicated workspace"
+msgstr "Dedicated workspace"
+
+#: includes/db.php amenity seed
+msgid "Desk"
+msgstr "Desk"
+
+#: includes/db.php amenity seed
+msgid "Dining table"
+msgstr "Dining table"
+
+#: includes/db.php amenity seed
+msgid "Dishes and cutlery"
+msgstr "Dishes and cutlery"
+
+#: includes/db.php amenity seed
+msgid "Dish soap"
+msgstr "Dish soap"
+
+#: includes/db.php amenity seed
+msgid "Dishwasher"
+msgstr "Dishwasher"
+
+#: includes/db.php amenity seed
+msgid "Disney+"
+msgstr "Disney+"
+
+#: includes/db.php amenity seed
+msgid "Dogs allowed"
+msgstr "Dogs allowed"
+
+#: includes/db.php amenity seed
+msgid "Doorman"
+msgstr "Doorman"
+
+#: includes/db.php amenity seed
+msgid "Dryer"
+msgstr "Dryer"
+
+#: includes/db.php amenity seed
+msgid "Drying rack"
+msgstr "Drying rack"
+
+#: includes/db.php amenity seed
+msgid "Elevator"
+msgstr "Elevator"
+
+#: includes/db.php amenity seed
+msgid "Emergency lighting"
+msgstr "Emergency lighting"
+
+#: includes/db.php amenity seed
+msgid "Espresso machine"
+msgstr "Espresso machine"
+
+#: includes/db.php amenity seed
+msgid "Ethernet connection"
+msgstr "Ethernet connection"
+
+#: includes/db.php amenity seed
+msgid "EV charger"
+msgstr "EV charger"
+
+#: includes/db.php amenity seed
+msgid "Events allowed"
+msgstr "Events allowed"
+
+#: includes/db.php amenity seed
+msgid "Extra pillows and blankets"
+msgstr "Extra pillows and blankets"
+
+#: includes/db.php amenity seed
+msgid "Fiber internet"
+msgstr "Fiber internet"
+
+#: includes/db.php amenity seed
+msgid "Fire extinguisher"
+msgstr "Fire extinguisher"
+
+#: includes/db.php amenity seed
+msgid "Fire pit"
+msgstr "Fire pit"
+
+#: includes/db.php amenity seed
+msgid "Fireplace"
+msgstr "Fireplace"
+
+#: includes/db.php amenity seed
+msgid "First aid kit"
+msgstr "First aid kit"
+
+#: includes/db.php amenity seed
+msgid "Free parking"
+msgstr "Free parking"
+
+#: includes/db.php amenity seed
+msgid "Freezer"
+msgstr "Freezer"
+
+#: includes/db.php amenity seed
+msgid "French press"
+msgstr "French press"
+
+#: includes/db.php amenity seed
+msgid "Game console"
+msgstr "Game console"
+
+#: includes/db.php amenity seed
+msgid "Garden"
+msgstr "Garden"
+
+#: includes/db.php amenity seed
+msgid "Gas stove"
+msgstr "Gas stove"
+
+#: includes/db.php amenity seed
+msgid "Grab rails"
+msgstr "Grab rails"
+
+#: includes/db.php amenity seed
+msgid "Grill"
+msgstr "Grill"
+
+#: includes/db.php amenity seed
+msgid "Gym"
+msgstr "Gym"
+
+#: includes/db.php amenity seed
+msgid "Hair dryer"
+msgstr "Hair dryer"
+
+#: includes/db.php amenity seed
+msgid "Hammock"
+msgstr "Hammock"
+
+#: includes/db.php amenity seed
+msgid "HBO Max"
+msgstr "HBO Max"
+
+#: includes/db.php amenity seed
+msgid "Heated pool"
+msgstr "Heated pool"
+
+#: includes/db.php amenity seed
+msgid "Heating"
+msgstr "Heating"
+
+#: includes/db.php amenity seed
+msgid "High-speed internet"
+msgstr "High-speed internet"
+
+#: includes/db.php amenity seed
+msgid "High chair"
+msgstr "High chair"
+
+#: includes/db.php amenity seed
+msgid "Hot tub"
+msgstr "Hot tub"
+
+#: includes/db.php amenity seed
+msgid "Humidifier"
+msgstr "Humidifier"
+
+#: includes/db.php amenity seed
+msgid "Indoor pool"
+msgstr "Indoor pool"
+
+#: includes/db.php amenity seed
+msgid "Induction cooktop"
+msgstr "Induction cooktop"
+
+#: includes/db.php amenity seed
+msgid "Infrared sauna"
+msgstr "Infrared sauna"
+
+#: includes/db.php amenity seed
+msgid "International power adapter"
+msgstr "International power adapter"
+
+#: includes/db.php amenity seed
+msgid "Iron"
+msgstr "Iron"
+
+#: includes/db.php amenity seed
+msgid "Ironing board"
+msgstr "Ironing board"
+
+#: includes/db.php amenity seed
+msgid "Jacuzzi"
+msgstr "Jacuzzi"
+
+#: includes/db.php amenity seed
+msgid "Kettle"
+msgstr "Kettle"
+
+#: includes/db.php amenity seed
+msgid "Keypad"
+msgstr "Keypad"
+
+#: includes/db.php amenity seed
+msgid "Kitchenette"
+msgstr "Kitchenette"
+
+#: includes/db.php amenity seed
+msgid "Laundry detergent"
+msgstr "Laundry detergent"
+
+#: includes/db.php amenity seed
+msgid "Lockbox"
+msgstr "Lockbox"
+
+#: includes/db.php amenity seed
+msgid "Long-term stays allowed"
+msgstr "Long-term stays allowed"
+
+#: includes/db.php amenity seed
+msgid "Luggage drop-off allowed"
+msgstr "Luggage drop-off allowed"
+
+#: includes/db.php amenity seed
+msgid "Makeup mirror"
+msgstr "Makeup mirror"
+
+#: includes/db.php amenity seed
+msgid "Massage table"
+msgstr "Massage table"
+
+#: includes/db.php amenity seed
+msgid "Microwave"
+msgstr "Microwave"
+
+#: includes/db.php amenity seed
+msgid "Mini fridge"
+msgstr "Mini fridge"
+
+#: includes/db.php amenity seed
+msgid "Monitor"
+msgstr "Monitor"
+
+#: includes/db.php amenity seed
+msgid "Mosquito nets"
+msgstr "Mosquito nets"
+
+#: includes/db.php amenity seed
+msgid "Motorcycle parking"
+msgstr "Motorcycle parking"
+
+#: includes/db.php amenity seed
+msgid "Netflix"
+msgstr "Netflix"
+
+#: includes/db.php amenity seed
+msgid "Nintendo Switch"
+msgstr "Nintendo Switch"
+
+#: includes/db.php amenity seed
+msgid "No smoking"
+msgstr "No smoking"
+
+#: includes/db.php amenity seed
+msgid "Office chair"
+msgstr "Office chair"
+
+#: includes/db.php amenity seed
+msgid "Outdoor dining area"
+msgstr "Outdoor dining area"
+
+#: includes/db.php amenity seed
+msgid "Outdoor seating"
+msgstr "Outdoor seating"
+
+#: includes/db.php amenity seed
+msgid "Outdoor shower"
+msgstr "Outdoor shower"
+
+#: includes/db.php amenity seed
+msgid "Outlet covers"
+msgstr "Outlet covers"
+
+#: includes/db.php amenity seed
+msgid "Oven"
+msgstr "Oven"
+
+#: includes/db.php amenity seed
+msgid "Paid parking"
+msgstr "Paid parking"
+
+#: includes/db.php amenity seed
+msgid "Patio"
+msgstr "Patio"
+
+#: includes/db.php amenity seed
+msgid "Pets allowed"
+msgstr "Pets allowed"
+
+#: includes/db.php amenity seed
+msgid "PlayStation"
+msgstr "PlayStation"
+
+#: includes/db.php amenity seed
+msgid "Portable fan"
+msgstr "Portable fan"
+
+#: includes/db.php amenity seed
+msgid "Portable heater"
+msgstr "Portable heater"
+
+#: includes/db.php amenity seed
+msgid "Printer"
+msgstr "Printer"
+
+#: includes/db.php amenity seed
+msgid "Private balcony"
+msgstr "Private balcony"
+
+#: includes/db.php amenity seed
+msgid "Private bathroom"
+msgstr "Private bathroom"
+
+#: includes/db.php amenity seed
+msgid "Private garden"
+msgstr "Private garden"
+
+#: includes/db.php amenity seed
+msgid "Private parking"
+msgstr "Private parking"
+
+#: includes/db.php amenity seed
+msgid "Private pool"
+msgstr "Private pool"
+
+#: includes/db.php amenity seed
+msgid "Private sauna"
+msgstr "Private sauna"
+
+#: includes/db.php amenity seed
+msgid "Private terrace"
+msgstr "Private terrace"
+
+#: includes/db.php amenity seed
+msgid "Reception"
+msgstr "Reception"
+
+#: includes/db.php amenity seed
+msgid "Refrigerator"
+msgstr "Refrigerator"
+
+#: includes/db.php amenity seed
+msgid "Rice cooker"
+msgstr "Rice cooker"
+
+#: includes/db.php amenity seed
+msgid "Room-darkening shades"
+msgstr "Room-darkening shades"
+
+#: includes/db.php amenity seed
+msgid "Safe"
+msgstr "Safe"
+
+#: includes/db.php amenity seed
+msgid "Safe deposit box"
+msgstr "Safe deposit box"
+
+#: includes/db.php amenity seed
+msgid "Salt and pepper"
+msgstr "Salt and pepper"
+
+#: includes/db.php amenity seed
+msgid "Satellite TV"
+msgstr "Satellite TV"
+
+#: includes/db.php amenity seed
+msgid "Security cameras outside"
+msgstr "Security cameras outside"
+
+#: includes/db.php amenity seed
+msgid "Self check-in"
+msgstr "Self check-in"
+
+#: includes/db.php amenity seed
+msgid "Shampoo"
+msgstr "Shampoo"
+
+#: includes/db.php amenity seed
+msgid "Shared bathroom"
+msgstr "Shared bathroom"
+
+#: includes/db.php amenity seed
+msgid "Shared pool"
+msgstr "Shared pool"
+
+#: includes/db.php amenity seed
+msgid "Shower"
+msgstr "Shower"
+
+#: includes/db.php amenity seed
+msgid "Shower chair"
+msgstr "Shower chair"
+
+#: includes/db.php amenity seed
+msgid "Shower gel"
+msgstr "Shower gel"
+
+#: includes/db.php amenity seed
+msgid "Ski storage"
+msgstr "Ski storage"
+
+#: includes/db.php amenity seed
+msgid "Smart doorbell"
+msgstr "Smart doorbell"
+
+#: includes/db.php amenity seed
+msgid "Smart lock"
+msgstr "Smart lock"
+
+#: includes/db.php amenity seed
+msgid "Smart TV"
+msgstr "Smart TV"
+
+#: includes/db.php amenity seed
+msgid "Smoke alarm"
+msgstr "Smoke alarm"
+
+#: includes/db.php amenity seed
+msgid "Smoking allowed"
+msgstr "Smoking allowed"
+
+#: includes/db.php amenity seed
+msgid "Soap"
+msgstr "Soap"
+
+#: includes/db.php amenity seed
+msgid "Sound system"
+msgstr "Sound system"
+
+#: includes/db.php amenity seed
+msgid "Stair gate"
+msgstr "Stair gate"
+
+#: includes/db.php amenity seed
+msgid "Steam room"
+msgstr "Steam room"
+
+#: includes/db.php amenity seed
+msgid "Step-free access"
+msgstr "Step-free access"
+
+#: includes/db.php amenity seed
+msgid "Streaming services"
+msgstr "Streaming services"
+
+#: includes/db.php amenity seed
+msgid "Street parking"
+msgstr "Street parking"
+
+#: includes/db.php amenity seed
+msgid "Sun loungers"
+msgstr "Sun loungers"
+
+#: includes/db.php amenity seed
+msgid "Terrace"
+msgstr "Terrace"
+
+#: includes/db.php amenity seed
+msgid "Toaster"
+msgstr "Toaster"
+
+#: includes/db.php amenity seed
+msgid "Toilet paper"
+msgstr "Toilet paper"
+
+#: includes/db.php amenity seed
+msgid "Towel warmer"
+msgstr "Towel warmer"
+
+#: includes/db.php amenity seed
+msgid "Trash bags"
+msgstr "Trash bags"
+
+#: includes/db.php amenity seed
+msgid "Underfloor heating"
+msgstr "Underfloor heating"
+
+#: includes/db.php amenity seed
+msgid "USB charger"
+msgstr "USB charger"
+
+#: includes/db.php amenity seed
+msgid "Vacuum cleaner"
+msgstr "Vacuum cleaner"
+
+#: includes/db.php amenity seed
+msgid "Walk-in shower"
+msgstr "Walk-in shower"
+
+#: includes/db.php amenity seed
+msgid "Wardrobe"
+msgstr "Wardrobe"
+
+#: includes/db.php amenity seed
+msgid "Washing machine"
+msgstr "Washing machine"
+
+#: includes/db.php amenity seed
+msgid "Water filter"
+msgstr "Water filter"
+
+#: includes/db.php amenity seed
+msgid "Wheelchair accessible"
+msgstr "Wheelchair accessible"
+
+#: includes/db.php amenity seed
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: includes/db.php amenity seed
+msgid "Wide doorway"
+msgstr "Wide doorway"
+
+#: includes/db.php amenity seed
+msgid "Wine glasses"
+msgstr "Wine glasses"
+
+#: includes/db.php amenity seed
+msgid "Wood stove"
+msgstr "Wood stove"
+
+#: includes/db.php amenity seed
+msgid "Xbox"
+msgstr "Xbox"
+
+#: includes/db.php amenity seed
+msgid "YouTube Premium"
+msgstr "YouTube Premium"

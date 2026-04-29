@@ -22,6 +22,9 @@ class VSTRB_DB {
 			'booking_days' => $p . 'vstrb_booking_days',
 			'ical_feeds' => $p . 'vstrb_ical_feeds',
 			'service_meta' => $p . 'vstrb_service_meta',
+			'amenities' => $p . 'vstrb_amenities',
+			'amenity_meta' => $p . 'vstrb_amenity_meta',
+			'unit_amenities' => $p . 'vstrb_unit_amenities',
 			'contact_fields' => $p . 'vstrb_contact_fields',
 			'contact_field_meta' => $p . 'vstrb_contact_field_meta',
 			'unit_contact_fields' => $p . 'vstrb_unit_contact_fields',
@@ -95,6 +98,33 @@ class VSTRB_DB {
 			KEY service_id (service_id)
 		) $charset;";
 
+		$sql[] = "CREATE TABLE {$t['amenities']} (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			name VARCHAR(190) NOT NULL,
+			code VARCHAR(64) NOT NULL,
+			category VARCHAR(64) NOT NULL DEFAULT 'general',
+			description TEXT NULL,
+			is_active TINYINT(1) NOT NULL DEFAULT 1,
+			sort_order INT NOT NULL DEFAULT 0,
+			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+			updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+			PRIMARY KEY  (id),
+			UNIQUE KEY code (code),
+			KEY category (category),
+			KEY is_active (is_active)
+		) $charset;";
+
+		$sql[] = "CREATE TABLE {$t['amenity_meta']} (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			amenity_id BIGINT UNSIGNED NOT NULL,
+			meta_key VARCHAR(190) NOT NULL,
+			meta_value LONGTEXT NULL,
+			locale VARCHAR(10) NULL,
+			PRIMARY KEY (id),
+			KEY amenity_id (amenity_id),
+			KEY meta_locale (meta_key, locale)
+		) $charset;";
+
 		$sql[] = "CREATE TABLE {$t['contact_fields']} (
 			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
 			field_key VARCHAR(64) NOT NULL,
@@ -139,6 +169,13 @@ class VSTRB_DB {
 			pricing_type ENUM('per_stay','per_night','per_person','per_person_night','free') NULL,
 			PRIMARY KEY (unit_id, service_id, currency),
 			KEY service_id (service_id)
+		) $charset;";
+
+		$sql[] = "CREATE TABLE {$t['unit_amenities']} (
+			unit_id BIGINT UNSIGNED NOT NULL,
+			amenity_id BIGINT UNSIGNED NOT NULL,
+			PRIMARY KEY (unit_id, amenity_id),
+			KEY amenity_id (amenity_id)
 		) $charset;";
 
 		$sql[] = "CREATE TABLE {$t['rates']} (
@@ -442,6 +479,239 @@ class VSTRB_DB {
 			$wpdb->insert($t['services'], ['name'=>'Tourist Tax', 'code'=>'TOURIST_TAX', 'pricing_type'=>'per_person_night', 'price'=>0]);
 			$wpdb->insert($t['services'], ['name'=>'Air Conditioning', 'code'=>'AIR_CONDITIONING', 'pricing_type'=>'per_stay', 'price'=>0]);
 			$wpdb->insert($t['services'], ['name'=>'WIFI', 'code'=>'WIFI', 'pricing_type'=>'per_stay', 'price'=>0]);
+		}
+
+		self::seed_common_amenities();
+	}
+
+	private static function seed_common_amenities() {
+		global $wpdb;
+		$t = self::tables();
+		$amenities = [
+			['Wi-Fi', 'WIFI', 'connectivity', 'Wi-Fi'],
+			['High-speed internet', 'HIGH_SPEED_INTERNET', 'connectivity', 'Vysokorychlostní internet'],
+			['Fiber internet', 'FIBER_INTERNET', 'connectivity', 'Optický internet'],
+			['Ethernet connection', 'ETHERNET', 'connectivity', 'Ethernet připojení'],
+			['Dedicated workspace', 'WORKSPACE', 'connectivity', 'Pracovní místo'],
+			['Desk', 'DESK', 'connectivity', 'Psací stůl'],
+			['Office chair', 'OFFICE_CHAIR', 'connectivity', 'Kancelářská židle'],
+			['Monitor', 'MONITOR', 'connectivity', 'Monitor'],
+			['Printer', 'PRINTER', 'connectivity', 'Tiskárna'],
+			['USB charger', 'USB_CHARGER', 'connectivity', 'USB nabíječka'],
+			['International power adapter', 'POWER_ADAPTER', 'connectivity', 'Mezinárodní adaptér'],
+			['TV', 'TV', 'entertainment', 'TV'],
+			['Smart TV', 'SMART_TV', 'entertainment', 'Smart TV'],
+			['Cable TV', 'CABLE_TV', 'entertainment', 'Kabelová TV'],
+			['Satellite TV', 'SATELLITE_TV', 'entertainment', 'Satelitní TV'],
+			['Netflix', 'NETFLIX', 'entertainment', 'Netflix'],
+			['HBO Max', 'HBO_MAX', 'entertainment', 'HBO Max'],
+			['Disney+', 'DISNEY_PLUS', 'entertainment', 'Disney+'],
+			['Amazon Prime Video', 'PRIME_VIDEO', 'entertainment', 'Amazon Prime Video'],
+			['Apple TV+', 'APPLE_TV_PLUS', 'entertainment', 'Apple TV+'],
+			['YouTube Premium', 'YOUTUBE_PREMIUM', 'entertainment', 'YouTube Premium'],
+			['Streaming services', 'STREAMING_SERVICES', 'entertainment', 'Streamovací služby'],
+			['Game console', 'GAME_CONSOLE', 'entertainment', 'Herní konzole'],
+			['PlayStation', 'PLAYSTATION', 'entertainment', 'PlayStation'],
+			['Xbox', 'XBOX', 'entertainment', 'Xbox'],
+			['Nintendo Switch', 'NINTENDO_SWITCH', 'entertainment', 'Nintendo Switch'],
+			['Board games', 'BOARD_GAMES', 'entertainment', 'Stolní hry'],
+			['Books', 'BOOKS', 'entertainment', 'Knihy'],
+			['Sound system', 'SOUND_SYSTEM', 'entertainment', 'Audiosystém'],
+			['Bluetooth speaker', 'BLUETOOTH_SPEAKER', 'entertainment', 'Bluetooth reproduktor'],
+			['Air conditioning', 'AIR_CONDITIONING', 'comfort', 'Klimatizace'],
+			['Heating', 'HEATING', 'comfort', 'Topení'],
+			['Underfloor heating', 'UNDERFLOOR_HEATING', 'comfort', 'Podlahové vytápění'],
+			['Portable heater', 'PORTABLE_HEATER', 'comfort', 'Přenosné topení'],
+			['Fireplace', 'FIREPLACE', 'comfort', 'Krb'],
+			['Wood stove', 'WOOD_STOVE', 'comfort', 'Kamna na dřevo'],
+			['Ceiling fan', 'CEILING_FAN', 'comfort', 'Stropní ventilátor'],
+			['Portable fan', 'PORTABLE_FAN', 'comfort', 'Přenosný ventilátor'],
+			['Humidifier', 'HUMIDIFIER', 'comfort', 'Zvlhčovač vzduchu'],
+			['Air purifier', 'AIR_PURIFIER', 'comfort', 'Čistička vzduchu'],
+			['Mosquito nets', 'MOSQUITO_NETS', 'comfort', 'Sítě proti hmyzu'],
+			['Blackout curtains', 'BLACKOUT_CURTAINS', 'comfort', 'Zatemňovací závěsy'],
+			['Wardrobe', 'WARDROBE', 'bedroom', 'Skříň'],
+			['Clothes hangers', 'HANGERS', 'bedroom', 'Ramínka'],
+			['Bed linen', 'BED_LINEN', 'bedroom', 'Ložní prádlo'],
+			['Extra pillows and blankets', 'EXTRA_PILLOWS_BLANKETS', 'bedroom', 'Polštáře a deky navíc'],
+			['Safe', 'SAFE', 'bedroom', 'Trezor'],
+			['Room-darkening shades', 'ROOM_DARKENING_SHADES', 'bedroom', 'Zatemnění pokoje'],
+			['Baby cot', 'BABY_COT', 'family', 'Dětská postýlka'],
+			['High chair', 'HIGH_CHAIR', 'family', 'Dětská židlička'],
+			['Baby bath', 'BABY_BATH', 'family', 'Dětská vanička'],
+			['Changing table', 'CHANGING_TABLE', 'family', 'Přebalovací pult'],
+			['Children books and toys', 'CHILDREN_TOYS', 'family', 'Dětské knihy a hračky'],
+			['Children dinnerware', 'CHILDREN_DINNERWARE', 'family', 'Dětské nádobí'],
+			['Stair gate', 'STAIR_GATE', 'family', 'Dětská zábrana na schody'],
+			['Outlet covers', 'OUTLET_COVERS', 'family', 'Krytky zásuvek'],
+			['Kitchen', 'KITCHEN', 'kitchen', 'Kuchyně'],
+			['Kitchenette', 'KITCHENETTE', 'kitchen', 'Kuchyňský kout'],
+			['Refrigerator', 'REFRIGERATOR', 'kitchen', 'Lednice'],
+			['Mini fridge', 'MINI_FRIDGE', 'kitchen', 'Mini lednice'],
+			['Freezer', 'FREEZER', 'kitchen', 'Mrazák'],
+			['Dishwasher', 'DISHWASHER', 'kitchen', 'Myčka nádobí'],
+			['Microwave', 'MICROWAVE', 'kitchen', 'Mikrovlnná trouba'],
+			['Oven', 'OVEN', 'kitchen', 'Trouba'],
+			['Cooktop', 'COOKTOP', 'kitchen', 'Varná deska'],
+			['Induction cooktop', 'INDUCTION_COOKTOP', 'kitchen', 'Indukční varná deska'],
+			['Gas stove', 'GAS_STOVE', 'kitchen', 'Plynový sporák'],
+			['Coffee maker', 'COFFEE_MAKER', 'kitchen', 'Kávovar'],
+			['Espresso machine', 'ESPRESSO_MACHINE', 'kitchen', 'Espresso kávovar'],
+			['Capsule coffee machine', 'CAPSULE_COFFEE_MACHINE', 'kitchen', 'Kapslový kávovar'],
+			['French press', 'FRENCH_PRESS', 'kitchen', 'French press'],
+			['Coffee grinder', 'COFFEE_GRINDER', 'kitchen', 'Mlýnek na kávu'],
+			['Kettle', 'KETTLE', 'kitchen', 'Rychlovarná konvice'],
+			['Toaster', 'TOASTER', 'kitchen', 'Toustovač'],
+			['Blender', 'BLENDER', 'kitchen', 'Mixér'],
+			['Rice cooker', 'RICE_COOKER', 'kitchen', 'Rýžovar'],
+			['Air fryer', 'AIR_FRYER', 'kitchen', 'Horkovzdušná fritéza'],
+			['Water filter', 'WATER_FILTER', 'kitchen', 'Vodní filtr'],
+			['Wine glasses', 'WINE_GLASSES', 'kitchen', 'Sklenice na víno'],
+			['Baking sheet', 'BAKING_SHEET', 'kitchen', 'Plech na pečení'],
+			['Basic cooking essentials', 'COOKING_ESSENTIALS', 'kitchen', 'Základní suroviny na vaření'],
+			['Salt and pepper', 'SALT_PEPPER', 'kitchen', 'Sůl a pepř'],
+			['Basic cookware', 'COOKWARE', 'kitchen', 'Základní nádobí'],
+			['Dishes and cutlery', 'DISHES_CUTLERY', 'kitchen', 'Nádobí a příbory'],
+			['Dining table', 'DINING_TABLE', 'kitchen', 'Jídelní stůl'],
+			['Dish soap', 'DISH_SOAP', 'kitchen', 'Prostředek na nádobí'],
+			['Trash bags', 'TRASH_BAGS', 'kitchen', 'Odpadkové pytle'],
+			['Private bathroom', 'PRIVATE_BATHROOM', 'bathroom', 'Vlastní koupelna'],
+			['Shared bathroom', 'SHARED_BATHROOM', 'bathroom', 'Sdílená koupelna'],
+			['Bathtub', 'BATHTUB', 'bathroom', 'Vana'],
+			['Shower', 'SHOWER', 'bathroom', 'Sprcha'],
+			['Walk-in shower', 'WALK_IN_SHOWER', 'bathroom', 'Sprchový kout bez vaničky'],
+			['Bidet', 'BIDET', 'bathroom', 'Bidet'],
+			['Hair dryer', 'HAIR_DRYER', 'bathroom', 'Fén'],
+			['Towels', 'TOWELS', 'bathroom', 'Ručníky'],
+			['Shampoo', 'SHAMPOO', 'bathroom', 'Šampon'],
+			['Shower gel', 'SHOWER_GEL', 'bathroom', 'Sprchový gel'],
+			['Conditioner', 'CONDITIONER', 'bathroom', 'Kondicionér'],
+			['Soap', 'SOAP', 'bathroom', 'Mýdlo'],
+			['Toilet paper', 'TOILET_PAPER', 'bathroom', 'Toaletní papír'],
+			['Towel warmer', 'TOWEL_WARMER', 'bathroom', 'Vyhřívaný žebřík'],
+			['Makeup mirror', 'MAKEUP_MIRROR', 'bathroom', 'Kosmetické zrcátko'],
+			['Washing machine', 'WASHING_MACHINE', 'laundry', 'Pračka'],
+			['Dryer', 'DRYER', 'laundry', 'Sušička'],
+			['Iron', 'IRON', 'laundry', 'Žehlička'],
+			['Ironing board', 'IRONING_BOARD', 'laundry', 'Žehlicí prkno'],
+			['Drying rack', 'DRYING_RACK', 'laundry', 'Sušák na prádlo'],
+			['Laundry detergent', 'LAUNDRY_DETERGENT', 'laundry', 'Prací prostředek'],
+			['Vacuum cleaner', 'VACUUM_CLEANER', 'laundry', 'Vysavač'],
+			['Cleaning supplies', 'CLEANING_SUPPLIES', 'laundry', 'Úklidové prostředky'],
+			['Balcony', 'BALCONY', 'outdoor', 'Balkon'],
+			['Private balcony', 'PRIVATE_BALCONY', 'outdoor', 'Soukromý balkon'],
+			['Terrace', 'TERRACE', 'outdoor', 'Terasa'],
+			['Private terrace', 'PRIVATE_TERRACE', 'outdoor', 'Soukromá terasa'],
+			['Patio', 'PATIO', 'outdoor', 'Patio'],
+			['Garden', 'GARDEN', 'outdoor', 'Zahrada'],
+			['Private garden', 'PRIVATE_GARDEN', 'outdoor', 'Soukromá zahrada'],
+			['Outdoor seating', 'OUTDOOR_SEATING', 'outdoor', 'Venkovní posezení'],
+			['Outdoor dining area', 'OUTDOOR_DINING', 'outdoor', 'Venkovní stolování'],
+			['Grill', 'GRILL', 'outdoor', 'Gril'],
+			['Fire pit', 'FIRE_PIT', 'outdoor', 'Ohniště'],
+			['Sun loungers', 'SUN_LOUNGERS', 'outdoor', 'Lehátka'],
+			['Hammock', 'HAMMOCK', 'outdoor', 'Houpací síť'],
+			['Outdoor shower', 'OUTDOOR_SHOWER', 'outdoor', 'Venkovní sprcha'],
+			['Beach essentials', 'BEACH_ESSENTIALS', 'outdoor', 'Vybavení na pláž'],
+			['Ski storage', 'SKI_STORAGE', 'outdoor', 'Úložiště lyží'],
+			['Bike storage', 'BIKE_STORAGE', 'outdoor', 'Úložiště kol'],
+			['Pool', 'POOL', 'wellness', 'Bazén'],
+			['Private pool', 'PRIVATE_POOL', 'wellness', 'Soukromý bazén'],
+			['Shared pool', 'SHARED_POOL', 'wellness', 'Sdílený bazén'],
+			['Indoor pool', 'INDOOR_POOL', 'wellness', 'Vnitřní bazén'],
+			['Heated pool', 'HEATED_POOL', 'wellness', 'Vyhřívaný bazén'],
+			['Children pool', 'CHILDREN_POOL', 'wellness', 'Dětský bazén'],
+			['Hot tub', 'HOT_TUB', 'wellness', 'Vířivka'],
+			['Jacuzzi', 'JACUZZI', 'wellness', 'Jacuzzi'],
+			['Sauna', 'SAUNA', 'wellness', 'Sauna'],
+			['Private sauna', 'PRIVATE_SAUNA', 'wellness', 'Soukromá sauna'],
+			['Infrared sauna', 'INFRARED_SAUNA', 'wellness', 'Infrasauna'],
+			['Steam room', 'STEAM_ROOM', 'wellness', 'Parní lázeň'],
+			['Gym', 'GYM', 'wellness', 'Fitness'],
+			['Massage table', 'MASSAGE_TABLE', 'wellness', 'Masážní lehátko'],
+			['Parking', 'PARKING', 'parking', 'Parkování'],
+			['Free parking', 'FREE_PARKING', 'parking', 'Parkování zdarma'],
+			['Paid parking', 'PAID_PARKING', 'parking', 'Placené parkování'],
+			['Private parking', 'PRIVATE_PARKING', 'parking', 'Soukromé parkování'],
+			['Street parking', 'STREET_PARKING', 'parking', 'Parkování na ulici'],
+			['Garage', 'GARAGE', 'parking', 'Garáž'],
+			['Carport', 'CARPORT', 'parking', 'Přístřešek pro auto'],
+			['EV charger', 'EV_CHARGER', 'parking', 'Nabíječka pro elektromobil'],
+			['Bike parking', 'BIKE_PARKING', 'parking', 'Parkování kol'],
+			['Motorcycle parking', 'MOTORCYCLE_PARKING', 'parking', 'Parkování motorek'],
+			['Self check-in', 'SELF_CHECKIN', 'access', 'Samoobslužný check-in'],
+			['Smart lock', 'SMART_LOCK', 'access', 'Chytrý zámek'],
+			['Keypad', 'KEYPAD', 'access', 'Číselný zámek'],
+			['Lockbox', 'LOCKBOX', 'access', 'Schránka na klíče'],
+			['Doorman', 'DOORMAN', 'access', 'Vrátný'],
+			['Reception', 'RECEPTION', 'access', 'Recepce'],
+			['Luggage drop-off allowed', 'LUGGAGE_DROPOFF', 'access', 'Možnost odložení zavazadel'],
+			['Elevator', 'ELEVATOR', 'accessibility', 'Výtah'],
+			['Step-free access', 'STEP_FREE_ACCESS', 'accessibility', 'Bezbariérový přístup'],
+			['Wide doorway', 'WIDE_DOORWAY', 'accessibility', 'Široké dveře'],
+			['Accessible-height bed', 'ACCESSIBLE_BED', 'accessibility', 'Bezbariérová výška postele'],
+			['Accessible bathroom', 'ACCESSIBLE_BATHROOM', 'accessibility', 'Bezbariérová koupelna'],
+			['Grab rails', 'GRAB_RAILS', 'accessibility', 'Madla'],
+			['Shower chair', 'SHOWER_CHAIR', 'accessibility', 'Sprchová židle'],
+			['Wheelchair accessible', 'WHEELCHAIR_ACCESSIBLE', 'accessibility', 'Vhodné pro vozíčkáře'],
+			['Pets allowed', 'PETS_ALLOWED', 'rules', 'Domácí mazlíčci povoleni'],
+			['Dogs allowed', 'DOGS_ALLOWED', 'rules', 'Psi povoleni'],
+			['Cats allowed', 'CATS_ALLOWED', 'rules', 'Kočky povoleny'],
+			['Smoking allowed', 'SMOKING_ALLOWED', 'rules', 'Kouření povoleno'],
+			['No smoking', 'NO_SMOKING', 'rules', 'Zákaz kouření'],
+			['Events allowed', 'EVENTS_ALLOWED', 'rules', 'Akce povoleny'],
+			['Long-term stays allowed', 'LONG_TERM_STAYS', 'rules', 'Dlouhodobé pobyty povoleny'],
+			['Smoke alarm', 'SMOKE_ALARM', 'safety', 'Detektor kouře'],
+			['Carbon monoxide alarm', 'CO_ALARM', 'safety', 'Detektor oxidu uhelnatého'],
+			['Fire extinguisher', 'FIRE_EXTINGUISHER', 'safety', 'Hasicí přístroj'],
+			['First aid kit', 'FIRST_AID_KIT', 'safety', 'Lékárnička'],
+			['Security cameras outside', 'SECURITY_CAMERAS_OUTSIDE', 'safety', 'Venkovní bezpečnostní kamery'],
+			['Smart doorbell', 'SMART_DOORBELL', 'safety', 'Chytrý zvonek'],
+			['Emergency lighting', 'EMERGENCY_LIGHTING', 'safety', 'Nouzové osvětlení'],
+			['Safe deposit box', 'SAFE_DEPOSIT_BOX', 'safety', 'Bezpečnostní schránka'],
+		];
+
+		$existing_ids = [];
+		$rows = $wpdb->get_results("SELECT id, code FROM {$t['amenities']}", ARRAY_A);
+		foreach ((array) $rows as $row) {
+			$existing_ids[(string) $row['code']] = (int) $row['id'];
+		}
+
+		foreach ($amenities as $idx => $amenity) {
+			$code = (string) $amenity[1];
+			$amenity_id = $existing_ids[$code] ?? 0;
+			if ($amenity_id <= 0) {
+				$wpdb->insert($t['amenities'], [
+					'name' => $amenity[0],
+					'code' => $code,
+					'category' => $amenity[2],
+					'sort_order' => ($idx + 1) * 10,
+				]);
+				$amenity_id = (int) $wpdb->insert_id;
+				$existing_ids[$code] = $amenity_id;
+			}
+			if ($amenity_id > 0) {
+				$cs_label = $wpdb->get_row($wpdb->prepare(
+					"SELECT id, meta_value FROM {$t['amenity_meta']} WHERE amenity_id=%d AND meta_key=%s AND locale=%s LIMIT 1",
+					$amenity_id,
+					'label',
+					'cs'
+				), ARRAY_A);
+				if (empty($cs_label['id'])) {
+					$wpdb->insert($t['amenity_meta'], [
+						'amenity_id' => $amenity_id,
+						'meta_key' => 'label',
+						'meta_value' => $amenity[3],
+						'locale' => 'cs',
+					]);
+				} elseif ((string) $cs_label['meta_value'] !== (string) $amenity[3]) {
+					$wpdb->update(
+						$t['amenity_meta'],
+						['meta_value' => $amenity[3]],
+						['id' => (int) $cs_label['id']]
+					);
+				}
+			}
 		}
 	}
 

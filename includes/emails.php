@@ -807,6 +807,70 @@ class VSTRB_Emails {
 		return $sent_any;
 	}
 
+	private static function notify_staff_ical_cancelled($booking) {
+		if (!$booking || empty($booking->id)) {
+			return false;
+		}
+		$rules = VSTRB_Staff_Access::get_rules();
+		if (empty($rules)) {
+			return false;
+		}
+
+		$sent_any = false;
+		foreach ($rules as $rule) {
+			if (!VSTRB_Staff_Access::wants_event($rule, 'ical_cancelled')) {
+				continue;
+			}
+			$switched_locale = self::maybe_switch_staff_locale($rule);
+			$unit_title = get_the_title((int) $booking->unit_id);
+			/* translators: %s: apartment title */
+			$subject = sprintf(__('iCal Reservation Cancelled: %s', 'vachr-short-term-rental-reservations'), $unit_title);
+			/* translators: %s: apartment title */
+			$message = sprintf(__('An imported iCal reservation was cancelled for %s.', 'vachr-short-term-rental-reservations'), $unit_title) . "\n\n";
+			foreach (VSTRB_Staff_Access::booking_lines($booking, $rule) as $label => $value) {
+				$message .= $label . ': ' . $value . "\n";
+			}
+			$sent = wp_mail($rule['email'], $subject, $message);
+			$sent_any = $sent || $sent_any;
+			self::maybe_restore_staff_locale($switched_locale);
+		}
+		return $sent_any;
+	}
+
+	public static function notify_ical_booking_cancelled($booking) {
+		if (!$booking || empty($booking->id)) {
+			return false;
+		}
+
+		self::notify_staff_ical_cancelled($booking);
+
+		$admin_email = self::safe_email_recipient(get_option('admin_email'));
+		if ($admin_email === '') {
+			return false;
+		}
+		$unit_title = get_the_title((int) $booking->unit_id);
+		/* translators: %s: apartment title */
+		$subject = sprintf(__('iCal Reservation Cancelled: %s', 'vachr-short-term-rental-reservations'), $unit_title);
+		/* translators: %s: apartment title */
+		$message = sprintf(__('An imported iCal reservation was cancelled for %s.', 'vachr-short-term-rental-reservations'), $unit_title) . "\n\n";
+		$message .= __('Details:', 'vachr-short-term-rental-reservations') . "\n";
+		$message .= __('Unit:', 'vachr-short-term-rental-reservations') . ' ' . $unit_title . "\n";
+		$message .= __('Dates:', 'vachr-short-term-rental-reservations') . ' ' . self::safe_text($booking->date_from ?? '') . ' to ' . self::safe_text($booking->date_to ?? '') . "\n";
+		$message .= __('Booking Source:', 'vachr-short-term-rental-reservations') . ' ' . self::safe_text($booking->source ?? '') . "\n";
+		if (!empty($booking->external_booking_id)) {
+			$message .= __('Booking Reference:', 'vachr-short-term-rental-reservations') . ' ' . self::safe_text($booking->external_booking_id) . "\n";
+		}
+		if (!empty($booking->ical_summary)) {
+			$message .= __('iCal Summary:', 'vachr-short-term-rental-reservations') . ' ' . self::safe_text($booking->ical_summary) . "\n";
+		}
+		if (!empty($booking->ical_uid)) {
+			$message .= 'UID: ' . self::safe_text($booking->ical_uid) . "\n";
+		}
+		$message .= "\n" . __('Manage bookings:', 'vachr-short-term-rental-reservations') . ' ' . admin_url('admin.php?page=vstrb');
+
+		return (bool) wp_mail($admin_email, $subject, $message);
+	}
+
 	private static function notify_staff_guest_registration_group($unit_id, array $regs, $date_from, $date_to, $email) {
 		$rules = VSTRB_Staff_Access::get_rules();
 		if (empty($rules)) {
