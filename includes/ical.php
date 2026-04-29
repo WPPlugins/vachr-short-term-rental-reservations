@@ -55,6 +55,29 @@ class VSTRB_iCal {
 		return sanitize_text_field($provider_raw);
 	}
 
+	private static function source_aliases_for_provider($provider) {
+		$provider = sanitize_text_field((string) $provider);
+		$sources = [];
+		if ($provider !== '') {
+			$sources[] = 'ical_' . $provider;
+		}
+
+		$legacy_aliases = [
+			'e_chalupy' => ['ical_e-chalupy', 'ical_e-chalupy.cz', 'ical_echalupy'],
+			'airbnb' => ['ical_airbnb.com'],
+			'booking' => ['ical_booking.com', 'ical_booking_com'],
+		];
+		if (isset($legacy_aliases[$provider])) {
+			$sources = array_merge($sources, $legacy_aliases[$provider]);
+		}
+
+		if ($provider !== '' && $provider !== 'other') {
+			$sources[] = 'ical_other';
+		}
+
+		return array_values(array_unique(array_filter($sources)));
+	}
+
 	public static function export($req) {
 		global $wpdb;
 		$t = VSTRB_DB::tables();
@@ -247,7 +270,7 @@ class VSTRB_iCal {
 			WHERE unit_id=%d
 			  AND source IN ({$source_placeholders})
 			  AND status='blocked'
-			  AND date_from >= %s";
+			  AND date_to > %s";
 
 		if (!empty($keep_ids)) {
 			$keep_placeholders = implode(', ', array_fill(0, count($keep_ids), '%d'));
@@ -286,14 +309,30 @@ class VSTRB_iCal {
 	}
 
 	public static function cleanup_future_blocks_for_provider($unit_id, $provider, $keep_booking_ids = [], $send_cancellation_notifications = false) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+
+		$unit_id = (int) $unit_id;
 		$provider = sanitize_text_field((string) $provider);
 		if ($provider === '') {
 			return 0;
 		}
 
+		$sources = self::source_aliases_for_provider($provider);
+		if ($provider !== 'other') {
+			$active_other_feeds = (int) $wpdb->get_var($wpdb->prepare(
+				"SELECT COUNT(*) FROM {$t['ical_feeds']} WHERE unit_id=%d AND provider=%s AND is_active=1",
+				$unit_id,
+				'other'
+			));
+			if ($active_other_feeds > 0) {
+				$sources = array_values(array_diff($sources, ['ical_other']));
+			}
+		}
+
 		return self::cleanup_future_blocks_for_sources(
 			$unit_id,
-			['ical_' . $provider],
+			$sources,
 			$keep_booking_ids,
 			$send_cancellation_notifications
 		);
@@ -462,10 +501,7 @@ class VSTRB_iCal {
 		$t = VSTRB_DB::tables();
 		$count = 0;
 		$source = 'ical_' . $provider;
-		$source_aliases = [$source];
-		if ($source !== 'ical_other') {
-			$source_aliases[] = 'ical_other';
-		}
+		$source_aliases = self::source_aliases_for_provider($provider);
 		$existing_by_uid = [];
 		$existing_by_range = [];
 		$existing_block_by_id = [];
@@ -660,15 +696,15 @@ class VSTRB_iCal {
 			$count++;
 		}
 
-		$cleanup_sources = [$source];
+		$cleanup_sources = $source_aliases;
 		if ($source !== 'ical_other') {
 			$active_other_feeds = (int) $wpdb->get_var($wpdb->prepare(
 				"SELECT COUNT(*) FROM {$t['ical_feeds']} WHERE unit_id=%d AND provider=%s AND is_active=1",
 				(int) $unit_id,
 				'other'
 			));
-			if ($active_other_feeds === 0) {
-				$cleanup_sources[] = 'ical_other';
+			if ($active_other_feeds > 0) {
+				$cleanup_sources = array_values(array_diff($cleanup_sources, ['ical_other']));
 			}
 		}
 

@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.9.16
+Stable tag: 1.9.17
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -332,9 +332,13 @@ Optional shortcode parameters:
 
 == Changelog ==
 
+= 1.9.17 =
+* Fixed iCal cleanup for e-chalupy imports stored under legacy provider source variants.
+* Removed stale imported blocks whose stay has not ended yet when they disappear from the source feed.
+* Improved the manual iCal import page so import results and feed timestamps are shown immediately after running an import.
+
 = 1.9.16 =
 * Fixed iCal cleanup for legacy imported blocks stored as `ical_other` after provider normalization.
-* Improved the manual iCal import page so import results and feed timestamps are shown immediately after running an import.
 
 = 1.9.15 =
 * Added a translatable apartment amenities catalog with per-apartment amenity selection.
