@@ -238,7 +238,7 @@ class VSTRB_Shortcodes {
 		}, $content);
 	}
 
-	private static function resolve_unit_content($unit_id, $field, $locale = '') {
+	private static function resolve_unit_content($unit_id, $field, $locale = '', $context = []) {
 		$unit_id = (int) $unit_id;
 		if (!VSTRB_DB::unit_exists($unit_id)) {
 			return '';
@@ -264,11 +264,11 @@ class VSTRB_Shortcodes {
 		$values = get_post_meta($unit_id, $meta_map[$field], true);
 		if (is_array($values)) {
 			if ($lang !== '' && !empty($values[$lang])) {
-				return self::apply_unit_placeholders((string) $values[$lang], $unit_id, $lang);
+				return self::apply_unit_placeholders((string) $values[$lang], $unit_id, $lang, $context);
 			}
 			foreach ($values as $value) {
 				if (trim(wp_strip_all_tags((string) $value)) !== '') {
-					return self::apply_unit_placeholders((string) $value, $unit_id, $lang);
+					return self::apply_unit_placeholders((string) $value, $unit_id, $lang, $context);
 				}
 			}
 		}
@@ -279,25 +279,25 @@ class VSTRB_Shortcodes {
 			$template_values = $templates[$template_id][$field] ?? [];
 			if (is_array($template_values)) {
 				if ($lang !== '' && !empty($template_values[$lang])) {
-					return self::apply_unit_placeholders((string) $template_values[$lang], $unit_id, $lang);
+					return self::apply_unit_placeholders((string) $template_values[$lang], $unit_id, $lang, $context);
 				}
 				foreach ($template_values as $value) {
 					if (trim(wp_strip_all_tags((string) $value)) !== '') {
-						return self::apply_unit_placeholders((string) $value, $unit_id, $lang);
+						return self::apply_unit_placeholders((string) $value, $unit_id, $lang, $context);
 					}
 				}
 			}
 		}
 
 		if ($field === 'instructions') {
-			return self::apply_unit_placeholders((string) get_post_meta($unit_id, '_vstrb_instructions', true), $unit_id, $lang);
+			return self::apply_unit_placeholders((string) get_post_meta($unit_id, '_vstrb_instructions', true), $unit_id, $lang, $context);
 		}
 		if ($field === 'description') {
 			$post = get_post($unit_id);
-			return $post ? self::apply_unit_placeholders((string) $post->post_content, $unit_id, $lang) : '';
+			return $post ? self::apply_unit_placeholders((string) $post->post_content, $unit_id, $lang, $context) : '';
 		}
 		if ($field === 'bank_transfer_instructions') {
-			return self::apply_unit_placeholders((string) get_option('vstrb_payment_bank_details', ''), $unit_id, $lang);
+			return self::apply_unit_placeholders((string) get_option('vstrb_payment_bank_details', ''), $unit_id, $lang, $context);
 		}
 		return '';
 	}
@@ -315,6 +315,7 @@ class VSTRB_Shortcodes {
 		add_shortcode('vstrb_unit_arrival_instructions', [__CLASS__, 'unit_arrival_instructions']);
 		add_shortcode('vstrb_unit_arrival_instructions_by_name', [__CLASS__, 'unit_arrival_instructions_by_name']);
 		add_shortcode('vstrb_unit_arrival_instructions_by_code', [__CLASS__, 'unit_arrival_instructions_by_code']);
+		add_shortcode('vstrb_unit_arrival_instructions_by_reservation', [__CLASS__, 'unit_arrival_instructions_by_reservation']);
 		add_shortcode('vstrb_unit_bank_transfer_instructions', [__CLASS__, 'unit_bank_transfer_instructions']);
 	}
 
@@ -717,6 +718,249 @@ class VSTRB_Shortcodes {
 		}
 
 		$out = '<div class="vstrb-unit-arrival-instructions vstrb-unit-arrival-instructions-by-code">';
+		if (self::parse_bool_shortcode_att($atts['show_title'], false)) {
+			$out .= '<h3>' . esc_html(get_the_title($unit_id)) . '</h3>';
+		}
+		$out .= wp_kses_post(wpautop($content)) . '</div>';
+		return $out;
+	}
+
+	private static function normalize_shortcode_date($value) {
+		$value = sanitize_text_field((string) $value);
+		if ($value === '') {
+			return '';
+		}
+		$timestamp = strtotime($value);
+		if (!$timestamp) {
+			return '';
+		}
+		$date = gmdate('Y-m-d', $timestamp);
+		return preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) ? $date : '';
+	}
+
+	private static function normalize_guest_lookup_text($value) {
+		$value = wp_strip_all_tags((string) $value);
+		$value = html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+		$value = remove_accents($value);
+		$value = strtolower($value);
+		$value = preg_replace('/[^a-z0-9]+/', ' ', $value);
+		return trim((string) preg_replace('/\s+/', ' ', (string) $value));
+	}
+
+	private static function guest_name_matches($row_first, $row_last, $first_name, $last_name) {
+		$first_name = self::normalize_guest_lookup_text($first_name);
+		$last_name = self::normalize_guest_lookup_text($last_name);
+		if ($first_name === '' && $last_name === '') {
+			return true;
+		}
+		$row_first = self::normalize_guest_lookup_text($row_first);
+		$row_last = self::normalize_guest_lookup_text($row_last);
+		$row_full = trim($row_first . ' ' . $row_last);
+		$needle_full = trim($first_name . ' ' . $last_name);
+
+		if ($first_name !== '' && $last_name !== '') {
+			return ($row_first === $first_name && $row_last === $last_name) || $row_full === $needle_full;
+		}
+		if ($first_name !== '') {
+			return $row_first === $first_name || $row_full === $first_name;
+		}
+		return $row_last === $last_name || $row_full === $last_name;
+	}
+
+	private static function booking_context_from_row($booking, $first_name = '', $last_name = '') {
+		if (!$booking) {
+			return [];
+		}
+		$first_name = $first_name !== '' ? $first_name : (string) ($booking->customer_name ?? '');
+		$last_name = $last_name !== '' ? $last_name : (string) ($booking->customer_lastname ?? '');
+		return [
+			'booking_id' => (string) (int) ($booking->id ?? 0),
+			'guest_name' => trim($first_name . ' ' . $last_name),
+			'guest_first_name' => $first_name,
+			'guest_last_name' => $last_name,
+			'guest_email' => (string) ($booking->customer_email ?? ''),
+			'date_from' => (string) ($booking->date_from ?? ''),
+			'date_to' => (string) ($booking->date_to ?? ''),
+		];
+	}
+
+	private static function find_arrival_instruction_match($date_from, $date_to, $first_name = '', $last_name = '', $unit_id = 0) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+		$bookings_table = self::safe_table_name($t['bookings'] ?? '');
+		$registrations_table = self::safe_table_name($t['guest_registrations'] ?? '');
+		if ($bookings_table === '' || $date_from === '' || $date_to === '') {
+			return null;
+		}
+
+		$where = ["date_from = %s", "date_to = %s", "status <> 'cancelled'"];
+		$params = [$date_from, $date_to];
+		if ($unit_id > 0) {
+			$where[] = 'unit_id = %d';
+			$params[] = (int) $unit_id;
+		}
+		$where_sql = implode(' AND ', $where);
+		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table query with validated table name.
+			$wpdb->prepare(
+				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table name is validated and WHERE fragments are static placeholders.
+				"SELECT * FROM {$bookings_table} WHERE {$where_sql} ORDER BY id ASC LIMIT 50",
+				...$params
+			)
+		);
+		$matches = [];
+		foreach ((array) $rows as $booking) {
+			if (self::guest_name_matches($booking->customer_name ?? '', $booking->customer_lastname ?? '', $first_name, $last_name)) {
+				$matches['booking:' . (int) $booking->id] = [
+					'unit_id' => (int) ($booking->unit_id ?? 0),
+					'context' => self::booking_context_from_row($booking),
+				];
+			}
+		}
+
+		if ($registrations_table !== '') {
+			$reg_where = ['gr.date_from = %s', 'gr.date_to = %s'];
+			$reg_params = [$date_from, $date_to];
+			if ($unit_id > 0) {
+				$reg_where[] = 'gr.unit_id = %d';
+				$reg_params[] = (int) $unit_id;
+			}
+			$reg_where_sql = implode(' AND ', $reg_where);
+			$regs = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table query with validated table names.
+				$wpdb->prepare(
+					// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table names are validated and WHERE fragments are static placeholders.
+					"SELECT gr.*, b.id AS linked_booking_id, b.unit_id AS linked_unit_id, b.customer_email, b.customer_name, b.customer_lastname
+					 FROM {$registrations_table} gr
+					 LEFT JOIN {$bookings_table} b ON b.id = gr.booking_id AND b.status <> 'cancelled'
+					 WHERE {$reg_where_sql}
+					 ORDER BY gr.id ASC
+					 LIMIT 20",
+					...$reg_params
+				)
+			);
+			foreach ((array) $regs as $reg) {
+				if (!self::guest_name_matches($reg->first_name ?? '', $reg->last_name ?? '', $first_name, $last_name)) {
+					continue;
+				}
+				$matched_unit_id = (int) ($reg->linked_unit_id ?? 0);
+				if ($matched_unit_id <= 0) {
+					$matched_unit_id = (int) ($reg->unit_id ?? 0);
+				}
+				$key = ((int) ($reg->linked_booking_id ?? 0) > 0)
+					? 'booking:' . (int) $reg->linked_booking_id
+					: 'registration:' . (int) ($reg->id ?? 0);
+				$matches[$key] = [
+					'unit_id' => $matched_unit_id,
+					'context' => [
+						'booking_id' => (string) (int) ($reg->linked_booking_id ?? 0),
+						'guest_name' => trim((string) ($reg->first_name ?? '') . ' ' . (string) ($reg->last_name ?? '')),
+						'guest_first_name' => (string) ($reg->first_name ?? ''),
+						'guest_last_name' => (string) ($reg->last_name ?? ''),
+						'guest_email' => (string) ($reg->email ?? ($reg->customer_email ?? '')),
+						'date_from' => (string) ($reg->date_from ?? ''),
+						'date_to' => (string) ($reg->date_to ?? ''),
+					],
+				];
+			}
+		}
+
+		$unit_matches = [];
+		foreach ($matches as $match) {
+			$match_unit_id = (int) ($match['unit_id'] ?? 0);
+			if ($match_unit_id > 0) {
+				$unit_matches[$match_unit_id] = $match;
+			}
+		}
+
+		return count($unit_matches) === 1 ? reset($unit_matches) : null;
+	}
+
+	private static function find_first_unit_with_arrival_instructions($locale = '') {
+		$units = get_posts([
+			'post_type' => 'vstrb_unit',
+			'post_status' => ['publish', 'private', 'draft', 'pending', 'future'],
+			'posts_per_page' => -1,
+			'fields' => 'ids',
+			'orderby' => 'title',
+			'order' => 'ASC',
+			'no_found_rows' => true,
+		]);
+
+		foreach ((array) $units as $unit_id) {
+			$content = self::resolve_unit_content((int) $unit_id, 'instructions', $locale);
+			if (trim(wp_strip_all_tags((string) $content)) !== '') {
+				return (int) $unit_id;
+			}
+		}
+		return 0;
+	}
+
+	public static function unit_arrival_instructions_by_reservation($atts) {
+		$atts = shortcode_atts([
+			'unit' => 0,
+			'date_from_param' => 'date_from',
+			'date_to_param' => 'date_to',
+			'first_name_param' => 'first_name',
+			'last_name_param' => 'last_name',
+			'date_from' => '',
+			'date_to' => '',
+			'first_name' => '',
+			'last_name' => '',
+			'language' => '',
+			'show_title' => '0',
+			'fallback' => '',
+		], $atts, 'vstrb_unit_arrival_instructions_by_reservation');
+
+		$date_from = self::normalize_shortcode_date((string) $atts['date_from']);
+		if ($date_from === '') {
+			$date_from = self::normalize_shortcode_date(self::get_text_query_param((string) $atts['date_from_param']));
+		}
+		$date_to = self::normalize_shortcode_date((string) $atts['date_to']);
+		if ($date_to === '') {
+			$date_to = self::normalize_shortcode_date(self::get_text_query_param((string) $atts['date_to_param']));
+		}
+		$first_name = sanitize_text_field((string) $atts['first_name']);
+		if ($first_name === '') {
+			$first_name = self::get_text_query_param((string) $atts['first_name_param']);
+		}
+		$last_name = sanitize_text_field((string) $atts['last_name']);
+		if ($last_name === '') {
+			$last_name = self::get_text_query_param((string) $atts['last_name_param']);
+		}
+		$locale = sanitize_text_field((string) $atts['language']);
+		$unit_id = 0;
+		$context = [];
+
+		if ($date_from !== '' && $date_to !== '' && $date_to > $date_from) {
+			$match = self::find_arrival_instruction_match($date_from, $date_to, $first_name, $last_name, max(0, (int) $atts['unit']));
+			if ($match) {
+				$unit_id = (int) ($match['unit_id'] ?? 0);
+				$context = is_array($match['context'] ?? null) ? $match['context'] : [];
+			}
+		}
+
+		if ($unit_id <= 0) {
+			$unit_id = self::find_first_unit_with_arrival_instructions($locale);
+			$context = [
+				'guest_name' => trim($first_name . ' ' . $last_name),
+				'guest_first_name' => $first_name,
+				'guest_last_name' => $last_name,
+				'date_from' => $date_from,
+				'date_to' => $date_to,
+			];
+		}
+
+		if ($unit_id <= 0) {
+			$fallback = (string) $atts['fallback'];
+			return $fallback !== '' ? '<div class="vstrb-unit-arrival-instructions vstrb-unit-arrival-instructions-missing">' . wp_kses_post(wpautop($fallback)) . '</div>' : '';
+		}
+
+		$content = self::resolve_unit_content($unit_id, 'instructions', $locale, $context);
+		if ($content === '') {
+			$fallback = (string) $atts['fallback'];
+			return $fallback !== '' ? '<div class="vstrb-unit-arrival-instructions vstrb-unit-arrival-instructions-missing">' . wp_kses_post(wpautop($fallback)) . '</div>' : '';
+		}
+
+		$out = '<div class="vstrb-unit-arrival-instructions vstrb-reservation-arrival-instructions">';
 		if (self::parse_bool_shortcode_att($atts['show_title'], false)) {
 			$out .= '<h3>' . esc_html(get_the_title($unit_id)) . '</h3>';
 		}

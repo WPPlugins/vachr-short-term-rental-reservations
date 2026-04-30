@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.9.17
+Stable tag: 1.9.18
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -210,6 +210,7 @@ You can display the saved content with these shortcodes:
 * `[vstrb_unit_arrival_instructions unit="YOUR_ID" language="cs"]`
 * `[vstrb_unit_arrival_instructions_by_code param="unit_code" language="cs"]`
 * `[vstrb_unit_arrival_instructions_by_name param="accommodation" language="cs"]`
+* `[vstrb_unit_arrival_instructions_by_reservation]`
 
 If the `language` attribute is omitted, the site language is used. Apartment-specific text has priority over the selected template.
 
@@ -237,6 +238,26 @@ Optional parameters:
 In the apartment editor, enable **Email arrival instructions automatically before check-in** and set **Send days before arrival**.
 
 The daily WordPress cron checks confirmed bookings with a customer email address. If arrival instructions exist for the apartment, the guest receives an email with the apartment description, amenities, and arrival instructions in the saved booking language when available. Each booking is marked after sending so the instructions are not sent repeatedly.
+
+To display arrival instructions by matching a guest stay, use:
+`[vstrb_unit_arrival_instructions_by_reservation]`
+
+The shortcode reads arrival date, departure date, first name, and last name from URL parameters. It looks for one matching apartment through bookings and linked guest registrations, then displays that apartment's arrival instructions. If no unique match is found, it displays the first apartment with available instructions in alphabetical order.
+
+Optional parameters:
+
+* `unit="ID"` - limit matching to one apartment, useful when date combinations may repeat across apartments.
+* `date_from_param="date_from"` - URL parameter containing arrival.
+* `date_to_param="date_to"` - URL parameter containing departure.
+* `first_name_param="first_name"` - URL parameter containing first name.
+* `last_name_param="last_name"` - URL parameter containing last name.
+* `date_from="YYYY-MM-DD"` - fixed arrival date instead of a URL parameter.
+* `date_to="YYYY-MM-DD"` - fixed departure date instead of a URL parameter.
+* `first_name="TEXT"` - fixed first name instead of a URL parameter.
+* `last_name="TEXT"` - fixed last name instead of a URL parameter.
+* `language="cs"` - language used for apartment instructions.
+* `show_title="1"` - show the matched or fallback apartment title above the instructions.
+* `fallback="TEXT"` - text shown when no apartment has arrival instructions.
 
 = Can I pre-fill the guest registration form from a URL? =
 Yes. The `[vstrb_guest_registration]` shortcode reads the following GET parameters and pre-fills the corresponding form fields:
@@ -331,6 +352,10 @@ Optional shortcode parameters:
 * `status="all"` - include cancelled and blocked bookings too.
 
 == Changelog ==
+
+= 1.9.18 =
+* Added `[vstrb_unit_arrival_instructions_by_reservation]` for displaying apartment arrival instructions by matching stay dates and guest name against bookings and linked guest registrations.
+* Added alphabetical fallback to the first apartment with arrival instructions when no unique reservation or registration match is found.
 
 = 1.9.17 =
 * Fixed iCal cleanup for e-chalupy imports stored under legacy provider source variants.
