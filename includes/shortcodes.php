@@ -725,17 +725,52 @@ class VSTRB_Shortcodes {
 		return $out;
 	}
 
-	private static function normalize_shortcode_date($value) {
+	private static function add_shortcode_date_candidate(&$dates, $year, $month, $day) {
+		$year = (int) $year;
+		$month = (int) $month;
+		$day = (int) $day;
+		if ($year > 0 && $year < 100) {
+			$year += $year >= 70 ? 1900 : 2000;
+		}
+		if ($year < 1900 || $year > 2100 || !checkdate($month, $day, $year)) {
+			return;
+		}
+		$dates[sprintf('%04d-%02d-%02d', $year, $month, $day)] = true;
+	}
+
+	private static function parse_shortcode_date_candidates($value) {
 		$value = sanitize_text_field((string) $value);
+		$value = html_entity_decode($value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+		$value = trim($value);
 		if ($value === '') {
-			return '';
+			return [];
 		}
-		$timestamp = strtotime($value);
-		if (!$timestamp) {
-			return '';
+		$dates = [];
+
+		if (preg_match('/^(\d{4})-(\d{2})-(\d{2})/', $value, $m)) {
+			self::add_shortcode_date_candidate($dates, $m[1], $m[2], $m[3]);
+			return array_keys($dates);
 		}
-		$date = gmdate('Y-m-d', $timestamp);
-		return preg_match('/^\d{4}-\d{2}-\d{2}$/', $date) ? $date : '';
+
+		preg_match_all('/\d{1,4}/', $value, $matches);
+		$parts = array_map('intval', (array) ($matches[0] ?? []));
+		if (count($parts) >= 3) {
+			$a = $parts[0];
+			$b = $parts[1];
+			$c = $parts[2];
+			if ($a > 31 || strlen((string) ($matches[0][0] ?? '')) === 4) {
+				self::add_shortcode_date_candidate($dates, $a, $b, $c);
+				self::add_shortcode_date_candidate($dates, $a, $c, $b);
+			} elseif ($c > 31 || strlen((string) ($matches[0][2] ?? '')) === 4) {
+				self::add_shortcode_date_candidate($dates, $c, $b, $a);
+				self::add_shortcode_date_candidate($dates, $c, $a, $b);
+			} else {
+				self::add_shortcode_date_candidate($dates, $c, $b, $a);
+				self::add_shortcode_date_candidate($dates, $c, $a, $b);
+			}
+		}
+
+		return array_keys($dates);
 	}
 
 	private static function normalize_guest_lookup_text($value) {
@@ -747,7 +782,7 @@ class VSTRB_Shortcodes {
 		return trim((string) preg_replace('/\s+/', ' ', (string) $value));
 	}
 
-	private static function guest_name_matches($row_first, $row_last, $first_name, $last_name) {
+	private static function guest_name_matches($row_first, $row_last, $first_name, $last_name, $mode = 'any') {
 		$first_name = self::normalize_guest_lookup_text($first_name);
 		$last_name = self::normalize_guest_lookup_text($last_name);
 		if ($first_name === '' && $last_name === '') {
@@ -755,16 +790,17 @@ class VSTRB_Shortcodes {
 		}
 		$row_first = self::normalize_guest_lookup_text($row_first);
 		$row_last = self::normalize_guest_lookup_text($row_last);
-		$row_full = trim($row_first . ' ' . $row_last);
-		$needle_full = trim($first_name . ' ' . $last_name);
 
-		if ($first_name !== '' && $last_name !== '') {
-			return ($row_first === $first_name && $row_last === $last_name) || $row_full === $needle_full;
+		if ($mode === 'both') {
+			return $first_name !== '' && $last_name !== '' && $row_first === $first_name && $row_last === $last_name;
 		}
-		if ($first_name !== '') {
-			return $row_first === $first_name || $row_full === $first_name;
+		if ($mode === 'first') {
+			return $first_name !== '' && $row_first === $first_name;
 		}
-		return $row_last === $last_name || $row_full === $last_name;
+		if ($mode === 'last') {
+			return $last_name !== '' && $row_last === $last_name;
+		}
+		return ($first_name !== '' && $row_first === $first_name) || ($last_name !== '' && $row_last === $last_name);
 	}
 
 	private static function booking_context_from_row($booking, $first_name = '', $last_name = '') {
@@ -784,13 +820,34 @@ class VSTRB_Shortcodes {
 		];
 	}
 
-	private static function find_arrival_instruction_match($date_from, $date_to, $first_name = '', $last_name = '', $unit_id = 0) {
+	private static function get_unique_unit_match(array $matches) {
+		$unit_matches = [];
+		foreach ($matches as $match) {
+			$match_unit_id = (int) ($match['unit_id'] ?? 0);
+			if ($match_unit_id > 0) {
+				$unit_matches[$match_unit_id] = $match;
+			}
+		}
+		return count($unit_matches) === 1 ? reset($unit_matches) : null;
+	}
+
+	private static function filter_arrival_instruction_matches_by_name(array $matches, $first_name, $last_name, $mode) {
+		$filtered = [];
+		foreach ($matches as $key => $match) {
+			if (self::guest_name_matches($match['first_name'] ?? '', $match['last_name'] ?? '', $first_name, $last_name, $mode)) {
+				$filtered[$key] = $match;
+			}
+		}
+		return $filtered;
+	}
+
+	private static function collect_arrival_instruction_matches_for_dates($date_from, $date_to, $unit_id = 0) {
 		global $wpdb;
 		$t = VSTRB_DB::tables();
 		$bookings_table = self::safe_table_name($t['bookings'] ?? '');
 		$registrations_table = self::safe_table_name($t['guest_registrations'] ?? '');
 		if ($bookings_table === '' || $date_from === '' || $date_to === '') {
-			return null;
+			return [];
 		}
 
 		$where = ["date_from = %s", "date_to = %s", "status <> 'cancelled'"];
@@ -809,12 +866,12 @@ class VSTRB_Shortcodes {
 		);
 		$matches = [];
 		foreach ((array) $rows as $booking) {
-			if (self::guest_name_matches($booking->customer_name ?? '', $booking->customer_lastname ?? '', $first_name, $last_name)) {
-				$matches['booking:' . (int) $booking->id] = [
-					'unit_id' => (int) ($booking->unit_id ?? 0),
-					'context' => self::booking_context_from_row($booking),
-				];
-			}
+			$matches['booking:' . (int) $booking->id] = [
+				'unit_id' => (int) ($booking->unit_id ?? 0),
+				'first_name' => (string) ($booking->customer_name ?? ''),
+				'last_name' => (string) ($booking->customer_lastname ?? ''),
+				'context' => self::booking_context_from_row($booking),
+			];
 		}
 
 		if ($registrations_table !== '') {
@@ -838,9 +895,6 @@ class VSTRB_Shortcodes {
 				)
 			);
 			foreach ((array) $regs as $reg) {
-				if (!self::guest_name_matches($reg->first_name ?? '', $reg->last_name ?? '', $first_name, $last_name)) {
-					continue;
-				}
 				$matched_unit_id = (int) ($reg->linked_unit_id ?? 0);
 				if ($matched_unit_id <= 0) {
 					$matched_unit_id = (int) ($reg->unit_id ?? 0);
@@ -850,6 +904,8 @@ class VSTRB_Shortcodes {
 					: 'registration:' . (int) ($reg->id ?? 0);
 				$matches[$key] = [
 					'unit_id' => $matched_unit_id,
+					'first_name' => (string) ($reg->first_name ?? ''),
+					'last_name' => (string) ($reg->last_name ?? ''),
 					'context' => [
 						'booking_id' => (string) (int) ($reg->linked_booking_id ?? 0),
 						'guest_name' => trim((string) ($reg->first_name ?? '') . ' ' . (string) ($reg->last_name ?? '')),
@@ -863,15 +919,48 @@ class VSTRB_Shortcodes {
 			}
 		}
 
-		$unit_matches = [];
-		foreach ($matches as $match) {
-			$match_unit_id = (int) ($match['unit_id'] ?? 0);
-			if ($match_unit_id > 0) {
-				$unit_matches[$match_unit_id] = $match;
+		return $matches;
+	}
+
+	private static function find_arrival_instruction_match(array $date_from_candidates, array $date_to_candidates, $first_name = '', $last_name = '', $unit_id = 0) {
+		$matches = [];
+		foreach ($date_from_candidates as $date_from) {
+			foreach ($date_to_candidates as $date_to) {
+				if ($date_from === '' || $date_to === '' || $date_to <= $date_from) {
+					continue;
+				}
+				foreach (self::collect_arrival_instruction_matches_for_dates($date_from, $date_to, $unit_id) as $key => $match) {
+					$matches[$date_from . ':' . $date_to . ':' . $key] = $match;
+				}
 			}
 		}
 
-		return count($unit_matches) === 1 ? reset($unit_matches) : null;
+		$match = self::get_unique_unit_match($matches);
+		if ($match) {
+			return $match;
+		}
+
+		$first_name = self::normalize_guest_lookup_text($first_name);
+		$last_name = self::normalize_guest_lookup_text($last_name);
+		$name_modes = [];
+		if ($first_name !== '' && $last_name !== '') {
+			$name_modes[] = 'both';
+			$name_modes[] = 'last';
+			$name_modes[] = 'first';
+		} elseif ($last_name !== '') {
+			$name_modes[] = 'last';
+		} elseif ($first_name !== '') {
+			$name_modes[] = 'first';
+		}
+
+		foreach ($name_modes as $mode) {
+			$match = self::get_unique_unit_match(self::filter_arrival_instruction_matches_by_name($matches, $first_name, $last_name, $mode));
+			if ($match) {
+				return $match;
+			}
+		}
+
+		return null;
 	}
 
 	private static function find_first_unit_with_arrival_instructions($locale = '') {
@@ -894,6 +983,45 @@ class VSTRB_Shortcodes {
 		return 0;
 	}
 
+	private static function render_arrival_instructions_unavailable_message($message, $locale = '') {
+		$message = trim((string) $message);
+		if ($message === '') {
+			$switched = false;
+			$locale = sanitize_text_field((string) $locale);
+			$locale_map = [
+				'cs' => 'cs_CZ',
+				'de' => 'de_DE',
+				'es' => 'es_ES',
+				'fr' => 'fr_FR',
+				'it' => 'it_IT',
+				'nl' => 'nl_NL',
+				'pl' => 'pl_PL',
+				'pt' => 'pt_PT',
+				'ru' => 'ru_RU',
+				'zh' => 'zh_CN',
+			];
+			$locale = $locale_map[strtolower($locale)] ?? $locale;
+			if ($locale !== '' && function_exists('switch_to_locale')) {
+				$switched = switch_to_locale($locale);
+			}
+			$message = __('Arrival instructions are not available yet. They will be shown closer to your arrival date.', 'vachr-short-term-rental-reservations');
+			if ($switched) {
+				restore_current_locale();
+			}
+		}
+		return '<div class="vstrb-unit-arrival-instructions vstrb-unit-arrival-instructions-unavailable">' . wp_kses_post(wpautop($message)) . '</div>';
+	}
+
+	private static function can_show_arrival_instructions_for_date($date_from, $days_before) {
+		$date_from = sanitize_text_field((string) $date_from);
+		if (!preg_match('/^\d{4}-\d{2}-\d{2}$/', $date_from)) {
+			return false;
+		}
+		$days_before = max(0, min(365, (int) $days_before));
+		$available_from = gmdate('Y-m-d', strtotime($date_from . ' -' . $days_before . ' days'));
+		return current_time('Y-m-d') >= $available_from;
+	}
+
 	public static function unit_arrival_instructions_by_reservation($atts) {
 		$atts = shortcode_atts([
 			'unit' => 0,
@@ -908,16 +1036,20 @@ class VSTRB_Shortcodes {
 			'language' => '',
 			'show_title' => '0',
 			'fallback' => '',
+			'available_days_before' => 1,
+			'unavailable_text' => '',
 		], $atts, 'vstrb_unit_arrival_instructions_by_reservation');
 
-		$date_from = self::normalize_shortcode_date((string) $atts['date_from']);
-		if ($date_from === '') {
-			$date_from = self::normalize_shortcode_date(self::get_text_query_param((string) $atts['date_from_param']));
+		$date_from_raw = (string) $atts['date_from'];
+		if ($date_from_raw === '') {
+			$date_from_raw = self::get_text_query_param((string) $atts['date_from_param']);
 		}
-		$date_to = self::normalize_shortcode_date((string) $atts['date_to']);
-		if ($date_to === '') {
-			$date_to = self::normalize_shortcode_date(self::get_text_query_param((string) $atts['date_to_param']));
+		$date_to_raw = (string) $atts['date_to'];
+		if ($date_to_raw === '') {
+			$date_to_raw = self::get_text_query_param((string) $atts['date_to_param']);
 		}
+		$date_from_candidates = self::parse_shortcode_date_candidates($date_from_raw);
+		$date_to_candidates = self::parse_shortcode_date_candidates($date_to_raw);
 		$first_name = sanitize_text_field((string) $atts['first_name']);
 		if ($first_name === '') {
 			$first_name = self::get_text_query_param((string) $atts['first_name_param']);
@@ -930,8 +1062,8 @@ class VSTRB_Shortcodes {
 		$unit_id = 0;
 		$context = [];
 
-		if ($date_from !== '' && $date_to !== '' && $date_to > $date_from) {
-			$match = self::find_arrival_instruction_match($date_from, $date_to, $first_name, $last_name, max(0, (int) $atts['unit']));
+		if (!empty($date_from_candidates) && !empty($date_to_candidates)) {
+			$match = self::find_arrival_instruction_match($date_from_candidates, $date_to_candidates, $first_name, $last_name, max(0, (int) $atts['unit']));
 			if ($match) {
 				$unit_id = (int) ($match['unit_id'] ?? 0);
 				$context = is_array($match['context'] ?? null) ? $match['context'] : [];
@@ -944,9 +1076,14 @@ class VSTRB_Shortcodes {
 				'guest_name' => trim($first_name . ' ' . $last_name),
 				'guest_first_name' => $first_name,
 				'guest_last_name' => $last_name,
-				'date_from' => $date_from,
-				'date_to' => $date_to,
+				'date_from' => (string) ($date_from_candidates[0] ?? $date_from_raw),
+				'date_to' => (string) ($date_to_candidates[0] ?? $date_to_raw),
 			];
+		}
+
+		$matched_date_from = (string) ($context['date_from'] ?? ($date_from_candidates[0] ?? ''));
+		if (!self::can_show_arrival_instructions_for_date($matched_date_from, $atts['available_days_before'])) {
+			return self::render_arrival_instructions_unavailable_message((string) $atts['unavailable_text'], $locale);
 		}
 
 		if ($unit_id <= 0) {

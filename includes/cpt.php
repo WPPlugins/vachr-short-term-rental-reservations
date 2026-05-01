@@ -236,6 +236,7 @@ class VSTRB_CPT {
 			echo '<code style="display:block;margin-bottom:2px;font-size:10px;user-select:all">' . esc_html(sprintf('[vstrb_unit_arrival_instructions unit="%d"]', (int)$post_id)) . '</code>';
 			echo '<code style="display:block;margin-bottom:2px;font-size:10px;user-select:all">' . esc_html(sprintf('[vstrb_unit_bank_transfer_instructions unit="%d"]', (int)$post_id)) . '</code>';
 			echo '<code style="display:block;margin-bottom:2px;font-size:10px;user-select:all">' . esc_html('[vstrb_unit_arrival_instructions_by_code param="unit_code"]') . '</code>';
+			echo '<code style="display:block;margin-bottom:2px;font-size:10px;user-select:all">' . esc_html(sprintf('[vstrb_unit_arrival_instructions_by_reservation unit="%d"]', (int)$post_id)) . '</code>';
 			echo '</div>';
 		}
 	}
@@ -273,11 +274,16 @@ class VSTRB_CPT {
 				<li><?php esc_html_e('Apartment-specific text has priority over the selected shared template.', 'vachr-short-term-rental-reservations'); ?></li>
 				<li><?php esc_html_e('Use [vstrb_unit_arrival_instructions_by_code] when you can put a stable apartment code into an external channel URL.', 'vachr-short-term-rental-reservations'); ?></li>
 				<li><?php esc_html_e('Use [vstrb_unit_arrival_instructions_by_name] only when the external channel can send only an accommodation name; add that exact external name to the apartment aliases.', 'vachr-short-term-rental-reservations'); ?></li>
+				<li><?php esc_html_e('Use [vstrb_unit_arrival_instructions_by_reservation] when an external channel can pass stay dates and guest name instead of a stable apartment code.', 'vachr-short-term-rental-reservations'); ?></li>
 				<li><code>param="NAME"</code> - <?php esc_html_e('GET parameter that contains the public code or accommodation name.', 'vachr-short-term-rental-reservations'); ?></li>
+				<li><code>date_from_param / date_to_param / first_name_param / last_name_param</code> - <?php esc_html_e('GET parameter names used by the reservation matching shortcode.', 'vachr-short-term-rental-reservations'); ?></li>
+				<li><code>available_days_before="1"</code> - <?php esc_html_e('How many days before arrival the reservation matching shortcode may show arrival instructions. Use 0 for arrival day only.', 'vachr-short-term-rental-reservations'); ?></li>
+				<li><code>unavailable_text="TEXT"</code> - <?php esc_html_e('Text shown when arrival instructions are requested too early.', 'vachr-short-term-rental-reservations'); ?></li>
 				<li><code>match="contains"</code> - <?php esc_html_e('Allow one unique partial match when the external channel sends a longer or shorter name.', 'vachr-short-term-rental-reservations'); ?></li>
 				<li><code>fallback="TEXT"</code> - <?php esc_html_e('Text shown when no unique apartment is matched.', 'vachr-short-term-rental-reservations'); ?></li>
 				<li><code>[vstrb_unit_arrival_instructions_by_code param="unit_code" language="cs"]</code> - <?php esc_html_e('Shows arrival instructions by matching a public apartment code from a URL parameter.', 'vachr-short-term-rental-reservations'); ?></li>
 				<li><code>[vstrb_unit_arrival_instructions_by_name param="accommodation" language="cs"]</code> - <?php esc_html_e('Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title or aliases.', 'vachr-short-term-rental-reservations'); ?></li>
+				<li><code>[vstrb_unit_arrival_instructions_by_reservation date_from_param="checkin" date_to_param="checkout" first_name_param="guest_first_name" last_name_param="guest_last_name" language="cs" available_days_before="1"]</code> - <?php esc_html_e('Shows arrival instructions by matching stay dates and guest name against bookings and linked guest registrations.', 'vachr-short-term-rental-reservations'); ?></li>
 			</ul>
 			<strong><?php esc_html_e('Examples:', 'vachr-short-term-rental-reservations'); ?></strong><br>
 			<div style="background:#f0f0f1;padding:10px;margin-top:5px;border:1px solid #ddd">
@@ -291,7 +297,8 @@ class VSTRB_CPT {
 				<code>[vstrb_unit_arrival_instructions unit="123" language="en"]</code> <span style="color:#666"> - <?php esc_html_e('Shows the apartment arrival instructions in English when available.', 'vachr-short-term-rental-reservations'); ?></span><br>
 				<code>[vstrb_unit_bank_transfer_instructions unit="123" language="cs"]</code> <span style="color:#666"> - <?php esc_html_e('Shows the apartment bank transfer instructions in Czech when available.', 'vachr-short-term-rental-reservations'); ?></span><br>
 				<code>[vstrb_unit_arrival_instructions_by_code param="unit_code" language="cs" fallback="Accommodation not found. Please contact us."]</code> <span style="color:#666"> - <?php esc_html_e('Shows arrival instructions by matching the unit_code URL parameter to a public apartment code.', 'vachr-short-term-rental-reservations'); ?></span><br>
-				<code>[vstrb_unit_arrival_instructions_by_name param="accommodation" language="cs" fallback="Accommodation not found. Please contact us."]</code> <span style="color:#666"> - <?php esc_html_e('Shows arrival instructions by matching the accommodation URL parameter to an apartment title or alias.', 'vachr-short-term-rental-reservations'); ?></span>
+				<code>[vstrb_unit_arrival_instructions_by_name param="accommodation" language="cs" fallback="Accommodation not found. Please contact us."]</code> <span style="color:#666"> - <?php esc_html_e('Shows arrival instructions by matching the accommodation URL parameter to an apartment title or alias.', 'vachr-short-term-rental-reservations'); ?></span><br>
+				<code>[vstrb_unit_arrival_instructions_by_reservation date_from_param="checkin" date_to_param="checkout" first_name_param="guest_first_name" last_name_param="guest_last_name" language="cs" available_days_before="1" unavailable_text="Arrival instructions are not available yet." fallback="Arrival instructions are not available. Please contact us."]</code> <span style="color:#666"> - <?php esc_html_e('Shows arrival instructions by matching stay dates and guest name against bookings and linked guest registrations.', 'vachr-short-term-rental-reservations'); ?></span>
 			</div>
 		</div>
 		<?php
@@ -670,7 +677,8 @@ class VSTRB_CPT {
 		echo '<code style="display:block;margin-bottom:3px;user-select:all">' . esc_html(sprintf('[vstrb_unit_bank_transfer_instructions unit="%d" language="cs"]', (int) $post->ID)) . '</code>';
 		$example_code = get_post_meta($post->ID, '_vstrb_public_lookup_code', true);
 		$example_code = $example_code !== '' ? $example_code : 'blue-house';
-		echo '<code style="display:block;user-select:all">' . esc_html(sprintf('[vstrb_unit_arrival_instructions_by_code code="%s" language="cs"]', $example_code)) . '</code>';
+		echo '<code style="display:block;margin-bottom:3px;user-select:all">' . esc_html(sprintf('[vstrb_unit_arrival_instructions_by_code code="%s" language="cs"]', $example_code)) . '</code>';
+		echo '<code style="display:block;user-select:all">' . esc_html(sprintf('[vstrb_unit_arrival_instructions_by_reservation unit="%d" date_from_param="checkin" date_to_param="checkout" first_name_param="guest_first_name" last_name_param="guest_last_name" language="cs" available_days_before="1"]', (int) $post->ID)) . '</code>';
 		echo '</div>';
 		echo '</div>';
 		echo '<details style="margin:10px 0;padding:10px;border:1px solid #dcdcde;background:#fff"><summary><strong>' . esc_html__('External accommodation names / aliases', 'vachr-short-term-rental-reservations') . '</strong></summary>';

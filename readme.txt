@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.9.18
+Stable tag: 1.9.19
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -242,7 +242,13 @@ The daily WordPress cron checks confirmed bookings with a customer email address
 To display arrival instructions by matching a guest stay, use:
 `[vstrb_unit_arrival_instructions_by_reservation]`
 
-The shortcode reads arrival date, departure date, first name, and last name from URL parameters. It looks for one matching apartment through bookings and linked guest registrations, then displays that apartment's arrival instructions. If no unique match is found, it displays the first apartment with available instructions in alphabetical order.
+The shortcode reads arrival date, departure date, first name, and last name from URL parameters. It accepts ISO dates and common local numeric date formats such as `2026-06-01`, `1.6.2026`, `01/06/2026`, and `06/01/2026`; ambiguous formats are tried against stored reservations without converting through UTC. It first tries to find one apartment by stay dates only. If multiple apartments match the same dates, it narrows the result by both guest names, then by last name only, then by first name only. Name matching ignores accents and letter case. If no unique match is found, it displays the first apartment with available instructions in alphabetical order.
+
+Example page shortcode:
+`[vstrb_unit_arrival_instructions_by_reservation date_from_param="checkin" date_to_param="checkout" first_name_param="guest_first_name" last_name_param="guest_last_name" language="cs" available_days_before="1" unavailable_text="Arrival instructions are not available yet." fallback="Arrival instructions are not available. Please contact us."]`
+
+Example guest URL, password: `testtest`:
+`https://vachr.cz/apartment-1-demo-pin/?checkin=2026-06-23&checkout=25.6.2026&guest_first_name=Jan&guest_last_name=Novak`
 
 Optional parameters:
 
@@ -258,6 +264,8 @@ Optional parameters:
 * `language="cs"` - language used for apartment instructions.
 * `show_title="1"` - show the matched or fallback apartment title above the instructions.
 * `fallback="TEXT"` - text shown when no apartment has arrival instructions.
+* `available_days_before="1"` - how many days before arrival the instructions may be shown. Default: `1`. Use `0` to show them only on the arrival day.
+* `unavailable_text="TEXT"` - text shown when the guest opens the page too early. If omitted, a translated default message is shown.
 
 = Can I pre-fill the guest registration form from a URL? =
 Yes. The `[vstrb_guest_registration]` shortcode reads the following GET parameters and pre-fills the corresponding form fields:
@@ -353,9 +361,15 @@ Optional shortcode parameters:
 
 == Changelog ==
 
-= 1.9.18 =
+= 1.9.19 =
 * Added `[vstrb_unit_arrival_instructions_by_reservation]` for displaying apartment arrival instructions by matching stay dates and guest name against bookings and linked guest registrations.
+* Added local numeric date parsing for Booking.com-style URL parameters without UTC day shifts.
+* Added cascaded matching: dates first, then both guest names, then last name, then first name, with accent-insensitive and case-insensitive name comparison.
+* Added `available_days_before` and `unavailable_text` controls for reservation-matched arrival instructions.
 * Added alphabetical fallback to the first apartment with arrival instructions when no unique reservation or registration match is found.
+
+= 1.9.18 =
+* Reserved release.
 
 = 1.9.17 =
 * Fixed iCal cleanup for e-chalupy imports stored under legacy provider source variants.

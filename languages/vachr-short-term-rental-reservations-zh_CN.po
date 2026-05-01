@@ -3658,3 +3658,15 @@ msgstr "Xbox"
 #: includes/db.php amenity seed
 msgid "YouTube Premium"
 msgstr "YouTube Premium"
+
+#: includes/shortcodes.php
+msgid "Arrival instructions are not available yet. They will be shown closer to your arrival date."
+msgstr "抵达说明尚不可用。将在接近您的抵达日期时显示。"
+
+#: includes/cpt.php
+msgid "How many days before arrival the reservation matching shortcode may show arrival instructions. Use 0 for arrival day only."
+msgstr "预约匹配 shortcode 可在抵达前多少天显示抵达说明。使用 0 表示仅在抵达当天显示。"
+
+#: includes/cpt.php
+msgid "Text shown when arrival instructions are requested too early."
+msgstr "当过早请求抵达说明时显示的文本。"
