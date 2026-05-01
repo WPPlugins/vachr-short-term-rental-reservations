@@ -3179,14 +3179,49 @@ class VSTRB_Admin {
 
 		// List
 		$services = $wpdb->get_results(sprintf("SELECT * FROM %s ORDER BY sort_order ASC, name ASC", $t['services']), ARRAY_A); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.NotPrepared -- Custom table query.
+		$service_list_labels = [];
+		$service_list_global_labels = [];
+		$service_list_ids = array_map(static function($service) {
+			return (int) ($service['id'] ?? 0);
+		}, $services);
+		$service_list_ids = array_values(array_filter($service_list_ids));
+		$admin_lang = self::normalize_language_code(get_user_locale());
+		if ($service_list_ids) {
+			$ids_placeholders = implode(',', array_fill(0, count($service_list_ids), '%d'));
+			$label_rows = $wpdb->get_results(
+				$wpdb->prepare(
+					"SELECT service_id, meta_value, locale
+					 FROM {$t['service_meta']}
+					 WHERE meta_key IN ('label','name') AND service_id IN ({$ids_placeholders})", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+					...$service_list_ids
+				),
+				ARRAY_A
+			);
+			foreach ($label_rows as $label_row) {
+				$service_id = (int) ($label_row['service_id'] ?? 0);
+				$label = sanitize_text_field((string) ($label_row['meta_value'] ?? ''));
+				if ($service_id <= 0 || $label === '') {
+					continue;
+				}
+				$label_lang = self::normalize_language_code($label_row['locale'] ?? '');
+				if ($admin_lang !== '' && $label_lang === $admin_lang && !isset($service_list_labels[$service_id])) {
+					$service_list_labels[$service_id] = $label;
+				} elseif ($label_lang === '' && !isset($service_list_global_labels[$service_id])) {
+					$service_list_global_labels[$service_id] = $label;
+				}
+			}
+		}
 		echo '<h2>' . esc_html__('List', 'vachr-short-term-rental-reservations') . '</h2>';
 		echo '<table class="widefat striped"><thead><tr><th>ID</th><th>' . esc_html__('Name', 'vachr-short-term-rental-reservations') . '</th><th>' . esc_html__('Code', 'vachr-short-term-rental-reservations') . '</th><th>' . esc_html__('Type', 'vachr-short-term-rental-reservations') . '</th><th>' . esc_html__('Price', 'vachr-short-term-rental-reservations') . '</th><th>' . esc_html__('Order', 'vachr-short-term-rental-reservations') . '</th><th>' . esc_html__('Optional', 'vachr-short-term-rental-reservations') . '</th><th>' . esc_html__('Active', 'vachr-short-term-rental-reservations') . '</th><th>' . esc_html__('Actions', 'vachr-short-term-rental-reservations') . '</th></tr></thead><tbody>';
 		foreach ($services as $s) {
 			$del_url = wp_nonce_url(admin_url("admin.php?page=vstrb-services&action=delete&id=".(int)$s['id']), 'vstrb_delete_service');
 			$edit_url = admin_url("admin.php?page=vstrb-services&edit_id=".(int)$s['id']);
+			$service_id = (int) $s['id'];
+			// phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText -- service name is user-defined data stored in DB, with gettext fallback for seeded defaults.
+			$service_name = $service_list_labels[$service_id] ?? ($service_list_global_labels[$service_id] ?? __($s['name'], 'vachr-short-term-rental-reservations'));
 			echo '<tr>
 				<td>'.esc_html($s['id']).'</td>
-				<td>'.esc_html($s['name']).'</td>
+				<td>'.esc_html($service_name).'</td>
 				<td><code>'.esc_html($s['code']).'</code></td>
 				<td>'.esc_html($types[$s['pricing_type']] ?? $s['pricing_type']).'</td>
 				<td>'.esc_html($s['price']).'</td>

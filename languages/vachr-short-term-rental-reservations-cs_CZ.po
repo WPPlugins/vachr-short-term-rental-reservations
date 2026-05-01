@@ -1246,6 +1246,12 @@ msgstr "Vzhled"
 msgid "Booking Received: %s"
 msgstr "Rezervace přijata: %s"
 
+msgid "We received your booking request. We look forward to your visit and will contact you soon."
+msgstr "Obdrželi jsme vaši žádost o rezervaci. Těšíme se na vaši návštěvu a brzy vás budeme kontaktovat."
+
+msgid "%1$s to %2$s"
+msgstr "%1$s až %2$s"
+
 msgid "iCal Export Link"
 msgstr "Odkaz pro export iCal"
 

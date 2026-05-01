@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.9.19
+Stable tag: 1.9.20
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -360,6 +360,11 @@ Optional shortcode parameters:
 * `status="all"` - include cancelled and blocked bookings too.
 
 == Changelog ==
+
+= 1.9.20 =
+* Fixed shortcode language handling so booking form labels, calendar labels, services, price breakdowns, and frontend messages consistently follow the `language` attribute.
+* Fixed admin service lists to display service name translations for the current admin language, with fallback translations for default seeded services.
+* Fixed customer email language handling and plain-text price formatting so localized messages do not mix languages or show escaped `&nbsp;` entities.
 
 = 1.9.19 =
 * Added `[vstrb_unit_arrival_instructions_by_reservation]` for displaying apartment arrival instructions by matching stay dates and guest name against bookings and linked guest registrations.

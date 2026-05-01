@@ -40,6 +40,77 @@ class VSTRB_Emails {
 		return '';
 	}
 
+	private static function resolve_wp_locale($locale) {
+		$locale = sanitize_text_field((string) $locale);
+		$locale = str_replace('-', '_', $locale);
+		if ($locale === '') {
+			return '';
+		}
+		if (function_exists('PLL') && PLL()->model) {
+			$lang = PLL()->model->get_language($locale);
+			if ($lang && !empty($lang->locale)) {
+				return (string) $lang->locale;
+			}
+		}
+		if (preg_match('/^[a-z]{2}_[A-Z]{2}$/', $locale)) {
+			return $locale;
+		}
+		$map = [
+			'cs' => 'cs_CZ',
+			'de' => 'de_DE',
+			'en' => 'en_US',
+			'es' => 'es_ES',
+			'fr' => 'fr_FR',
+			'it' => 'it_IT',
+			'nl' => 'nl_NL',
+			'pl' => 'pl_PL',
+			'pt' => 'pt_PT',
+			'ru' => 'ru_RU',
+			'sk' => 'sk_SK',
+			'uk' => 'uk_UA',
+			'zh' => 'zh_CN',
+		];
+		$key = strtolower(substr($locale, 0, 2));
+		return $map[$key] ?? $locale;
+	}
+
+	private static function load_textdomain_for_locale($locale) {
+		$locale = sanitize_text_field((string) $locale);
+		if ($locale === '') {
+			return;
+		}
+		$domain = 'vachr-short-term-rental-reservations';
+		$mofile = VSTRB_PLUGIN_DIR . 'languages/' . $domain . '-' . $locale . '.mo';
+		if (is_readable($mofile)) {
+			unload_textdomain($domain, true);
+			load_textdomain($domain, $mofile);
+		}
+	}
+
+	private static function switch_to_booking_locale($booking) {
+		$booking_id = (int) ($booking->id ?? 0);
+		$locale = $booking_id > 0 ? self::get_booking_meta_value($booking_id, 'customer_locale') : '';
+		$locale = self::resolve_wp_locale($locale);
+		if ($locale !== '' && function_exists('switch_to_locale') && switch_to_locale($locale)) {
+			self::load_textdomain_for_locale($locale);
+			return true;
+		}
+		return false;
+	}
+
+	private static function restore_booking_locale($switched) {
+		if ($switched && function_exists('restore_previous_locale')) {
+			restore_previous_locale();
+			self::load_textdomain_for_locale(get_locale());
+		}
+	}
+
+	private static function plain_text_value($value) {
+		$value = html_entity_decode((string) $value, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+		$value = str_replace("\xc2\xa0", ' ', $value);
+		return $value;
+	}
+
 	private static function build_unit_placeholder_values($unit_id, $locale = '', $booking = null) {
 		$unit_id = (int) $unit_id;
 		$lang = self::normalize_locale_code($locale);
@@ -170,7 +241,7 @@ class VSTRB_Emails {
 			$meta_key
 		));
 		if ($existing_id > 0) {
-			return false !== $wpdb->update($t['booking_meta'], ['meta_value' => (string) $meta_value], ['id' => $existing_id], ['%s'], ['%d']);
+			return false !== $wpdb->update($t['booking_meta'], ['meta_value' => (string) $meta_value], ['id' => $existing_id], ['%s'], ['%d']); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Plugin custom meta table update by primary key.
 		}
 		return self::add_booking_meta_value($booking_id, $meta_key, $meta_value);
 	}
@@ -378,13 +449,13 @@ class VSTRB_Emails {
 	private static function format_qty($value) {
 		$value = (float) $value;
 		if (abs($value - round($value)) < 0.00001) {
-			return number_format_i18n($value, 0);
+			return self::plain_text_value(number_format_i18n($value, 0));
 		}
-		return number_format_i18n($value, 2);
+		return self::plain_text_value(number_format_i18n($value, 2));
 	}
 
 	private static function format_money($amount, $currency) {
-		return number_format_i18n((float) $amount, 2) . ' ' . self::safe_text($currency);
+		return self::plain_text_value(number_format_i18n((float) $amount, 2)) . ' ' . self::safe_text($currency);
 	}
 
 	private static function build_price_breakdown_block($booking, array $meta_map) {
@@ -502,7 +573,6 @@ class VSTRB_Emails {
 			return '';
 		}
 
-		$currency_suffix = !empty($booking->currency) ? ' ' . self::safe_text($booking->currency) : '';
 		$summary = __("Summary:", 'vachr-short-term-rental-reservations') . "\n";
 		$has_summary_content = false;
 
@@ -513,10 +583,10 @@ class VSTRB_Emails {
 			$summary .= __("Selected Services:", 'vachr-short-term-rental-reservations') . "\n";
 			foreach ($services as $service) {
 				$service_name = !empty($service['service_name']) ? self::safe_text($service['service_name']) : sprintf('#%d', (int) ($service['service_id'] ?? 0));
-				$qty = number_format_i18n((float) ($service['qty'] ?? 0), 2);
-				$price = number_format_i18n((float) ($service['price'] ?? 0), 2);
-				$line_total = number_format_i18n((float) ($service['qty'] ?? 0) * (float) ($service['price'] ?? 0), 2);
-				$summary .= sprintf('- %s: %s x %s%s = %s%s', $service_name, $qty, $price, $currency_suffix, $line_total, $currency_suffix) . "\n";
+				$qty = self::format_qty($service['qty'] ?? 0);
+				$price = self::format_money($service['price'] ?? 0, $booking->currency ?? '');
+				$line_total = self::format_money((float) ($service['qty'] ?? 0) * (float) ($service['price'] ?? 0), $booking->currency ?? '');
+				$summary .= sprintf('- %s: %s x %s = %s', $service_name, $qty, $price, $line_total) . "\n";
 			}
 			$has_summary_content = true;
 		}
@@ -579,8 +649,10 @@ class VSTRB_Emails {
 	}
 
 	public static function maybe_render_price_offer_page() {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Public read-only price offer URL is protected by a one-time token.
 		$booking_id = isset($_GET['vstrb_price_offer']) ? (int) sanitize_text_field(wp_unslash($_GET['vstrb_price_offer'])) : 0;
 		$token = isset($_GET['token']) ? sanitize_text_field(wp_unslash($_GET['token'])) : '';
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 		if ($booking_id <= 0 || $token === '') {
 			return;
 		}
@@ -598,6 +670,7 @@ class VSTRB_Emails {
 		$unit_title = get_the_title((int) $booking->unit_id);
 		$summary_block = self::build_summary_block($booking);
 		$note = self::get_booking_meta_value($booking_id, 'price_offer_note');
+		/* translators: %s: rental unit title. */
 		$title = sprintf(__('Price Offer: %s', 'vachr-short-term-rental-reservations'), $unit_title);
 		status_header(200);
 		nocache_headers();
@@ -670,8 +743,9 @@ class VSTRB_Emails {
 	}
 
 	private static function maybe_switch_staff_locale($rule) {
-		$locale = VSTRB_Staff_Access::locale($rule);
+		$locale = self::resolve_wp_locale(VSTRB_Staff_Access::locale($rule));
 		if ($locale !== '' && function_exists('switch_to_locale') && switch_to_locale($locale)) {
+			self::load_textdomain_for_locale($locale);
 			return true;
 		}
 		return false;
@@ -680,6 +754,7 @@ class VSTRB_Emails {
 	private static function maybe_restore_staff_locale($switched) {
 		if ($switched && function_exists('restore_previous_locale')) {
 			restore_previous_locale();
+			self::load_textdomain_for_locale(get_locale());
 		}
 	}
 
@@ -939,6 +1014,7 @@ class VSTRB_Emails {
 		$customer_email = self::safe_email_recipient($booking->customer_email);
 		if ($customer_email === '') return;
 
+		$switched_locale = self::switch_to_booking_locale($booking);
 		$unit_title = get_the_title($booking->unit_id);
 		/* translators: %s: apartment title */
 		$subject = sprintf(__('Booking Confirmed: %s', 'vachr-short-term-rental-reservations'), $unit_title);
@@ -948,8 +1024,9 @@ class VSTRB_Emails {
 		$message .= __("Your booking has been confirmed.", 'vachr-short-term-rental-reservations') . "\n\n";
 		$message .= __("Details:", 'vachr-short-term-rental-reservations') . "\n";
 		$message .= __("Unit:", 'vachr-short-term-rental-reservations') . " " . $unit_title . "\n";
-		$message .= __("Dates:", 'vachr-short-term-rental-reservations') . " " . $booking->date_from . " to " . $booking->date_to . "\n";
-		$message .= __("Total Price:", 'vachr-short-term-rental-reservations') . " " . $booking->total_price . " " . $booking->currency . "\n";
+		/* translators: 1: arrival date, 2: departure date */
+		$message .= __("Dates:", 'vachr-short-term-rental-reservations') . " " . sprintf(__('%1$s to %2$s', 'vachr-short-term-rental-reservations'), $booking->date_from, $booking->date_to) . "\n";
+		$message .= __("Total Price:", 'vachr-short-term-rental-reservations') . " " . self::format_money($booking->total_price, $booking->currency) . "\n";
 		$summary_block = self::build_summary_block($booking);
 		if ($summary_block !== '') {
 			$message .= "\n" . $summary_block . "\n";
@@ -964,6 +1041,7 @@ class VSTRB_Emails {
 		$message .= __("Thank you!", 'vachr-short-term-rental-reservations');
 
 		wp_mail($customer_email, $subject, $message);
+		self::restore_booking_locale($switched_locale);
 	}
 
 	public static function notify_customer_booking_received($booking_id) {
@@ -973,6 +1051,7 @@ class VSTRB_Emails {
 		$customer_email = self::safe_email_recipient($booking->customer_email);
 		if ($customer_email === '') return;
 
+		$switched_locale = self::switch_to_booking_locale($booking);
 		$unit_title = get_the_title($booking->unit_id);
 		/* translators: %s: apartment title */
 		$subject = sprintf(__('Booking Received: %s', 'vachr-short-term-rental-reservations'), $unit_title);
@@ -982,8 +1061,9 @@ class VSTRB_Emails {
 		$message .= __('We received your booking request. We look forward to your visit and will contact you soon.', 'vachr-short-term-rental-reservations') . "\n\n";
 		$message .= __('Details:', 'vachr-short-term-rental-reservations') . "\n";
 		$message .= __('Unit:', 'vachr-short-term-rental-reservations') . " " . $unit_title . "\n";
-		$message .= __('Dates:', 'vachr-short-term-rental-reservations') . " " . $booking->date_from . " to " . $booking->date_to . "\n";
-		$message .= __('Total Price:', 'vachr-short-term-rental-reservations') . " " . $booking->total_price . " " . $booking->currency . "\n";
+		/* translators: 1: arrival date, 2: departure date */
+		$message .= __('Dates:', 'vachr-short-term-rental-reservations') . " " . sprintf(__('%1$s to %2$s', 'vachr-short-term-rental-reservations'), $booking->date_from, $booking->date_to) . "\n";
+		$message .= __('Total Price:', 'vachr-short-term-rental-reservations') . " " . self::format_money($booking->total_price, $booking->currency) . "\n";
 		$summary_block = self::build_summary_block($booking);
 		if ($summary_block !== '') {
 			$message .= "\n" . $summary_block . "\n";
@@ -998,6 +1078,7 @@ class VSTRB_Emails {
 		$message .= __('Thank you!', 'vachr-short-term-rental-reservations');
 
 		wp_mail($customer_email, $subject, $message);
+		self::restore_booking_locale($switched_locale);
 	}
 
 	public static function notify_customer_price_offer($booking_id, $recipient = '') {
@@ -1011,6 +1092,7 @@ class VSTRB_Emails {
 			return false;
 		}
 
+		$switched_locale = self::switch_to_booking_locale($booking);
 		$unit_title = get_the_title((int) $booking->unit_id);
 		/* translators: %s: apartment title */
 		$subject = sprintf(__('Price Offer: %s', 'vachr-short-term-rental-reservations'), $unit_title);
@@ -1022,7 +1104,8 @@ class VSTRB_Emails {
 		$message .= __('we are sending you the price offer for your stay.', 'vachr-short-term-rental-reservations') . "\n\n";
 		$message .= __('Details:', 'vachr-short-term-rental-reservations') . "\n";
 		$message .= __('Unit:', 'vachr-short-term-rental-reservations') . ' ' . $unit_title . "\n";
-		$message .= __('Dates:', 'vachr-short-term-rental-reservations') . ' ' . self::safe_text($booking->date_from ?? '') . ' to ' . self::safe_text($booking->date_to ?? '') . "\n";
+		/* translators: 1: arrival date, 2: departure date */
+		$message .= __('Dates:', 'vachr-short-term-rental-reservations') . ' ' . sprintf(__('%1$s to %2$s', 'vachr-short-term-rental-reservations'), self::safe_text($booking->date_from ?? ''), self::safe_text($booking->date_to ?? '')) . "\n";
 		$message .= __('Guests:', 'vachr-short-term-rental-reservations') . ' ' . (int) ($booking->guests ?? 1) . "\n";
 		$message .= __('Total Price:', 'vachr-short-term-rental-reservations') . ' ' . self::format_money($booking->total_price ?? 0, $booking->currency ?? '') . "\n";
 		$offer_url = self::price_offer_url((int) $booking->id);
@@ -1044,6 +1127,7 @@ class VSTRB_Emails {
 			self::add_booking_meta_value((int) $booking->id, 'price_offer_sent_at', current_time('mysql'));
 			self::upsert_booking_meta_value((int) $booking->id, 'price_offer_recipient', $customer_email);
 		}
+		self::restore_booking_locale($switched_locale);
 		return (bool) $sent;
 	}
 
@@ -1066,6 +1150,7 @@ class VSTRB_Emails {
 			return false;
 		}
 
+		$switched_locale = self::switch_to_booking_locale($booking);
 		$unit_title = get_the_title($unit_id);
 		$description = self::resolve_unit_content($unit_id, 'description', $locale, $booking);
 		$amenities = self::resolve_unit_content($unit_id, 'amenities', $locale, $booking);
@@ -1075,7 +1160,8 @@ class VSTRB_Emails {
 		$message = sprintf(__("Hello %s,", 'vachr-short-term-rental-reservations'), self::safe_text($booking->customer_name ?? '')) . "\n\n";
 		$message .= __('Here are the arrival instructions for your stay.', 'vachr-short-term-rental-reservations') . "\n\n";
 		$message .= __('Unit:', 'vachr-short-term-rental-reservations') . ' ' . $unit_title . "\n";
-		$message .= __('Dates:', 'vachr-short-term-rental-reservations') . ' ' . self::safe_text($booking->date_from ?? '') . ' to ' . self::safe_text($booking->date_to ?? '') . "\n\n";
+		/* translators: 1: arrival date, 2: departure date */
+		$message .= __('Dates:', 'vachr-short-term-rental-reservations') . ' ' . sprintf(__('%1$s to %2$s', 'vachr-short-term-rental-reservations'), self::safe_text($booking->date_from ?? ''), self::safe_text($booking->date_to ?? '')) . "\n\n";
 		if ($description !== '') {
 			$message .= __('Apartment Description', 'vachr-short-term-rental-reservations') . ":\n" . $description . "\n\n";
 		}
@@ -1089,6 +1175,7 @@ class VSTRB_Emails {
 		if ($sent) {
 			self::add_booking_meta_value((int) $booking->id, 'arrival_instructions_sent_at', current_time('mysql'));
 		}
+		self::restore_booking_locale($switched_locale);
 		return (bool) $sent;
 	}
 
@@ -1185,7 +1272,8 @@ class VSTRB_Emails {
 
 		/* translators: 1: count, 2: apartment title */
 		$message = sprintf(_n('New guest registration received for %2$s (%1$d guest)', 'New guest registration received for %2$s (%1$d guests)', $count, 'vachr-short-term-rental-reservations'), $count, $unit_title) . "\n\n";
-		$message .= __('Stay:', 'vachr-short-term-rental-reservations') . ' ' . $date_from . ' — ' . $date_to . "\n";
+		/* translators: 1: arrival date, 2: departure date */
+		$message .= __('Stay:', 'vachr-short-term-rental-reservations') . ' ' . sprintf(__('%1$s to %2$s', 'vachr-short-term-rental-reservations'), $date_from, $date_to) . "\n";
 		$message .= __('Email:', 'vachr-short-term-rental-reservations') . ' ' . $email . "\n";
 		if (!empty($regs) && !empty($regs[0]->source)) {
 			$message .= __('Booking Source:', 'vachr-short-term-rental-reservations') . ' ' . $regs[0]->source . "\n";
@@ -1226,7 +1314,8 @@ class VSTRB_Emails {
 		$message = __('Hello,', 'vachr-short-term-rental-reservations') . "\n\n";
 		$message .= __('Your registration details have been received. Thank you!', 'vachr-short-term-rental-reservations') . "\n\n";
 		$message .= __('Unit:', 'vachr-short-term-rental-reservations') . ' ' . $unit_title . "\n";
-		$message .= __('Stay:', 'vachr-short-term-rental-reservations') . ' ' . $date_from . ' — ' . $date_to . "\n\n";
+		/* translators: 1: arrival date, 2: departure date */
+		$message .= __('Stay:', 'vachr-short-term-rental-reservations') . ' ' . sprintf(__('%1$s to %2$s', 'vachr-short-term-rental-reservations'), $date_from, $date_to) . "\n\n";
 
 		foreach ($regs as $i => $reg) {
 			/* translators: %d: guest number */
@@ -1267,7 +1356,8 @@ class VSTRB_Emails {
 		$message .= __("Document Type:", 'vachr-short-term-rental-reservations') . " " . $reg->document_type . "\n";
 		$message .= __("Document Number:", 'vachr-short-term-rental-reservations') . " " . $reg->document_number . "\n";
 		$message .= __("Nationality:", 'vachr-short-term-rental-reservations') . " " . $reg->nationality . "\n";
-		$message .= __("Stay:", 'vachr-short-term-rental-reservations') . " " . $reg->date_from . " — " . $reg->date_to . "\n";
+		/* translators: 1: arrival date, 2: departure date */
+		$message .= __("Stay:", 'vachr-short-term-rental-reservations') . " " . sprintf(__('%1$s to %2$s', 'vachr-short-term-rental-reservations'), $reg->date_from, $reg->date_to) . "\n";
 		$message .= __("Email:", 'vachr-short-term-rental-reservations') . " " . $reg->email . "\n\n";
 		$message .= __("View registrations:", 'vachr-short-term-rental-reservations') . " " . admin_url('admin.php?page=vstrb-guests');
 
@@ -1299,7 +1389,8 @@ class VSTRB_Emails {
 		$message .= __("Your registration details have been received. Thank you!", 'vachr-short-term-rental-reservations') . "\n\n";
 		$message .= __("Details:", 'vachr-short-term-rental-reservations') . "\n";
 		$message .= __("Unit:", 'vachr-short-term-rental-reservations') . " " . $unit_title . "\n";
-		$message .= __("Stay:", 'vachr-short-term-rental-reservations') . " " . $reg->date_from . " — " . $reg->date_to . "\n";
+		/* translators: 1: arrival date, 2: departure date */
+		$message .= __("Stay:", 'vachr-short-term-rental-reservations') . " " . sprintf(__('%1$s to %2$s', 'vachr-short-term-rental-reservations'), $reg->date_from, $reg->date_to) . "\n";
 		$message .= "\n" . __("Thank you!", 'vachr-short-term-rental-reservations');
 
 		wp_mail($recipient, $subject, $message);

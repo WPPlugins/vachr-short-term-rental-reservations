@@ -21,6 +21,19 @@ class VSTRB_REST {
 		return $slug;
 	}
 
+	private static function load_textdomain_for_locale($locale) {
+		$locale = sanitize_text_field((string) $locale);
+		if ($locale === '') {
+			return;
+		}
+		$domain = 'vachr-short-term-rental-reservations';
+		$mofile = VSTRB_PLUGIN_DIR . 'languages/' . $domain . '-' . $locale . '.mo';
+		if (is_readable($mofile)) {
+			unload_textdomain($domain, true);
+			load_textdomain($domain, $mofile);
+		}
+	}
+
 	private static function normalize_locale_code($locale) {
 		$locale = strtolower(trim((string) $locale));
 		return str_replace('-', '_', $locale);
@@ -1565,8 +1578,11 @@ class VSTRB_REST {
 		$req_locale = self::sanitize_scalar_text($req->get_param('locale') ?? '');
 		$svc_switched = false;
 		if ($req_locale && $req_locale !== substr(get_locale(), 0, 2)) {
-			switch_to_locale(self::resolve_locale($req_locale));
-			$svc_switched = true;
+			$resolved_locale = self::resolve_locale($req_locale);
+			$svc_switched = switch_to_locale($resolved_locale);
+			if ($svc_switched) {
+				self::load_textdomain_for_locale($resolved_locale);
+			}
 		}
 		$items = [];
 		$seen = [];
@@ -1602,28 +1618,15 @@ class VSTRB_REST {
 					$service_price_map[(int) $price_row['service_id']] = $price_row['meta_value'];
 				}
 
-				if ($req_locale) {
-					$meta_rows_all = $wpdb->get_results(
-						$wpdb->prepare(
-							"SELECT service_id, meta_key, meta_value, locale
-							 FROM {$t['service_meta']}
-							 WHERE service_id IN ({$ids_placeholders})
-							   AND (locale IS NULL OR locale = %s OR locale = '')", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-							...array_merge($service_ids, array($req_locale))
-						),
-						ARRAY_A
-					);
-				} else {
-					$meta_rows_all = $wpdb->get_results(
-						$wpdb->prepare(
-							"SELECT service_id, meta_key, meta_value, locale
-							 FROM {$t['service_meta']}
-							 WHERE service_id IN ({$ids_placeholders})", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
-							...$service_ids
-						),
-						ARRAY_A
-					);
-				}
+				$meta_rows_all = $wpdb->get_results(
+					$wpdb->prepare(
+						"SELECT service_id, meta_key, meta_value, locale
+						 FROM {$t['service_meta']}
+						 WHERE service_id IN ({$ids_placeholders})", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+						...$service_ids
+					),
+					ARRAY_A
+				);
 				foreach ($meta_rows_all as $meta_row) {
 					$sid = (int) $meta_row['service_id'];
 					if (!isset($service_meta_map[$sid])) {
@@ -1732,6 +1735,7 @@ class VSTRB_REST {
 
 		if ($svc_switched) {
 			restore_current_locale();
+			self::load_textdomain_for_locale(function_exists('determine_locale') ? determine_locale() : get_locale());
 		}
 		return new WP_REST_Response(['services' => $items], 200);
 	}

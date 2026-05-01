@@ -85,6 +85,53 @@ class VSTRB_Shortcodes {
 		return '';
 	}
 
+	private static function resolve_wp_locale($language) {
+		$language = sanitize_text_field((string) $language);
+		$language = str_replace('-', '_', $language);
+		if ($language === '') {
+			return '';
+		}
+		if (function_exists('PLL') && PLL()->model) {
+			$lang = PLL()->model->get_language($language);
+			if ($lang && !empty($lang->locale)) {
+				return (string) $lang->locale;
+			}
+		}
+		if (preg_match('/^[a-z]{2}_[A-Z]{2}$/', $language)) {
+			return $language;
+		}
+		$map = [
+			'cs' => 'cs_CZ',
+			'de' => 'de_DE',
+			'en' => 'en_US',
+			'es' => 'es_ES',
+			'fr' => 'fr_FR',
+			'it' => 'it_IT',
+			'nl' => 'nl_NL',
+			'pl' => 'pl_PL',
+			'pt' => 'pt_PT',
+			'ru' => 'ru_RU',
+			'sk' => 'sk_SK',
+			'uk' => 'uk_UA',
+			'zh' => 'zh_CN',
+		];
+		$key = strtolower(substr($language, 0, 2));
+		return $map[$key] ?? $language;
+	}
+
+	private static function load_textdomain_for_locale($locale) {
+		$locale = sanitize_text_field((string) $locale);
+		if ($locale === '') {
+			return;
+		}
+		$domain = 'vachr-short-term-rental-reservations';
+		$mofile = VSTRB_PLUGIN_DIR . 'languages/' . $domain . '-' . $locale . '.mo';
+		if (is_readable($mofile)) {
+			unload_textdomain($domain, true);
+			load_textdomain($domain, $mofile);
+		}
+	}
+
 	private static function normalize_unit_lookup_name($name) {
 		$name = wp_strip_all_tags((string) $name);
 		$name = html_entity_decode($name, ENT_QUOTES | ENT_HTML5, 'UTF-8');
@@ -557,26 +604,42 @@ class VSTRB_Shortcodes {
 		if ($lang === '') {
 			$lang = self::normalize_locale_code(get_locale());
 		}
-		$amenities = $wpdb->get_results($wpdb->prepare(
-			"SELECT a.id, a.name, a.code, a.category, a.description
-			 FROM {$t['amenities']} a
-			 INNER JOIN {$t['unit_amenities']} ua ON ua.amenity_id=a.id
+		$amenities_table = self::safe_table_name($t['amenities'] ?? '');
+		$unit_amenities_table = self::safe_table_name($t['unit_amenities'] ?? '');
+		$amenity_meta_table = self::safe_table_name($t['amenity_meta'] ?? '');
+		if ($amenities_table === '' || $unit_amenities_table === '' || $amenity_meta_table === '') {
+			return [];
+		}
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table names are validated by safe_table_name().
+		$amenities = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table query with validated table names.
+			$wpdb->prepare(
+				"SELECT a.id, a.name, a.code, a.category, a.description
+			 FROM {$amenities_table} a
+			 INNER JOIN {$unit_amenities_table} ua ON ua.amenity_id=a.id
 			 WHERE ua.unit_id=%d AND a.is_active=1
 			 ORDER BY a.sort_order ASC, a.category ASC, a.name ASC",
-			$unit_id
-		), ARRAY_A);
+				$unit_id
+			),
+			ARRAY_A
+		);
+		// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 		if (!$amenities) {
 			return [];
 		}
 
 		$ids = array_map('intval', wp_list_pluck($amenities, 'id'));
 		$placeholders = implode(',', array_fill(0, count($ids), '%d'));
-		$meta_rows = $wpdb->get_results($wpdb->prepare(
-			"SELECT amenity_id, meta_key, meta_value, locale
-			 FROM {$t['amenity_meta']}
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table name is validated and placeholder list is generated from integer IDs.
+		$meta_rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table query with validated table name.
+			$wpdb->prepare(
+				"SELECT amenity_id, meta_key, meta_value, locale
+			 FROM {$amenity_meta_table}
 			 WHERE amenity_id IN ({$placeholders})",
-			...$ids
-		), ARRAY_A);
+				...$ids
+			),
+			ARRAY_A
+		);
+		// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter
 		$meta = [];
 		foreach ((array) $meta_rows as $row) {
 			$aid = (int) ($row['amenity_id'] ?? 0);
@@ -857,13 +920,14 @@ class VSTRB_Shortcodes {
 			$params[] = (int) $unit_id;
 		}
 		$where_sql = implode(' AND ', $where);
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table name is validated and WHERE fragments are static placeholders.
 		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table query with validated table name.
 			$wpdb->prepare(
-				// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table name is validated and WHERE fragments are static placeholders.
 				"SELECT * FROM {$bookings_table} WHERE {$where_sql} ORDER BY id ASC LIMIT 50",
 				...$params
 			)
 		);
+		// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter
 		$matches = [];
 		foreach ((array) $rows as $booking) {
 			$matches['booking:' . (int) $booking->id] = [
@@ -882,9 +946,9 @@ class VSTRB_Shortcodes {
 				$reg_params[] = (int) $unit_id;
 			}
 			$reg_where_sql = implode(' AND ', $reg_where);
+			// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table names are validated and WHERE fragments are static placeholders.
 			$regs = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom table query with validated table names.
 				$wpdb->prepare(
-					// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Table names are validated and WHERE fragments are static placeholders.
 					"SELECT gr.*, b.id AS linked_booking_id, b.unit_id AS linked_unit_id, b.customer_email, b.customer_name, b.customer_lastname
 					 FROM {$registrations_table} gr
 					 LEFT JOIN {$bookings_table} b ON b.id = gr.booking_id AND b.status <> 'cancelled'
@@ -894,6 +958,7 @@ class VSTRB_Shortcodes {
 					...$reg_params
 				)
 			);
+			// phpcs:enable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, PluginCheck.Security.DirectDB.UnescapedDBParameter
 			foreach ((array) $regs as $reg) {
 				$matched_unit_id = (int) ($reg->linked_unit_id ?? 0);
 				if ($matched_unit_id <= 0) {
@@ -1144,6 +1209,8 @@ class VSTRB_Shortcodes {
 				'data-months' => true,
 				'data-grid' => true,
 				'data-currency' => true,
+				'data-language' => true,
+				'data-i18n' => true,
 			],
 			'span' => [
 				'class' => true,
@@ -1534,9 +1601,11 @@ class VSTRB_Shortcodes {
 			}
 		}
 
-	private static function render_calendar($unit_id, $is_booking = false, $months = 1, $grid = null, $currency = '') {
+	private static function render_calendar($unit_id, $is_booking = false, $months = 1, $grid = null, $currency = '', $language = '') {
 		$grid = $grid !== null ? (int)$grid : (int)$months;
 		$vis = get_option('vstrb_visual_settings', []);
+		$language = sanitize_text_field((string) $language);
+		$i18n_json = wp_json_encode(self::get_i18n_data());
 		ob_start();
 
 		if (!$is_booking && !empty($vis['cal_h_text_en']) && !empty($vis['cal_h_text'])) {
@@ -1547,7 +1616,9 @@ class VSTRB_Shortcodes {
 			 data-unit="<?php echo esc_attr($unit_id); ?>" 
 			 data-months="<?php echo (int)$months; ?>"
 			 data-grid="<?php echo (int)$grid; ?>"
-			 data-currency="<?php echo esc_attr($currency); ?>">
+			 data-currency="<?php echo esc_attr($currency); ?>"
+			 data-language="<?php echo esc_attr($language); ?>"
+			 data-i18n="<?php echo esc_attr($i18n_json); ?>">
 		  <div class="vstrb-cal-head">
             <button class="vstrb-btn vstrb-prev" type="button">
 				<span class="vstrb-nav-arrow" aria-hidden="true">&lsaquo;</span>
@@ -1602,6 +1673,14 @@ class VSTRB_Shortcodes {
 
 		$currency = $atts['currency'];
 		$language = sanitize_text_field($atts['language']);
+		$language_locale = self::resolve_wp_locale($language);
+		$language_switched = false;
+		if ($language_locale !== '' && function_exists('switch_to_locale')) {
+			$language_switched = switch_to_locale($language_locale);
+			if ($language_switched) {
+				self::load_textdomain_for_locale($language_locale);
+			}
+		}
 		$enable_stripe = self::parse_bool_shortcode_att($atts['enable_stripe'], false);
 		$enable_mollie = self::parse_bool_shortcode_att($atts['enable_mollie'], false);
 		$enable_bank_transfer = self::parse_bool_shortcode_att($atts['enable_bank_transfer'], false);
@@ -1621,6 +1700,7 @@ class VSTRB_Shortcodes {
 		}
 		$has_payment_methods = !empty($payment_methods);
 		$default_payment_method = $has_payment_methods ? (string) array_key_first($payment_methods) : '';
+		$i18n_json = wp_json_encode(self::get_i18n_data());
 
 		ob_start();
 		$vis = get_option('vstrb_visual_settings', []);
@@ -1628,12 +1708,12 @@ class VSTRB_Shortcodes {
 			echo '<h3 class="vstrb-frm-h">' . esc_html($vis['frm_h_text']) . '</h3>';
 		}
 		?>
-		<div class="vstrb vstrb-booking" data-unit="<?php echo esc_attr($unit_id); ?>" data-currency="<?php echo esc_attr($currency); ?>" data-language="<?php echo esc_attr($language); ?>" data-has-payment-methods="<?php echo esc_attr($has_payment_methods ? '1' : '0'); ?>">
+		<div class="vstrb vstrb-booking" data-unit="<?php echo esc_attr($unit_id); ?>" data-currency="<?php echo esc_attr($currency); ?>" data-language="<?php echo esc_attr($language); ?>" data-i18n="<?php echo esc_attr($i18n_json); ?>" data-has-payment-methods="<?php echo esc_attr($has_payment_methods ? '1' : '0'); ?>">
 		  <div class="vstrb-selection-row">
 			<?php if (!empty($vis['cal_h_text_en'])): ?>
 			<label class="vstrb-label-block"><?php echo esc_html(!empty($vis['cal_h_text']) ? $vis['cal_h_text'] : esc_html__('Availability Calendar', 'vachr-short-term-rental-reservations')); ?></label>
 			<?php endif; ?>
-			<?php echo wp_kses(self::render_calendar($unit_id, true, $atts['months'], $atts['grid'], $currency), self::get_allowed_markup()); ?>
+			<?php echo wp_kses(self::render_calendar($unit_id, true, $atts['months'], $atts['grid'], $currency, $language), self::get_allowed_markup()); ?>
 			<input type="hidden" class="vstrb-date-from" />
 			<input type="hidden" class="vstrb-date-to" />
 		  </div>
@@ -1791,11 +1871,16 @@ class VSTRB_Shortcodes {
            <div style="font-size: 3em; margin-top: 20px;">&#127968;&#10024;</div>
 		</div>
 		<?php
-		return ob_get_clean();
+		$html = ob_get_clean();
+		if ($language_switched) {
+			restore_current_locale();
+			self::load_textdomain_for_locale(function_exists('determine_locale') ? determine_locale() : get_locale());
+		}
+		return $html;
 	}
 
 	public static function availability_calendar($atts) {
-		$atts = shortcode_atts(['unit'=>'0', 'months'=>'1', 'grid'=>NULL, 'currency'=>'EUR'], $atts, 'vstrb_availability_calendar');
+		$atts = shortcode_atts(['unit'=>'0', 'months'=>'1', 'grid'=>NULL, 'currency'=>'EUR', 'language'=>''], $atts, 'vstrb_availability_calendar');
 		$unit_id = (int)$atts['unit'];
 		if (!$unit_id) return '<div class="vstrb-error">' . __('Unit missing.', 'vachr-short-term-rental-reservations') . '</div>';
 
@@ -1805,11 +1890,91 @@ class VSTRB_Shortcodes {
 
 		self::enqueue_frontend();
 
-		$html  = self::render_calendar($unit_id, false, $atts['months'], $atts['grid'], $atts['currency']);
+		$language = sanitize_text_field($atts['language']);
+		$language_locale = self::resolve_wp_locale($language);
+		$language_switched = false;
+		if ($language_locale !== '' && function_exists('switch_to_locale')) {
+			$language_switched = switch_to_locale($language_locale);
+			if ($language_switched) {
+				self::load_textdomain_for_locale($language_locale);
+			}
+		}
+
+		$html  = self::render_calendar($unit_id, false, $atts['months'], $atts['grid'], $atts['currency'], $language);
 		$html .= '<div style="text-align: right; font-size: 12px; color: #999999FF; margin-top: 8px; opacity: 0.8;">';
 		$html .= '<a href="https://wordpress.org/plugins/vachr-short-term-rental-reservations/" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">' . esc_html__('Vachr Short-Term Rental Reservations', 'vachr-short-term-rental-reservations') . '</a>';
 		$html .= '</div>';
+		if ($language_switched) {
+			restore_current_locale();
+			self::load_textdomain_for_locale(function_exists('determine_locale') ? determine_locale() : get_locale());
+		}
 		return $html;
+	}
+
+	private static function get_i18n_data() {
+		return [
+			'selectDates' => esc_html__('Select dates', 'vachr-short-term-rental-reservations'),
+			'loading' => esc_html__('Loading...', 'vachr-short-term-rental-reservations'),
+			'occupied' => esc_html__('Occupied', 'vachr-short-term-rental-reservations'),
+			'closed' => esc_html__('Closed', 'vachr-short-term-rental-reservations'),
+			...VSTRB_CPT::get_service_pricing_types(),
+			'free' => esc_html__('Available', 'vachr-short-term-rental-reservations'),
+			'freeSvc' => esc_html__('free (service)', 'vachr-short-term-rental-reservations'),
+			'nights' => esc_html__('nights', 'vachr-short-term-rental-reservations'),
+			'total' => esc_html__('Total', 'vachr-short-term-rental-reservations'),
+			'success' => esc_html__('Booking sent successfully!', 'vachr-short-term-rental-reservations'),
+			'error' => esc_html__('Error sending booking.', 'vachr-short-term-rental-reservations'),
+			'noServices' => esc_html__('No optional services.', 'vachr-short-term-rental-reservations'),
+			'errorLoadingServices' => esc_html__('Error loading services.', 'vachr-short-term-rental-reservations'),
+			'missingContact' => esc_html__('Fill in all required fields (indicated by *).', 'vachr-short-term-rental-reservations'),
+			'missingBilling' => esc_html__('Fill in billing details for selected payment method.', 'vachr-short-term-rental-reservations'),
+			'paymentRedirecting' => esc_html__('Redirecting to payment gateway...', 'vachr-short-term-rental-reservations'),
+			'paymentInstructionsTitle' => esc_html__('Payment instructions', 'vachr-short-term-rental-reservations'),
+			'paymentInstructionsMissing' => esc_html__('Booking was created, but bank transfer instructions are not configured. Please contact us.', 'vachr-short-term-rental-reservations'),
+			'paymentLinkFailed' => esc_html__('Booking was created, but the card payment link could not be created. Please contact us.', 'vachr-short-term-rental-reservations'),
+			'paymentSuccessReturn' => esc_html__('Payment has been successfully completed. Thank you!', 'vachr-short-term-rental-reservations'),
+			'paymentFailedReturn' => esc_html__('There was a problem with payment confirmation. Please try again or contact us.', 'vachr-short-term-rental-reservations'),
+			'checkout' => esc_html__('Check-out', 'vachr-short-term-rental-reservations'),
+			'transition' => esc_html__('Transition', 'vachr-short-term-rental-reservations'),
+			/* translators: %1$d: minimum number of nights. */
+			'minStay' => sprintf(esc_html__('Minimum stay is %1$d nights.', 'vachr-short-term-rental-reservations'), '%d'),
+			/* translators: %1$d: maximum number of nights. */
+			'maxStay' => sprintf(esc_html__('Maximum stay is %1$d nights.', 'vachr-short-term-rental-reservations'), '%d'),
+			'captchaError' => esc_html__('Please answer the security question correctly.', 'vachr-short-term-rental-reservations'),
+			'robotError' => esc_html__('Robots are not allowed!', 'vachr-short-term-rental-reservations'),
+			'mon' => esc_html__('Mo', 'vachr-short-term-rental-reservations'),
+			'tue' => esc_html__('Tu', 'vachr-short-term-rental-reservations'),
+			'wed' => esc_html__('We', 'vachr-short-term-rental-reservations'),
+			'thu' => esc_html__('Th', 'vachr-short-term-rental-reservations'),
+			'fri' => esc_html__('Fr', 'vachr-short-term-rental-reservations'),
+			'sat' => esc_html__('Sa', 'vachr-short-term-rental-reservations'),
+			'sun' => esc_html__('Su', 'vachr-short-term-rental-reservations'),
+			'discount' => esc_html__('Discount', 'vachr-short-term-rental-reservations'),
+			'surcharge' => esc_html__('Surcharge', 'vachr-short-term-rental-reservations'),
+			'priceModes' => [
+				'per_unit_night'   => esc_html__('per unit / night', 'vachr-short-term-rental-reservations'),
+				'per_person_night' => esc_html__('per person / night', 'vachr-short-term-rental-reservations'),
+				'per_stay'         => esc_html__('per stay', 'vachr-short-term-rental-reservations'),
+				'per_night'        => esc_html__('per night', 'vachr-short-term-rental-reservations'),
+				'per_person'       => esc_html__('per person', 'vachr-short-term-rental-reservations'),
+			],
+			'priceFrom' => [
+				/* translators: %s: formatted price. */
+				'per_unit_night'   => esc_html__('from %s / night', 'vachr-short-term-rental-reservations'),
+				/* translators: %s: formatted price. */
+				'per_person_night' => esc_html__('from %s / night', 'vachr-short-term-rental-reservations'),
+				/* translators: %s: formatted price. */
+				'per_stay'         => esc_html__('from %s / stay', 'vachr-short-term-rental-reservations'),
+				/* translators: %s: formatted price. */
+				'per_night'        => esc_html__('from %s / night', 'vachr-short-term-rental-reservations'),
+				/* translators: %s: formatted price. */
+				'per_person'       => esc_html__('from %s / person', 'vachr-short-term-rental-reservations'),
+			],
+			'paymentCard' => esc_html__('Payment card (Stripe)', 'vachr-short-term-rental-reservations'),
+			'paymentCardMollie' => esc_html__('Payment card (Mollie)', 'vachr-short-term-rental-reservations'),
+			'paymentBank' => esc_html__('Bank transfer', 'vachr-short-term-rental-reservations'),
+			'paymentCash' => esc_html__('Cash', 'vachr-short-term-rental-reservations'),
+		];
 	}
 
 	public static function get_localization_data() {
@@ -1817,71 +1982,7 @@ class VSTRB_Shortcodes {
 			'restUrl' => esc_url_raw(rest_url('vstrb/v1')),
 			'nonce'   => wp_create_nonce('wp_rest'),
 			'locale'  => substr(get_locale(), 0, 2),
-			'i18n' => [
-				'selectDates' => esc_html__('Select dates', 'vachr-short-term-rental-reservations'),
-				'loading' => esc_html__('Loading...', 'vachr-short-term-rental-reservations'),
-				'occupied' => esc_html__('Occupied', 'vachr-short-term-rental-reservations'),
-				'closed' => esc_html__('Closed', 'vachr-short-term-rental-reservations'),
-				// Inject Pricing Types (includes 'free' => 'free (service)')
-				...VSTRB_CPT::get_service_pricing_types(),
-				// Override 'free' for calendar use (must be AFTER spread to override)
-				'free' => esc_html__('Available', 'vachr-short-term-rental-reservations'),
-				'freeSvc' => esc_html__('free (service)', 'vachr-short-term-rental-reservations'),
-				'nights' => esc_html__('nights', 'vachr-short-term-rental-reservations'),
-				'total' => esc_html__('Total', 'vachr-short-term-rental-reservations'),
-				'success' => esc_html__('Booking sent successfully!', 'vachr-short-term-rental-reservations'),
-				'error' => esc_html__('Error sending booking.', 'vachr-short-term-rental-reservations'),
-				'noServices' => esc_html__('No optional services.', 'vachr-short-term-rental-reservations'),
-				'errorLoadingServices' => esc_html__('Error loading services.', 'vachr-short-term-rental-reservations'),
-				'missingContact' => esc_html__('Fill in all required fields (indicated by *).', 'vachr-short-term-rental-reservations'),
-				'missingBilling' => esc_html__('Fill in billing details for selected payment method.', 'vachr-short-term-rental-reservations'),
-				'paymentRedirecting' => esc_html__('Redirecting to payment gateway...', 'vachr-short-term-rental-reservations'),
-				'paymentInstructionsTitle' => esc_html__('Payment instructions', 'vachr-short-term-rental-reservations'),
-				'paymentInstructionsMissing' => esc_html__('Booking was created, but bank transfer instructions are not configured. Please contact us.', 'vachr-short-term-rental-reservations'),
-				'paymentLinkFailed' => esc_html__('Booking was created, but the card payment link could not be created. Please contact us.', 'vachr-short-term-rental-reservations'),
-				'paymentSuccessReturn' => esc_html__('Payment has been successfully completed. Thank you!', 'vachr-short-term-rental-reservations'),
-				'paymentFailedReturn' => esc_html__('There was a problem with payment confirmation. Please try again or contact us.', 'vachr-short-term-rental-reservations'),
-				'checkout' => esc_html__('Check-out', 'vachr-short-term-rental-reservations'),
-				'transition' => esc_html__('Transition', 'vachr-short-term-rental-reservations'),
-				/* translators: %d: number of nights */
-				'minStay' => sprintf(esc_html__('Minimum stay is %1$d nights.', 'vachr-short-term-rental-reservations'), '%d'),
-				/* translators: %d: number of nights */
-				'maxStay' => sprintf(esc_html__('Maximum stay is %1$d nights.', 'vachr-short-term-rental-reservations'), '%d'),
-				'captchaError' => esc_html__('Please answer the security question correctly.', 'vachr-short-term-rental-reservations'),
-				'robotError' => esc_html__('Robots are not allowed!', 'vachr-short-term-rental-reservations'),
-				'mon' => esc_html__('Mo', 'vachr-short-term-rental-reservations'),
-				'tue' => esc_html__('Tu', 'vachr-short-term-rental-reservations'),
-				'wed' => esc_html__('We', 'vachr-short-term-rental-reservations'),
-				'thu' => esc_html__('Th', 'vachr-short-term-rental-reservations'),
-				'fri' => esc_html__('Fr', 'vachr-short-term-rental-reservations'),
-				'sat' => esc_html__('Sa', 'vachr-short-term-rental-reservations'),
-				'sun' => esc_html__('Su', 'vachr-short-term-rental-reservations'),
-				'discount' => esc_html__('Discount', 'vachr-short-term-rental-reservations'),
-				'surcharge' => esc_html__('Surcharge', 'vachr-short-term-rental-reservations'),
-				'priceModes' => [
-					'per_unit_night'   => esc_html__('per unit / night', 'vachr-short-term-rental-reservations'),
-					'per_person_night' => esc_html__('per person / night', 'vachr-short-term-rental-reservations'),
-					'per_stay'         => esc_html__('per stay', 'vachr-short-term-rental-reservations'),
-					'per_night'        => esc_html__('per night', 'vachr-short-term-rental-reservations'),
-					'per_person'       => esc_html__('per person', 'vachr-short-term-rental-reservations'),
-				],
-				'priceFrom' => [
-					/* translators: %s: formatted price amount. */
-					'per_unit_night'   => esc_html__('from %s / night', 'vachr-short-term-rental-reservations'),
-					/* translators: %s: formatted price amount. */
-					'per_person_night' => esc_html__('from %s / night', 'vachr-short-term-rental-reservations'),
-					/* translators: %s: formatted price amount. */
-					'per_stay'         => esc_html__('from %s / stay', 'vachr-short-term-rental-reservations'),
-					/* translators: %s: formatted price amount. */
-					'per_night'        => esc_html__('from %s / night', 'vachr-short-term-rental-reservations'),
-					/* translators: %s: formatted price amount. */
-					'per_person'       => esc_html__('from %s / person', 'vachr-short-term-rental-reservations'),
-				],
-				'paymentCard' => esc_html__('Payment card (Stripe)', 'vachr-short-term-rental-reservations'),
-				'paymentCardMollie' => esc_html__('Payment card (Mollie)', 'vachr-short-term-rental-reservations'),
-				'paymentBank' => esc_html__('Bank transfer', 'vachr-short-term-rental-reservations'),
-				'paymentCash' => esc_html__('Cash', 'vachr-short-term-rental-reservations'),
-			],
+			'i18n' => self::get_i18n_data(),
 		];
 	}
 	private static function render_guest_block($unit_id, $index, $prefill = []) {

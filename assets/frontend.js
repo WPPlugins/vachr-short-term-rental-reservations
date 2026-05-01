@@ -20,13 +20,28 @@
     const nav = navigator.language || navigator.userLanguage;
     return nav ? nav.slice(0, 2) : '';
   }
+  function getI18n(root) {
+    const scope = root?.closest?.('.vstrb-booking') || root?.closest?.('.vstrb-calendar') || root;
+    if (scope?.dataset?.i18n) {
+      try {
+        return JSON.parse(scope.dataset.i18n);
+      } catch (e) {}
+    }
+    return window.VSTRB?.i18n || {};
+  }
+  function t(root, key, fallback) {
+    const i18n = getI18n(root);
+    return i18n?.[key] || fallback;
+  }
   function fmtMonthTitle(ym, locale) {
     const [y, m] = ym.split('-').map(x => parseInt(x, 10));
     const d = new Date(y, m - 1, 1);
-    return d.toLocaleString(locale || window.VSTRB?.locale || undefined, { month: 'long', year: 'numeric' });
+    const intlLocale = locale ? String(locale).replace('_', '-') : (window.VSTRB?.locale || undefined);
+    return d.toLocaleString(intlLocale, { month: 'long', year: 'numeric' });
   }
   function fmtMonthName(date, locale) {
-    return date.toLocaleString(locale || window.VSTRB?.locale || undefined, { month: 'long' });
+    const intlLocale = locale ? String(locale).replace('_', '-') : (window.VSTRB?.locale || undefined);
+    return date.toLocaleString(intlLocale, { month: 'long' });
   }
 
   async function loadServices(box, unitId, root) {
@@ -36,11 +51,12 @@
       const res = await api({ path: `/vstrb/v1/services?unit_id=${unitId}&locale=${locale}&currency=${currency}` });
       const services = res.services || [];
       if (!services.length) {
-        box.innerHTML = `<div style="opacity:.7">${window.VSTRB?.i18n?.noServices || 'No optional services.'}</div>`;
+        box.innerHTML = `<div style="opacity:.7">${t(root, 'noServices', 'No optional services.')}</div>`;
         return;
       }
+      const i18n = getI18n(root);
       box.innerHTML = services.map(s => {
-        const typeLabel = window.VSTRB?.i18n?.[s.pricing_type] || s.pricing_type;
+        const typeLabel = i18n?.[s.pricing_type] || s.pricing_type;
 
         let metaHtml = '';
         if (s.meta_data && s.meta_data.length) {
@@ -63,7 +79,7 @@
       `;
       }).join('');
     } catch (e) {
-      box.innerHTML = `<div style="color:#b00">${window.VSTRB?.i18n?.errorLoadingServices || 'Error loading services.'}</div>`;
+      box.innerHTML = `<div style="color:#b00">${t(root, 'errorLoadingServices', 'Error loading services.')}</div>`;
     }
   }
 
@@ -167,6 +183,7 @@
   }
 
   function applyPaymentReturnState(root, state) {
+    const i18n = getI18n(root);
     if (!state || !state.status) return false;
     const msg = qs(root, '.vstrb-msg');
     const thanks = root.parentNode?.querySelector?.('.vstrb-thanks');
@@ -176,19 +193,19 @@
       root.style.display = 'none';
       if (thanks) {
         const p = thanks.querySelector('p');
-        if (p && window.VSTRB?.i18n?.paymentSuccessReturn) {
-          p.textContent = `${window.VSTRB.i18n.paymentSuccessReturn}${bookingSuffix}`;
+        if (p && i18n?.paymentSuccessReturn) {
+          p.textContent = `${i18n.paymentSuccessReturn}${bookingSuffix}`;
         }
         thanks.style.display = 'block';
         thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } else if (msg) {
-        msg.textContent = `${window.VSTRB?.i18n?.paymentSuccessReturn || 'Payment successful. Thank you!'}${bookingSuffix}`;
+        msg.textContent = `${i18n?.paymentSuccessReturn || 'Payment successful. Thank you!'}${bookingSuffix}`;
       }
       return true;
     }
 
     if (msg) {
-      msg.textContent = window.VSTRB?.i18n?.paymentFailedReturn || 'There was a problem processing the payment. Please try again or contact us.';
+      msg.textContent = i18n?.paymentFailedReturn || 'There was a problem processing the payment. Please try again or contact us.';
     }
     if (thanks) {
       thanks.style.display = 'none';
@@ -199,6 +216,7 @@
   }
 
   function resetQuote(root, message = '') {
+    const i18n = getI18n(root);
     const out = qs(root, '.vstrb-total');
     const breakdown = qs(root, '.vstrb-price-breakdown');
     if (out) out.textContent = message;
@@ -234,8 +252,8 @@
     if (discountEl) discountEl.textContent = '';
     if (surchargeEl) surchargeEl.textContent = '';
     if (depositEl) depositEl.textContent = '';
-    if (discountLabelEl) discountLabelEl.textContent = window.VSTRB?.i18n?.discount || 'Discount';
-    if (surchargeLabelEl) surchargeLabelEl.textContent = window.VSTRB?.i18n?.surcharge || 'Surcharge';
+    if (discountLabelEl) discountLabelEl.textContent = i18n?.discount || 'Discount';
+    if (surchargeLabelEl) surchargeLabelEl.textContent = i18n?.surcharge || 'Surcharge';
     if (discountLinesEl) {
       discountLinesEl.innerHTML = '';
       discountLinesEl.hidden = true;
@@ -251,10 +269,11 @@
   }
 
   function renderQuoteBreakdown(root, res) {
+    const i18n = getI18n(root);
     const out = qs(root, '.vstrb-total');
     const breakdown = qs(root, '.vstrb-price-breakdown');
     const currency = root.dataset.currency || 'EUR';
-    const nightsLabel = window.VSTRB?.i18n?.nights || 'nights';
+    const nightsLabel = i18n?.nights || 'nights';
 
     if (out) out.textContent = Number(res.total ?? 0).toFixed(2);
     if (!breakdown) return;
@@ -330,13 +349,13 @@
         let discountDetail = '';
         if (discountKind === 'amount' && discountAmountNights > 0) {
           const perNightDiscount = discount / discountAmountNights;
-          const perNightLabel = window.VSTRB?.i18n?.priceModes?.per_night || 'per night';
+          const perNightLabel = i18n?.priceModes?.per_night || 'per night';
           discountDetail = ` (${formatMoney(perNightDiscount, currency)} ${perNightLabel})`;
         } else if (discountKind === 'amount_stay' && discountAmountStays > 0) {
-          const perStayLabel = window.VSTRB?.i18n?.priceModes?.per_stay || 'per stay';
+          const perStayLabel = i18n?.priceModes?.per_stay || 'per stay';
           discountDetail = ` (${perStayLabel})`;
         } else if (discountKind === 'percent_stay') {
-          const perStayLabel = window.VSTRB?.i18n?.priceModes?.per_stay || 'per stay';
+          const perStayLabel = i18n?.priceModes?.per_stay || 'per stay';
           discountDetail = ` (${perStayLabel})`;
         } else if (discountKind === 'percent') {
           const discountPct = base > 0 ? (discount / base) * 100 : 0;
@@ -344,13 +363,13 @@
             discountDetail = ` (${discountPct.toFixed(1)}%)`;
           }
         }
-        if (discountLabelEl) discountLabelEl.textContent = `${window.VSTRB?.i18n?.discount || 'Discount'}${discountDetail}`;
+        if (discountLabelEl) discountLabelEl.textContent = `${i18n?.discount || 'Discount'}${discountDetail}`;
         discountEl.textContent = `-${formatMoney(discount, currency)}`;
         if (discountLinesEl) {
           if (discountLines.length) {
             discountLinesEl.hidden = false;
             discountLinesEl.innerHTML = discountLines.map((line) => {
-              const label = escapeHtml(line.label || window.VSTRB?.i18n?.discount || 'Discount');
+              const label = escapeHtml(line.label || i18n?.discount || 'Discount');
               return `
                 <div class="vstrb-price-line vstrb-price-service-line">
                   <span>${label}</span>
@@ -366,7 +385,7 @@
       } else {
         discountRow.hidden = true;
         discountEl.textContent = '';
-        if (discountLabelEl) discountLabelEl.textContent = window.VSTRB?.i18n?.discount || 'Discount';
+        if (discountLabelEl) discountLabelEl.textContent = i18n?.discount || 'Discount';
         if (discountLinesEl) {
           discountLinesEl.innerHTML = '';
           discountLinesEl.hidden = true;
@@ -377,13 +396,13 @@
     if (surchargeRow && surchargeEl) {
       if (surcharge > 0) {
         surchargeRow.hidden = false;
-        if (surchargeLabelEl) surchargeLabelEl.textContent = window.VSTRB?.i18n?.surcharge || 'Surcharge';
+        if (surchargeLabelEl) surchargeLabelEl.textContent = i18n?.surcharge || 'Surcharge';
         surchargeEl.textContent = `+${formatMoney(surcharge, currency)}`;
         if (surchargeLinesEl) {
           if (surchargeLines.length) {
             surchargeLinesEl.hidden = false;
             surchargeLinesEl.innerHTML = surchargeLines.map((line) => {
-              const label = escapeHtml(line.label || window.VSTRB?.i18n?.surcharge || 'Surcharge');
+              const label = escapeHtml(line.label || i18n?.surcharge || 'Surcharge');
               return `
                 <div class="vstrb-price-line vstrb-price-service-line">
                   <span>${label}</span>
@@ -399,7 +418,7 @@
       } else {
         surchargeRow.hidden = true;
         surchargeEl.textContent = '';
-        if (surchargeLabelEl) surchargeLabelEl.textContent = window.VSTRB?.i18n?.surcharge || 'Surcharge';
+        if (surchargeLabelEl) surchargeLabelEl.textContent = i18n?.surcharge || 'Surcharge';
         if (surchargeLinesEl) {
           surchargeLinesEl.innerHTML = '';
           surchargeLinesEl.hidden = true;
@@ -419,6 +438,7 @@
   }
 
   async function quote(root) {
+    const i18n = getI18n(root);
     const unitId = root.dataset.unit;
     const df = qs(root, '.vstrb-date-from')?.value;
     const dt = qs(root, '.vstrb-date-to')?.value;
@@ -439,14 +459,15 @@
       });
       renderQuoteBreakdown(root, res);
     } catch (e) {
-      if (e?.data?.error === 'min_stay_violation') resetQuote(root, (window.VSTRB?.i18n?.minStay || 'Minimum stay is %d nights.').replace('%d', e.data.limit));
-      else if (e?.data?.error === 'max_stay_violation') resetQuote(root, (window.VSTRB?.i18n?.maxStay || 'Maximum stay is %d nights.').replace('%d', e.data.limit));
-      else if (e?.data?.error === 'unit_closed') resetQuote(root, window.VSTRB?.i18n?.occupied || 'Dates are already occupied.');
+      if (e?.data?.error === 'min_stay_violation') resetQuote(root, (i18n?.minStay || 'Minimum stay is %d nights.').replace('%d', e.data.limit));
+      else if (e?.data?.error === 'max_stay_violation') resetQuote(root, (i18n?.maxStay || 'Maximum stay is %d nights.').replace('%d', e.data.limit));
+      else if (e?.data?.error === 'unit_closed') resetQuote(root, i18n?.occupied || 'Dates are already occupied.');
       else resetQuote(root);
     }
   }
 
   async function book(root) {
+    const i18n = getI18n(root);
     const unitId = parseInt(root.dataset.unit, 10);
     const df = qs(root, '.vstrb-date-from')?.value;
     const dt = qs(root, '.vstrb-date-to')?.value;
@@ -492,22 +513,22 @@
     const confirmBox = qs(root, '.vstrb-confirm-now');
     const confirmNow = confirmBox && confirmBox.checked ? 1 : 0;
 
-    msg.textContent = window.VSTRB?.i18n?.loading || 'Sending…';
+    msg.textContent = i18n?.loading || 'Sending…';
 
     const restUrl = window.VSTRB?.restUrl || '/wp-json/vstrb/v1';
     const nonce = window.VSTRB?.nonce || '';
 
     if (!df || !dt) {
-      msg.textContent = window.VSTRB?.i18n?.selectDates || 'Select dates.';
+      msg.textContent = i18n?.selectDates || 'Select dates.';
       return;
     }
 
     if (!name || !lastname || !email || !phoneNum || !captcha) {
-      msg.textContent = window.VSTRB?.i18n?.missingContact || 'Fill in all required fields.';
+      msg.textContent = i18n?.missingContact || 'Fill in all required fields.';
       return;
     }
     if (billingEnabled && (!(billing.name || billing.company_id) || !billing.street || !billing.city || !billing.zip || !billing.country)) {
-      msg.textContent = window.VSTRB?.i18n?.missingBilling || 'Fill in billing details for selected payment method.';
+      msg.textContent = i18n?.missingBilling || 'Fill in billing details for selected payment method.';
       return;
     }
 
@@ -519,7 +540,7 @@
       });
 
       if (res?.payment_redirect_url) {
-        msg.textContent = window.VSTRB?.i18n?.paymentRedirecting || 'Redirecting to payment gateway...';
+        msg.textContent = i18n?.paymentRedirecting || 'Redirecting to payment gateway...';
         window.location.href = res.payment_redirect_url;
         return;
       }
@@ -528,11 +549,11 @@
         return;
       }
       if (res?.payment_instructions_missing && paymentMethod === 'bank_transfer') {
-        msg.textContent = `${window.VSTRB?.i18n?.paymentInstructionsMissing || 'Booking was created, but bank transfer instructions are not configured. Please contact us.'} #${res.booking_id}.`;
+        msg.textContent = `${i18n?.paymentInstructionsMissing || 'Booking was created, but bank transfer instructions are not configured. Please contact us.'} #${res.booking_id}.`;
         return;
       }
       if (res?.payment_error && paymentNeedsBilling(paymentMethod)) {
-        msg.textContent = `${window.VSTRB?.i18n?.paymentLinkFailed || 'Booking was created, but the card payment link could not be created. Please contact us.'} (${res.payment_error})`;
+        msg.textContent = `${i18n?.paymentLinkFailed || 'Booking was created, but the card payment link could not be created. Please contact us.'} (${res.payment_error})`;
         return;
       }
 
@@ -543,17 +564,17 @@
         thanks.style.display = 'block';
         thanks.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } else {
-        msg.textContent = `${window.VSTRB?.i18n?.success || 'Done.'} #${res.booking_id} (${res.status}).`;
+        msg.textContent = `${i18n?.success || 'Done.'} #${res.booking_id} (${res.status}).`;
       }
     } catch (e) {
-      if (e?.data?.error === 'date_conflict' || e?.data?.error === 'unit_closed') msg.textContent = window.VSTRB?.i18n?.occupied || 'Dates are already occupied.';
-      else if (e?.data?.error === 'missing_contact') msg.textContent = window.VSTRB?.i18n?.missingContact || 'Provide name and email.';
-      else if (e?.data?.error === 'min_stay_violation') msg.textContent = (window.VSTRB?.i18n?.minStay || 'Minimum stay is %d nights.').replace('%d', e.data.limit);
-      else if (e?.data?.error === 'max_stay_violation') msg.textContent = (window.VSTRB?.i18n?.maxStay || 'Maximum stay is %d nights.').replace('%d', e.data.limit);
-      else if (e?.data?.error === 'captcha_invalid') msg.textContent = window.VSTRB?.i18n?.captchaError || 'Captcha failed.';
-      else if (e?.data?.error === 'missing_billing') msg.textContent = window.VSTRB?.i18n?.missingBilling || 'Fill in billing details for selected payment method.';
-      else if (e?.data?.error === 'robot_detected') msg.textContent = window.VSTRB?.i18n?.robotError || 'Robot detected.';
-      else msg.textContent = window.VSTRB?.i18n?.error || 'Error sending.';
+      if (e?.data?.error === 'date_conflict' || e?.data?.error === 'unit_closed') msg.textContent = i18n?.occupied || 'Dates are already occupied.';
+      else if (e?.data?.error === 'missing_contact') msg.textContent = i18n?.missingContact || 'Provide name and email.';
+      else if (e?.data?.error === 'min_stay_violation') msg.textContent = (i18n?.minStay || 'Minimum stay is %d nights.').replace('%d', e.data.limit);
+      else if (e?.data?.error === 'max_stay_violation') msg.textContent = (i18n?.maxStay || 'Maximum stay is %d nights.').replace('%d', e.data.limit);
+      else if (e?.data?.error === 'captcha_invalid') msg.textContent = i18n?.captchaError || 'Captcha failed.';
+      else if (e?.data?.error === 'missing_billing') msg.textContent = i18n?.missingBilling || 'Fill in billing details for selected payment method.';
+      else if (e?.data?.error === 'robot_detected') msg.textContent = i18n?.robotError || 'Robot detected.';
+      else msg.textContent = i18n?.error || 'Error sending.';
 
       // Append detailed error if available and not one of the above known ones for better UX/Debugging
       if (e?.data?.error && !['date_conflict', 'unit_closed', 'missing_contact', 'missing_billing', 'min_stay_violation', 'max_stay_violation', 'captcha_invalid', 'robot_detected'].includes(e.data.error)) {
@@ -563,6 +584,7 @@
   }
 
   function showPaymentInstructions(root, res) {
+    const i18n = getI18n(root);
     const existing = root.parentNode.querySelector('.vstrb-payment-result');
     if (existing) existing.remove();
 
@@ -570,11 +592,11 @@
     box.className = 'vstrb-payment-result';
 
     const title = document.createElement('h3');
-    title.textContent = window.VSTRB?.i18n?.paymentInstructionsTitle || 'Payment instructions';
+    title.textContent = i18n?.paymentInstructionsTitle || 'Payment instructions';
     box.appendChild(title);
 
     const intro = document.createElement('p');
-    intro.textContent = `${window.VSTRB?.i18n?.success || 'Done.'} #${res.booking_id}.`;
+    intro.textContent = `${i18n?.success || 'Done.'} #${res.booking_id}.`;
     box.appendChild(intro);
 
     const instructions = document.createElement('div');
@@ -595,6 +617,7 @@
     let paymentReturnHandled = false;
 
     document.querySelectorAll('.vstrb-booking').forEach(async (root) => {
+      const i18n = getI18n(root);
       // Admin: Inject Confirm Checkbox
       if (window.VSTRB?.isAdmin) {
         const btnRow = qs(root, '.vstrb-submit')?.parentNode;
@@ -602,7 +625,7 @@
           const div = document.createElement('div');
           div.className = 'vstrb-row';
           div.style.marginBottom = '10px';
-          div.innerHTML = `<label style="background:#ffc;padding:5px;display:inline-block;border:1px solid #ee9"><input type="checkbox" class="vstrb-confirm-now" value="1"> ${window.VSTRB?.i18n?.confirmNow || 'Confirm immediately (Admin)'}</label>`;
+          div.innerHTML = `<label style="background:#ffc;padding:5px;display:inline-block;border:1px solid #ee9"><input type="checkbox" class="vstrb-confirm-now" value="1"> ${i18n?.confirmNow || 'Confirm immediately (Admin)'}</label>`;
           btnRow.parentNode.insertBefore(div, btnRow);
         }
       }
@@ -640,7 +663,9 @@
     });
   }
 
-  function buildMonthGrid(container, month, occupiedSet, ranges = [], dayPrices = {}, calPriceMode = 'off', calCurrency = '', dayPriceKinds = {}, closedSet = new Set()) {
+  function buildMonthGrid(container, month, occupiedSet, ranges = [], dayPrices = {}, calPriceMode = 'off', calCurrency = '', dayPriceKinds = {}, closedSet = new Set(), root = null) {
+    const i18n = getI18n(root);
+    const locale = getLocale(root);
     const [y, m] = month.split('-').map(n => parseInt(n, 10));
     const first = new Date(y, m - 1, 1);
     const startDow = (first.getDay() + 6) % 7; // 0=Mon
@@ -650,19 +675,19 @@
     today.setHours(0, 0, 0, 0);
 
     const weekdays = [
-      window.VSTRB?.i18n?.mon || 'Mo',
-      window.VSTRB?.i18n?.tue || 'Tu',
-      window.VSTRB?.i18n?.wed || 'We',
-      window.VSTRB?.i18n?.thu || 'Th',
-      window.VSTRB?.i18n?.fri || 'Fr',
-      window.VSTRB?.i18n?.sat || 'Sa',
-      window.VSTRB?.i18n?.sun || 'Su'
+      i18n?.mon || 'Mo',
+      i18n?.tue || 'Tu',
+      i18n?.wed || 'We',
+      i18n?.thu || 'Th',
+      i18n?.fri || 'Fr',
+      i18n?.sat || 'Sa',
+      i18n?.sun || 'Su'
     ];
 
     const monthBlock = document.createElement('div');
     monthBlock.className = 'vstrb-month-block';
     monthBlock.innerHTML = `
-      <div class="vstrb-month-title">${fmtMonthTitle(month)}</div>
+      <div class="vstrb-month-title">${fmtMonthTitle(month, locale)}</div>
       <div class="vstrb-cal-grid"></div>
     `;
     const grid = monthBlock.querySelector('.vstrb-cal-grid');
@@ -693,10 +718,10 @@
 
       if (!occ && !closed && !isPast) cls += ' free';
 
-      let tag = occ ? (window.VSTRB?.i18n?.occupied || 'occupied') : (isPast ? '' : (window.VSTRB?.i18n?.free || 'available'));
-      if (isCheckout && !occ && !isPast) tag = window.VSTRB?.i18n?.checkout || 'checkout';
-      if (isCheckin && isCheckout) tag = window.VSTRB?.i18n?.transition || 'transition';
-      if (closed) tag = window.VSTRB?.i18n?.closed || 'Closed';
+      let tag = occ ? (i18n?.occupied || 'occupied') : (isPast ? '' : (i18n?.free || 'available'));
+      if (isCheckout && !occ && !isPast) tag = i18n?.checkout || 'checkout';
+      if (isCheckin && isCheckout) tag = i18n?.transition || 'transition';
+      if (closed) tag = i18n?.closed || 'Closed';
 
       let priceHtml = '';
       if (calPriceMode !== 'off' && !occ && !closed && !isPast && dayPrices[day] !== undefined) {
@@ -726,6 +751,7 @@
 
   function initCalendar() {
     document.querySelectorAll('.vstrb-calendar').forEach(async (root) => {
+      const i18n = getI18n(root);
       const unitId = parseInt(root.dataset.unit, 10);
       const monthsCount = parseInt(root.dataset.months || '1', 10);
       const requestedGrid = parseInt(root.dataset.grid || '1', 10);
@@ -786,7 +812,7 @@
         for (let i = 0; i < monthsCount; i++) {
           const mDate = new Date(cur.getFullYear(), cur.getMonth() + i, 1);
           const monthStr = `${mDate.getFullYear()}-${String(mDate.getMonth() + 1).padStart(2, '0')}`;
-          buildMonthGrid(gridContainer, monthStr, occupied, ranges, dayPrices, calPriceMode, resCurrency, dayPriceKinds, closed);
+          buildMonthGrid(gridContainer, monthStr, occupied, ranges, dayPrices, calPriceMode, resCurrency, dayPriceKinds, closed, root);
         }
 
         // Hide main header title if multi-month
@@ -833,10 +859,10 @@
             let labelText = '';
             if (minPrice !== null) {
               const priceStr = `${Number(minPrice).toFixed(0)}\u00a0${escapeHtml(resCurrency)}`;
-              const tpl = window.VSTRB?.i18n?.priceFrom?.[priceModeFull] || `from %s`;
+              const tpl = i18n?.priceFrom?.[priceModeFull] || `from %s`;
               labelText = tpl.replace('%s', priceStr);
             } else {
-              labelText = window.VSTRB?.i18n?.priceModes?.[priceModeFull] || '';
+              labelText = i18n?.priceModes?.[priceModeFull] || '';
             }
             if (labelText) {
               const span = document.createElement('span');
@@ -863,7 +889,7 @@
           const isCheckout = cell.classList.contains('vstrb-checkout') || cell.classList.contains('vstrb-checkout-checkin');
           const day = cell.dataset.day;
           if (isClosed) {
-            if (window.VSTRB?.i18n?.occupied) alert(window.VSTRB.i18n.occupied);
+            if (i18n?.occupied) alert(i18n.occupied);
             return;
           }
 
@@ -896,7 +922,7 @@
           }
           const conflict = days.some(x => occupied.has(x) || closed.has(x));
           if (conflict) {
-            if (window.VSTRB?.i18n?.occupied) alert(window.VSTRB.i18n.occupied);
+            if (i18n?.occupied) alert(i18n.occupied);
             selFrom = null; selTo = null; clearSel(); selectedLabel.textContent = ''; return;
           }
           selTo = day; paintSel();
