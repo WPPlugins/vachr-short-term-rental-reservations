@@ -2417,12 +2417,13 @@ class VSTRB_REST {
 	private static function services_price($unit_id, $services_selected, $date_from, $date_to, $guests, $currency = 'EUR', $locale = '') {
 		global $wpdb;
 		$t = VSTRB_DB::tables();
-		if (!$services_selected) return [0, []];
 
 		$service_ids = array_values(array_filter(array_map('intval', $services_selected)));
-		if (!$service_ids) return [0, []];
-
-		$placeholders = implode(',', array_fill(0, count($service_ids), '%%d'));
+		$selected_where = 'us.is_optional=0';
+		if ($service_ids) {
+			$placeholders = implode(',', array_fill(0, count($service_ids), '%%d'));
+			$selected_where = "(s.id IN ($placeholders) OR us.is_optional=0)";
+		}
 
 		$sql = sprintf(
 			"SELECT s.id, s.name, s.price as global_price,
@@ -2431,7 +2432,7 @@ class VSTRB_REST {
 					us.currency
 			 FROM %s s
 			 INNER JOIN %s us ON us.service_id=s.id
-			 WHERE us.unit_id=%%d AND s.id IN ($placeholders) AND s.is_active=1
+			 WHERE us.unit_id=%%d AND {$selected_where} AND s.is_active=1
 			 ORDER BY s.sort_order ASC, s.name ASC, (us.currency = %%s) DESC, (us.currency = 'EUR') DESC",
 			$t['services'],
 			$t['unit_services']

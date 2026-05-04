@@ -272,6 +272,41 @@ class VSTRB_Admin {
 		)));
 	}
 
+	private static function unit_service_options($unit_id, $currency = 'EUR') {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+		$unit_id = (int) $unit_id;
+		$currency = strtoupper((string) $currency);
+		if ($unit_id <= 0 || !preg_match('/^[A-Z]{3}$/', $currency)) {
+			return [];
+		}
+		$rows = $wpdb->get_results($wpdb->prepare(
+			"SELECT s.id, s.name, s.pricing_type AS global_pricing_type, s.price AS global_price,
+					us.is_optional, us.price_override, us.pricing_type AS unit_pricing_type, us.currency
+			 FROM {$t['services']} s
+			 INNER JOIN {$t['unit_services']} us ON us.service_id=s.id
+			 WHERE us.unit_id=%d AND s.is_active=1
+			 ORDER BY s.sort_order ASC, s.name ASC, (us.currency=%s) DESC, (us.currency='EUR') DESC",
+			$unit_id,
+			$currency
+		), ARRAY_A);
+		$options = [];
+		foreach ((array) $rows as $row) {
+			$id = (int) ($row['id'] ?? 0);
+			if ($id <= 0 || isset($options[$id])) {
+				continue;
+			}
+			$options[$id] = [
+				'id' => $id,
+				'name' => (string) ($row['name'] ?? ''),
+				'is_optional' => (int) ($row['is_optional'] ?? 1),
+				'pricing_type' => (string) (($row['unit_pricing_type'] ?? '') ?: ($row['global_pricing_type'] ?? '')),
+				'price' => ($row['currency'] === $currency && $row['price_override'] !== null) ? (float) $row['price_override'] : (float) ($row['global_price'] ?? 0),
+			];
+		}
+		return array_values($options);
+	}
+
 	private static function apply_manual_discount_to_snapshot(array $snapshot, $discount_type, $discount_value) {
 		$discount_type = in_array($discount_type, ['none', 'amount', 'percent'], true) ? $discount_type : 'none';
 		$discount_value = max(0, (float) $discount_value);
@@ -304,7 +339,7 @@ class VSTRB_Admin {
 		return $snapshot;
 	}
 
-	private static function refresh_booking_price_offer($booking, $discount_type, $discount_value, $note = '') {
+	private static function refresh_booking_price_offer($booking, $discount_type, $discount_value, $note = '', $services = null) {
 		global $wpdb;
 		$t = VSTRB_DB::tables();
 		$booking_id = (int) ($booking['id'] ?? 0);
@@ -312,7 +347,7 @@ class VSTRB_Admin {
 		if (!preg_match('/^[A-Z]{3}$/', $currency)) {
 			$currency = 'EUR';
 		}
-		$services = self::booking_service_ids($booking_id);
+		$services = is_array($services) ? array_values(array_filter(array_map('intval', $services))) : self::booking_service_ids($booking_id);
 		$locale = self::booking_meta_value($booking_id, 'customer_locale', '');
 		$snapshot = VSTRB_REST::calculate_price_snapshot(
 			(int) ($booking['unit_id'] ?? 0),
@@ -333,15 +368,28 @@ class VSTRB_Admin {
 			[
 				'total_price' => (float) $snapshot['total'],
 				'currency' => $currency,
+				'guests' => max(1, (int) ($booking['guests'] ?? 1)),
 				'discount_type' => (string) $snapshot['manual_discount_type'],
 				'discount_value' => (float) $snapshot['manual_discount_value'],
 			],
 			['id' => $booking_id],
-			['%f', '%s', '%s', '%f'],
+			['%f', '%s', '%d', '%s', '%f'],
 			['%d']
 		);
 		if (false === $updated) {
 			return false;
+		}
+		$wpdb->delete($t['booking_services'], ['booking_id' => $booking_id], ['%d']); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+		foreach ((array) ($snapshot['services'] ?? []) as $service_line) {
+			if (!is_array($service_line) || empty($service_line['id'])) {
+				continue;
+			}
+			$wpdb->insert($t['booking_services'], [ // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+				'booking_id' => $booking_id,
+				'service_id' => (int) $service_line['id'],
+				'qty' => (float) ($service_line['qty'] ?? 1),
+				'price' => (float) ($service_line['unit_price'] ?? 0),
+			], ['%d', '%d', '%f', '%f']);
 		}
 		self::booking_meta_upsert($booking_id, 'price_breakdown', wp_json_encode($snapshot));
 		self::booking_meta_upsert($booking_id, 'refundable_deposit', number_format((float) ($snapshot['refundable_deposit'] ?? 0), 2, '.', ''));
@@ -892,7 +940,19 @@ class VSTRB_Admin {
 				$discount_value = self::parse_decimal_input(sanitize_text_field(wp_unslash($_POST['price_offer_discount_value'] ?? '')), 0);
 				$offer_note = sanitize_textarea_field(wp_unslash($_POST['price_offer_note'] ?? ''));
 				$offer_recipient = sanitize_email(wp_unslash($_POST['price_offer_recipient'] ?? ''));
-				$snapshot = self::refresh_booking_price_offer($booking, $discount_type, $discount_value, $offer_note);
+				$offer_currency = strtoupper(sanitize_text_field(wp_unslash($_POST['price_offer_currency'] ?? ($booking['currency'] ?? 'EUR'))));
+				$offer_currencies = self::get_available_currencies();
+				if (!in_array($offer_currency, $offer_currencies, true)) {
+					$offer_currency = (string) ($booking['currency'] ?? 'EUR');
+				}
+				$booking['currency'] = $offer_currency;
+				$offer_guests = max(1, (int) sanitize_text_field(wp_unslash($_POST['price_offer_guests'] ?? ($booking['guests'] ?? 1))));
+				$booking['guests'] = $offer_guests;
+				$offer_services = isset($_POST['price_offer_services'])
+					? (array) map_deep(wp_unslash($_POST['price_offer_services']), 'sanitize_text_field')
+					: [];
+				$offer_services = array_values(array_unique(array_filter(array_map('intval', $offer_services))));
+				$snapshot = self::refresh_booking_price_offer($booking, $discount_type, $discount_value, $offer_note, $offer_services);
 				if (!is_array($snapshot)) {
 					echo '<div class="notice notice-error"><p>' . esc_html__('Unable to generate the price offer.', 'vachr-short-term-rental-reservations') . '</p></div>';
 				} elseif (isset($_POST['vstrb_send_price_offer'])) {
@@ -1113,6 +1173,13 @@ class VSTRB_Admin {
 			$offer_snapshot = $offer_snapshot_raw !== '' ? json_decode($offer_snapshot_raw, true) : null;
 			$offer_total = isset($edit_booking['total_price']) ? (float) $edit_booking['total_price'] : 0.0;
 			$offer_currency = (string) ($edit_booking['currency'] ?? 'EUR');
+			$offer_currencies = self::get_available_currencies();
+			if (!in_array(strtoupper($offer_currency), $offer_currencies, true)) {
+				$offer_currencies[] = strtoupper($offer_currency);
+			}
+			$offer_guests = max(1, (int) ($edit_booking['guests'] ?? 1));
+			$offer_selected_services = self::booking_service_ids((int) $edit_booking['id']);
+			$offer_service_options = self::unit_service_options((int) ($edit_booking['unit_id'] ?? 0), $offer_currency);
 			$offer_recipient = self::suggested_price_offer_email($edit_booking);
 			$offer_public_url = VSTRB_Emails::price_offer_url((int) $edit_booking['id']);
 			$offer_action_url = add_query_arg(
@@ -1131,12 +1198,36 @@ class VSTRB_Admin {
 			}
 			echo '</select></label></div>';
 			echo '<div><label>' . esc_html__('Discount value', 'vachr-short-term-rental-reservations') . '<br><input type="text" name="price_offer_discount_value" value="' . esc_attr((string) $offer_discount_value) . '" style="width:100%"></label></div>';
+			echo '<div><label>' . esc_html__('Guests', 'vachr-short-term-rental-reservations') . '<br><input type="number" min="1" name="price_offer_guests" value="' . (int) $offer_guests . '" style="width:100%"></label></div>';
+			echo '<div><label>' . esc_html__('Currency', 'vachr-short-term-rental-reservations') . '<br><select name="price_offer_currency" style="width:100%">';
+			foreach ($offer_currencies as $currency_code) {
+				printf('<option value="%1$s" %2$s>%3$s</option>', esc_attr($currency_code), selected(strtoupper($offer_currency), $currency_code, false), esc_html($currency_code));
+			}
+			echo '</select></label></div>';
 			echo '<div><label>' . esc_html__('Send offer to email', 'vachr-short-term-rental-reservations') . '<br><input type="email" name="price_offer_recipient" value="' . esc_attr($offer_recipient) . '" style="width:100%" placeholder="' . esc_attr__('guest@example.com', 'vachr-short-term-rental-reservations') . '"></label></div>';
 			echo '<div><strong>' . esc_html__('Current offer total', 'vachr-short-term-rental-reservations') . '</strong><br>' . ($offer_total > 0 ? esc_html(number_format_i18n($offer_total, 2) . ' ' . $offer_currency) : esc_html__('Not generated yet', 'vachr-short-term-rental-reservations')) . '</div>';
 			if (is_array($offer_snapshot) && isset($offer_snapshot['manual_discount_total']) && (float) $offer_snapshot['manual_discount_total'] > 0) {
 				echo '<div><strong>' . esc_html__('Applied manual discount', 'vachr-short-term-rental-reservations') . '</strong><br>-' . esc_html(number_format_i18n((float) $offer_snapshot['manual_discount_total'], 2) . ' ' . $offer_currency) . '</div>';
 			}
 			echo '</div>';
+			if (!empty($offer_service_options)) {
+				echo '<div style="margin-top:12px;padding:10px;background:#f6f7f7;border:1px solid #dcdcde">';
+				echo '<strong>' . esc_html__('Services', 'vachr-short-term-rental-reservations') . '</strong>';
+				echo '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-top:8px">';
+				foreach ($offer_service_options as $service_option) {
+					$service_id = (int) $service_option['id'];
+					$is_required = ((int) $service_option['is_optional'] === 0);
+					$is_checked = $is_required || in_array($service_id, $offer_selected_services, true);
+					if ($is_required) {
+						echo '<input type="hidden" name="price_offer_services[]" value="' . (int) $service_id . '">';
+					}
+					echo '<label style="display:flex;gap:6px;align-items:flex-start">';
+					echo '<input type="checkbox" name="price_offer_services[]" value="' . (int) $service_id . '" ' . checked($is_checked, true, false) . ($is_required ? ' disabled' : '') . '>';
+					echo '<span>' . esc_html((string) $service_option['name']) . ' <small style="color:#666">(' . esc_html((string) $service_option['pricing_type']) . ', ' . esc_html(number_format_i18n((float) $service_option['price'], 2) . ' ' . $offer_currency) . ($is_required ? ', ' . esc_html__('required', 'vachr-short-term-rental-reservations') : '') . ')</small></span>';
+					echo '</label>';
+				}
+				echo '</div></div>';
+			}
 			if ($offer_public_url !== '') {
 				echo '<p><label>' . esc_html__('Public price offer link', 'vachr-short-term-rental-reservations') . '<br><input type="url" readonly value="' . esc_attr($offer_public_url) . '" style="width:100%" onclick="this.select()"></label></p>';
 			}

@@ -241,7 +241,10 @@ class VSTRB_Emails {
 			$meta_key
 		));
 		if ($existing_id > 0) {
-			return false !== $wpdb->update($t['booking_meta'], ['meta_value' => (string) $meta_value], ['id' => $existing_id], ['%s'], ['%d']); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Plugin custom meta table update by primary key.
+			// phpcs:disable WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Plugin custom meta table update by primary key.
+			$updated = $wpdb->update($t['booking_meta'], ['meta_value' => (string) $meta_value], ['id' => $existing_id], ['%s'], ['%d']);
+			// phpcs:enable WordPress.DB.SlowDBQuery.slow_db_query_meta_value
+			return false !== $updated;
 		}
 		return self::add_booking_meta_value($booking_id, $meta_key, $meta_value);
 	}
@@ -670,6 +673,15 @@ class VSTRB_Emails {
 		$unit_title = get_the_title((int) $booking->unit_id);
 		$summary_block = self::build_summary_block($booking);
 		$note = self::get_booking_meta_value($booking_id, 'price_offer_note');
+		$details = self::get_booking_details_cached($booking_id);
+		$meta_map = self::booking_meta_map($details['meta'] ?? []);
+		$locale = (string) ($meta_map['customer_locale'] ?? '');
+		$display_total = (float) ($booking->total_price ?? 0);
+		$display_currency = (string) ($booking->currency ?? '');
+		$payment_status = self::safe_text($meta_map['payment_status'] ?? '');
+		$payment_url = $payment_status !== 'paid' ? esc_url_raw((string) ($meta_map['payment_gateway_url'] ?? '')) : '';
+		$bank_instructions = self::resolve_unit_content((int) $booking->unit_id, 'bank_transfer_instructions', $locale, $booking);
+		$offer_public_url = self::price_offer_url($booking_id);
 		/* translators: %s: rental unit title. */
 		$title = sprintf(__('Price Offer: %s', 'vachr-short-term-rental-reservations'), $unit_title);
 		status_header(200);
@@ -689,7 +701,14 @@ class VSTRB_Emails {
 				.vstrb-price-offer-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}
 				.vstrb-price-offer-meta div,.vstrb-price-offer-summary,.vstrb-price-offer-note{background:#f6f7f7;padding:12px;border:1px solid #dcdcde}
 				.vstrb-price-offer-total{font-size:24px;font-weight:700;margin:20px 0}
+				.vstrb-price-offer-links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+				.vstrb-price-offer-link{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;background:#2271b1;color:#fff;text-decoration:none;border-radius:3px;font-weight:600}
+				.vstrb-price-offer-link:hover,.vstrb-price-offer-link:focus{background:#135e96;color:#fff}
+				.vstrb-price-offer-link.secondary{background:#f6f7f7;color:#1d2327;border:1px solid #c3c4c7}
+				.vstrb-price-offer-link.secondary:hover,.vstrb-price-offer-link.secondary:focus{background:#fff;color:#1d2327}
 				.vstrb-price-offer-summary pre{white-space:pre-wrap;font-family:inherit;margin:0;line-height:1.55}
+				.vstrb-price-offer-bank{background:#f6f7f7;padding:12px;border:1px solid #dcdcde;margin-top:16px}
+				.vstrb-price-offer-bank pre{white-space:pre-wrap;font-family:inherit;margin:8px 0 0;line-height:1.55}
 			</style>
 		</head>
 		<body <?php body_class('vstrb-price-offer-page'); ?>>
@@ -700,9 +719,23 @@ class VSTRB_Emails {
 					<div><strong><?php esc_html_e('Dates:', 'vachr-short-term-rental-reservations'); ?></strong><br><?php echo esc_html(self::safe_text($booking->date_from ?? '') . ' - ' . self::safe_text($booking->date_to ?? '')); ?></div>
 					<div><strong><?php esc_html_e('Guests:', 'vachr-short-term-rental-reservations'); ?></strong><br><?php echo (int) ($booking->guests ?? 1); ?></div>
 				</div>
-				<div class="vstrb-price-offer-total"><?php echo esc_html__('Total Price:', 'vachr-short-term-rental-reservations') . ' ' . esc_html(self::format_money($booking->total_price ?? 0, $booking->currency ?? '')); ?></div>
+				<div class="vstrb-price-offer-total"><?php echo esc_html__('Total Price:', 'vachr-short-term-rental-reservations') . ' ' . esc_html(self::format_money($display_total, $display_currency)); ?></div>
+				<div class="vstrb-price-offer-links">
+					<?php if ($offer_public_url !== '') : ?>
+						<a class="vstrb-price-offer-link secondary" href="<?php echo esc_url($offer_public_url); ?>"><?php esc_html_e('Price offer link', 'vachr-short-term-rental-reservations'); ?></a>
+					<?php endif; ?>
+					<?php if ($payment_url !== '') : ?>
+						<a class="vstrb-price-offer-link" href="<?php echo esc_url($payment_url); ?>"><?php esc_html_e('Pay by card', 'vachr-short-term-rental-reservations'); ?></a>
+					<?php endif; ?>
+					<?php if (trim($bank_instructions) !== '') : ?>
+						<a class="vstrb-price-offer-link secondary" href="#vstrb-bank-transfer"><?php esc_html_e('Bank transfer', 'vachr-short-term-rental-reservations'); ?></a>
+					<?php endif; ?>
+				</div>
 				<?php if ($summary_block !== '') : ?>
 					<section class="vstrb-price-offer-summary"><pre><?php echo esc_html($summary_block); ?></pre></section>
+				<?php endif; ?>
+				<?php if (trim($bank_instructions) !== '') : ?>
+					<section id="vstrb-bank-transfer" class="vstrb-price-offer-bank"><strong><?php esc_html_e('Bank Transfer Instructions', 'vachr-short-term-rental-reservations'); ?></strong><pre><?php echo esc_html($bank_instructions); ?></pre></section>
 				<?php endif; ?>
 				<?php if (trim($note) !== '') : ?>
 					<section class="vstrb-price-offer-note"><strong><?php esc_html_e('Note:', 'vachr-short-term-rental-reservations'); ?></strong><br><?php echo nl2br(esc_html($note)); ?></section>
