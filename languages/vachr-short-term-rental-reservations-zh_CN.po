@@ -3670,3 +3670,19 @@ msgstr "预约匹配 shortcode 可在抵达前多少天显示抵达说明。使�
 #: includes/cpt.php
 msgid "Text shown when arrival instructions are requested too early."
 msgstr "当过早请求抵达说明时显示的文本。"
+
+#: includes/admin.php includes/emails.php
+msgid "Include payment details and generate invoice number"
+msgstr "包含付款信息并生成发票编号"
+
+#: includes/admin.php includes/emails.php
+msgid "Enable when you want to send bank/card payment details with this price offer. Leave disabled for a price-only offer."
+msgstr "如果要在此报价中发送银行卡或银行转账付款信息，请启用。若仅发送价格报价，请保持禁用。"
+
+#: includes/admin.php includes/emails.php
+msgid "required"
+msgstr "必填"
+
+#: includes/admin.php includes/emails.php
+msgid "Pay by card"
+msgstr "用卡支付"

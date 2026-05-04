@@ -3682,3 +3682,19 @@ msgstr "Kolik dní před příjezdem může shortcode podle rezervace zobrazit p
 #: includes/cpt.php
 msgid "Text shown when arrival instructions are requested too early."
 msgstr "Text zobrazený, když jsou pokyny k příjezdu vyžádány příliš brzy."
+
+#: includes/admin.php includes/emails.php
+msgid "Include payment details and generate invoice number"
+msgstr "Zahrnout platební údaje a vygenerovat číslo faktury"
+
+#: includes/admin.php includes/emails.php
+msgid "Enable when you want to send bank/card payment details with this price offer. Leave disabled for a price-only offer."
+msgstr "Zapněte, pokud chcete s touto cenovou nabídkou poslat údaje pro platbu kartou nebo bankovním převodem. Nechte vypnuté pro nabídku pouze s cenou."
+
+#: includes/admin.php includes/emails.php
+msgid "required"
+msgstr "povinné"
+
+#: includes/admin.php includes/emails.php
+msgid "Pay by card"
+msgstr "Zaplatit kartou"

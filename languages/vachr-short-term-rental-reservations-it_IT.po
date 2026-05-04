@@ -3689,3 +3689,19 @@ msgstr "Quanti giorni prima dell'arrivo lo shortcode di prenotazione può mostra
 #: includes/cpt.php
 msgid "Text shown when arrival instructions are requested too early."
 msgstr "Testo mostrato quando le istruzioni per l'arrivo vengono richieste troppo presto."
+
+#: includes/admin.php includes/emails.php
+msgid "Include payment details and generate invoice number"
+msgstr "Includi i dati di pagamento e genera il numero di fattura"
+
+#: includes/admin.php includes/emails.php
+msgid "Enable when you want to send bank/card payment details with this price offer. Leave disabled for a price-only offer."
+msgstr "Abilita questa opzione se vuoi inviare i dati per il pagamento con carta o bonifico insieme a questa offerta. Lasciala disattivata per inviare solo l'offerta di prezzo."
+
+#: includes/admin.php includes/emails.php
+msgid "required"
+msgstr "obbligatorio"
+
+#: includes/admin.php includes/emails.php
+msgid "Pay by card"
+msgstr "Paga con carta"

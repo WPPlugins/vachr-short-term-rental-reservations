@@ -3676,3 +3676,19 @@ msgstr "予約照合ショートコードが到着案内を表示できる到着
 #: includes/cpt.php
 msgid "Text shown when arrival instructions are requested too early."
 msgstr "到着案内の表示が早すぎる場合に表示されるテキストです。"
+
+#: includes/admin.php includes/emails.php
+msgid "Include payment details and generate invoice number"
+msgstr "支払い情報を含めて請求書番号を生成する"
+
+#: includes/admin.php includes/emails.php
+msgid "Enable when you want to send bank/card payment details with this price offer. Leave disabled for a price-only offer."
+msgstr "この価格オファーに銀行振込またはカード決済の情報を含める場合に有効にします。価格のみのオファーの場合は無効のままにしてください。"
+
+#: includes/admin.php includes/emails.php
+msgid "required"
+msgstr "必須"
+
+#: includes/admin.php includes/emails.php
+msgid "Pay by card"
+msgstr "カードで支払う"

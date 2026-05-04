@@ -438,6 +438,7 @@ class VSTRB_Emails {
 			'payment_reference',
 			'payment_status',
 			'price_breakdown',
+			'price_offer_include_payment_details',
 			'price_offer_note',
 			'price_offer_recipient',
 			'price_offer_sent_at',
@@ -678,10 +679,10 @@ class VSTRB_Emails {
 		$locale = (string) ($meta_map['customer_locale'] ?? '');
 		$display_total = (float) ($booking->total_price ?? 0);
 		$display_currency = (string) ($booking->currency ?? '');
+		$include_payment_details = ((string) ($meta_map['price_offer_include_payment_details'] ?? '') === '1');
 		$payment_status = self::safe_text($meta_map['payment_status'] ?? '');
-		$payment_url = $payment_status !== 'paid' ? esc_url_raw((string) ($meta_map['payment_gateway_url'] ?? '')) : '';
-		$bank_instructions = self::resolve_unit_content((int) $booking->unit_id, 'bank_transfer_instructions', $locale, $booking);
-		$offer_public_url = self::price_offer_url($booking_id);
+		$payment_url = ($include_payment_details && $payment_status !== 'paid') ? esc_url_raw((string) ($meta_map['payment_gateway_url'] ?? '')) : '';
+		$bank_instructions = $include_payment_details ? self::resolve_unit_content((int) $booking->unit_id, 'bank_transfer_instructions', $locale, $booking) : '';
 		/* translators: %s: rental unit title. */
 		$title = sprintf(__('Price Offer: %s', 'vachr-short-term-rental-reservations'), $unit_title);
 		status_header(200);
@@ -721,9 +722,6 @@ class VSTRB_Emails {
 				</div>
 				<div class="vstrb-price-offer-total"><?php echo esc_html__('Total Price:', 'vachr-short-term-rental-reservations') . ' ' . esc_html(self::format_money($display_total, $display_currency)); ?></div>
 				<div class="vstrb-price-offer-links">
-					<?php if ($offer_public_url !== '') : ?>
-						<a class="vstrb-price-offer-link secondary" href="<?php echo esc_url($offer_public_url); ?>"><?php esc_html_e('Price offer link', 'vachr-short-term-rental-reservations'); ?></a>
-					<?php endif; ?>
 					<?php if ($payment_url !== '') : ?>
 						<a class="vstrb-price-offer-link" href="<?php echo esc_url($payment_url); ?>"><?php esc_html_e('Pay by card', 'vachr-short-term-rental-reservations'); ?></a>
 					<?php endif; ?>

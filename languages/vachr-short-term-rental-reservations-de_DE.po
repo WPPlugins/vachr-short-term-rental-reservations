@@ -3685,3 +3685,19 @@ msgstr "Wie viele Tage vor der Anreise der Reservierungs-Shortcode Anreiseinform
 #: includes/cpt.php
 msgid "Text shown when arrival instructions are requested too early."
 msgstr "Text, der angezeigt wird, wenn Anreiseinformationen zu früh angefordert werden."
+
+#: includes/admin.php includes/emails.php
+msgid "Include payment details and generate invoice number"
+msgstr "Zahlungsdetails einschließen und Rechnungsnummer erstellen"
+
+#: includes/admin.php includes/emails.php
+msgid "Enable when you want to send bank/card payment details with this price offer. Leave disabled for a price-only offer."
+msgstr "Aktivieren, wenn Sie mit diesem Preisangebot Bank- oder Kartenzahlungsdaten senden möchten. Deaktiviert lassen für ein reines Preisangebot."
+
+#: includes/admin.php includes/emails.php
+msgid "required"
+msgstr "erforderlich"
+
+#: includes/admin.php includes/emails.php
+msgid "Pay by card"
+msgstr "Mit Karte bezahlen"

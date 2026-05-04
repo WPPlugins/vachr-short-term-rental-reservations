@@ -130,6 +130,31 @@ class VSTRB_Admin {
 		return $invoice_no;
 	}
 
+	private static function build_booking_invoice_number($booking_id) {
+		$prefix = self::sanitize_invoice_prefix((string) get_option('vstrb_invoice_prefix', 'INV-'));
+		$format = self::sanitize_invoice_number_format((string) get_option('vstrb_invoice_number_format', '{prefix}{yyyy}{mm}{dd}-{id}'));
+		$id = (int) $booking_id;
+		$ts = current_time('timestamp');
+
+		$invoice_no = strtr($format, [
+			'{prefix}'    => $prefix,
+			'{id}'        => (string) $id,
+			'{group_id}'  => (string) $id,
+			'{yyyy}'      => wp_date('Y', $ts),
+			'{yy}'        => wp_date('y', $ts),
+			'{mm}'        => wp_date('m', $ts),
+			'{dd}'        => wp_date('d', $ts),
+			'{date}'      => wp_date('Ymd', $ts),
+			'{date_dash}' => wp_date('Y-m-d', $ts),
+		]);
+		$invoice_no = trim((string) $invoice_no);
+
+		if ($invoice_no === '') {
+			$invoice_no = 'INV-' . gmdate('Ymd') . '-' . $id;
+		}
+		return $invoice_no;
+	}
+
 	private static function booking_mark_paid($booking_id, $provider = 'manual') {
 		global $wpdb;
 		$t = VSTRB_DB::tables();
@@ -259,6 +284,53 @@ class VSTRB_Admin {
 		return null === $value ? (string) $default : (string) $value;
 	}
 
+	private static function ensure_offer_invoice_number($booking_id, $total, $currency, $payment_amount_due = null) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+		$booking_id = (int) $booking_id;
+		if ($booking_id <= 0) {
+			return '';
+		}
+		$currency = strtoupper((string) $currency);
+		if (!preg_match('/^[A-Z]{3}$/', $currency)) {
+			$currency = 'EUR';
+		}
+		$total = max(0, (float) $total);
+		$payment_amount_due = ($payment_amount_due === null) ? $total : max(0, (float) $payment_amount_due);
+		$invoice_number = self::booking_meta_value($booking_id, 'invoice_number', '');
+		if ($invoice_number === '') {
+			$invoice_number = self::build_booking_invoice_number($booking_id);
+		}
+		self::booking_meta_upsert($booking_id, 'invoice_number', $invoice_number);
+		self::booking_meta_upsert($booking_id, 'invoice_status', 'issued');
+		self::booking_meta_upsert($booking_id, 'invoice_issued_at', current_time('mysql'));
+		self::booking_meta_upsert($booking_id, 'invoice_total', number_format($total, 2, '.', ''));
+		self::booking_meta_upsert($booking_id, 'invoice_currency', $currency);
+		self::booking_meta_upsert($booking_id, 'payment_amount_due', number_format($payment_amount_due, 2, '.', ''));
+		self::booking_meta_upsert($booking_id, 'payment_currency', $currency);
+
+		if (!empty($t['invoices'])) {
+			$invoice_id = (int) $wpdb->get_var($wpdb->prepare(
+				"SELECT id FROM {$t['invoices']} WHERE booking_id=%d ORDER BY id DESC LIMIT 1",
+				$booking_id
+			)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			$data = [
+				'booking_id' => $booking_id,
+				'invoice_number' => $invoice_number,
+				'status' => 'issued',
+				'total_amount' => number_format($total, 2, '.', ''),
+				'currency' => $currency,
+			];
+			if ($invoice_id > 0) {
+				$wpdb->update($t['invoices'], $data, ['id' => $invoice_id], ['%d', '%s', '%s', '%s', '%s'], ['%d']); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+			} else {
+				$wpdb->insert($t['invoices'], $data, ['%d', '%s', '%s', '%s', '%s']); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
+			}
+		}
+
+		return $invoice_number;
+	}
+
 	private static function booking_service_ids($booking_id) {
 		global $wpdb;
 		$t = VSTRB_DB::tables();
@@ -339,7 +411,7 @@ class VSTRB_Admin {
 		return $snapshot;
 	}
 
-	private static function refresh_booking_price_offer($booking, $discount_type, $discount_value, $note = '', $services = null) {
+	private static function refresh_booking_price_offer($booking, $discount_type, $discount_value, $note = '', $services = null, $include_payment_details = false) {
 		global $wpdb;
 		$t = VSTRB_DB::tables();
 		$booking_id = (int) ($booking['id'] ?? 0);
@@ -394,6 +466,13 @@ class VSTRB_Admin {
 		self::booking_meta_upsert($booking_id, 'price_breakdown', wp_json_encode($snapshot));
 		self::booking_meta_upsert($booking_id, 'refundable_deposit', number_format((float) ($snapshot['refundable_deposit'] ?? 0), 2, '.', ''));
 		self::booking_meta_upsert($booking_id, 'total_with_deposit', number_format((float) ($snapshot['total_with_deposit'] ?? $snapshot['total']), 2, '.', ''));
+		self::booking_meta_upsert($booking_id, 'price_offer_include_payment_details', $include_payment_details ? '1' : '0');
+		if ($include_payment_details) {
+			$payment_amount_due = ((int) get_option('vstrb_payment_include_refundable_deposit', 0) === 1)
+				? (float) ($snapshot['total_with_deposit'] ?? $snapshot['total'])
+				: (float) ($snapshot['total'] ?? 0);
+			self::ensure_offer_invoice_number($booking_id, (float) ($snapshot['total'] ?? 0), $currency, $payment_amount_due);
+		}
 		self::booking_meta_upsert($booking_id, 'price_offer_updated_at', current_time('mysql'));
 		self::booking_meta_upsert($booking_id, 'price_offer_note', sanitize_textarea_field((string) $note));
 		return $snapshot;
@@ -952,7 +1031,8 @@ class VSTRB_Admin {
 					? (array) map_deep(wp_unslash($_POST['price_offer_services']), 'sanitize_text_field')
 					: [];
 				$offer_services = array_values(array_unique(array_filter(array_map('intval', $offer_services))));
-				$snapshot = self::refresh_booking_price_offer($booking, $discount_type, $discount_value, $offer_note, $offer_services);
+				$include_payment_details = isset($_POST['price_offer_include_payment_details']);
+				$snapshot = self::refresh_booking_price_offer($booking, $discount_type, $discount_value, $offer_note, $offer_services, $include_payment_details);
 				if (!is_array($snapshot)) {
 					echo '<div class="notice notice-error"><p>' . esc_html__('Unable to generate the price offer.', 'vachr-short-term-rental-reservations') . '</p></div>';
 				} elseif (isset($_POST['vstrb_send_price_offer'])) {
@@ -1180,6 +1260,11 @@ class VSTRB_Admin {
 			$offer_guests = max(1, (int) ($edit_booking['guests'] ?? 1));
 			$offer_selected_services = self::booking_service_ids((int) $edit_booking['id']);
 			$offer_service_options = self::unit_service_options((int) ($edit_booking['unit_id'] ?? 0), $offer_currency);
+			$include_payment_details_value = self::booking_meta_value((int) $edit_booking['id'], 'price_offer_include_payment_details', '');
+			$include_payment_details = ($include_payment_details_value === '1');
+			if ($include_payment_details_value === '' && self::booking_meta_value((int) $edit_booking['id'], 'invoice_number', '') !== '') {
+				$include_payment_details = true;
+			}
 			$offer_recipient = self::suggested_price_offer_email($edit_booking);
 			$offer_public_url = VSTRB_Emails::price_offer_url((int) $edit_booking['id']);
 			$offer_action_url = add_query_arg(
@@ -1228,6 +1313,8 @@ class VSTRB_Admin {
 				}
 				echo '</div></div>';
 			}
+			echo '<p><label><input type="checkbox" name="price_offer_include_payment_details" value="1" ' . checked($include_payment_details, true, false) . '> ' . esc_html__('Include payment details and generate invoice number', 'vachr-short-term-rental-reservations') . '</label><br>';
+			echo '<span class="description">' . esc_html__('Enable when you want to send bank/card payment details with this price offer. Leave disabled for a price-only offer.', 'vachr-short-term-rental-reservations') . '</span></p>';
 			if ($offer_public_url !== '') {
 				echo '<p><label>' . esc_html__('Public price offer link', 'vachr-short-term-rental-reservations') . '<br><input type="url" readonly value="' . esc_attr($offer_public_url) . '" style="width:100%" onclick="this.select()"></label></p>';
 			}

@@ -3683,3 +3683,19 @@ msgstr "Hoeveel dagen voor aankomst de reserveringsshortcode aankomstinstructies
 #: includes/cpt.php
 msgid "Text shown when arrival instructions are requested too early."
 msgstr "Tekst die wordt getoond wanneer aankomstinstructies te vroeg worden opgevraagd."
+
+#: includes/admin.php includes/emails.php
+msgid "Include payment details and generate invoice number"
+msgstr "Betaalgegevens opnemen en factuurnummer genereren"
+
+#: includes/admin.php includes/emails.php
+msgid "Enable when you want to send bank/card payment details with this price offer. Leave disabled for a price-only offer."
+msgstr "Schakel dit in als u bank- of kaartbetaalgegevens met deze prijsopgave wilt meesturen. Laat uitgeschakeld voor alleen een prijsopgave."
+
+#: includes/admin.php includes/emails.php
+msgid "required"
+msgstr "verplicht"
+
+#: includes/admin.php includes/emails.php
+msgid "Pay by card"
+msgstr "Met kaart betalen"
