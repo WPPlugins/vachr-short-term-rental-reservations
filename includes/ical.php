@@ -244,6 +244,22 @@ class VSTRB_iCal {
 		return (int) $deleted_bookings;
 	}
 
+	private static function should_skip_import_event($event, $provider, $external_booking_id = null) {
+		$provider = self::normalize_provider((string) $provider);
+		$summary = strtolower(trim((string) ($event['summary'] ?? '')));
+		$external_booking_id = trim((string) $external_booking_id);
+
+		if (
+			$provider === 'airbnb'
+			&& $external_booking_id === ''
+			&& strpos($summary, 'not available') !== false
+		) {
+			return true;
+		}
+
+		return false;
+	}
+
 	private static function cleanup_future_blocks_for_sources($unit_id, array $sources, $keep_booking_ids = [], $send_cancellation_notifications = false) {
 		global $wpdb;
 		$t = VSTRB_DB::tables();
@@ -566,6 +582,9 @@ class VSTRB_iCal {
 			$ical_summary = $ev['summary'] ?? null;
 			$ical_description = $ev['description'] ?? null;
 			$external_booking_id = self::extract_booking_id($ical_summary, $ical_description, $provider);
+			if (self::should_skip_import_event($ev, $provider, $external_booking_id)) {
+				continue;
+			}
 
 			// Check if exists by UID first, then by date range
 			$exists = null;

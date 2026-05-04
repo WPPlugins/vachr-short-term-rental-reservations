@@ -426,12 +426,13 @@ class VSTRB_REST {
 		$format = (string) $format;
 		$format = str_replace(["\r", "\n", "\t"], '', $format);
 		$format = preg_replace('/[^A-Za-z0-9\-\_\/\{\}\.\#]/', '', $format);
-		return trim((string) $format);
+		$format = trim((string) $format);
+		return $format !== '' ? $format : '{yyyy}{id}';
 	}
 
 	private static function build_booking_invoice_number($booking_id) {
 		$prefix = self::sanitize_invoice_prefix((string) get_option('vstrb_invoice_prefix', 'INV-'));
-		$format = self::sanitize_invoice_number_format((string) get_option('vstrb_invoice_number_format', '{prefix}{yyyy}{mm}{dd}-{id}'));
+		$format = self::sanitize_invoice_number_format((string) get_option('vstrb_invoice_number_format', '{yyyy}{id}'));
 		$id = (int) $booking_id;
 		$now = current_time('timestamp');
 
@@ -449,7 +450,7 @@ class VSTRB_REST {
 
 		$invoice_no = trim((string) $invoice_no);
 		if ($invoice_no === '') {
-			$invoice_no = 'INV-' . gmdate('Ymd') . '-' . $id;
+			$invoice_no = gmdate('Y') . $id;
 		}
 		return $invoice_no;
 	}

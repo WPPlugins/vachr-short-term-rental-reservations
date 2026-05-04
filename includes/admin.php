@@ -101,14 +101,14 @@ class VSTRB_Admin {
 		$format = preg_replace('/[^A-Za-z0-9_\-\/\.\{\}]/', '', $format);
 		$format = trim((string) $format);
 		if ($format === '') {
-			return '{prefix}{yyyy}{mm}{dd}-{id}';
+			return '{yyyy}{id}';
 		}
 		return substr($format, 0, 120);
 	}
 
 	private static function build_guest_invoice_number($rep) {
 		$prefix = self::sanitize_invoice_prefix((string) get_option('vstrb_invoice_prefix', 'INV-'));
-		$format = self::sanitize_invoice_number_format((string) get_option('vstrb_invoice_number_format', '{prefix}{yyyy}{mm}{dd}-{id}'));
+		$format = self::sanitize_invoice_number_format((string) get_option('vstrb_invoice_number_format', '{yyyy}{id}'));
 		$ts = current_time('timestamp');
 
 		$invoice_no = strtr($format, [
@@ -125,14 +125,14 @@ class VSTRB_Admin {
 		$invoice_no = trim((string) $invoice_no);
 
 		if ($invoice_no === '') {
-			$invoice_no = 'INV-' . gmdate('Ymd') . '-' . (int) ($rep->id ?? 0);
+			$invoice_no = gmdate('Y') . (int) ($rep->id ?? 0);
 		}
 		return $invoice_no;
 	}
 
 	private static function build_booking_invoice_number($booking_id) {
 		$prefix = self::sanitize_invoice_prefix((string) get_option('vstrb_invoice_prefix', 'INV-'));
-		$format = self::sanitize_invoice_number_format((string) get_option('vstrb_invoice_number_format', '{prefix}{yyyy}{mm}{dd}-{id}'));
+		$format = self::sanitize_invoice_number_format((string) get_option('vstrb_invoice_number_format', '{yyyy}{id}'));
 		$id = (int) $booking_id;
 		$ts = current_time('timestamp');
 
@@ -150,7 +150,7 @@ class VSTRB_Admin {
 		$invoice_no = trim((string) $invoice_no);
 
 		if ($invoice_no === '') {
-			$invoice_no = 'INV-' . gmdate('Ymd') . '-' . $id;
+			$invoice_no = gmdate('Y') . $id;
 		}
 		return $invoice_no;
 	}
@@ -2153,7 +2153,7 @@ class VSTRB_Admin {
 			$invoice_prefix = self::sanitize_invoice_prefix($invoice_prefix_input);
 			update_option('vstrb_invoice_prefix', $invoice_prefix);
 
-			$invoice_number_format_input = sanitize_text_field(wp_unslash($_POST['vstrb_invoice_number_format'] ?? '{prefix}{yyyy}{mm}{dd}-{id}'));
+			$invoice_number_format_input = sanitize_text_field(wp_unslash($_POST['vstrb_invoice_number_format'] ?? '{yyyy}{id}'));
 			$invoice_number_format = self::sanitize_invoice_number_format($invoice_number_format_input);
 			update_option('vstrb_invoice_number_format', $invoice_number_format);
 
@@ -2191,7 +2191,7 @@ class VSTRB_Admin {
 		$languages = self::get_configured_language_codes();
 		$staff_notification_rules = VSTRB_Staff_Access::get_rules_text();
 		$invoice_prefix = self::sanitize_invoice_prefix((string) get_option('vstrb_invoice_prefix', 'INV-'));
-		$invoice_number_format = self::sanitize_invoice_number_format((string) get_option('vstrb_invoice_number_format', '{prefix}{yyyy}{mm}{dd}-{id}'));
+		$invoice_number_format = self::sanitize_invoice_number_format((string) get_option('vstrb_invoice_number_format', '{yyyy}{id}'));
 		$stripe_publishable_key = (string) get_option('vstrb_payment_stripe_publishable_key', '');
 		$stripe_secret_key = (string) get_option('vstrb_payment_stripe_secret_key', '');
 		$stripe_webhook_secret = (string) get_option('vstrb_payment_stripe_webhook_secret', '');
