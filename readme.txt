@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.9.23
+Stable tag: 1.9.24
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -360,6 +360,13 @@ Optional shortcode parameters:
 * `status="all"` - include cancelled and blocked bookings too.
 
 == Changelog ==
+
+= 1.9.24 =
+* feat: Add logic to skip importing unavailable Airbnb events
+* feat: Update invoice number format to remove prefix and improve consistency
+* feat: Remove price offer URL from email and update translations for payment details inclusion
+* feat: Add invoice number generation and payment details inclusion for price offers
+* chore: Bump version to 1.9.21 in readme and main plugin file
 
 = 1.9.20 =
 * Fixed shortcode language handling so booking form labels, calendar labels, services, price breakdowns, and frontend messages consistently follow the `language` attribute.
