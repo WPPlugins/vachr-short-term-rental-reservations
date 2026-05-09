@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.9.24
+Stable tag: 1.9.25
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -31,6 +31,7 @@ Need help with setup? I offer one-time WordPress setup for short-term rentals, i
 * **Online Payments & Flexible Checkout:** Accept online card payments via Stripe or Mollie, and optionally enable bank transfer or cash payment methods.
 * **Invoices & Transactions:** Keep payment records, invoice numbers, billing details, payment status, and paid timestamps connected to each booking.
 * **Custom Registration Forms:** Build your own registration forms with custom fields to collect exactly the guest data you need.
+* **Guest Registration Matching:** Link guest registrations to bookings, review unpaired records, and correct the apartment or booking assignment from the admin panel.
 * **Custom Services with Pricing:** Offer and manage additional services (like cleaning, breakfast, or bike rentals) with their own configurable prices.
 * **Translatable Apartment Amenities:** Manage a reusable amenities catalog (Wi-Fi, Netflix, parking, wellness, kitchen equipment, safety items, and more) and assign amenities per apartment.
 * **Multilingual Apartment Content:** Manage reusable templates for apartment descriptions, amenities, and arrival instructions, with per-apartment overrides.
@@ -111,6 +112,10 @@ Use the shortcode `[vstrb_availability_calendar unit="YOUR_ID" months="3"]`.
 
 = How do I collect guest registration data (e.g. from Booking.com guests)? =
 Use the shortcode `[vstrb_guest_registration unit="YOUR_ID"]` on any page. Share the link with your guest - they fill in their personal details without needing to register. Submitted data is saved to the database and sent by email to both the admin and the guest. You can review all registrations under **Bookings -> Guest Registrations** in the admin panel.
+
+If the registration link contains a specific apartment (`unit`), that apartment is kept as the primary assignment. The plugin then tries to link the registration to a matching booking for the same apartment and stay dates. When the apartment is not known and there is exactly one matching booking for the submitted stay dates, the registration can be linked automatically to that booking. If the match is not clear, you can manually pair or unpair the registration group in the admin panel.
+
+The Guest Registrations admin screen includes filters for apartment, booking source, stay date range, guest/email/reference search, booking ID, and linked or unlinked registration groups. You can also change the apartment for a whole registration group when a guest submitted the form under the wrong apartment.
 
 Optional parameters:
 
@@ -360,6 +365,11 @@ Optional shortcode parameters:
 * `status="all"` - include cancelled and blocked bookings too.
 
 == Changelog ==
+
+= 1.9.25 =
+* Fixed guest registration booking matching so registrations can be linked to the only matching booking by stay dates even when the submitted apartment is not the correct one.
+* Added admin controls to change the apartment for a guest registration group and pair it with bookings from other apartments.
+* Added Guest Registrations admin filters for apartment, source, stay dates, guest/email/reference search, booking ID, and linked/unlinked status.
 
 = 1.9.24 =
 * feat: Add logic to skip importing unavailable Airbnb events

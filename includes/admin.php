@@ -5167,33 +5167,28 @@ class VSTRB_Admin {
 		global $wpdb;
 		$t = VSTRB_DB::tables();
 
-		$unit_id = (int) ($rep->unit_id ?? 0);
 		$date_from = (string) ($rep->date_from ?? '');
 		$date_to = (string) ($rep->date_to ?? '');
-		$source_filter = self::guest_source_to_booking_source((string) ($rep->source ?? ''));
 		$limit = max(1, min(100, (int) $limit));
 
-		if ($unit_id <= 0 || $date_from === '' || $date_to === '') {
+		if ($date_from === '' || $date_to === '') {
 			return [];
 		}
 
-		$sql = "SELECT id, source, status, date_from, date_to, external_booking_id, customer_name, customer_lastname, customer_email
+		$sql = "SELECT id, unit_id, source, status, date_from, date_to, external_booking_id, customer_name, customer_lastname, customer_email
 				FROM {$t['bookings']}
-				WHERE unit_id = %d
-				  AND NOT (date_to <= %s OR date_from >= %s)";
-		$params = [$unit_id, $date_from, $date_to];
-		if ($source_filter !== '') {
-			$sql .= " AND source = %s";
-			$params[] = $source_filter;
-		}
+				WHERE NOT (date_to <= %s OR date_from >= %s)";
+		$params = [$date_from, $date_to];
 		$sql .= " ORDER BY
 					(date_from = %s AND date_to = %s) DESC,
+					(unit_id = %d) DESC,
 					ABS(DATEDIFF(date_from, %s)) ASC,
 					ABS(DATEDIFF(date_to, %s)) ASC,
 					id DESC
 				  LIMIT %d";
 		$params[] = $date_from;
 		$params[] = $date_to;
+		$params[] = (int) ($rep->unit_id ?? 0);
 		$params[] = $date_from;
 		$params[] = $date_to;
 		$params[] = $limit;
@@ -5381,6 +5376,7 @@ class VSTRB_Admin {
 				} else {
 					$group_date_from = isset($_POST['group_date_from']) ? sanitize_text_field(wp_unslash($_POST['group_date_from'])) : (string) $rep->date_from;
 					$group_date_to = isset($_POST['group_date_to']) ? sanitize_text_field(wp_unslash($_POST['group_date_to'])) : (string) $rep->date_to;
+					$group_unit_id = isset($_POST['group_unit_id']) ? (int) sanitize_text_field(wp_unslash($_POST['group_unit_id'])) : (int) $rep->unit_id;
 					$group_email_raw = isset($_POST['group_email']) ? sanitize_email(wp_unslash($_POST['group_email'])) : (string) $rep->email;
 					$group_email = is_email($group_email_raw) ? $group_email_raw : '';
 					$allowed_sources = ['booking_com', 'airbnb', 'vrbo', 'expedia', 'direct', 'other', ''];
@@ -5401,10 +5397,14 @@ class VSTRB_Admin {
 					$dates_valid = self::is_valid_ymd($group_date_from) && self::is_valid_ymd($group_date_to) && strtotime($group_date_to) > strtotime($group_date_from);
 					if (!$dates_valid || $group_email === '') {
 						echo '<div class="notice notice-error"><p>' . esc_html__('Please provide a valid email and stay dates.', 'vachr-short-term-rental-reservations') . '</p></div>';
+					} elseif ($group_unit_id <= 0 || !VSTRB_DB::unit_exists($group_unit_id)) {
+						echo '<div class="notice notice-error"><p>' . esc_html__('Invalid unit selected.', 'vachr-short-term-rental-reservations') . '</p></div>';
 					} else {
 						$group_where = self::guest_registration_group_conditions($rep);
 						$sql = "UPDATE {$gr_table}
-							SET date_from = %s,
+							SET unit_id = %d,
+								booking_id = CASE WHEN %d = %d THEN booking_id ELSE NULL END,
+								date_from = %s,
 								date_to = %s,
 								email = %s,
 								source = %s,
@@ -5420,6 +5420,9 @@ class VSTRB_Admin {
 							WHERE " . $group_where['sql'];
 						$params = array_merge(
 							[
+								$group_unit_id,
+								$group_unit_id,
+								(int) $rep->unit_id,
 								$group_date_from,
 								$group_date_to,
 								$group_email,
@@ -5510,15 +5513,14 @@ class VSTRB_Admin {
 					echo '<div class="notice notice-error"><p>' . esc_html__('Registration group not found.', 'vachr-short-term-rental-reservations') . '</p></div>';
 				} else {
 					$new_booking_id = null;
+					$new_unit_id = null;
 					if ($pair_booking_id > 0) {
 						$booking = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 							$wpdb->prepare(
-								"SELECT id FROM {$t['bookings']}
+								"SELECT id, unit_id FROM {$t['bookings']}
 								 WHERE id = %d
-								   AND unit_id = %d
 								   AND NOT (date_to <= %s OR date_from >= %s)",
 								$pair_booking_id,
-								(int) $rep->unit_id,
 								(string) $rep->date_from,
 								(string) $rep->date_to
 							)
@@ -5528,14 +5530,15 @@ class VSTRB_Admin {
 							$pair_booking_id = 0;
 						} else {
 							$new_booking_id = (int) $booking->id;
+							$new_unit_id = (int) $booking->unit_id;
 						}
 					}
 
 					if ($pair_booking_id === 0 || $new_booking_id !== null) {
 						$group_where = self::guest_registration_group_conditions($rep);
 						if ($new_booking_id !== null) {
-							$sql = "UPDATE {$gr_table} SET booking_id = %d WHERE " . $group_where['sql'];
-							$params = array_merge([$new_booking_id], $group_where['params']);
+							$sql = "UPDATE {$gr_table} SET unit_id = %d, booking_id = %d WHERE " . $group_where['sql'];
+							$params = array_merge([$new_unit_id, $new_booking_id], $group_where['params']);
 						} else {
 							$sql = "UPDATE {$gr_table} SET booking_id = NULL WHERE " . $group_where['sql'];
 							$params = $group_where['params'];
@@ -5555,9 +5558,28 @@ class VSTRB_Admin {
 			}
 		}
 
-		// Filter by unit
+		// Filters
 		$filter_unit = self::get_param_int('unit_id', 0);
 		$filter_booking_id = self::get_param_int('booking_id', 0);
+		$filter_source = self::get_param_text('filter_source', '');
+		$filter_date_from = self::get_param_text('filter_date_from', '');
+		$filter_date_to = self::get_param_text('filter_date_to', '');
+		$filter_guest = self::get_param_text('filter_guest', '');
+		$filter_linked = self::get_param_text('filter_linked', '');
+
+		$allowed_sources = ['booking_com', 'airbnb', 'vrbo', 'expedia', 'direct', 'other', ''];
+		if (!in_array($filter_source, $allowed_sources, true)) {
+			$filter_source = '';
+		}
+		if ($filter_date_from !== '' && !self::is_valid_ymd($filter_date_from)) {
+			$filter_date_from = '';
+		}
+		if ($filter_date_to !== '' && !self::is_valid_ymd($filter_date_to)) {
+			$filter_date_to = '';
+		}
+		if (!in_array($filter_linked, ['linked', 'unlinked', ''], true)) {
+			$filter_linked = '';
+		}
 
 		$where_clauses = [];
 		if ($filter_unit > 0) {
@@ -5565,6 +5587,31 @@ class VSTRB_Admin {
 		}
 		if ($filter_booking_id > 0) {
 			$where_clauses[] = $wpdb->prepare('booking_id = %d', $filter_booking_id);
+		}
+		if ($filter_source !== '') {
+			$where_clauses[] = $wpdb->prepare('source = %s', $filter_source);
+		}
+		if ($filter_date_from !== '') {
+			$where_clauses[] = $wpdb->prepare('date_to >= %s', $filter_date_from);
+		}
+		if ($filter_date_to !== '') {
+			$where_clauses[] = $wpdb->prepare('date_from <= %s', $filter_date_to);
+		}
+		if ($filter_linked === 'linked') {
+			$where_clauses[] = 'booking_id IS NOT NULL AND booking_id > 0';
+		} elseif ($filter_linked === 'unlinked') {
+			$where_clauses[] = '(booking_id IS NULL OR booking_id = 0)';
+		}
+		if ($filter_guest !== '') {
+			$like_guest = '%' . $wpdb->esc_like($filter_guest) . '%';
+			$where_clauses[] = $wpdb->prepare(
+				'(first_name LIKE %s OR last_name LIKE %s OR email LIKE %s OR document_number LIKE %s OR booking_reference LIKE %s)',
+				$like_guest,
+				$like_guest,
+				$like_guest,
+				$like_guest,
+				$like_guest
+			);
 		}
 
 		$where = '';
@@ -5615,28 +5662,68 @@ class VSTRB_Admin {
 
 		// Get all units for filter dropdown
 		$units = get_posts(['post_type' => 'vstrb_unit', 'posts_per_page' => -1, 'post_status' => 'publish']);
+		$sources = [
+			'booking_com' => 'Booking.com',
+			'airbnb' => 'Airbnb',
+			'vrbo' => 'VRBO / HomeAway',
+			'expedia' => 'Expedia',
+			'direct' => __('Direct booking', 'vachr-short-term-rental-reservations'),
+			'other' => __('Other', 'vachr-short-term-rental-reservations'),
+		];
 
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e('Guest Registrations', 'vachr-short-term-rental-reservations'); ?></h1>
 
-			<form method="get" style="margin-bottom:16px; display: flex; align-items: center; gap: 10px;">
+			<form method="get" style="background:#fff;padding:15px;margin:15px 0;border:1px solid #ccd0d4">
 				<input type="hidden" name="page" value="vstrb-guests">
-				<select name="unit_id">
-                    <option value="0"><?php esc_html_e('- All Apartments -', 'vachr-short-term-rental-reservations'); ?></option>
-					<?php foreach ($units as $u): ?>
-						<option value="<?php echo esc_attr($u->ID); ?>" <?php selected($filter_unit, $u->ID); ?>>
-							<?php echo esc_html($u->post_title); ?>
-						</option>
-					<?php endforeach; ?>
-				</select>
-				<button type="submit" class="button"><?php esc_html_e('Filter', 'vachr-short-term-rental-reservations'); ?></button>
-				<?php if ($filter_unit > 0 || $filter_booking_id > 0): ?>
+				<h3 style="margin-top:0"><?php esc_html_e('Filters', 'vachr-short-term-rental-reservations'); ?></h3>
+				<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;align-items:end">
+					<div>
+						<label><?php esc_html_e('Apartment', 'vachr-short-term-rental-reservations'); ?><br>
+							<select name="unit_id" style="width:100%">
+								<option value="0"><?php esc_html_e('- All Apartments -', 'vachr-short-term-rental-reservations'); ?></option>
+								<?php foreach ($units as $u): ?>
+									<option value="<?php echo esc_attr($u->ID); ?>" <?php selected($filter_unit, $u->ID); ?>>
+										<?php echo esc_html($u->post_title); ?>
+									</option>
+								<?php endforeach; ?>
+							</select>
+						</label>
+					</div>
+					<div>
+						<label><?php esc_html_e('Source', 'vachr-short-term-rental-reservations'); ?><br>
+							<select name="filter_source" style="width:100%">
+								<option value=""><?php esc_html_e('All sources', 'vachr-short-term-rental-reservations'); ?></option>
+								<?php foreach ($sources as $source_key => $source_label): ?>
+									<option value="<?php echo esc_attr($source_key); ?>" <?php selected($filter_source, $source_key); ?>>
+										<?php echo esc_html($source_label); ?>
+									</option>
+								<?php endforeach; ?>
+							</select>
+						</label>
+					</div>
+					<div><label><?php esc_html_e('Stay From', 'vachr-short-term-rental-reservations'); ?><br><input type="date" name="filter_date_from" value="<?php echo esc_attr($filter_date_from); ?>" style="width:100%"></label></div>
+					<div><label><?php esc_html_e('Stay To', 'vachr-short-term-rental-reservations'); ?><br><input type="date" name="filter_date_to" value="<?php echo esc_attr($filter_date_to); ?>" style="width:100%"></label></div>
+					<div><label><?php esc_html_e('Guest / Email / Reference', 'vachr-short-term-rental-reservations'); ?><br><input type="text" name="filter_guest" value="<?php echo esc_attr($filter_guest); ?>" placeholder="<?php esc_attr_e('Search...', 'vachr-short-term-rental-reservations'); ?>" style="width:100%"></label></div>
+					<div><label><?php esc_html_e('Booking ID', 'vachr-short-term-rental-reservations'); ?><br><input type="number" min="0" name="booking_id" value="<?php echo esc_attr((string) $filter_booking_id); ?>" style="width:100%"></label></div>
+					<div>
+						<label><?php esc_html_e('Pairing', 'vachr-short-term-rental-reservations'); ?><br>
+							<select name="filter_linked" style="width:100%">
+								<option value=""><?php esc_html_e('All registrations', 'vachr-short-term-rental-reservations'); ?></option>
+								<option value="linked" <?php selected($filter_linked, 'linked'); ?>><?php esc_html_e('Linked to booking', 'vachr-short-term-rental-reservations'); ?></option>
+								<option value="unlinked" <?php selected($filter_linked, 'unlinked'); ?>><?php esc_html_e('Not linked', 'vachr-short-term-rental-reservations'); ?></option>
+							</select>
+						</label>
+					</div>
+				</div>
+				<p style="margin-bottom:0">
+					<button type="submit" class="button button-primary"><?php esc_html_e('Apply Filters', 'vachr-short-term-rental-reservations'); ?></button>
 					<a href="<?php echo esc_url(admin_url('admin.php?page=vstrb-guests')); ?>" class="button"><?php esc_html_e('Clear Filters', 'vachr-short-term-rental-reservations'); ?></a>
-				<?php endif; ?>
-				<a href="<?php echo esc_url(add_query_arg(['action' => 'export_csv', 'vstrb_export_nonce' => wp_create_nonce('vstrb_export_csv')], isset($_SERVER['REQUEST_URI']) ? sanitize_url(wp_unslash($_SERVER['REQUEST_URI'])) : '')); ?>" class="button button-secondary">
-					<?php esc_html_e('Export to CSV', 'vachr-short-term-rental-reservations'); ?>
-				</a>
+					<a href="<?php echo esc_url(add_query_arg(['action' => 'export_csv', 'vstrb_export_nonce' => wp_create_nonce('vstrb_export_csv')], isset($_SERVER['REQUEST_URI']) ? sanitize_url(wp_unslash($_SERVER['REQUEST_URI'])) : '')); ?>" class="button button-secondary">
+						<?php esc_html_e('Export to CSV', 'vachr-short-term-rental-reservations'); ?>
+					</a>
+				</p>
 			</form>
 
 			<?php if ($filter_booking_id > 0): ?>
@@ -5743,6 +5830,10 @@ class VSTRB_Admin {
 											if ($cand_external !== '') {
 												$cand_label .= ' / ' . $cand_external;
 											}
+											$cand_unit = get_the_title((int) ($cand->unit_id ?? 0));
+											if ($cand_unit !== '') {
+												$cand_label .= ' / ' . $cand_unit;
+											}
 											$cand_label .= ' / ' . (string) ($cand->date_from ?? '') . ' - ' . (string) ($cand->date_to ?? '');
 											if ($cand_guest !== '') {
 												$cand_label .= ' / ' . $cand_guest;
@@ -5774,6 +5865,15 @@ class VSTRB_Admin {
 								<input type="hidden" name="rep_id" value="<?php echo (int) $rep_id; ?>">
 								<div style="display:grid;grid-template-columns:repeat(3,minmax(150px,1fr));gap:10px;margin-bottom:10px">
 									<label><?php esc_html_e('Email', 'vachr-short-term-rental-reservations'); ?><br><input type="email" name="group_email" value="<?php echo esc_attr((string) $rep->email); ?>" required style="width:100%"></label>
+									<label><?php esc_html_e('Apartment', 'vachr-short-term-rental-reservations'); ?><br>
+										<select name="group_unit_id" required style="width:100%">
+											<?php foreach ($units as $u): ?>
+												<option value="<?php echo esc_attr($u->ID); ?>" <?php selected((int) $rep->unit_id, (int) $u->ID); ?>>
+													<?php echo esc_html($u->post_title); ?>
+												</option>
+											<?php endforeach; ?>
+										</select>
+									</label>
 									<label><?php esc_html_e('Check-in Date', 'vachr-short-term-rental-reservations'); ?><br><input type="date" name="group_date_from" value="<?php echo esc_attr((string) $rep->date_from); ?>" required style="width:100%"></label>
 									<label><?php esc_html_e('Check-out Date', 'vachr-short-term-rental-reservations'); ?><br><input type="date" name="group_date_to" value="<?php echo esc_attr((string) $rep->date_to); ?>" required style="width:100%"></label>
 									<label><?php esc_html_e('Booking Source', 'vachr-short-term-rental-reservations'); ?><br><input type="text" name="group_source" value="<?php echo esc_attr((string) ($rep->source ?? '')); ?>" style="width:100%"></label>

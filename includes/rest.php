@@ -3326,8 +3326,8 @@ class VSTRB_REST {
 		$t = VSTRB_DB::tables();
 
 		$unit_id = (int) $unit_id;
-		if ($unit_id <= 0 || !self::is_valid_ymd($date_from) || !self::is_valid_ymd($date_to)) {
-			return 0;
+		if (!self::is_valid_ymd($date_from) || !self::is_valid_ymd($date_to)) {
+			return null;
 		}
 
 		$source_filter = self::map_guest_source_to_booking_source($source);
@@ -3336,47 +3336,67 @@ class VSTRB_REST {
 		$is_internal_auto_ref = (strpos($normalized_ref, 'VSTRB-') === 0);
 
 		$candidate_statuses_sql = "('pending','confirmed','blocked')";
-		$base_sql = "SELECT id FROM {$t['bookings']} WHERE unit_id = %d AND date_from = %s AND date_to = %s AND status IN {$candidate_statuses_sql}";
-		$base_params = [$unit_id, $date_from, $date_to];
+		$base_sql = "SELECT id, unit_id FROM {$t['bookings']} WHERE date_from = %s AND date_to = %s AND status IN {$candidate_statuses_sql}";
+		$base_params = [$date_from, $date_to];
+		if ($unit_id > 0) {
+			$base_sql .= " AND unit_id = %d";
+			$base_params[] = $unit_id;
+		}
+
+		$source_sql = $base_sql;
+		$source_params = $base_params;
 		if ($source_filter !== '') {
-			$base_sql .= " AND source = %s";
-			$base_params[] = $source_filter;
+			$source_sql .= " AND source = %s";
+			$source_params[] = $source_filter;
 		}
 
 		if ($normalized_ref !== '' && !$is_internal_auto_ref) {
 			if (preg_match('/^\d+$/', $normalized_ref)) {
-				$sql = $base_sql . " AND id = %d";
-				$params = array_merge($base_params, [(int) $normalized_ref]);
-				$rows = $wpdb->get_col($wpdb->prepare($sql, ...$params)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-				if (count($rows) === 1) {
-					return (int) $rows[0];
-				}
-				if (count($rows) > 1) {
-					return 0;
+				foreach ([[$source_sql, $source_params], [$base_sql, $base_params]] as $query_parts) {
+					$sql = $query_parts[0] . " AND id = %d";
+					$params = array_merge($query_parts[1], [(int) $normalized_ref]);
+					$rows = $wpdb->get_results($wpdb->prepare($sql, ...$params), ARRAY_A); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+					if (count($rows) === 1) {
+						return ['booking_id' => (int) $rows[0]['id'], 'unit_id' => (int) $rows[0]['unit_id']];
+					}
 				}
 			}
 
-			$sql = $base_sql . " AND external_booking_id = %s";
-			$params = array_merge($base_params, [$normalized_ref]);
-			$rows = $wpdb->get_col($wpdb->prepare($sql, ...$params)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-			if (count($rows) === 1) {
-				return (int) $rows[0];
-			}
-			if (count($rows) > 1) {
-				return 0;
+			foreach ([[$source_sql, $source_params], [$base_sql, $base_params]] as $query_parts) {
+				$sql = $query_parts[0] . " AND external_booking_id = %s";
+				$params = array_merge($query_parts[1], [$normalized_ref]);
+				$rows = $wpdb->get_results($wpdb->prepare($sql, ...$params), ARRAY_A); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				if (count($rows) === 1) {
+					return ['booking_id' => (int) $rows[0]['id'], 'unit_id' => (int) $rows[0]['unit_id']];
+				}
 			}
 		}
 
 		if ($email !== '') {
-			$sql = $base_sql . " AND customer_email = %s";
-			$params = array_merge($base_params, [$email]);
-			$rows = $wpdb->get_col($wpdb->prepare($sql, ...$params)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-			if (count($rows) === 1) {
-				return (int) $rows[0];
+			foreach ([[$source_sql, $source_params], [$base_sql, $base_params]] as $query_parts) {
+				$sql = $query_parts[0] . " AND customer_email = %s";
+				$params = array_merge($query_parts[1], [$email]);
+				$rows = $wpdb->get_results($wpdb->prepare($sql, ...$params), ARRAY_A); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+				if (count($rows) === 1) {
+					return ['booking_id' => (int) $rows[0]['id'], 'unit_id' => (int) $rows[0]['unit_id']];
+				}
 			}
 		}
 
-		return 0;
+		if ($unit_id > 0) {
+			$rows = $wpdb->get_results($wpdb->prepare($base_sql, ...$base_params), ARRAY_A); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+			if (count($rows) === 1) {
+				return ['booking_id' => (int) $rows[0]['id'], 'unit_id' => (int) $rows[0]['unit_id']];
+			}
+			return null;
+		}
+
+		$rows = $wpdb->get_results($wpdb->prepare($base_sql, ...$base_params), ARRAY_A); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		if (count($rows) === 1) {
+			return ['booking_id' => (int) $rows[0]['id'], 'unit_id' => (int) $rows[0]['unit_id']];
+		}
+
+		return null;
 	}
 
 	public static function guest_register($req) {
@@ -3429,7 +3449,7 @@ class VSTRB_REST {
 			return new WP_REST_Response(['error' => 'captcha_invalid'], 400);
 		}
 
-		if (!VSTRB_DB::unit_exists($unit_id)) {
+		if ($unit_id <= 0 || !VSTRB_DB::unit_exists($unit_id)) {
 			return new WP_REST_Response(['error' => 'unit_not_found'], 404);
 		}
 
@@ -3485,7 +3505,7 @@ class VSTRB_REST {
 
 		// Insert all guests
 		$gr_table = $t['guest_registrations'];
-		$matched_booking_id = self::find_exact_booking_match_for_guest_registration(
+		$matched_booking = self::find_exact_booking_match_for_guest_registration(
 			$unit_id,
 			$date_from,
 			$date_to,
@@ -3493,11 +3513,13 @@ class VSTRB_REST {
 			$source,
 			$booking_reference
 		);
+		$matched_booking_id = is_array($matched_booking) ? (int) ($matched_booking['booking_id'] ?? 0) : 0;
+		$registration_unit_id = is_array($matched_booking) && (int) ($matched_booking['unit_id'] ?? 0) > 0 ? (int) $matched_booking['unit_id'] : $unit_id;
 		$ids = [];
 		foreach ($clean_guests as $g) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 			$ok = $wpdb->insert($gr_table, array_merge($g, [
-				'unit_id'          => $unit_id,
+				'unit_id'          => $registration_unit_id,
 				'booking_id'       => ($matched_booking_id > 0 ? $matched_booking_id : null),
 				'date_from'        => $date_from,
 				'date_to'          => $date_to,
@@ -3511,8 +3533,8 @@ class VSTRB_REST {
 			$ids[] = (int) $wpdb->insert_id;
 		}
 
-		VSTRB_Emails::notify_admin_guest_registration_group($unit_id, $ids, $date_from, $date_to, $email);
-		VSTRB_Emails::notify_guest_registration_group_received($unit_id, $ids, $date_from, $date_to, $email);
+		VSTRB_Emails::notify_admin_guest_registration_group($registration_unit_id, $ids, $date_from, $date_to, $email);
+		VSTRB_Emails::notify_guest_registration_group_received($registration_unit_id, $ids, $date_from, $date_to, $email);
 
 		return new WP_REST_Response([
 			'ok' => true,
