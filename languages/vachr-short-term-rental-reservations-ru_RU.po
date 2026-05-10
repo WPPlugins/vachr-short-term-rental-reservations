@@ -3700,3 +3700,39 @@ msgstr "обязательно"
 #: includes/admin.php includes/emails.php
 msgid "Pay by card"
 msgstr "Оплатить картой"
+
+#: includes/admin.php
+msgid "Test Staff Notification"
+msgstr "Тестовое уведомление персонала"
+
+#: includes/emails.php
+msgid "The rule does not contain a supported booking notification event."
+msgstr "Правило не содержит поддерживаемое событие уведомления о бронировании."
+
+#: includes/admin.php
+msgid "Paste one staff rule to send a test email. Leave Booking ID empty to use the nearest matching upcoming booking. Test emails do not mark reminders as sent."
+msgstr "Вставьте одно правило персонала, чтобы отправить тестовое письмо. Оставьте ID бронирования пустым, чтобы использовать ближайшее подходящее будущее бронирование. Тестовые письма не отмечают напоминания как отправленные."
+
+#: includes/emails.php
+msgid "Test %1$s notification sent to %2$s for booking #%3$d."
+msgstr "Тестовое уведомление %1$s отправлено на %2$s для бронирования #%3$d."
+
+#: includes/emails.php
+msgid "Test notification could not be sent to %1$s for booking #%2$d. Check WordPress mail delivery/SMTP."
+msgstr "Не удалось отправить тестовое уведомление на %1$s для бронирования #%2$d. Проверьте доставку почты WordPress/SMTP."
+
+#: includes/emails.php
+msgid "No matching booking was found for this test. Enter a booking ID or choose a rule whose reminder date matches an upcoming booking."
+msgstr "Для этого теста не найдено подходящее бронирование. Введите ID бронирования или выберите правило, дата напоминания которого соответствует будущему бронированию."
+
+#: includes/emails.php
+msgid "The selected booking is cancelled, so no staff notification was sent."
+msgstr "Выбранное бронирование отменено, поэтому уведомление персоналу не было отправлено."
+
+#: includes/admin.php
+msgid "Send test notification"
+msgstr "Отправить тестовое уведомление"
+
+#: includes/emails.php
+msgid "No valid staff access rule found. Use email|fields|events|language|days_before."
+msgstr "Не найдено действительное правило доступа персонала. Используйте email|fields|events|language|days_before."

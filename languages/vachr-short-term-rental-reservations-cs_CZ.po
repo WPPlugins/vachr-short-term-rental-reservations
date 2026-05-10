@@ -3698,3 +3698,39 @@ msgstr "povinné"
 #: includes/admin.php includes/emails.php
 msgid "Pay by card"
 msgstr "Zaplatit kartou"
+
+#: includes/admin.php
+msgid "Test Staff Notification"
+msgstr "Test upozorneni pro personal"
+
+#: includes/emails.php
+msgid "The rule does not contain a supported booking notification event."
+msgstr "Pravidlo neobsahuje podporovanou udalost upozorneni rezervace."
+
+#: includes/admin.php
+msgid "Paste one staff rule to send a test email. Leave Booking ID empty to use the nearest matching upcoming booking. Test emails do not mark reminders as sent."
+msgstr "Vlozte jedno pravidlo pro personal a odeslete testovaci e-mail. Kdyz nechate ID rezervace prazdne, pouzije se nejblizsi odpovidajici budouci rezervace. Testovaci e-maily neoznacuji pripominky jako odeslane."
+
+#: includes/emails.php
+msgid "Test %1$s notification sent to %2$s for booking #%3$d."
+msgstr "Testovaci upozorneni %1$s bylo odeslano na %2$s pro rezervaci #%3$d."
+
+#: includes/emails.php
+msgid "Test notification could not be sent to %1$s for booking #%2$d. Check WordPress mail delivery/SMTP."
+msgstr "Testovaci upozorneni se nepodarilo odeslat na %1$s pro rezervaci #%2$d. Zkontrolujte dorucovani e-mailu ve WordPressu/SMTP."
+
+#: includes/emails.php
+msgid "No matching booking was found for this test. Enter a booking ID or choose a rule whose reminder date matches an upcoming booking."
+msgstr "Pro tento test nebyla nalezena odpovidajici rezervace. Zadejte ID rezervace nebo zvolte pravidlo, jehoz datum pripominky odpovida budouci rezervaci."
+
+#: includes/emails.php
+msgid "The selected booking is cancelled, so no staff notification was sent."
+msgstr "Vybrana rezervace je zrusena, proto nebylo odeslano zadne upozorneni pro personal."
+
+#: includes/admin.php
+msgid "Send test notification"
+msgstr "Odeslat testovaci upozorneni"
+
+#: includes/emails.php
+msgid "No valid staff access rule found. Use email|fields|events|language|days_before."
+msgstr "Nebylo nalezeno platne pravidlo pristupu pro personal. Pouzijte email|pole|udalosti|jazyk|dni_predem."

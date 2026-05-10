@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 6.9
 Requires PHP: 7.2
-Stable tag: 1.9.25
+Stable tag: 1.9.26
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -365,6 +365,10 @@ Optional shortcode parameters:
 * `status="all"` - include cancelled and blocked bookings too.
 
 == Changelog ==
+
+= 1.9.26 =
+* Fixed staff arrival/departure reminders for imported iCal bookings saved as blocked reservations.
+* Added an admin test form for sending staff notification emails from a single rule string.
 
 = 1.9.25 =
 * Fixed guest registration booking matching so registrations can be linked to the only matching booking by stay dates even when the submitted apartment is not the correct one.

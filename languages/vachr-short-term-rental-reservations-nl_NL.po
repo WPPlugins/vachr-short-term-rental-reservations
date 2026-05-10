@@ -3699,3 +3699,39 @@ msgstr "verplicht"
 #: includes/admin.php includes/emails.php
 msgid "Pay by card"
 msgstr "Met kaart betalen"
+
+#: includes/admin.php
+msgid "Test Staff Notification"
+msgstr "Personeelsmelding testen"
+
+#: includes/emails.php
+msgid "The rule does not contain a supported booking notification event."
+msgstr "De regel bevat geen ondersteund boekingsmeldingsevenement."
+
+#: includes/admin.php
+msgid "Paste one staff rule to send a test email. Leave Booking ID empty to use the nearest matching upcoming booking. Test emails do not mark reminders as sent."
+msgstr "Plak een personeelsregel om een testmail te verzenden. Laat boekings-ID leeg om de eerstvolgende passende boeking te gebruiken. Testmails markeren herinneringen niet als verzonden."
+
+#: includes/emails.php
+msgid "Test %1$s notification sent to %2$s for booking #%3$d."
+msgstr "Testmelding %1$s verzonden naar %2$s voor boeking #%3$d."
+
+#: includes/emails.php
+msgid "Test notification could not be sent to %1$s for booking #%2$d. Check WordPress mail delivery/SMTP."
+msgstr "De testmelding kon niet worden verzonden naar %1$s voor boeking #%2$d. Controleer WordPress mailbezorging/SMTP."
+
+#: includes/emails.php
+msgid "No matching booking was found for this test. Enter a booking ID or choose a rule whose reminder date matches an upcoming booking."
+msgstr "Er is geen passende boeking gevonden voor deze test. Voer een boekings-ID in of kies een regel waarvan de herinneringsdatum past bij een komende boeking."
+
+#: includes/emails.php
+msgid "The selected booking is cancelled, so no staff notification was sent."
+msgstr "De geselecteerde boeking is geannuleerd, daarom is er geen personeelsmelding verzonden."
+
+#: includes/admin.php
+msgid "Send test notification"
+msgstr "Testmelding verzenden"
+
+#: includes/emails.php
+msgid "No valid staff access rule found. Use email|fields|events|language|days_before."
+msgstr "Geen geldige toegangsregel voor personeel gevonden. Gebruik email|fields|events|language|days_before."

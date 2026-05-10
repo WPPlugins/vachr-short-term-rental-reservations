@@ -3686,3 +3686,39 @@ msgstr "必填"
 #: includes/admin.php includes/emails.php
 msgid "Pay by card"
 msgstr "用卡支付"
+
+#: includes/admin.php
+msgid "Test Staff Notification"
+msgstr "测试员工通知"
+
+#: includes/emails.php
+msgid "The rule does not contain a supported booking notification event."
+msgstr "该规则不包含受支持的预订通知事件。"
+
+#: includes/admin.php
+msgid "Paste one staff rule to send a test email. Leave Booking ID empty to use the nearest matching upcoming booking. Test emails do not mark reminders as sent."
+msgstr "粘贴一条员工规则以发送测试邮件。留空预订 ID 时，将使用最近匹配的未来预订。测试邮件不会将提醒标记为已发送。"
+
+#: includes/emails.php
+msgid "Test %1$s notification sent to %2$s for booking #%3$d."
+msgstr "预订 #%3$d 的测试 %1$s 通知已发送到 %2$s。"
+
+#: includes/emails.php
+msgid "Test notification could not be sent to %1$s for booking #%2$d. Check WordPress mail delivery/SMTP."
+msgstr "无法将预订 #%2$d 的测试通知发送到 %1$s。请检查 WordPress 邮件发送/SMTP。"
+
+#: includes/emails.php
+msgid "No matching booking was found for this test. Enter a booking ID or choose a rule whose reminder date matches an upcoming booking."
+msgstr "未找到与此测试匹配的预订。请输入预订 ID，或选择提醒日期与未来预订匹配的规则。"
+
+#: includes/emails.php
+msgid "The selected booking is cancelled, so no staff notification was sent."
+msgstr "所选预订已取消，因此未发送员工通知。"
+
+#: includes/admin.php
+msgid "Send test notification"
+msgstr "发送测试通知"
+
+#: includes/emails.php
+msgid "No valid staff access rule found. Use email|fields|events|language|days_before."
+msgstr "未找到有效的员工访问规则。请使用 email|fields|events|language|days_before。"

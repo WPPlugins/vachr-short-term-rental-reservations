@@ -3702,3 +3702,39 @@ msgstr "wymagane"
 #: includes/admin.php includes/emails.php
 msgid "Pay by card"
 msgstr "Zapłać kartą"
+
+#: includes/admin.php
+msgid "Test Staff Notification"
+msgstr "Test powiadomienia personelu"
+
+#: includes/emails.php
+msgid "The rule does not contain a supported booking notification event."
+msgstr "Regula nie zawiera obslugiwanego zdarzenia powiadomienia rezerwacji."
+
+#: includes/admin.php
+msgid "Paste one staff rule to send a test email. Leave Booking ID empty to use the nearest matching upcoming booking. Test emails do not mark reminders as sent."
+msgstr "Wklej jedna regule personelu, aby wyslac e-mail testowy. Pozostaw ID rezerwacji puste, aby uzyc najblizszej pasujacej przyszlej rezerwacji. E-maile testowe nie oznaczaja przypomnien jako wyslanych."
+
+#: includes/emails.php
+msgid "Test %1$s notification sent to %2$s for booking #%3$d."
+msgstr "Powiadomienie testowe %1$s wyslano do %2$s dla rezerwacji #%3$d."
+
+#: includes/emails.php
+msgid "Test notification could not be sent to %1$s for booking #%2$d. Check WordPress mail delivery/SMTP."
+msgstr "Nie mozna bylo wyslac powiadomienia testowego do %1$s dla rezerwacji #%2$d. Sprawdz wysylke poczty WordPress/SMTP."
+
+#: includes/emails.php
+msgid "No matching booking was found for this test. Enter a booking ID or choose a rule whose reminder date matches an upcoming booking."
+msgstr "Nie znaleziono pasujacej rezerwacji dla tego testu. Wpisz ID rezerwacji albo wybierz regule, ktorej data przypomnienia pasuje do przyszlej rezerwacji."
+
+#: includes/emails.php
+msgid "The selected booking is cancelled, so no staff notification was sent."
+msgstr "Wybrana rezerwacja jest anulowana, wiec nie wyslano powiadomienia personelu."
+
+#: includes/admin.php
+msgid "Send test notification"
+msgstr "Wyslij powiadomienie testowe"
+
+#: includes/emails.php
+msgid "No valid staff access rule found. Use email|fields|events|language|days_before."
+msgstr "Nie znaleziono poprawnej reguly dostepu personelu. Uzyj email|fields|events|language|days_before."

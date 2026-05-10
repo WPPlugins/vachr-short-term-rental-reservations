@@ -3705,3 +3705,39 @@ msgstr "obbligatorio"
 #: includes/admin.php includes/emails.php
 msgid "Pay by card"
 msgstr "Paga con carta"
+
+#: includes/admin.php
+msgid "Test Staff Notification"
+msgstr "Test notifica staff"
+
+#: includes/emails.php
+msgid "The rule does not contain a supported booking notification event."
+msgstr "La regola non contiene un evento di notifica prenotazione supportato."
+
+#: includes/admin.php
+msgid "Paste one staff rule to send a test email. Leave Booking ID empty to use the nearest matching upcoming booking. Test emails do not mark reminders as sent."
+msgstr "Incolla una regola staff per inviare una email di test. Lascia vuoto ID prenotazione per usare la prossima prenotazione corrispondente. Le email di test non segnano i promemoria come inviati."
+
+#: includes/emails.php
+msgid "Test %1$s notification sent to %2$s for booking #%3$d."
+msgstr "Notifica di test %1$s inviata a %2$s per la prenotazione #%3$d."
+
+#: includes/emails.php
+msgid "Test notification could not be sent to %1$s for booking #%2$d. Check WordPress mail delivery/SMTP."
+msgstr "La notifica di test non puo essere inviata a %1$s per la prenotazione #%2$d. Controlla la consegna email WordPress/SMTP."
+
+#: includes/emails.php
+msgid "No matching booking was found for this test. Enter a booking ID or choose a rule whose reminder date matches an upcoming booking."
+msgstr "Nessuna prenotazione corrispondente trovata per questo test. Inserisci un ID prenotazione o scegli una regola la cui data promemoria corrisponda a una prenotazione futura."
+
+#: includes/emails.php
+msgid "The selected booking is cancelled, so no staff notification was sent."
+msgstr "La prenotazione selezionata e annullata, quindi non e stata inviata alcuna notifica allo staff."
+
+#: includes/admin.php
+msgid "Send test notification"
+msgstr "Invia notifica di test"
+
+#: includes/emails.php
+msgid "No valid staff access rule found. Use email|fields|events|language|days_before."
+msgstr "Nessuna regola di accesso staff valida trovata. Usa email|fields|events|language|days_before."

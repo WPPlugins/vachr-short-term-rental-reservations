@@ -839,6 +839,146 @@ class VSTRB_Emails {
 		return max(0, min(365, $max));
 	}
 
+	private static function staff_booking_status_where() {
+		return "(b.status <> 'cancelled' AND (b.status <> 'blocked' OR b.source LIKE 'ical_%'))";
+	}
+
+	private static function staff_test_event_for_rule($rule) {
+		foreach (['departure', 'arrival', 'new_booking', 'ical_cancelled'] as $event) {
+			if (VSTRB_Staff_Access::wants_event($rule, $event)) {
+				return $event;
+			}
+		}
+		return '';
+	}
+
+	private static function find_staff_test_booking($event, $rule) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+		$today = current_time('Y-m-d');
+		$status_where = self::staff_booking_status_where();
+
+		if ($event === 'arrival' || $event === 'departure') {
+			$date_field = $event === 'arrival' ? 'date_from' : 'date_to';
+			$until = gmdate('Y-m-d', strtotime($today . ' +' . VSTRB_Staff_Access::days_before($rule) . ' days'));
+			return $wpdb->get_row($wpdb->prepare(
+				"SELECT b.*
+				 FROM {$t['bookings']} b
+				 WHERE {$status_where}
+				   AND b.{$date_field} BETWEEN %s AND %s
+				 ORDER BY b.{$date_field} ASC, b.id ASC
+				 LIMIT 1",
+				$today,
+				$until
+			));
+		}
+
+		return $wpdb->get_row(
+			"SELECT b.*
+			 FROM {$t['bookings']} b
+			 WHERE {$status_where}
+			 ORDER BY b.date_from ASC, b.id ASC
+			 LIMIT 1"
+		);
+	}
+
+	private static function build_staff_booking_notification($booking, $rule, $event, $is_test = false) {
+		$unit_title = get_the_title((int) $booking->unit_id);
+		if ($event === 'departure') {
+			/* translators: %s: apartment title */
+			$subject = sprintf(__('Departure Reminder: %s', 'vachr-short-term-rental-reservations'), $unit_title);
+			/* translators: 1: checkout date, 2: apartment title */
+			$message = sprintf(__('Guests are checking out on %1$s for %2$s.', 'vachr-short-term-rental-reservations'), self::safe_text($booking->date_to ?? ''), $unit_title) . "\n\n";
+		} elseif ($event === 'arrival') {
+			/* translators: %s: apartment title */
+			$subject = sprintf(__('Arrival Reminder: %s', 'vachr-short-term-rental-reservations'), $unit_title);
+			/* translators: 1: check-in date, 2: apartment title */
+			$message = sprintf(__('Guests are arriving on %1$s for %2$s.', 'vachr-short-term-rental-reservations'), self::safe_text($booking->date_from ?? ''), $unit_title) . "\n\n";
+		} elseif ($event === 'ical_cancelled') {
+			/* translators: %s: apartment title */
+			$subject = sprintf(__('iCal Reservation Cancelled: %s', 'vachr-short-term-rental-reservations'), $unit_title);
+			/* translators: %s: apartment title */
+			$message = sprintf(__('An imported iCal reservation was cancelled for %s.', 'vachr-short-term-rental-reservations'), $unit_title) . "\n\n";
+		} else {
+			/* translators: %s: apartment title */
+			$subject = sprintf(__('New Booking: %s', 'vachr-short-term-rental-reservations'), $unit_title);
+			/* translators: %s: apartment title */
+			$message = sprintf(__('New booking received for %s', 'vachr-short-term-rental-reservations'), $unit_title) . "\n\n";
+		}
+
+		if ($is_test) {
+			$subject = '[TEST] ' . $subject;
+		}
+
+		foreach (VSTRB_Staff_Access::booking_lines($booking, $rule) as $label => $value) {
+			$message .= $label . ': ' . $value . "\n";
+		}
+
+		return [$subject, $message];
+	}
+
+	public static function send_staff_notification_test($rule_text, $booking_id = 0) {
+		$rules = VSTRB_Staff_Access::parse_rules_text((string) $rule_text);
+		if (empty($rules)) {
+			return [
+				'ok' => false,
+				'message' => __('No valid staff access rule found. Use email|fields|events|language|days_before.', 'vachr-short-term-rental-reservations'),
+			];
+		}
+
+		$rule = $rules[0];
+		$event = self::staff_test_event_for_rule($rule);
+		if ($event === '') {
+			return [
+				'ok' => false,
+				'message' => __('The rule does not contain a supported booking notification event.', 'vachr-short-term-rental-reservations'),
+			];
+		}
+
+		$booking = $booking_id > 0 ? self::get_booking_cached((int) $booking_id) : self::find_staff_test_booking($event, $rule);
+		if (!$booking || empty($booking->id)) {
+			return [
+				'ok' => false,
+				'message' => __('No matching booking was found for this test. Enter a booking ID or choose a rule whose reminder date matches an upcoming booking.', 'vachr-short-term-rental-reservations'),
+			];
+		}
+
+		if ((string) ($booking->status ?? '') === 'cancelled') {
+			return [
+				'ok' => false,
+				'message' => __('The selected booking is cancelled, so no staff notification was sent.', 'vachr-short-term-rental-reservations'),
+			];
+		}
+
+		$switched_locale = self::maybe_switch_staff_locale($rule);
+		[$subject, $message] = self::build_staff_booking_notification($booking, $rule, $event, true);
+		$sent = wp_mail($rule['email'], $subject, $message);
+		self::maybe_restore_staff_locale($switched_locale);
+
+		if (!$sent) {
+			return [
+				'ok' => false,
+				'message' => sprintf(
+					/* translators: 1: recipient email, 2: booking ID */
+					__('Test notification could not be sent to %1$s for booking #%2$d. Check WordPress mail delivery/SMTP.', 'vachr-short-term-rental-reservations'),
+					$rule['email'],
+					(int) $booking->id
+				),
+			];
+		}
+
+		return [
+			'ok' => true,
+			'message' => sprintf(
+				/* translators: 1: event name, 2: recipient email, 3: booking ID */
+				__('Test %1$s notification sent to %2$s for booking #%3$d.', 'vachr-short-term-rental-reservations'),
+				$event,
+				$rule['email'],
+				(int) $booking->id
+			),
+		];
+	}
+
 	private static function notify_staff_departure($booking, $today = '') {
 		if (!$booking || empty($booking->id)) {
 			return false;
@@ -858,14 +998,7 @@ class VSTRB_Emails {
 				continue;
 			}
 			$switched_locale = self::maybe_switch_staff_locale($rule);
-			$unit_title = get_the_title((int) $booking->unit_id);
-			/* translators: %s: apartment title */
-			$subject = sprintf(__('Departure Reminder: %s', 'vachr-short-term-rental-reservations'), $unit_title);
-			/* translators: 1: checkout date, 2: apartment title */
-			$message = sprintf(__('Guests are checking out on %1$s for %2$s.', 'vachr-short-term-rental-reservations'), self::safe_text($booking->date_to ?? ''), $unit_title) . "\n\n";
-			foreach (VSTRB_Staff_Access::booking_lines($booking, $rule) as $label => $value) {
-				$message .= $label . ': ' . $value . "\n";
-			}
+			[$subject, $message] = self::build_staff_booking_notification($booking, $rule, 'departure');
 			$sent = wp_mail($rule['email'], $subject, $message);
 			if ($sent) {
 				self::mark_staff_event_sent((int) $booking->id, 'departure', $rule['email']);
@@ -895,14 +1028,7 @@ class VSTRB_Emails {
 				continue;
 			}
 			$switched_locale = self::maybe_switch_staff_locale($rule);
-			$unit_title = get_the_title((int) $booking->unit_id);
-			/* translators: %s: apartment title */
-			$subject = sprintf(__('Arrival Reminder: %s', 'vachr-short-term-rental-reservations'), $unit_title);
-			/* translators: 1: check-in date, 2: apartment title */
-			$message = sprintf(__('Guests are arriving on %1$s for %2$s.', 'vachr-short-term-rental-reservations'), self::safe_text($booking->date_from ?? ''), $unit_title) . "\n\n";
-			foreach (VSTRB_Staff_Access::booking_lines($booking, $rule) as $label => $value) {
-				$message .= $label . ': ' . $value . "\n";
-			}
+			[$subject, $message] = self::build_staff_booking_notification($booking, $rule, 'arrival');
 			$sent = wp_mail($rule['email'], $subject, $message);
 			if ($sent) {
 				self::mark_staff_event_sent((int) $booking->id, 'arrival', $rule['email']);
@@ -1250,10 +1376,11 @@ class VSTRB_Emails {
 		}
 		$today = current_time('Y-m-d');
 		$departure_until = gmdate('Y-m-d', strtotime($today . ' +' . self::staff_max_days_before($rules, 'departure') . ' days'));
+		$status_where = self::staff_booking_status_where();
 		$rows = $wpdb->get_results($wpdb->prepare(
 			"SELECT b.*
 			 FROM {$t['bookings']} b
-			 WHERE b.status NOT IN ('cancelled', 'blocked')
+			 WHERE {$status_where}
 			   AND b.date_to BETWEEN %s AND %s
 			 ORDER BY b.date_to ASC, b.id ASC
 			 LIMIT 200",
@@ -1268,7 +1395,7 @@ class VSTRB_Emails {
 		$rows = $wpdb->get_results($wpdb->prepare(
 			"SELECT b.*
 			 FROM {$t['bookings']} b
-			 WHERE b.status NOT IN ('cancelled', 'blocked')
+			 WHERE {$status_where}
 			   AND b.date_from BETWEEN %s AND %s
 			 ORDER BY b.date_from ASC, b.id ASC
 			 LIMIT 200",

@@ -3692,3 +3692,39 @@ msgstr "必須"
 #: includes/admin.php includes/emails.php
 msgid "Pay by card"
 msgstr "カードで支払う"
+
+#: includes/admin.php
+msgid "Test Staff Notification"
+msgstr "スタッフ通知をテスト"
+
+#: includes/emails.php
+msgid "The rule does not contain a supported booking notification event."
+msgstr "このルールには対応している予約通知イベントが含まれていません。"
+
+#: includes/admin.php
+msgid "Paste one staff rule to send a test email. Leave Booking ID empty to use the nearest matching upcoming booking. Test emails do not mark reminders as sent."
+msgstr "テストメールを送信するスタッフルールを1つ貼り付けてください。予約IDを空にすると、条件に合う直近の今後の予約を使用します。テストメールではリマインダーを送信済みにしません。"
+
+#: includes/emails.php
+msgid "Test %1$s notification sent to %2$s for booking #%3$d."
+msgstr "予約 #%3$d のテスト %1$s 通知を %2$s に送信しました。"
+
+#: includes/emails.php
+msgid "Test notification could not be sent to %1$s for booking #%2$d. Check WordPress mail delivery/SMTP."
+msgstr "予約 #%2$d のテスト通知を %1$s に送信できませんでした。WordPress のメール配信/SMTP を確認してください。"
+
+#: includes/emails.php
+msgid "No matching booking was found for this test. Enter a booking ID or choose a rule whose reminder date matches an upcoming booking."
+msgstr "このテストに一致する予約が見つかりませんでした。予約IDを入力するか、今後の予約に一致するリマインダー日のルールを選択してください。"
+
+#: includes/emails.php
+msgid "The selected booking is cancelled, so no staff notification was sent."
+msgstr "選択した予約はキャンセル済みのため、スタッフ通知は送信されませんでした。"
+
+#: includes/admin.php
+msgid "Send test notification"
+msgstr "テスト通知を送信"
+
+#: includes/emails.php
+msgid "No valid staff access rule found. Use email|fields|events|language|days_before."
+msgstr "有効なスタッフアクセスルールが見つかりません。email|fields|events|language|days_before を使用してください。"

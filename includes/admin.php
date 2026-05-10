@@ -2074,6 +2074,18 @@ class VSTRB_Admin {
 
 	public static function page_general() {
 		echo '<div class="wrap"><h1>' . esc_html__('Settings', 'vachr-short-term-rental-reservations') . '</h1>';
+		$staff_test_rule_value = '';
+		$staff_test_booking_id_value = 0;
+
+		if (isset($_POST['vstrb_send_staff_notification_test'])) {
+			check_admin_referer('vstrb_general', 'vstrb_general_nonce');
+			$staff_test_rule_value = sanitize_textarea_field(wp_unslash($_POST['vstrb_staff_notification_test_rule'] ?? ''));
+			$staff_test_booking_id_value = max(0, (int) sanitize_text_field(wp_unslash($_POST['vstrb_staff_notification_test_booking_id'] ?? '0')));
+			$staff_test_result = VSTRB_Emails::send_staff_notification_test($staff_test_rule_value, $staff_test_booking_id_value);
+			$notice_class = !empty($staff_test_result['ok']) ? 'notice-success' : 'notice-error';
+			$notice_message = (string) ($staff_test_result['message'] ?? '');
+			echo '<div class="notice ' . esc_attr($notice_class) . '"><p>' . esc_html($notice_message) . '</p></div>';
+		}
 
 		if (isset($_POST['vstrb_save_general'])) {
 			check_admin_referer('vstrb_general', 'vstrb_general_nonce');
@@ -2260,6 +2272,20 @@ class VSTRB_Admin {
 						<p class="description"><?php esc_html_e('Days before is optional and applies to arrival/departure reminders; use 0 for the same day, 1 for one day before, 3 for three days before, etc.', 'vachr-short-term-rental-reservations'); ?></p>
 						<p class="description"><code>cleaner@example.com|unit,dates,guests|departure|cs_CZ|1</code><br><code>reception@example.com|unit,dates,guests,contact|arrival|de_DE|3</code><br><code>manager@example.com|all|all|en_US|1</code></p>
 						<p class="description"><?php esc_html_e('Staff page shortcode example:', 'vachr-short-term-rental-reservations'); ?> <code>[vstrb_staff_bookings email="cleaner@example.com" days="30"]</code></p>
+					</td>
+				</tr>
+				<tr>
+					<th scope="row"><?php esc_html_e('Test Staff Notification', 'vachr-short-term-rental-reservations'); ?></th>
+					<td>
+						<textarea name="vstrb_staff_notification_test_rule" rows="2" class="large-text" placeholder="<?php esc_attr_e('cleaner@example.com|unit,dates,guests|departure|cs_CZ|1', 'vachr-short-term-rental-reservations'); ?>"><?php echo esc_textarea($staff_test_rule_value); ?></textarea>
+						<p>
+							<label>
+								<?php esc_html_e('Booking ID', 'vachr-short-term-rental-reservations'); ?>
+								<input type="number" min="0" step="1" name="vstrb_staff_notification_test_booking_id" value="<?php echo esc_attr((string) $staff_test_booking_id_value); ?>" class="small-text">
+							</label>
+							<button type="submit" name="vstrb_send_staff_notification_test" value="1" class="button"><?php esc_html_e('Send test notification', 'vachr-short-term-rental-reservations'); ?></button>
+						</p>
+						<p class="description"><?php esc_html_e('Paste one staff rule to send a test email. Leave Booking ID empty to use the nearest matching upcoming booking. Test emails do not mark reminders as sent.', 'vachr-short-term-rental-reservations'); ?></p>
 					</td>
 				</tr>
 				<tr>

@@ -3701,3 +3701,39 @@ msgstr "erforderlich"
 #: includes/admin.php includes/emails.php
 msgid "Pay by card"
 msgstr "Mit Karte bezahlen"
+
+#: includes/admin.php
+msgid "Test Staff Notification"
+msgstr "Mitarbeiterbenachrichtigung testen"
+
+#: includes/emails.php
+msgid "The rule does not contain a supported booking notification event."
+msgstr "Die Regel enthaelt kein unterstuetztes Buchungsbenachrichtigungsereignis."
+
+#: includes/admin.php
+msgid "Paste one staff rule to send a test email. Leave Booking ID empty to use the nearest matching upcoming booking. Test emails do not mark reminders as sent."
+msgstr "Fuegen Sie eine Mitarbeiterregel ein, um eine Test-E-Mail zu senden. Lassen Sie die Buchungs-ID leer, um die naechste passende bevorstehende Buchung zu verwenden. Test-E-Mails markieren Erinnerungen nicht als gesendet."
+
+#: includes/emails.php
+msgid "Test %1$s notification sent to %2$s for booking #%3$d."
+msgstr "Testbenachrichtigung %1$s wurde an %2$s fuer Buchung #%3$d gesendet."
+
+#: includes/emails.php
+msgid "Test notification could not be sent to %1$s for booking #%2$d. Check WordPress mail delivery/SMTP."
+msgstr "Die Testbenachrichtigung konnte nicht an %1$s fuer Buchung #%2$d gesendet werden. Pruefen Sie die WordPress-Mailzustellung/SMTP."
+
+#: includes/emails.php
+msgid "No matching booking was found for this test. Enter a booking ID or choose a rule whose reminder date matches an upcoming booking."
+msgstr "Fuer diesen Test wurde keine passende Buchung gefunden. Geben Sie eine Buchungs-ID ein oder waehlen Sie eine Regel, deren Erinnerungsdatum zu einer bevorstehenden Buchung passt."
+
+#: includes/emails.php
+msgid "The selected booking is cancelled, so no staff notification was sent."
+msgstr "Die ausgewaehlte Buchung ist storniert, daher wurde keine Mitarbeiterbenachrichtigung gesendet."
+
+#: includes/admin.php
+msgid "Send test notification"
+msgstr "Testbenachrichtigung senden"
+
+#: includes/emails.php
+msgid "No valid staff access rule found. Use email|fields|events|language|days_before."
+msgstr "Keine gueltige Mitarbeiter-Zugriffsregel gefunden. Verwenden Sie email|fields|events|language|days_before."

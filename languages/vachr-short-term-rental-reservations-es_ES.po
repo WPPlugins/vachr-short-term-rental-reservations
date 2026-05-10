@@ -3715,3 +3715,39 @@ msgstr "obligatorio"
 #: includes/admin.php includes/emails.php
 msgid "Pay by card"
 msgstr "Pagar con tarjeta"
+
+#: includes/admin.php
+msgid "Test Staff Notification"
+msgstr "Probar notificacion del personal"
+
+#: includes/emails.php
+msgid "The rule does not contain a supported booking notification event."
+msgstr "La regla no contiene un evento de notificacion de reserva compatible."
+
+#: includes/admin.php
+msgid "Paste one staff rule to send a test email. Leave Booking ID empty to use the nearest matching upcoming booking. Test emails do not mark reminders as sent."
+msgstr "Pega una regla de personal para enviar un email de prueba. Deja el ID de reserva vacio para usar la proxima reserva coincidente. Los emails de prueba no marcan los recordatorios como enviados."
+
+#: includes/emails.php
+msgid "Test %1$s notification sent to %2$s for booking #%3$d."
+msgstr "Notificacion de prueba %1$s enviada a %2$s para la reserva #%3$d."
+
+#: includes/emails.php
+msgid "Test notification could not be sent to %1$s for booking #%2$d. Check WordPress mail delivery/SMTP."
+msgstr "No se pudo enviar la notificacion de prueba a %1$s para la reserva #%2$d. Revisa la entrega de correo de WordPress/SMTP."
+
+#: includes/emails.php
+msgid "No matching booking was found for this test. Enter a booking ID or choose a rule whose reminder date matches an upcoming booking."
+msgstr "No se encontro una reserva coincidente para esta prueba. Introduce un ID de reserva o elige una regla cuya fecha de recordatorio coincida con una reserva futura."
+
+#: includes/emails.php
+msgid "The selected booking is cancelled, so no staff notification was sent."
+msgstr "La reserva seleccionada esta cancelada, por lo que no se envio ninguna notificacion al personal."
+
+#: includes/admin.php
+msgid "Send test notification"
+msgstr "Enviar notificacion de prueba"
+
+#: includes/emails.php
+msgid "No valid staff access rule found. Use email|fields|events|language|days_before."
+msgstr "No se encontro una regla valida de acceso del personal. Usa email|fields|events|language|days_before."

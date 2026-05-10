@@ -3710,3 +3710,39 @@ msgstr "obligatoire"
 #: includes/admin.php includes/emails.php
 msgid "Pay by card"
 msgstr "Payer par carte"
+
+#: includes/admin.php
+msgid "Test Staff Notification"
+msgstr "Tester la notification equipe"
+
+#: includes/emails.php
+msgid "The rule does not contain a supported booking notification event."
+msgstr "La regle ne contient pas un evenement de notification de reservation pris en charge."
+
+#: includes/admin.php
+msgid "Paste one staff rule to send a test email. Leave Booking ID empty to use the nearest matching upcoming booking. Test emails do not mark reminders as sent."
+msgstr "Collez une regle equipe pour envoyer un e-mail de test. Laissez ID de reservation vide pour utiliser la prochaine reservation correspondante. Les e-mails de test ne marquent pas les rappels comme envoyes."
+
+#: includes/emails.php
+msgid "Test %1$s notification sent to %2$s for booking #%3$d."
+msgstr "Notification de test %1$s envoyee a %2$s pour la reservation #%3$d."
+
+#: includes/emails.php
+msgid "Test notification could not be sent to %1$s for booking #%2$d. Check WordPress mail delivery/SMTP."
+msgstr "La notification de test n a pas pu etre envoyee a %1$s pour la reservation #%2$d. Verifiez la livraison des e-mails WordPress/SMTP."
+
+#: includes/emails.php
+msgid "No matching booking was found for this test. Enter a booking ID or choose a rule whose reminder date matches an upcoming booking."
+msgstr "Aucune reservation correspondante trouvee pour ce test. Saisissez un ID de reservation ou choisissez une regle dont la date de rappel correspond a une reservation a venir."
+
+#: includes/emails.php
+msgid "The selected booking is cancelled, so no staff notification was sent."
+msgstr "La reservation selectionnee est annulee, aucune notification equipe n a donc ete envoyee."
+
+#: includes/admin.php
+msgid "Send test notification"
+msgstr "Envoyer la notification de test"
+
+#: includes/emails.php
+msgid "No valid staff access rule found. Use email|fields|events|language|days_before."
+msgstr "Aucune regle equipe valide trouvee. Utilisez email|fields|events|language|days_before."
