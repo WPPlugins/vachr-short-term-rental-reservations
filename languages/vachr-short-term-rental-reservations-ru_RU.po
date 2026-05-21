@@ -147,7 +147,7 @@ msgid "Reservation #"
 msgstr "Бронь №"
 
 msgid "Total"
-msgstr "Всего"
+msgstr "Итого"
 
 msgid "Created"
 msgstr "Создано"
@@ -1704,10 +1704,10 @@ msgid "Billing Name"
 msgstr "Billing Name"
 
 msgid "Company ID"
-msgstr "Company ID"
+msgstr "ID компании"
 
 msgid "VAT ID"
-msgstr "VAT ID"
+msgstr "Номер НДС"
 
 msgid "Billing Street"
 msgstr "Billing Street"
@@ -1731,28 +1731,28 @@ msgid "Billing ZIP"
 msgstr "Billing ZIP"
 
 msgid "Print Invoice"
-msgstr "Print Invoice"
+msgstr "Печать счета"
 
 msgid "Print invoice"
-msgstr "Print invoice"
+msgstr "Печать счета"
 
 msgid "Invoice"
 msgstr "Invoice"
 
 msgid "Supplier"
-msgstr "Supplier"
+msgstr "Поставщик"
 
 msgid "Customer"
-msgstr "Customer"
+msgstr "Клиент"
 
 msgid "Issue Date"
-msgstr "Issue Date"
+msgstr "Дата выставления"
 
 msgid "Quantity"
-msgstr "Quantity"
+msgstr "Количество"
 
 msgid "Unit Price"
-msgstr "Unit Price"
+msgstr "Цена за единицу"
 
 msgid "Close"
 msgstr "Close"
@@ -3736,3 +3736,126 @@ msgstr "Отправить тестовое уведомление"
 #: includes/emails.php
 msgid "No valid staff access rule found. Use email|fields|events|language|days_before."
 msgstr "Не найдено действительное правило доступа персонала. Используйте email|fields|events|language|days_before."
+
+#: includes/admin.php
+msgid "Tax Number"
+msgstr "Налоговый номер"
+
+#: includes/admin.php
+msgid "Germany"
+msgstr "Германия"
+
+#: includes/admin.php
+msgid "Czech Republic"
+msgstr "Чешская Республика"
+
+#: includes/admin.php
+msgid "Bank account"
+msgstr "Банковский счет"
+
+#: includes/admin.php
+msgid "Supplier Country"
+msgstr "Страна поставщика"
+
+#: includes/admin.php
+msgid "Controls invoice labels for Czech or German billing details."
+msgstr "Управляет подписями в счете для чешских или немецких платежных данных."
+
+#: includes/admin.php
+msgid "Supplier Billing Details"
+msgstr "Платежные данные поставщика"
+
+#: includes/admin.php
+msgid "Supplier Name"
+msgstr "Название поставщика"
+
+#: includes/admin.php
+msgid "Company ID / Tax Number"
+msgstr "ID компании / налоговый номер"
+
+#: includes/admin.php
+msgid "Country Name"
+msgstr "Название страны"
+
+#: includes/admin.php
+msgid "Invoice Tax Note"
+msgstr "Налоговое примечание в счете"
+
+#: includes/admin.php
+msgid "Save as PDF"
+msgstr "Сохранить как PDF"
+
+#: includes/admin.php
+msgid "Print / Save PDF"
+msgstr "Печать / сохранить PDF"
+
+#: includes/admin.php
+msgid "Business / Tax ID"
+msgstr "Бизнес- / налоговый ID"
+
+#: includes/admin.php
+msgid "VAT / Sales Tax ID"
+msgstr "ID НДС / налога с продаж"
+
+#: includes/admin.php
+msgid "Country / Region"
+msgstr "Страна / регион"
+
+#: includes/admin.php
+msgid "Country Code"
+msgstr "Код страны"
+
+#: includes/admin.php
+msgid "United States, Germany, Czech Republic..."
+msgstr "США, Германия, Чехия..."
+
+#: includes/admin.php
+msgid "Use any country or region. The optional country code is shown only in settings and helps keep records consistent."
+msgstr "Используйте любую страну или регион. Необязательный код страны показывается только в настройках и помогает сохранять записи согласованными."
+
+#: includes/admin.php
+msgid "Primary Tax ID Label"
+msgstr "Метка основного налогового ID"
+
+#: includes/admin.php
+msgid "Primary Tax ID"
+msgstr "Основной налоговый ID"
+
+#: includes/admin.php
+msgid "Company ID, EIN, Tax Number..."
+msgstr "ID компании, EIN, налоговый номер..."
+
+#: includes/admin.php
+msgid "Secondary Tax ID Label"
+msgstr "Метка дополнительного налогового ID"
+
+#: includes/admin.php
+msgid "Secondary Tax ID"
+msgstr "Дополнительный налоговый ID"
+
+#: includes/admin.php
+msgid "VAT ID, Sales Tax ID..."
+msgstr "ID НДС, ID налога с продаж..."
+
+#: includes/admin.php
+msgid "Invoice Language"
+msgstr "Язык счета"
+
+#: includes/admin.php
+msgid "Site default"
+msgstr "По умолчанию сайта"
+
+#: includes/admin.php
+msgid "Language used for printable invoice pages and PDF output."
+msgstr "Язык, используемый для печатных страниц счетов и PDF."
+
+#: includes/admin.php
+msgid "Default invoice language"
+msgstr "Язык счетов по умолчанию"
+
+#: includes/admin.php
+msgid "Default language"
+msgstr "Язык по умолчанию"
+
+msgid "Use system language"
+msgstr "Использовать язык системы"

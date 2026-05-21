@@ -730,6 +730,7 @@ class VSTRB_REST {
 			return $existing_id;
 		}
 
+		$data['invoice_language'] = self::sanitize_scalar_text((string) get_option('vstrb_invoice_language', ''));
 		$data['issued_at'] = current_time('mysql');
 		$inserted = $wpdb->insert($t['invoices'], $data);
 		return $inserted ? (int) $wpdb->insert_id : 0;

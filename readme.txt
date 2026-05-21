@@ -2,9 +2,9 @@
 Contributors: chuckumi
 Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
-Tested up to: 6.9
+Tested up to: 7.0
 Requires PHP: 7.2
-Stable tag: 1.9.26
+Stable tag: 1.9.28
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -365,6 +365,15 @@ Optional shortcode parameters:
 * `status="all"` - include cancelled and blocked bookings too.
 
 == Changelog ==
+
+= 1.9.28 =
+* Added per-invoice language overrides so each saved invoice can be printed in a different language.
+
+= 1.9.27 =
+* Added universal supplier billing settings for invoices, including configurable country/region and tax ID labels.
+* Added a separate invoice language setting for printable invoice pages and PDF output.
+* Added printable invoice pages for saved invoice records with browser PDF saving support.
+* Updated bundled translations for invoice supplier and PDF actions.
 
 = 1.9.26 =
 * Fixed staff arrival/departure reminders for imported iCal bookings saved as blocked reservations.

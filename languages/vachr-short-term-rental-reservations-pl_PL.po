@@ -1702,10 +1702,10 @@ msgid "Billing Name"
 msgstr "Billing Name"
 
 msgid "Company ID"
-msgstr "Company ID"
+msgstr "Identyfikator firmy"
 
 msgid "VAT ID"
-msgstr "VAT ID"
+msgstr "Numer VAT"
 
 msgid "Billing Street"
 msgstr "Billing Street"
@@ -1729,28 +1729,28 @@ msgid "Billing ZIP"
 msgstr "Billing ZIP"
 
 msgid "Print Invoice"
-msgstr "Print Invoice"
+msgstr "Drukuj fakturę"
 
 msgid "Print invoice"
-msgstr "Print invoice"
+msgstr "Drukuj fakturę"
 
 msgid "Invoice"
 msgstr "Invoice"
 
 msgid "Supplier"
-msgstr "Supplier"
+msgstr "Sprzedawca"
 
 msgid "Customer"
-msgstr "Customer"
+msgstr "Klient"
 
 msgid "Issue Date"
-msgstr "Issue Date"
+msgstr "Data wystawienia"
 
 msgid "Quantity"
-msgstr "Quantity"
+msgstr "Ilość"
 
 msgid "Unit Price"
-msgstr "Unit Price"
+msgstr "Cena jednostkowa"
 
 msgid "Close"
 msgstr "Close"
@@ -3738,3 +3738,126 @@ msgstr "Wyslij powiadomienie testowe"
 #: includes/emails.php
 msgid "No valid staff access rule found. Use email|fields|events|language|days_before."
 msgstr "Nie znaleziono poprawnej reguly dostepu personelu. Uzyj email|fields|events|language|days_before."
+
+#: includes/admin.php
+msgid "Tax Number"
+msgstr "Numer podatkowy"
+
+#: includes/admin.php
+msgid "Germany"
+msgstr "Niemcy"
+
+#: includes/admin.php
+msgid "Czech Republic"
+msgstr "Czechy"
+
+#: includes/admin.php
+msgid "Bank account"
+msgstr "Konto bankowe"
+
+#: includes/admin.php
+msgid "Supplier Country"
+msgstr "Kraj sprzedawcy"
+
+#: includes/admin.php
+msgid "Controls invoice labels for Czech or German billing details."
+msgstr "Steruje etykietami faktury dla czeskich lub niemieckich danych rozliczeniowych."
+
+#: includes/admin.php
+msgid "Supplier Billing Details"
+msgstr "Dane rozliczeniowe sprzedawcy"
+
+#: includes/admin.php
+msgid "Supplier Name"
+msgstr "Nazwa sprzedawcy"
+
+#: includes/admin.php
+msgid "Company ID / Tax Number"
+msgstr "ID firmy / numer podatkowy"
+
+#: includes/admin.php
+msgid "Country Name"
+msgstr "Nazwa kraju"
+
+#: includes/admin.php
+msgid "Invoice Tax Note"
+msgstr "Notatka podatkowa na fakturze"
+
+#: includes/admin.php
+msgid "Save as PDF"
+msgstr "Zapisz jako PDF"
+
+#: includes/admin.php
+msgid "Print / Save PDF"
+msgstr "Drukuj / zapisz PDF"
+
+#: includes/admin.php
+msgid "Business / Tax ID"
+msgstr "Identyfikator firmy / podatkowy"
+
+#: includes/admin.php
+msgid "VAT / Sales Tax ID"
+msgstr "VAT / identyfikator podatku od sprzedaży"
+
+#: includes/admin.php
+msgid "Country / Region"
+msgstr "Kraj / region"
+
+#: includes/admin.php
+msgid "Country Code"
+msgstr "Kod kraju"
+
+#: includes/admin.php
+msgid "United States, Germany, Czech Republic..."
+msgstr "Stany Zjednoczone, Niemcy, Czechy..."
+
+#: includes/admin.php
+msgid "Use any country or region. The optional country code is shown only in settings and helps keep records consistent."
+msgstr "Użyj dowolnego kraju lub regionu. Opcjonalny kod kraju jest widoczny tylko w ustawieniach i pomaga zachować spójność rekordów."
+
+#: includes/admin.php
+msgid "Primary Tax ID Label"
+msgstr "Etykieta głównego ID podatkowego"
+
+#: includes/admin.php
+msgid "Primary Tax ID"
+msgstr "Główne ID podatkowe"
+
+#: includes/admin.php
+msgid "Company ID, EIN, Tax Number..."
+msgstr "ID firmy, EIN, numer podatkowy..."
+
+#: includes/admin.php
+msgid "Secondary Tax ID Label"
+msgstr "Etykieta drugiego ID podatkowego"
+
+#: includes/admin.php
+msgid "Secondary Tax ID"
+msgstr "Drugie ID podatkowe"
+
+#: includes/admin.php
+msgid "VAT ID, Sales Tax ID..."
+msgstr "VAT ID, Sales Tax ID..."
+
+#: includes/admin.php
+msgid "Invoice Language"
+msgstr "Język faktury"
+
+#: includes/admin.php
+msgid "Site default"
+msgstr "Domyślny język witryny"
+
+#: includes/admin.php
+msgid "Language used for printable invoice pages and PDF output."
+msgstr "Język używany na stronach faktur do druku i w plikach PDF."
+
+#: includes/admin.php
+msgid "Default invoice language"
+msgstr "Domyślny język faktur"
+
+#: includes/admin.php
+msgid "Default language"
+msgstr "Domyślny język"
+
+msgid "Use system language"
+msgstr "Użyj języka systemu"

@@ -3734,3 +3734,123 @@ msgstr "Odeslat testovaci upozorneni"
 #: includes/emails.php
 msgid "No valid staff access rule found. Use email|fields|events|language|days_before."
 msgstr "Nebylo nalezeno platne pravidlo pristupu pro personal. Pouzijte email|pole|udalosti|jazyk|dni_predem."
+
+#: includes/admin.php
+msgid "Tax Number"
+msgstr "Daňové číslo"
+
+#: includes/admin.php
+msgid "Germany"
+msgstr "Německo"
+
+#: includes/admin.php
+msgid "Czech Republic"
+msgstr "Česká republika"
+
+#: includes/admin.php
+msgid "Bank account"
+msgstr "Bankovní účet"
+
+#: includes/admin.php
+msgid "Supplier Country"
+msgstr "Země dodavatele"
+
+#: includes/admin.php
+msgid "Controls invoice labels for Czech or German billing details."
+msgstr "Řídí popisky faktury pro české nebo německé fakturační údaje."
+
+#: includes/admin.php
+msgid "Supplier Billing Details"
+msgstr "Fakturační údaje dodavatele"
+
+#: includes/admin.php
+msgid "Supplier Name"
+msgstr "Název dodavatele"
+
+#: includes/admin.php
+msgid "Company ID / Tax Number"
+msgstr "IČ / daňové číslo"
+
+#: includes/admin.php
+msgid "Country Name"
+msgstr "Název země"
+
+#: includes/admin.php
+msgid "Invoice Tax Note"
+msgstr "Daňová poznámka na faktuře"
+
+#: includes/admin.php
+msgid "Save as PDF"
+msgstr "Uložit jako PDF"
+
+#: includes/admin.php
+msgid "Print / Save PDF"
+msgstr "Tisk / uložit PDF"
+
+#: includes/admin.php
+msgid "Business / Tax ID"
+msgstr "Firemní / daňový identifikátor"
+
+#: includes/admin.php
+msgid "VAT / Sales Tax ID"
+msgstr "DIČ / Sales Tax ID"
+
+#: includes/admin.php
+msgid "Country / Region"
+msgstr "Země / region"
+
+#: includes/admin.php
+msgid "Country Code"
+msgstr "Kód země"
+
+#: includes/admin.php
+msgid "United States, Germany, Czech Republic..."
+msgstr "Spojené státy, Německo, Česká republika..."
+
+#: includes/admin.php
+msgid "Use any country or region. The optional country code is shown only in settings and helps keep records consistent."
+msgstr "Použijte libovolnou zemi nebo region. Volitelný kód země se zobrazuje jen v nastavení a pomáhá udržet záznamy konzistentní."
+
+#: includes/admin.php
+msgid "Primary Tax ID Label"
+msgstr "Popisek hlavního daňového ID"
+
+#: includes/admin.php
+msgid "Primary Tax ID"
+msgstr "Hlavní daňové ID"
+
+#: includes/admin.php
+msgid "Company ID, EIN, Tax Number..."
+msgstr "IČ, EIN, daňové číslo..."
+
+#: includes/admin.php
+msgid "Secondary Tax ID Label"
+msgstr "Popisek druhého daňového ID"
+
+#: includes/admin.php
+msgid "Secondary Tax ID"
+msgstr "Druhé daňové ID"
+
+#: includes/admin.php
+msgid "VAT ID, Sales Tax ID..."
+msgstr "DIČ, Sales Tax ID..."
+
+#: includes/admin.php
+msgid "Invoice Language"
+msgstr "Jazyk faktury"
+
+#: includes/admin.php
+msgid "Site default"
+msgstr "Výchozí jazyk webu"
+
+#: includes/admin.php
+msgid "Language used for printable invoice pages and PDF output."
+msgstr "Jazyk použitý pro tiskové stránky faktur a výstup do PDF."
+
+#: includes/admin.php
+msgid "Default invoice language"
+msgstr "Výchozí jazyk faktur"
+
+#: includes/admin.php
+msgid "Default language"
+msgstr "Výchozí jazyk"

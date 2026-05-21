@@ -310,6 +310,7 @@ class VSTRB_DB {
 			booking_id BIGINT UNSIGNED NOT NULL,
 			invoice_number VARCHAR(120) NOT NULL,
 			status ENUM('issued','paid','cancelled') NOT NULL DEFAULT 'issued',
+			invoice_language VARCHAR(10) NOT NULL DEFAULT '',
 			total_amount DECIMAL(10,2) NOT NULL DEFAULT 0,
 			currency CHAR(3) NOT NULL DEFAULT 'EUR',
 			billing_enabled TINYINT(1) NOT NULL DEFAULT 0,
@@ -389,6 +390,7 @@ class VSTRB_DB {
 		$wpdb->query("ALTER TABLE {$t['invoices']} ADD COLUMN IF NOT EXISTS booking_id BIGINT UNSIGNED NOT NULL");
 		$wpdb->query("ALTER TABLE {$t['invoices']} ADD COLUMN IF NOT EXISTS invoice_number VARCHAR(120) NOT NULL");
 		$wpdb->query("ALTER TABLE {$t['invoices']} ADD COLUMN IF NOT EXISTS status ENUM('issued','paid','cancelled') NOT NULL DEFAULT 'issued'");
+		$wpdb->query("ALTER TABLE {$t['invoices']} ADD COLUMN IF NOT EXISTS invoice_language VARCHAR(10) NOT NULL DEFAULT ''");
 		$wpdb->query("ALTER TABLE {$t['invoices']} ADD COLUMN IF NOT EXISTS total_amount DECIMAL(10,2) NOT NULL DEFAULT 0");
 		$wpdb->query("ALTER TABLE {$t['invoices']} ADD COLUMN IF NOT EXISTS currency CHAR(3) NOT NULL DEFAULT 'EUR'");
 		$wpdb->query("ALTER TABLE {$t['invoices']} ADD COLUMN IF NOT EXISTS billing_enabled TINYINT(1) NOT NULL DEFAULT 0");

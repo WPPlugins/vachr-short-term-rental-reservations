@@ -1708,10 +1708,10 @@ msgid "Billing Name"
 msgstr "Billing Name"
 
 msgid "Company ID"
-msgstr "Company ID"
+msgstr "ID azienda"
 
 msgid "VAT ID"
-msgstr "VAT ID"
+msgstr "Partita IVA"
 
 msgid "Billing Street"
 msgstr "Billing Street"
@@ -1735,28 +1735,28 @@ msgid "Billing ZIP"
 msgstr "Billing ZIP"
 
 msgid "Print Invoice"
-msgstr "Print Invoice"
+msgstr "Stampa fattura"
 
 msgid "Print invoice"
-msgstr "Print invoice"
+msgstr "Stampa fattura"
 
 msgid "Invoice"
 msgstr "Invoice"
 
 msgid "Supplier"
-msgstr "Supplier"
+msgstr "Fornitore"
 
 msgid "Customer"
-msgstr "Customer"
+msgstr "Cliente"
 
 msgid "Issue Date"
-msgstr "Issue Date"
+msgstr "Data di emissione"
 
 msgid "Quantity"
-msgstr "Quantity"
+msgstr "Quantità"
 
 msgid "Unit Price"
-msgstr "Unit Price"
+msgstr "Prezzo unitario"
 
 msgid "Close"
 msgstr "Close"
@@ -3741,3 +3741,126 @@ msgstr "Invia notifica di test"
 #: includes/emails.php
 msgid "No valid staff access rule found. Use email|fields|events|language|days_before."
 msgstr "Nessuna regola di accesso staff valida trovata. Usa email|fields|events|language|days_before."
+
+#: includes/admin.php
+msgid "Tax Number"
+msgstr "Codice fiscale"
+
+#: includes/admin.php
+msgid "Germany"
+msgstr "Germania"
+
+#: includes/admin.php
+msgid "Czech Republic"
+msgstr "Repubblica Ceca"
+
+#: includes/admin.php
+msgid "Bank account"
+msgstr "Conto bancario"
+
+#: includes/admin.php
+msgid "Supplier Country"
+msgstr "Paese del fornitore"
+
+#: includes/admin.php
+msgid "Controls invoice labels for Czech or German billing details."
+msgstr "Controlla le etichette della fattura per i dati di fatturazione cechi o tedeschi."
+
+#: includes/admin.php
+msgid "Supplier Billing Details"
+msgstr "Dati di fatturazione del fornitore"
+
+#: includes/admin.php
+msgid "Supplier Name"
+msgstr "Nome del fornitore"
+
+#: includes/admin.php
+msgid "Company ID / Tax Number"
+msgstr "ID azienda / codice fiscale"
+
+#: includes/admin.php
+msgid "Country Name"
+msgstr "Nome del paese"
+
+#: includes/admin.php
+msgid "Invoice Tax Note"
+msgstr "Nota fiscale della fattura"
+
+#: includes/admin.php
+msgid "Save as PDF"
+msgstr "Salva come PDF"
+
+#: includes/admin.php
+msgid "Print / Save PDF"
+msgstr "Stampa / salva PDF"
+
+#: includes/admin.php
+msgid "Business / Tax ID"
+msgstr "ID aziendale / fiscale"
+
+#: includes/admin.php
+msgid "VAT / Sales Tax ID"
+msgstr "Partita IVA / ID imposta vendite"
+
+#: includes/admin.php
+msgid "Country / Region"
+msgstr "Paese / regione"
+
+#: includes/admin.php
+msgid "Country Code"
+msgstr "Codice paese"
+
+#: includes/admin.php
+msgid "United States, Germany, Czech Republic..."
+msgstr "Stati Uniti, Germania, Repubblica Ceca..."
+
+#: includes/admin.php
+msgid "Use any country or region. The optional country code is shown only in settings and helps keep records consistent."
+msgstr "Usa qualsiasi paese o regione. Il codice paese opzionale viene mostrato solo nelle impostazioni e aiuta a mantenere coerenti i record."
+
+#: includes/admin.php
+msgid "Primary Tax ID Label"
+msgstr "Etichetta ID fiscale principale"
+
+#: includes/admin.php
+msgid "Primary Tax ID"
+msgstr "ID fiscale principale"
+
+#: includes/admin.php
+msgid "Company ID, EIN, Tax Number..."
+msgstr "ID azienda, EIN, codice fiscale..."
+
+#: includes/admin.php
+msgid "Secondary Tax ID Label"
+msgstr "Etichetta ID fiscale secondario"
+
+#: includes/admin.php
+msgid "Secondary Tax ID"
+msgstr "ID fiscale secondario"
+
+#: includes/admin.php
+msgid "VAT ID, Sales Tax ID..."
+msgstr "Partita IVA, ID imposta vendite..."
+
+#: includes/admin.php
+msgid "Invoice Language"
+msgstr "Lingua della fattura"
+
+#: includes/admin.php
+msgid "Site default"
+msgstr "Predefinito del sito"
+
+#: includes/admin.php
+msgid "Language used for printable invoice pages and PDF output."
+msgstr "Lingua usata per le pagine fattura stampabili e l output PDF."
+
+#: includes/admin.php
+msgid "Default invoice language"
+msgstr "Lingua fattura predefinita"
+
+#: includes/admin.php
+msgid "Default language"
+msgstr "Lingua predefinita"
+
+msgid "Use system language"
+msgstr "Usa lingua di sistema"

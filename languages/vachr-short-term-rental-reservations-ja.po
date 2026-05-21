@@ -147,7 +147,7 @@ msgid "Reservation #"
 msgstr "äşç´„ç•ŞĺŹ·"
 
 msgid "Total"
-msgstr "ĺč¨"
+msgstr "合計"
 
 msgid "Created"
 msgstr "ä˝śćć—Ąć™‚"
@@ -284,7 +284,7 @@ msgid "Price"
 msgstr "äľˇć Ľ"
 
 msgid "Description"
-msgstr "čŞ¬ćŽ"
+msgstr "説明"
 
 msgid "All (Global)"
 msgstr "ă™ăąă¦ďĽă‚°ă­ăĽăă«ďĽ‰"
@@ -1698,10 +1698,10 @@ msgid "Billing Name"
 msgstr "Billing Name"
 
 msgid "Company ID"
-msgstr "Company ID"
+msgstr "会社ID"
 
 msgid "VAT ID"
-msgstr "VAT ID"
+msgstr "VAT番号"
 
 msgid "Billing Street"
 msgstr "Billing Street"
@@ -1725,28 +1725,28 @@ msgid "Billing ZIP"
 msgstr "Billing ZIP"
 
 msgid "Print Invoice"
-msgstr "Print Invoice"
+msgstr "請求書を印刷"
 
 msgid "Print invoice"
-msgstr "Print invoice"
+msgstr "請求書を印刷"
 
 msgid "Invoice"
 msgstr "Invoice"
 
 msgid "Supplier"
-msgstr "Supplier"
+msgstr "発行者"
 
 msgid "Customer"
-msgstr "Customer"
+msgstr "顧客"
 
 msgid "Issue Date"
-msgstr "Issue Date"
+msgstr "発行日"
 
 msgid "Quantity"
-msgstr "Quantity"
+msgstr "数量"
 
 msgid "Unit Price"
-msgstr "Unit Price"
+msgstr "単価"
 
 msgid "Close"
 msgstr "Close"
@@ -3728,3 +3728,126 @@ msgstr "テスト通知を送信"
 #: includes/emails.php
 msgid "No valid staff access rule found. Use email|fields|events|language|days_before."
 msgstr "有効なスタッフアクセスルールが見つかりません。email|fields|events|language|days_before を使用してください。"
+
+#: includes/admin.php
+msgid "Tax Number"
+msgstr "税番号"
+
+#: includes/admin.php
+msgid "Germany"
+msgstr "ドイツ"
+
+#: includes/admin.php
+msgid "Czech Republic"
+msgstr "チェコ共和国"
+
+#: includes/admin.php
+msgid "Bank account"
+msgstr "銀行口座"
+
+#: includes/admin.php
+msgid "Supplier Country"
+msgstr "発行者の国"
+
+#: includes/admin.php
+msgid "Controls invoice labels for Czech or German billing details."
+msgstr "チェコまたはドイツの請求情報に合わせて請求書ラベルを制御します。"
+
+#: includes/admin.php
+msgid "Supplier Billing Details"
+msgstr "発行者の請求情報"
+
+#: includes/admin.php
+msgid "Supplier Name"
+msgstr "発行者名"
+
+#: includes/admin.php
+msgid "Company ID / Tax Number"
+msgstr "会社ID / 税番号"
+
+#: includes/admin.php
+msgid "Country Name"
+msgstr "国名"
+
+#: includes/admin.php
+msgid "Invoice Tax Note"
+msgstr "請求書の税務メモ"
+
+#: includes/admin.php
+msgid "Save as PDF"
+msgstr "PDFとして保存"
+
+#: includes/admin.php
+msgid "Print / Save PDF"
+msgstr "印刷 / PDF保存"
+
+#: includes/admin.php
+msgid "Business / Tax ID"
+msgstr "事業者 / 税 ID"
+
+#: includes/admin.php
+msgid "VAT / Sales Tax ID"
+msgstr "VAT / 売上税 ID"
+
+#: includes/admin.php
+msgid "Country / Region"
+msgstr "国 / 地域"
+
+#: includes/admin.php
+msgid "Country Code"
+msgstr "国コード"
+
+#: includes/admin.php
+msgid "United States, Germany, Czech Republic..."
+msgstr "アメリカ、ドイツ、チェコ共和国..."
+
+#: includes/admin.php
+msgid "Use any country or region. The optional country code is shown only in settings and helps keep records consistent."
+msgstr "任意の国または地域を使用できます。任意の国コードは設定にのみ表示され、記録の一貫性を保つのに役立ちます。"
+
+#: includes/admin.php
+msgid "Primary Tax ID Label"
+msgstr "主要税 ID ラベル"
+
+#: includes/admin.php
+msgid "Primary Tax ID"
+msgstr "主要税 ID"
+
+#: includes/admin.php
+msgid "Company ID, EIN, Tax Number..."
+msgstr "会社 ID、EIN、税番号..."
+
+#: includes/admin.php
+msgid "Secondary Tax ID Label"
+msgstr "副税 ID ラベル"
+
+#: includes/admin.php
+msgid "Secondary Tax ID"
+msgstr "副税 ID"
+
+#: includes/admin.php
+msgid "VAT ID, Sales Tax ID..."
+msgstr "VAT ID、売上税 ID..."
+
+#: includes/admin.php
+msgid "Invoice Language"
+msgstr "請求書の言語"
+
+#: includes/admin.php
+msgid "Site default"
+msgstr "サイトのデフォルト"
+
+#: includes/admin.php
+msgid "Language used for printable invoice pages and PDF output."
+msgstr "印刷用請求書ページと PDF 出力で使用する言語。"
+
+#: includes/admin.php
+msgid "Default invoice language"
+msgstr "デフォルトの請求書言語"
+
+#: includes/admin.php
+msgid "Default language"
+msgstr "デフォルト言語"
+
+msgid "Use system language"
+msgstr "システム言語を使用"

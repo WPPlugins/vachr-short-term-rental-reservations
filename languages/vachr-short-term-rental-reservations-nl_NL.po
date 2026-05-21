@@ -287,7 +287,7 @@ msgid "Price"
 msgstr "Prijs"
 
 msgid "Description"
-msgstr "Beschrijving"
+msgstr "Omschrijving"
 
 msgid "All (Global)"
 msgstr "Alles (Globaal)"
@@ -1704,10 +1704,10 @@ msgid "Billing Name"
 msgstr "Billing Name"
 
 msgid "Company ID"
-msgstr "Company ID"
+msgstr "Bedrijfs-ID"
 
 msgid "VAT ID"
-msgstr "VAT ID"
+msgstr "Btw-nummer"
 
 msgid "Billing Street"
 msgstr "Billing Street"
@@ -1731,28 +1731,28 @@ msgid "Billing ZIP"
 msgstr "Billing ZIP"
 
 msgid "Print Invoice"
-msgstr "Print Invoice"
+msgstr "Factuur afdrukken"
 
 msgid "Print invoice"
-msgstr "Print invoice"
+msgstr "Factuur afdrukken"
 
 msgid "Invoice"
 msgstr "Invoice"
 
 msgid "Supplier"
-msgstr "Supplier"
+msgstr "Leverancier"
 
 msgid "Customer"
-msgstr "Customer"
+msgstr "Klant"
 
 msgid "Issue Date"
-msgstr "Issue Date"
+msgstr "Factuurdatum"
 
 msgid "Quantity"
-msgstr "Quantity"
+msgstr "Aantal"
 
 msgid "Unit Price"
-msgstr "Unit Price"
+msgstr "Eenheidsprijs"
 
 msgid "Close"
 msgstr "Close"
@@ -3735,3 +3735,126 @@ msgstr "Testmelding verzenden"
 #: includes/emails.php
 msgid "No valid staff access rule found. Use email|fields|events|language|days_before."
 msgstr "Geen geldige toegangsregel voor personeel gevonden. Gebruik email|fields|events|language|days_before."
+
+#: includes/admin.php
+msgid "Tax Number"
+msgstr "Fiscaal nummer"
+
+#: includes/admin.php
+msgid "Germany"
+msgstr "Duitsland"
+
+#: includes/admin.php
+msgid "Czech Republic"
+msgstr "Tsjechië"
+
+#: includes/admin.php
+msgid "Bank account"
+msgstr "Bankrekening"
+
+#: includes/admin.php
+msgid "Supplier Country"
+msgstr "Land van leverancier"
+
+#: includes/admin.php
+msgid "Controls invoice labels for Czech or German billing details."
+msgstr "Bepaalt de factuurlabels voor Tsjechische of Duitse factuurgegevens."
+
+#: includes/admin.php
+msgid "Supplier Billing Details"
+msgstr "Factuurgegevens van leverancier"
+
+#: includes/admin.php
+msgid "Supplier Name"
+msgstr "Naam leverancier"
+
+#: includes/admin.php
+msgid "Company ID / Tax Number"
+msgstr "Bedrijfs-ID / fiscaal nummer"
+
+#: includes/admin.php
+msgid "Country Name"
+msgstr "Landnaam"
+
+#: includes/admin.php
+msgid "Invoice Tax Note"
+msgstr "Fiscale opmerking op factuur"
+
+#: includes/admin.php
+msgid "Save as PDF"
+msgstr "Opslaan als PDF"
+
+#: includes/admin.php
+msgid "Print / Save PDF"
+msgstr "Afdrukken / PDF opslaan"
+
+#: includes/admin.php
+msgid "Business / Tax ID"
+msgstr "Bedrijfs- / fiscaal ID"
+
+#: includes/admin.php
+msgid "VAT / Sales Tax ID"
+msgstr "Btw- / verkoopbelasting-ID"
+
+#: includes/admin.php
+msgid "Country / Region"
+msgstr "Land / regio"
+
+#: includes/admin.php
+msgid "Country Code"
+msgstr "Landcode"
+
+#: includes/admin.php
+msgid "United States, Germany, Czech Republic..."
+msgstr "Verenigde Staten, Duitsland, Tsjechie..."
+
+#: includes/admin.php
+msgid "Use any country or region. The optional country code is shown only in settings and helps keep records consistent."
+msgstr "Gebruik elk land of elke regio. De optionele landcode wordt alleen in de instellingen getoond en helpt records consistent te houden."
+
+#: includes/admin.php
+msgid "Primary Tax ID Label"
+msgstr "Label primair fiscaal ID"
+
+#: includes/admin.php
+msgid "Primary Tax ID"
+msgstr "Primair fiscaal ID"
+
+#: includes/admin.php
+msgid "Company ID, EIN, Tax Number..."
+msgstr "Bedrijfs-ID, EIN, fiscaal nummer..."
+
+#: includes/admin.php
+msgid "Secondary Tax ID Label"
+msgstr "Label secundair fiscaal ID"
+
+#: includes/admin.php
+msgid "Secondary Tax ID"
+msgstr "Secundair fiscaal ID"
+
+#: includes/admin.php
+msgid "VAT ID, Sales Tax ID..."
+msgstr "Btw-ID, verkoopbelasting-ID..."
+
+#: includes/admin.php
+msgid "Invoice Language"
+msgstr "Factuurtaal"
+
+#: includes/admin.php
+msgid "Site default"
+msgstr "Sitestandaard"
+
+#: includes/admin.php
+msgid "Language used for printable invoice pages and PDF output."
+msgstr "Taal gebruikt voor afdrukbare factuurpagina s en PDF-uitvoer."
+
+#: includes/admin.php
+msgid "Default invoice language"
+msgstr "Standaard factuurtaal"
+
+#: includes/admin.php
+msgid "Default language"
+msgstr "Standaardtaal"
+
+msgid "Use system language"
+msgstr "Systeemtaal gebruiken"

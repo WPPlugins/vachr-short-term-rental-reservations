@@ -442,8 +442,8 @@ msgstr "Einheit fehlt."
 msgid "This apartment is temporarily unavailable for booking."
 msgstr "Dieses Apartment ist vorübergehend nicht buchbar."
 
-msgid "Guests"
-msgstr "Gäste"
+msgid "guests"
+msgstr "Gaeste"
 
 msgid "Total price with selected services"
 msgstr "Gesamtpreis mit ausgewählten Diensten"
@@ -1610,7 +1610,7 @@ msgstr "Eingereicht"
 
 #: includes/admin.php:3062
 msgid "Stay"
-msgstr "Bleiben"
+msgstr "Aufenthalt"
 
 #: includes/admin.php:3052
 msgid "Filter"
@@ -1704,10 +1704,10 @@ msgid "Billing Name"
 msgstr "Billing Name"
 
 msgid "Company ID"
-msgstr "Company ID"
+msgstr "Unternehmens-ID"
 
 msgid "VAT ID"
-msgstr "VAT ID"
+msgstr "USt-IdNr."
 
 msgid "Billing Street"
 msgstr "Billing Street"
@@ -1731,31 +1731,31 @@ msgid "Billing ZIP"
 msgstr "Billing ZIP"
 
 msgid "Print Invoice"
-msgstr "Print Invoice"
+msgstr "Rechnung drucken"
 
 msgid "Print invoice"
-msgstr "Print invoice"
+msgstr "Rechnung drucken"
 
 msgid "Invoice"
-msgstr "Invoice"
+msgstr "Rechnung"
 
 msgid "Supplier"
-msgstr "Supplier"
+msgstr "Anbieter"
 
 msgid "Customer"
-msgstr "Customer"
+msgstr "Kunde"
 
 msgid "Issue Date"
-msgstr "Issue Date"
+msgstr "Ausstellungsdatum"
 
 msgid "Quantity"
-msgstr "Quantity"
+msgstr "Menge"
 
 msgid "Unit Price"
-msgstr "Unit Price"
+msgstr "Einzelpreis"
 
 msgid "Close"
-msgstr "Close"
+msgstr "Schliessen"
 
 msgid "Please provide a valid email and stay dates."
 msgstr "Please provide a valid email and stay dates."
@@ -3737,3 +3737,127 @@ msgstr "Testbenachrichtigung senden"
 #: includes/emails.php
 msgid "No valid staff access rule found. Use email|fields|events|language|days_before."
 msgstr "Keine gueltige Mitarbeiter-Zugriffsregel gefunden. Verwenden Sie email|fields|events|language|days_before."
+
+#: includes/admin.php
+msgid "Tax Number"
+msgstr "Steuernummer"
+
+#: includes/admin.php
+msgid "Germany"
+msgstr "Deutschland"
+
+#: includes/admin.php
+msgid "Czech Republic"
+msgstr "Tschechische Republik"
+
+#: includes/admin.php
+msgid "Bank account"
+msgstr "Bankkonto"
+
+#: includes/admin.php
+msgid "Supplier Country"
+msgstr "Land des Anbieters"
+
+#: includes/admin.php
+msgid "Controls invoice labels for Czech or German billing details."
+msgstr "Steuert die Rechnungsbeschriftungen für tschechische oder deutsche Rechnungsdaten."
+
+#: includes/admin.php
+msgid "Supplier Billing Details"
+msgstr "Rechnungsdaten des Anbieters"
+
+#: includes/admin.php
+msgid "Supplier Name"
+msgstr "Name des Anbieters"
+
+#: includes/admin.php
+msgid "Company ID / Tax Number"
+msgstr "Unternehmens-ID / Steuernummer"
+
+#: includes/admin.php
+msgid "Country Name"
+msgstr "Ländername"
+
+#: includes/admin.php
+msgid "Invoice Tax Note"
+msgstr "Steuerhinweis auf der Rechnung"
+
+#: includes/admin.php
+msgid "Save as PDF"
+msgstr "Als PDF speichern"
+
+#: includes/admin.php
+msgid "Print / Save PDF"
+msgstr "Drucken / Als PDF speichern"
+
+#: includes/admin.php
+msgid "Business / Tax ID"
+msgstr "Unternehmens- / Steuernummer"
+
+#: includes/admin.php
+msgid "VAT / Sales Tax ID"
+msgstr "USt-IdNr. / Sales Tax ID"
+
+#: includes/admin.php
+msgid "Country / Region"
+msgstr "Land / Region"
+
+#: includes/admin.php
+msgid "Country Code"
+msgstr "Laendercode"
+
+#: includes/admin.php
+msgid "United States, Germany, Czech Republic..."
+msgstr "Vereinigte Staaten, Deutschland, Tschechische Republik..."
+
+#: includes/admin.php
+msgid "Use any country or region. The optional country code is shown only in settings and helps keep records consistent."
+msgstr "Verwenden Sie ein beliebiges Land oder eine Region. Der optionale Laendercode wird nur in den Einstellungen angezeigt und hilft, Datensaetze konsistent zu halten."
+
+#: includes/admin.php
+msgid "Primary Tax ID Label"
+msgstr "Beschriftung der primaeren Steuernummer"
+
+#: includes/admin.php
+msgid "Primary Tax ID"
+msgstr "Primaere Steuernummer"
+
+#: includes/admin.php
+msgid "Company ID, EIN, Tax Number..."
+msgstr "Unternehmens-ID, EIN, Steuernummer..."
+
+#: includes/admin.php
+msgid "Secondary Tax ID Label"
+msgstr "Beschriftung der zweiten Steuernummer"
+
+#: includes/admin.php
+msgid "Secondary Tax ID"
+msgstr "Zweite Steuernummer"
+
+#: includes/admin.php
+msgid "VAT ID, Sales Tax ID..."
+msgstr "USt-IdNr., Sales Tax ID..."
+
+#: includes/admin.php
+msgid "Invoice Language"
+msgstr "Rechnungssprache"
+
+#: includes/admin.php
+msgid "Site default"
+msgstr "Website-Standard"
+
+#: includes/admin.php
+msgid "Language used for printable invoice pages and PDF output."
+msgstr "Sprache fuer druckbare Rechnungsseiten und PDF-Ausgabe."
+
+#: includes/admin.php
+msgid "Default invoice language"
+msgstr "Standard-Rechnungssprache"
+
+#: includes/admin.php
+msgid "Default language"
+msgstr "Standardsprache"
+
+#: includes/admin.php
+msgid "Price not available. Link this registration group to a booking with total price to print a complete invoice."
+msgstr "Preis nicht verfuegbar. Verknuepfen Sie diese Registrierungsgruppe mit einer Buchung mit Gesamtpreis, um eine vollstaendige Rechnung zu drucken."

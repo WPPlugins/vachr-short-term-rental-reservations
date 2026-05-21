@@ -1698,10 +1698,10 @@ msgid "Billing Name"
 msgstr "Billing Name"
 
 msgid "Company ID"
-msgstr "Company ID"
+msgstr "公司 ID"
 
 msgid "VAT ID"
-msgstr "VAT ID"
+msgstr "增值税 ID"
 
 msgid "Billing Street"
 msgstr "Billing Street"
@@ -1725,28 +1725,28 @@ msgid "Billing ZIP"
 msgstr "Billing ZIP"
 
 msgid "Print Invoice"
-msgstr "Print Invoice"
+msgstr "打印发票"
 
 msgid "Print invoice"
-msgstr "Print invoice"
+msgstr "打印发票"
 
 msgid "Invoice"
 msgstr "Invoice"
 
 msgid "Supplier"
-msgstr "Supplier"
+msgstr "供应商"
 
 msgid "Customer"
-msgstr "Customer"
+msgstr "客户"
 
 msgid "Issue Date"
-msgstr "Issue Date"
+msgstr "开票日期"
 
 msgid "Quantity"
-msgstr "Quantity"
+msgstr "数量"
 
 msgid "Unit Price"
-msgstr "Unit Price"
+msgstr "单价"
 
 msgid "Close"
 msgstr "Close"
@@ -3722,3 +3722,126 @@ msgstr "发送测试通知"
 #: includes/emails.php
 msgid "No valid staff access rule found. Use email|fields|events|language|days_before."
 msgstr "未找到有效的员工访问规则。请使用 email|fields|events|language|days_before。"
+
+#: includes/admin.php
+msgid "Tax Number"
+msgstr "税号"
+
+#: includes/admin.php
+msgid "Germany"
+msgstr "德国"
+
+#: includes/admin.php
+msgid "Czech Republic"
+msgstr "捷克共和国"
+
+#: includes/admin.php
+msgid "Bank account"
+msgstr "银行账户"
+
+#: includes/admin.php
+msgid "Supplier Country"
+msgstr "供应商国家/地区"
+
+#: includes/admin.php
+msgid "Controls invoice labels for Czech or German billing details."
+msgstr "控制捷克或德国账单信息的发票标签。"
+
+#: includes/admin.php
+msgid "Supplier Billing Details"
+msgstr "供应商账单信息"
+
+#: includes/admin.php
+msgid "Supplier Name"
+msgstr "供应商名称"
+
+#: includes/admin.php
+msgid "Company ID / Tax Number"
+msgstr "公司 ID / 税号"
+
+#: includes/admin.php
+msgid "Country Name"
+msgstr "国家/地区名称"
+
+#: includes/admin.php
+msgid "Invoice Tax Note"
+msgstr "发票税务备注"
+
+#: includes/admin.php
+msgid "Save as PDF"
+msgstr "保存为 PDF"
+
+#: includes/admin.php
+msgid "Print / Save PDF"
+msgstr "打印 / 保存 PDF"
+
+#: includes/admin.php
+msgid "Business / Tax ID"
+msgstr "商业 / 税务 ID"
+
+#: includes/admin.php
+msgid "VAT / Sales Tax ID"
+msgstr "VAT / 销售税 ID"
+
+#: includes/admin.php
+msgid "Country / Region"
+msgstr "国家/地区"
+
+#: includes/admin.php
+msgid "Country Code"
+msgstr "国家/地区代码"
+
+#: includes/admin.php
+msgid "United States, Germany, Czech Republic..."
+msgstr "美国、德国、捷克共和国..."
+
+#: includes/admin.php
+msgid "Use any country or region. The optional country code is shown only in settings and helps keep records consistent."
+msgstr "可使用任何国家或地区。可选的国家/地区代码仅在设置中显示，有助于保持记录一致。"
+
+#: includes/admin.php
+msgid "Primary Tax ID Label"
+msgstr "主要税务 ID 标签"
+
+#: includes/admin.php
+msgid "Primary Tax ID"
+msgstr "主要税务 ID"
+
+#: includes/admin.php
+msgid "Company ID, EIN, Tax Number..."
+msgstr "公司 ID、EIN、税号..."
+
+#: includes/admin.php
+msgid "Secondary Tax ID Label"
+msgstr "次要税务 ID 标签"
+
+#: includes/admin.php
+msgid "Secondary Tax ID"
+msgstr "次要税务 ID"
+
+#: includes/admin.php
+msgid "VAT ID, Sales Tax ID..."
+msgstr "VAT ID、销售税 ID..."
+
+#: includes/admin.php
+msgid "Invoice Language"
+msgstr "发票语言"
+
+#: includes/admin.php
+msgid "Site default"
+msgstr "网站默认"
+
+#: includes/admin.php
+msgid "Language used for printable invoice pages and PDF output."
+msgstr "用于可打印发票页面和 PDF 输出的语言。"
+
+#: includes/admin.php
+msgid "Default invoice language"
+msgstr "默认发票语言"
+
+#: includes/admin.php
+msgid "Default language"
+msgstr "默认语言"
+
+msgid "Use system language"
+msgstr "使用系统语言"
