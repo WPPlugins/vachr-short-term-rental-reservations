@@ -1,4 +1,4 @@
-#: vachr-short-term-rental-reservations.php
+﻿#: vachr-short-term-rental-reservations.php
 #: includes/cpt.php:120
 #: includes/cpt.php:121
 #: includes/cpt.php:260
@@ -1092,7 +1092,7 @@ msgid "Game Console"
 msgstr "Herní konzole"
 
 msgid "Wellness / Spa"
-msgstr "Wellness / Spa"
+msgstr "Wellness / Lázně"
 
 msgid "Bike Rental"
 msgstr "Pronájem kol"
@@ -1174,7 +1174,7 @@ msgid "Blur"
 msgstr "Rozmazání"
 
 msgid "Spread (Note: Text shadow might not support spread in all browsers)"
-msgstr ""
+msgstr "Roztažení (Poznámka: textový stín nemusí podporovat roztažení ve všech prohlížečích)"
 "Rozsah (Poznámka: Stín textu nemusí podporovat rozsah ve všech prohlížečích)"
 
 msgid "Applies a shadow to the numbers (dates) inside the calendar."
@@ -1286,7 +1286,7 @@ msgid "Run Import Now"
 msgstr "Spustit import nyní"
 
 msgid "Import:"
-msgstr "Import:"
+msgstr "Importovat:"
 
 msgid "Support Developer"
 msgstr "Podpořte vývojáře"
@@ -2047,7 +2047,7 @@ msgid "Open Stripe Dashboard -> Developers -> Webhooks -> Add endpoint."
 msgstr "Otevřete Stripe Dashboard -> Vývojáři -> Webhooks -> Přidat endpoint."
 
 msgid "Optional. Leave empty to use current booking page URL."
-msgstr ""
+msgstr "Volitelné. Nechte prázdné pro použití aktuální URL rezervační stránky."
 "Volitelné. Nechte prázdné pro použití aktuální URL rezervační stránky."
 
 msgid "Paid At"
@@ -2144,7 +2144,7 @@ msgid "Unable to save invoice."
 msgstr "Fakturu se nepodařilo uložit."
 
 msgid "Use shortcode attributes to enable/disable payment methods per form."
-msgstr ""
+msgstr "Pomocí atributů shortcodu zapněte/vypněte platební metody pro jednotlivé formuláře."
 "Pomocí atributů shortcodu můžete povolit/zakázat platební metody pro "
 "formulář."
 
@@ -2152,7 +2152,7 @@ msgid "Invoice Prefix"
 msgstr "Prefix faktury"
 
 msgid "Used as {prefix} in invoice number format. Example: INV- or 2026-."
-msgstr ""
+msgstr "Používá se jako {prefix} ve formátu čísla faktury. Příklad: INV- nebo 2026-."
 "Použito jako {prefix} ve formátu čísla faktury. Příklad: INV- nebo 2026-."
 
 msgid "Invoice Number Format"
@@ -2569,7 +2569,7 @@ msgstr "Pobyt do"
 
 #: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
 msgid "Reference:"
-msgstr "Reference:"
+msgstr "Odkaz:"
 
 #: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
 msgid "Default template"
@@ -3237,7 +3237,7 @@ msgstr "Mrazák"
 
 #: includes/db.php amenity seed
 msgid "French press"
-msgstr "French press"
+msgstr "francouzský tisk"
 
 #: includes/db.php amenity seed
 msgid "Game console"

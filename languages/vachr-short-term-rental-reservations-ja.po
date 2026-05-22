@@ -1,4 +1,4 @@
-#: vachr-short-term-rental-reservations.php
+﻿#: vachr-short-term-rental-reservations.php
 #: includes/cpt.php:120
 #: includes/cpt.php:121
 #: includes/cpt.php:260
@@ -1689,13 +1689,13 @@ msgid "Radomir Vachr"
 msgstr "ă©ă‰ăźăĽă«ă»ă´ă‚ˇă‚Żă«"
 
 msgid "Add Billing Details"
-msgstr "Add Billing Details"
+msgstr "請求先情報を追加"
 
 msgid "Remove Billing Details"
-msgstr "Remove Billing Details"
+msgstr "請求先情報を削除"
 
 msgid "Billing Name"
-msgstr "Billing Name"
+msgstr "請求先名"
 
 msgid "Company ID"
 msgstr "会社ID"
@@ -1704,25 +1704,25 @@ msgid "VAT ID"
 msgstr "VAT番号"
 
 msgid "Billing Street"
-msgstr "Billing Street"
+msgstr "請求先住所"
 
 msgid "Billing City"
-msgstr "Billing City"
+msgstr "請求先市区町村"
 
 msgid "ZIP Code"
-msgstr "ZIP Code"
+msgstr "郵便番号"
 
 msgid "Billing Country"
-msgstr "Billing Country"
+msgstr "請求先国"
 
 msgid "Billing enabled"
-msgstr "Billing enabled"
+msgstr "請求先情報が有効"
 
 msgid "Billing Enabled"
-msgstr "Billing Enabled"
+msgstr "請求先情報が有効"
 
 msgid "Billing ZIP"
-msgstr "Billing ZIP"
+msgstr "請求先郵便番号"
 
 msgid "Print Invoice"
 msgstr "請求書を印刷"
@@ -1731,7 +1731,7 @@ msgid "Print invoice"
 msgstr "請求書を印刷"
 
 msgid "Invoice"
-msgstr "Invoice"
+msgstr "請求書"
 
 msgid "Supplier"
 msgstr "発行者"
@@ -1749,40 +1749,40 @@ msgid "Unit Price"
 msgstr "単価"
 
 msgid "Close"
-msgstr "Close"
+msgstr "近い"
 
 msgid "Please provide a valid email and stay dates."
-msgstr "Please provide a valid email and stay dates."
+msgstr "有効なメールアドレスと滞在日を入力してください。"
 
 msgid "Unable to update contact details."
-msgstr "Unable to update contact details."
+msgstr "連絡先情報を更新できませんでした。"
 
 msgid "Contact details updated."
-msgstr "Contact details updated."
+msgstr "連絡先情報を更新しました。"
 
 msgid "Edit contact"
-msgstr "Edit contact"
+msgstr "連絡先を編集"
 
 msgid "Save Contact"
-msgstr "Save Contact"
+msgstr "連絡先を保存"
 
 msgid "Registration not found."
-msgstr "Registration not found."
+msgstr "登録が見つかりません。"
 
 msgid "Please fill in all required guest fields."
-msgstr "Please fill in all required guest fields."
+msgstr "必須の宿泊者項目をすべて入力してください。"
 
 msgid "Unable to update guest details."
-msgstr "Unable to update guest details."
+msgstr "宿泊者情報を更新できませんでした。"
 
 msgid "Guest details updated."
-msgstr "Guest details updated."
+msgstr "宿泊者情報を更新しました。"
 
 msgid "Edit guest"
-msgstr "Edit guest"
+msgstr "宿泊者を編集"
 
 msgid "Save guest"
-msgstr "Save guest"
+msgstr "宿泊者を保存"
 
 msgid "All methods"
 msgstr "ă™ăąă¦ă®ăˇă‚˝ăă‰"
@@ -1794,7 +1794,7 @@ msgid "Auto-confirm Booking After Payment"
 msgstr "ć”Żć‰•ă„ĺľŚă®äşç´„ă®č‡Şĺ‹•ç˘şčŞŤ"
 
 msgid "Automatically set booking status to confirmed when payment is matched."
-msgstr "ć”Żć‰•ă„ăŚä¸€č‡´ă™ă‚‹ă¨ă€äşç´„ă‚ąă†ăĽă‚żă‚ąăŚč‡Şĺ‹•çš„ă«ç˘şčŞŤć¸ăżă«č¨­ĺ®šă•ă‚Śăľă™ă€‚"
+msgstr "支払いが照合されたら、予約ステータスを自動的に確定に設定します。"
 
 msgid "Bank Notify URL"
 msgstr "éŠ€čˇŚé€šçźĄ URL"
@@ -1842,7 +1842,7 @@ msgid "Endpoint URL:"
 msgstr "ă‚¨ăłă‰ăťă‚¤ăłă URL:"
 
 msgid "Fill in billing details for selected payment method."
-msgstr "é¸ćŠžă—ăźć”Żć‰•ă„ć–ąćł•ă®č«‹ć±‚č©łç´°ă‚’ĺ…ĄĺŠ›ă—ăľă™ă€‚"
+msgstr "選択した支払い方法の請求先情報を入力します。"
 
 msgid "Invoice not found."
 msgstr "č«‹ć±‚ć›¸ăŚč¦‹ă¤ă‹ă‚Šăľă›ă‚“ă€‚"
@@ -1881,7 +1881,7 @@ msgid "Open Stripe Dashboard -> Developers -> Webhooks -> Add endpoint."
 msgstr "Stripe ă€ăă‚·ăĄăśăĽă‰ -> é–‹ç™şč€… -> Webhook -> ă‚¨ăłă‰ăťă‚¤ăłăă®čż˝ĺŠ ă‚’é–‹ăŤăľă™ă€‚"
 
 msgid "Optional. Leave empty to use current booking page URL."
-msgstr "ă‚Şă—ă‚·ă§ăłă€‚çŹľĺś¨ă®äşç´„ăšăĽă‚¸ă® URL ă‚’ä˝żç”¨ă™ă‚‹ă«ăŻă€ç©şç™˝ă®ăľăľă«ă—ăľă™ă€‚"
+msgstr "任意。現在の予約ページURLを使用する場合は空のままにします。"
 
 msgid "Paid At"
 msgstr "ć”Żć‰•ă„ĺ…"
@@ -1965,7 +1965,7 @@ msgid "Unable to save invoice."
 msgstr "č«‹ć±‚ć›¸ă‚’äżťĺ­ă§ăŤăľă›ă‚“ă€‚"
 
 msgid "Use shortcode attributes to enable/disable payment methods per form."
-msgstr "ă‚·ă§ăĽăă‚łăĽă‰ĺ±žć€§ă‚’ä˝żç”¨ă—ă¦ă€ă•ă‚©ăĽă ă”ă¨ă«ć”Żć‰•ă„ć–ąćł•ă‚’ćś‰ĺŠą/ç„ˇĺŠąă«ă—ăľă™ă€‚"
+msgstr "ショートコード属性を使用して、フォームごとに支払い方法を有効/無効にします。"
 
 msgid "Webhook URL"
 msgstr "Webhookă®URL"
@@ -2064,16 +2064,16 @@ msgid "Refundable deposit (per stay)"
 msgstr "čż”é‡‘ĺŹŻč˝ăŞäżťč¨Ľé‡‘ďĽć»žĺś¨ă”ă¨ďĽ‰"
 
 msgid "Discount (Fixed Amount per Stay)"
-msgstr "????????????"
+msgstr "割引（滞在ごとの固定金額）"
 
 msgid "Surcharge (Fixed Amount per Stay)"
-msgstr "??????????????"
+msgstr "追加料金（滞在ごとの固定金額）"
 
 msgid "Discount (% per Stay)"
-msgstr "??????????"
+msgstr "割引（滞在ごとの%）"
 
 msgid "Surcharge (% per Stay)"
-msgstr "????????????"
+msgstr "追加料金（滞在ごとの%）"
 
 msgid "Discount $ (per stay)"
 msgstr "?? $??????"
@@ -2088,10 +2088,10 @@ msgid "Surcharge % (per stay)"
 msgstr "???? %??????"
 
 msgid "Show this rate name in calculator breakdown"
-msgstr "???????????????"
+msgstr "計算内訳にこの料金名を表示"
 
 msgid "Rate name translations for calculator"
-msgstr "??????????"
+msgstr "計算機用の料金名翻訳"
 
 msgid "Translated Name"
 msgstr "çż»č¨łĺŤ"
@@ -2765,99 +2765,99 @@ msgstr "1行に1つの名前を入力します。外部チャネルがWordPress�
 
 #: includes/admin.php includes/emails.php
 msgid "Unable to generate the price offer."
-msgstr "Unable to generate the price offer."
+msgstr "料金オファーを生成できませんでした。"
 
 #: includes/admin.php includes/emails.php
 msgid "Price offer saved and sent to the guest."
-msgstr "Price offer saved and sent to the guest."
+msgstr "料金オファーを保存し、宿泊者に送信しました。"
 
 #: includes/admin.php includes/emails.php
 msgid "Price offer was saved, but the email could not be sent. Check the guest email address."
-msgstr "Price offer was saved, but the email could not be sent. Check the guest email address."
+msgstr "料金オファーは保存されましたが、メールを送信できませんでした。宿泊者のメールアドレスを確認してください。"
 
 #: includes/admin.php includes/emails.php
 msgid "Price offer saved."
-msgstr "Price offer saved."
+msgstr "料金オファーを保存しました。"
 
 #: includes/admin.php includes/emails.php
 msgid "Manual discount"
-msgstr "Manual discount"
+msgstr "手動割引"
 
 #: includes/admin.php includes/emails.php
 msgid "Price offer"
-msgstr "Price offer"
+msgstr "料金オファー"
 
 #: includes/admin.php includes/emails.php
 msgid "Generate a price from the current reservation dates, apply an optional one-time manual discount, and send the offer to the guest by email."
-msgstr "Generate a price from the current reservation dates, apply an optional one-time manual discount, and send the offer to the guest by email."
+msgstr "現在の予約日程から料金を生成し、任意の一回限りの手動割引を適用して、宿泊者にメールでオファーを送信します。"
 
 #: includes/admin.php includes/emails.php
 msgid "No discount"
-msgstr "No discount"
+msgstr "割引なし"
 
 #: includes/admin.php includes/emails.php
 msgid "Fixed amount"
-msgstr "Fixed amount"
+msgstr "固定金額"
 
 #: includes/admin.php includes/emails.php
 msgid "Percent"
-msgstr "Percent"
+msgstr "パーセント"
 
 #: includes/admin.php includes/emails.php
 msgid "Discount value"
-msgstr "Discount value"
+msgstr "割引額"
 
 #: includes/admin.php includes/emails.php
 msgid "Current offer total"
-msgstr "Current offer total"
+msgstr "現在のオファー合計"
 
 #: includes/admin.php includes/emails.php
 msgid "Not generated yet"
-msgstr "Not generated yet"
+msgstr "まだ生成されていません"
 
 #: includes/admin.php includes/emails.php
 msgid "Applied manual discount"
-msgstr "Applied manual discount"
+msgstr "適用された手動割引"
 
 #: includes/admin.php includes/emails.php
 msgid "Offer note for email"
-msgstr "Offer note for email"
+msgstr "メール用オファーメモ"
 
 #: includes/admin.php includes/emails.php
 msgid "Generate price offer"
-msgstr "Generate price offer"
+msgstr "料金オファーを生成"
 
 #: includes/admin.php includes/emails.php
 msgid "Generate and send by email"
-msgstr "Generate and send by email"
+msgstr "生成してメールで送信"
 
 #: includes/admin.php includes/emails.php
 msgid "Offer"
-msgstr "Offer"
+msgstr "オファー"
 
 #: includes/admin.php includes/emails.php
 msgid "Price Offer: %s"
-msgstr "Price Offer: %s"
+msgstr "料金オファー: %s"
 
 #: includes/admin.php includes/emails.php
 msgid "we are sending you the price offer for your stay."
-msgstr "we are sending you the price offer for your stay."
+msgstr "ご滞在の料金オファーをお送りします。"
 
 #: includes/admin.php includes/emails.php
 msgid "Guests:"
-msgstr "Guests:"
+msgstr "宿泊者:"
 
 #: includes/admin.php includes/emails.php
 msgid "Please enter a valid email address for the price offer."
-msgstr "Please enter a valid email address for the price offer."
+msgstr "料金オファー用の有効なメールアドレスを入力してください。"
 
 #: includes/admin.php includes/emails.php
 msgid "Price offer saved and sent to the selected email address."
-msgstr "Price offer saved and sent to the selected email address."
+msgstr "料金オファーを保存し、選択したメールアドレスに送信しました。"
 
 #: includes/admin.php includes/emails.php
 msgid "Send offer to email"
-msgstr "Send offer to email"
+msgstr "オファーをメールに送信"
 
 #: includes/admin.php includes/emails.php
 msgid "guest@example.com"
@@ -2865,15 +2865,15 @@ msgstr "guest@example.com"
 
 #: includes/admin.php includes/emails.php
 msgid "Public price offer link"
-msgstr "Public price offer link"
+msgstr "公開料金オファーリンク"
 
 #: includes/admin.php includes/emails.php
 msgid "Price offer not found."
-msgstr "Price offer not found."
+msgstr "料金オファーが見つかりません。"
 
 #: includes/admin.php includes/emails.php
 msgid "Price offer link:"
-msgstr "Price offer link:"
+msgstr "料金オファーリンク:"
 
 msgid "vstrb_unit_description / vstrb_unit_amenity_list / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
 msgstr "vstrb_unit_description / vstrb_unit_amenity_list / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
@@ -2971,23 +2971,23 @@ msgstr "利用可能な場合、翻訳済みのアパート設備リストをド
 
 #: includes/db.php amenity seed
 msgid "Accessible-height bed"
-msgstr "Accessible-height bed"
+msgstr "車椅子対応の高さのベッド"
 
 #: includes/db.php amenity seed
 msgid "Accessible bathroom"
-msgstr "Accessible bathroom"
+msgstr "バリアフリーのバスルーム"
 
 #: includes/db.php amenity seed
 msgid "Air conditioning"
-msgstr "Air conditioning"
+msgstr "空調"
 
 #: includes/db.php amenity seed
 msgid "Air fryer"
-msgstr "Air fryer"
+msgstr "エアフライヤー"
 
 #: includes/db.php amenity seed
 msgid "Air purifier"
-msgstr "Air purifier"
+msgstr "空気清浄機"
 
 #: includes/db.php amenity seed
 msgid "Amazon Prime Video"
@@ -2999,159 +2999,159 @@ msgstr "Apple TV+"
 
 #: includes/db.php amenity seed
 msgid "Baby bath"
-msgstr "Baby bath"
+msgstr "ベビーバス"
 
 #: includes/db.php amenity seed
 msgid "Baby cot"
-msgstr "Baby cot"
+msgstr "ベビーベッド"
 
 #: includes/db.php amenity seed
 msgid "Baking sheet"
-msgstr "Baking sheet"
+msgstr "ベーキングシート"
 
 #: includes/db.php amenity seed
 msgid "Balcony"
-msgstr "Balcony"
+msgstr "バルコニー"
 
 #: includes/db.php amenity seed
 msgid "Basic cooking essentials"
-msgstr "Basic cooking essentials"
+msgstr "基本的な料理の必需品"
 
 #: includes/db.php amenity seed
 msgid "Basic cookware"
-msgstr "Basic cookware"
+msgstr "基本的な調理器具"
 
 #: includes/db.php amenity seed
 msgid "Bathtub"
-msgstr "Bathtub"
+msgstr "バスタブ"
 
 #: includes/db.php amenity seed
 msgid "Beach essentials"
-msgstr "Beach essentials"
+msgstr "ビーチの必需品"
 
 #: includes/db.php amenity seed
 msgid "Bed linen"
-msgstr "Bed linen"
+msgstr "ベッドリネン"
 
 #: includes/db.php amenity seed
 msgid "Bidet"
-msgstr "Bidet"
+msgstr "ビデ"
 
 #: includes/db.php amenity seed
 msgid "Bike parking"
-msgstr "Bike parking"
+msgstr "バイク駐車場"
 
 #: includes/db.php amenity seed
 msgid "Bike storage"
-msgstr "Bike storage"
+msgstr "自転車置き場"
 
 #: includes/db.php amenity seed
 msgid "Blackout curtains"
-msgstr "Blackout curtains"
+msgstr "遮光カーテン"
 
 #: includes/db.php amenity seed
 msgid "Blender"
-msgstr "Blender"
+msgstr "ブレンダー"
 
 #: includes/db.php amenity seed
 msgid "Bluetooth speaker"
-msgstr "Bluetooth speaker"
+msgstr "ブルートゥーススピーカー"
 
 #: includes/db.php amenity seed
 msgid "Board games"
-msgstr "Board games"
+msgstr "ボードゲーム"
 
 #: includes/db.php amenity seed
 msgid "Books"
-msgstr "Books"
+msgstr "本"
 
 #: includes/db.php amenity seed
 msgid "Cable TV"
-msgstr "Cable TV"
+msgstr "ケーブルテレビ"
 
 #: includes/db.php amenity seed
 msgid "Capsule coffee machine"
-msgstr "Capsule coffee machine"
+msgstr "カプセルコーヒーマシン"
 
 #: includes/db.php amenity seed
 msgid "Carbon monoxide alarm"
-msgstr "Carbon monoxide alarm"
+msgstr "一酸化炭素警報器"
 
 #: includes/db.php amenity seed
 msgid "Carport"
-msgstr "Carport"
+msgstr "カーポート"
 
 #: includes/db.php amenity seed
 msgid "Cats allowed"
-msgstr "Cats allowed"
+msgstr "猫可"
 
 #: includes/db.php amenity seed
 msgid "Ceiling fan"
-msgstr "Ceiling fan"
+msgstr "シーリングファン"
 
 #: includes/db.php amenity seed
 msgid "Changing table"
-msgstr "Changing table"
+msgstr "おむつ交換台"
 
 #: includes/db.php amenity seed
 msgid "Children books and toys"
-msgstr "Children books and toys"
+msgstr "子ども向けの本やおもちゃ"
 
 #: includes/db.php amenity seed
 msgid "Children dinnerware"
-msgstr "Children dinnerware"
+msgstr "子供用食器"
 
 #: includes/db.php amenity seed
 msgid "Children pool"
-msgstr "Children pool"
+msgstr "子供用プール"
 
 #: includes/db.php amenity seed
 msgid "Cleaning supplies"
-msgstr "Cleaning supplies"
+msgstr "掃除用品"
 
 #: includes/db.php amenity seed
 msgid "Clothes hangers"
-msgstr "Clothes hangers"
+msgstr "洋服ハンガー"
 
 #: includes/db.php amenity seed
 msgid "Coffee grinder"
-msgstr "Coffee grinder"
+msgstr "コーヒーグラインダー"
 
 #: includes/db.php amenity seed
 msgid "Coffee maker"
-msgstr "Coffee maker"
+msgstr "コーヒーメーカー"
 
 #: includes/db.php amenity seed
 msgid "Conditioner"
-msgstr "Conditioner"
+msgstr "コンディショナー"
 
 #: includes/db.php amenity seed
 msgid "Cooktop"
-msgstr "Cooktop"
+msgstr "クックトップ"
 
 #: includes/db.php amenity seed
 msgid "Dedicated workspace"
-msgstr "Dedicated workspace"
+msgstr "専用ワークスペース"
 
 #: includes/db.php amenity seed
 msgid "Desk"
-msgstr "Desk"
+msgstr "机"
 
 #: includes/db.php amenity seed
 msgid "Dining table"
-msgstr "Dining table"
+msgstr "ダイニングテーブル"
 
 #: includes/db.php amenity seed
 msgid "Dishes and cutlery"
-msgstr "Dishes and cutlery"
+msgstr "食器とカトラリー"
 
 #: includes/db.php amenity seed
 msgid "Dish soap"
-msgstr "Dish soap"
+msgstr "食器用洗剤"
 
 #: includes/db.php amenity seed
 msgid "Dishwasher"
-msgstr "Dishwasher"
+msgstr "食器洗い機"
 
 #: includes/db.php amenity seed
 msgid "Disney+"
@@ -3159,111 +3159,111 @@ msgstr "Disney+"
 
 #: includes/db.php amenity seed
 msgid "Dogs allowed"
-msgstr "Dogs allowed"
+msgstr "犬可"
 
 #: includes/db.php amenity seed
 msgid "Doorman"
-msgstr "Doorman"
+msgstr "ドアマン"
 
 #: includes/db.php amenity seed
 msgid "Dryer"
-msgstr "Dryer"
+msgstr "ドライヤー"
 
 #: includes/db.php amenity seed
 msgid "Drying rack"
-msgstr "Drying rack"
+msgstr "物干しラック"
 
 #: includes/db.php amenity seed
 msgid "Elevator"
-msgstr "Elevator"
+msgstr "エレベーター"
 
 #: includes/db.php amenity seed
 msgid "Emergency lighting"
-msgstr "Emergency lighting"
+msgstr "非常用照明"
 
 #: includes/db.php amenity seed
 msgid "Espresso machine"
-msgstr "Espresso machine"
+msgstr "エスプレッソマシン"
 
 #: includes/db.php amenity seed
 msgid "Ethernet connection"
-msgstr "Ethernet connection"
+msgstr "イーサネット接続"
 
 #: includes/db.php amenity seed
 msgid "EV charger"
-msgstr "EV charger"
+msgstr "EV充電器"
 
 #: includes/db.php amenity seed
 msgid "Events allowed"
-msgstr "Events allowed"
+msgstr "許可されるイベント"
 
 #: includes/db.php amenity seed
 msgid "Extra pillows and blankets"
-msgstr "Extra pillows and blankets"
+msgstr "追加の枕と毛布"
 
 #: includes/db.php amenity seed
 msgid "Fiber internet"
-msgstr "Fiber internet"
+msgstr "ファイバーインターネット"
 
 #: includes/db.php amenity seed
 msgid "Fire extinguisher"
-msgstr "Fire extinguisher"
+msgstr "消火器"
 
 #: includes/db.php amenity seed
 msgid "Fire pit"
-msgstr "Fire pit"
+msgstr "ファイヤーピット"
 
 #: includes/db.php amenity seed
 msgid "Fireplace"
-msgstr "Fireplace"
+msgstr "暖炉"
 
 #: includes/db.php amenity seed
 msgid "First aid kit"
-msgstr "First aid kit"
+msgstr "応急処置キット"
 
 #: includes/db.php amenity seed
 msgid "Free parking"
-msgstr "Free parking"
+msgstr "無料駐車場"
 
 #: includes/db.php amenity seed
 msgid "Freezer"
-msgstr "Freezer"
+msgstr "冷凍庫"
 
 #: includes/db.php amenity seed
 msgid "French press"
-msgstr "French press"
+msgstr "フレンチプレス"
 
 #: includes/db.php amenity seed
 msgid "Game console"
-msgstr "Game console"
+msgstr "ゲーム機"
 
 #: includes/db.php amenity seed
 msgid "Garden"
-msgstr "Garden"
+msgstr "庭"
 
 #: includes/db.php amenity seed
 msgid "Gas stove"
-msgstr "Gas stove"
+msgstr "ガスコンロ"
 
 #: includes/db.php amenity seed
 msgid "Grab rails"
-msgstr "Grab rails"
+msgstr "グラブレール"
 
 #: includes/db.php amenity seed
 msgid "Grill"
-msgstr "Grill"
+msgstr "グリル"
 
 #: includes/db.php amenity seed
 msgid "Gym"
-msgstr "Gym"
+msgstr "ジム"
 
 #: includes/db.php amenity seed
 msgid "Hair dryer"
-msgstr "Hair dryer"
+msgstr "ヘアドライヤー"
 
 #: includes/db.php amenity seed
 msgid "Hammock"
-msgstr "Hammock"
+msgstr "ハンモック"
 
 #: includes/db.php amenity seed
 msgid "HBO Max"
@@ -3271,111 +3271,111 @@ msgstr "HBO Max"
 
 #: includes/db.php amenity seed
 msgid "Heated pool"
-msgstr "Heated pool"
+msgstr "温水プール"
 
 #: includes/db.php amenity seed
 msgid "Heating"
-msgstr "Heating"
+msgstr "加熱"
 
 #: includes/db.php amenity seed
 msgid "High-speed internet"
-msgstr "High-speed internet"
+msgstr "高速インターネット"
 
 #: includes/db.php amenity seed
 msgid "High chair"
-msgstr "High chair"
+msgstr "ハイチェア"
 
 #: includes/db.php amenity seed
 msgid "Hot tub"
-msgstr "Hot tub"
+msgstr "ホットタブ"
 
 #: includes/db.php amenity seed
 msgid "Humidifier"
-msgstr "Humidifier"
+msgstr "加湿器"
 
 #: includes/db.php amenity seed
 msgid "Indoor pool"
-msgstr "Indoor pool"
+msgstr "屋内プール"
 
 #: includes/db.php amenity seed
 msgid "Induction cooktop"
-msgstr "Induction cooktop"
+msgstr "IHコンロ"
 
 #: includes/db.php amenity seed
 msgid "Infrared sauna"
-msgstr "Infrared sauna"
+msgstr "遠赤外線サウナ"
 
 #: includes/db.php amenity seed
 msgid "International power adapter"
-msgstr "International power adapter"
+msgstr "国際電源アダプター"
 
 #: includes/db.php amenity seed
 msgid "Iron"
-msgstr "Iron"
+msgstr "鉄"
 
 #: includes/db.php amenity seed
 msgid "Ironing board"
-msgstr "Ironing board"
+msgstr "アイロン台"
 
 #: includes/db.php amenity seed
 msgid "Jacuzzi"
-msgstr "Jacuzzi"
+msgstr "ジャグジー"
 
 #: includes/db.php amenity seed
 msgid "Kettle"
-msgstr "Kettle"
+msgstr "ケトル"
 
 #: includes/db.php amenity seed
 msgid "Keypad"
-msgstr "Keypad"
+msgstr "キーパッド"
 
 #: includes/db.php amenity seed
 msgid "Kitchenette"
-msgstr "Kitchenette"
+msgstr "簡易キッチン"
 
 #: includes/db.php amenity seed
 msgid "Laundry detergent"
-msgstr "Laundry detergent"
+msgstr "洗濯洗剤"
 
 #: includes/db.php amenity seed
 msgid "Lockbox"
-msgstr "Lockbox"
+msgstr "ロックボックス"
 
 #: includes/db.php amenity seed
 msgid "Long-term stays allowed"
-msgstr "Long-term stays allowed"
+msgstr "長期滞在可能"
 
 #: includes/db.php amenity seed
 msgid "Luggage drop-off allowed"
-msgstr "Luggage drop-off allowed"
+msgstr "荷物のドロップオフが可能"
 
 #: includes/db.php amenity seed
 msgid "Makeup mirror"
-msgstr "Makeup mirror"
+msgstr "化粧鏡"
 
 #: includes/db.php amenity seed
 msgid "Massage table"
-msgstr "Massage table"
+msgstr "マッサージ台"
 
 #: includes/db.php amenity seed
 msgid "Microwave"
-msgstr "Microwave"
+msgstr "電子レンジ"
 
 #: includes/db.php amenity seed
 msgid "Mini fridge"
-msgstr "Mini fridge"
+msgstr "ミニ冷蔵庫"
 
 #: includes/db.php amenity seed
 msgid "Monitor"
-msgstr "Monitor"
+msgstr "モニター"
 
 #: includes/db.php amenity seed
 msgid "Mosquito nets"
-msgstr "Mosquito nets"
+msgstr "蚊帳"
 
 #: includes/db.php amenity seed
 msgid "Motorcycle parking"
-msgstr "Motorcycle parking"
+msgstr "バイク駐車場"
 
 #: includes/db.php amenity seed
 msgid "Netflix"
@@ -3387,259 +3387,259 @@ msgstr "Nintendo Switch"
 
 #: includes/db.php amenity seed
 msgid "No smoking"
-msgstr "No smoking"
+msgstr "禁煙"
 
 #: includes/db.php amenity seed
 msgid "Office chair"
-msgstr "Office chair"
+msgstr "オフィスチェア"
 
 #: includes/db.php amenity seed
 msgid "Outdoor dining area"
-msgstr "Outdoor dining area"
+msgstr "屋外ダイニングエリア"
 
 #: includes/db.php amenity seed
 msgid "Outdoor seating"
-msgstr "Outdoor seating"
+msgstr "屋外席"
 
 #: includes/db.php amenity seed
 msgid "Outdoor shower"
-msgstr "Outdoor shower"
+msgstr "屋外シャワー"
 
 #: includes/db.php amenity seed
 msgid "Outlet covers"
-msgstr "Outlet covers"
+msgstr "コンセントカバー"
 
 #: includes/db.php amenity seed
 msgid "Oven"
-msgstr "Oven"
+msgstr "オーブン"
 
 #: includes/db.php amenity seed
 msgid "Paid parking"
-msgstr "Paid parking"
+msgstr "有料駐車場"
 
 #: includes/db.php amenity seed
 msgid "Patio"
-msgstr "Patio"
+msgstr "パティオ"
 
 #: includes/db.php amenity seed
 msgid "Pets allowed"
-msgstr "Pets allowed"
+msgstr "ペット可"
 
 #: includes/db.php amenity seed
 msgid "PlayStation"
-msgstr "PlayStation"
+msgstr "プレイステーション"
 
 #: includes/db.php amenity seed
 msgid "Portable fan"
-msgstr "Portable fan"
+msgstr "携帯扇風機"
 
 #: includes/db.php amenity seed
 msgid "Portable heater"
-msgstr "Portable heater"
+msgstr "ポータブルヒーター"
 
 #: includes/db.php amenity seed
 msgid "Printer"
-msgstr "Printer"
+msgstr "プリンター"
 
 #: includes/db.php amenity seed
 msgid "Private balcony"
-msgstr "Private balcony"
+msgstr "プライベートバルコニー"
 
 #: includes/db.php amenity seed
 msgid "Private bathroom"
-msgstr "Private bathroom"
+msgstr "専用バスルーム"
 
 #: includes/db.php amenity seed
 msgid "Private garden"
-msgstr "Private garden"
+msgstr "プライベートガーデン"
 
 #: includes/db.php amenity seed
 msgid "Private parking"
-msgstr "Private parking"
+msgstr "専用駐車場"
 
 #: includes/db.php amenity seed
 msgid "Private pool"
-msgstr "Private pool"
+msgstr "プライベートプール"
 
 #: includes/db.php amenity seed
 msgid "Private sauna"
-msgstr "Private sauna"
+msgstr "プライベートサウナ"
 
 #: includes/db.php amenity seed
 msgid "Private terrace"
-msgstr "Private terrace"
+msgstr "プライベートテラス"
 
 #: includes/db.php amenity seed
 msgid "Reception"
-msgstr "Reception"
+msgstr "受付"
 
 #: includes/db.php amenity seed
 msgid "Refrigerator"
-msgstr "Refrigerator"
+msgstr "冷蔵庫"
 
 #: includes/db.php amenity seed
 msgid "Rice cooker"
-msgstr "Rice cooker"
+msgstr "炊飯器"
 
 #: includes/db.php amenity seed
 msgid "Room-darkening shades"
-msgstr "Room-darkening shades"
+msgstr "部屋を暗くする色合い"
 
 #: includes/db.php amenity seed
 msgid "Safe"
-msgstr "Safe"
+msgstr "安全"
 
 #: includes/db.php amenity seed
 msgid "Safe deposit box"
-msgstr "Safe deposit box"
+msgstr "貸金庫"
 
 #: includes/db.php amenity seed
 msgid "Salt and pepper"
-msgstr "Salt and pepper"
+msgstr "塩とコショウ"
 
 #: includes/db.php amenity seed
 msgid "Satellite TV"
-msgstr "Satellite TV"
+msgstr "衛星テレビ"
 
 #: includes/db.php amenity seed
 msgid "Security cameras outside"
-msgstr "Security cameras outside"
+msgstr "外にある防犯カメラ"
 
 #: includes/db.php amenity seed
 msgid "Self check-in"
-msgstr "Self check-in"
+msgstr "セルフチェックイン"
 
 #: includes/db.php amenity seed
 msgid "Shampoo"
-msgstr "Shampoo"
+msgstr "シャンプー"
 
 #: includes/db.php amenity seed
 msgid "Shared bathroom"
-msgstr "Shared bathroom"
+msgstr "共用バスルーム"
 
 #: includes/db.php amenity seed
 msgid "Shared pool"
-msgstr "Shared pool"
+msgstr "共有プール"
 
 #: includes/db.php amenity seed
 msgid "Shower"
-msgstr "Shower"
+msgstr "シャワー"
 
 #: includes/db.php amenity seed
 msgid "Shower chair"
-msgstr "Shower chair"
+msgstr "シャワーチェア"
 
 #: includes/db.php amenity seed
 msgid "Shower gel"
-msgstr "Shower gel"
+msgstr "シャワージェル"
 
 #: includes/db.php amenity seed
 msgid "Ski storage"
-msgstr "Ski storage"
+msgstr "スキー用具置き場"
 
 #: includes/db.php amenity seed
 msgid "Smart doorbell"
-msgstr "Smart doorbell"
+msgstr "スマートドアベル"
 
 #: includes/db.php amenity seed
 msgid "Smart lock"
-msgstr "Smart lock"
+msgstr "スマートロック"
 
 #: includes/db.php amenity seed
 msgid "Smart TV"
-msgstr "Smart TV"
+msgstr "スマートテレビ"
 
 #: includes/db.php amenity seed
 msgid "Smoke alarm"
-msgstr "Smoke alarm"
+msgstr "煙警報器"
 
 #: includes/db.php amenity seed
 msgid "Smoking allowed"
-msgstr "Smoking allowed"
+msgstr "喫煙可"
 
 #: includes/db.php amenity seed
 msgid "Soap"
-msgstr "Soap"
+msgstr "石鹸"
 
 #: includes/db.php amenity seed
 msgid "Sound system"
-msgstr "Sound system"
+msgstr "サウンドシステム"
 
 #: includes/db.php amenity seed
 msgid "Stair gate"
-msgstr "Stair gate"
+msgstr "階段ゲート"
 
 #: includes/db.php amenity seed
 msgid "Steam room"
-msgstr "Steam room"
+msgstr "スチームルーム"
 
 #: includes/db.php amenity seed
 msgid "Step-free access"
-msgstr "Step-free access"
+msgstr "段差なくアクセス可能"
 
 #: includes/db.php amenity seed
 msgid "Streaming services"
-msgstr "Streaming services"
+msgstr "ストリーミングサービス"
 
 #: includes/db.php amenity seed
 msgid "Street parking"
-msgstr "Street parking"
+msgstr "路上駐車"
 
 #: includes/db.php amenity seed
 msgid "Sun loungers"
-msgstr "Sun loungers"
+msgstr "サンラウンジャー"
 
 #: includes/db.php amenity seed
 msgid "Terrace"
-msgstr "Terrace"
+msgstr "テラス"
 
 #: includes/db.php amenity seed
 msgid "Toaster"
-msgstr "Toaster"
+msgstr "トースター"
 
 #: includes/db.php amenity seed
 msgid "Toilet paper"
-msgstr "Toilet paper"
+msgstr "トイレットペーパー"
 
 #: includes/db.php amenity seed
 msgid "Towel warmer"
-msgstr "Towel warmer"
+msgstr "タオルウォーマー"
 
 #: includes/db.php amenity seed
 msgid "Trash bags"
-msgstr "Trash bags"
+msgstr "ゴミ袋"
 
 #: includes/db.php amenity seed
 msgid "Underfloor heating"
-msgstr "Underfloor heating"
+msgstr "床暖房"
 
 #: includes/db.php amenity seed
 msgid "USB charger"
-msgstr "USB charger"
+msgstr "USB充電器"
 
 #: includes/db.php amenity seed
 msgid "Vacuum cleaner"
-msgstr "Vacuum cleaner"
+msgstr "掃除機"
 
 #: includes/db.php amenity seed
 msgid "Walk-in shower"
-msgstr "Walk-in shower"
+msgstr "ウォークインシャワー"
 
 #: includes/db.php amenity seed
 msgid "Wardrobe"
-msgstr "Wardrobe"
+msgstr "ワードローブ"
 
 #: includes/db.php amenity seed
 msgid "Washing machine"
-msgstr "Washing machine"
+msgstr "洗濯機"
 
 #: includes/db.php amenity seed
 msgid "Water filter"
-msgstr "Water filter"
+msgstr "浄水フィルター"
 
 #: includes/db.php amenity seed
 msgid "Wheelchair accessible"
-msgstr "Wheelchair accessible"
+msgstr "車椅子対応"
 
 #: includes/db.php amenity seed
 msgid "Wi-Fi"
@@ -3647,15 +3647,15 @@ msgstr "Wi-Fi"
 
 #: includes/db.php amenity seed
 msgid "Wide doorway"
-msgstr "Wide doorway"
+msgstr "広い出入り口"
 
 #: includes/db.php amenity seed
 msgid "Wine glasses"
-msgstr "Wine glasses"
+msgstr "ワイングラス"
 
 #: includes/db.php amenity seed
 msgid "Wood stove"
-msgstr "Wood stove"
+msgstr "薪ストーブ"
 
 #: includes/db.php amenity seed
 msgid "Xbox"
