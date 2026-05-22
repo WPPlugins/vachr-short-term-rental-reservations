@@ -1,9 +1,4 @@
-﻿#: vachr-short-term-rental-reservations.php
-#: includes/cpt.php:120
-#: includes/cpt.php:121
-#: includes/cpt.php:260
-#: includes/admin.php:453
-﻿#
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Vachr Short-Term Rental Reservations\n"
@@ -15,6 +10,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: POEdit\n"
 
 msgid "Bookings"
@@ -1038,7 +1034,8 @@ msgstr "日历网格中日期的样式。"
 msgid "Calendar Labels Font"
 msgstr "日历标签字体"
 
-msgid "Styling for the 'Available', 'Occupied', etc. labels below the calendar."
+msgid ""
+"Styling for the 'Available', 'Occupied', etc. labels below the calendar."
 msgstr "日历下方“可用”、“占用”等标签的样式。"
 
 msgid "Section Headings"
@@ -2104,7 +2101,9 @@ msgid "Include Refundable Deposit in Online Payment"
 msgstr "在在线支付中包含可退还押金"
 
 #: includes/admin.php
-msgid "When enabled, card and bank transfer payments are charged including refundable deposit."
+msgid ""
+"When enabled, card and bank transfer payments are charged including "
+"refundable deposit."
 msgstr "启用后，银行卡和银行转账支付将按包含可退还押金的金额收取。"
 
 #: includes/admin.php
@@ -2112,7 +2111,9 @@ msgid "All apartments (global)"
 msgstr "所有公寓（全局）"
 
 #: includes/admin.php
-msgid "Choose All apartments to create a global rate. Apartment-specific matching rates override global rates."
+msgid ""
+"Choose All apartments to create a global rate. Apartment-specific matching "
+"rates override global rates."
 msgstr "选择“所有公寓”以创建全局价格规则。匹配的公寓专属规则优先于全局规则。"
 
 #: includes/admin.php
@@ -2168,7 +2169,9 @@ msgid "Closed / Not Available Periods"
 msgstr "关闭 / 不可用期间"
 
 #: includes/cpt.php includes/shortcodes.php
-msgid "Use these rules for seasons when the apartment cannot be rented, for example winter closure."
+msgid ""
+"Use these rules for seasons when the apartment cannot be rented, for example"
+" winter closure."
 msgstr "在公寓无法出租的季节使用这些规则，例如冬季关闭。"
 
 #: includes/cpt.php includes/shortcodes.php
@@ -2184,7 +2187,9 @@ msgid "Recurring day ranges every year"
 msgstr "每年重复的日期范围"
 
 #: includes/cpt.php includes/shortcodes.php
-msgid "Enter month and day as MM-DD, for example 12-20 to 03-15. Ranges may cross New Year."
+msgid ""
+"Enter month and day as MM-DD, for example 12-20 to 03-15. Ranges may cross "
+"New Year."
 msgstr "以 MM-DD 格式输入月和日，例如 12-20 到 03-15。范围可以跨越新年。"
 
 #: includes/cpt.php includes/shortcodes.php
@@ -2248,7 +2253,9 @@ msgid "1.5., 8.5., 24.12.-26.12."
 msgstr "1.5., 8.5., 24.12.-26.12."
 
 #: includes/admin.php
-msgid "Use day.month dates without a year. Separate multiple dates or ranges with commas or new lines."
+msgid ""
+"Use day.month dates without a year. Separate multiple dates or ranges with "
+"commas or new lines."
 msgstr "使用不含年份的日.月日期。多个日期或范围请用逗号或换行分隔。"
 
 #: includes/admin.php
@@ -2268,22 +2275,33 @@ msgstr "公寓内容模板"
 msgid "How to use apartment content templates"
 msgstr "如何使用公寓内容模板"
 
-msgid "Create one or more reusable templates below for descriptions, amenities, and arrival instructions."
+msgid ""
+"Create one or more reusable templates below for descriptions, amenities, and"
+" arrival instructions."
 msgstr "在下面创建一个或多个可重复使用的模板，用于描述、便利设施和抵达说明。"
 
-msgid "Use placeholders such as {{apartment_name}}, {{checkin_time}}, {{door_pin}}, or {{wifi_password}} inside template text."
-msgstr "在模板文本中使用占位符，例如 {{apartment_name}}、{{checkin_time}}、{{door_pin}} 或 {{wifi_password}}。"
+msgid ""
+"Use placeholders such as {{apartment_name}}, {{checkin_time}}, {{door_pin}},"
+" or {{wifi_password}} inside template text."
+msgstr ""
+"在模板文本中使用占位符，例如 {{apartment_name}}、{{checkin_time}}、{{door_pin}} 或 "
+"{{wifi_password}}。"
 
 msgid "Open Apartments"
 msgstr "开放式公寓"
 
-msgid "Templates are shared; apartment placeholders and overrides are edited on each apartment."
+msgid ""
+"Templates are shared; apartment placeholders and overrides are edited on "
+"each apartment."
 msgstr "模板共享；公寓占位符和覆盖在每间公寓上进行编辑。"
 
 msgid "Guest-facing Apartment Content"
 msgstr "面向客人的公寓内容"
 
-msgid "Choose a shared template for reusable descriptions, amenities, and arrival instructions. Then fill only the apartment-specific overrides or private placeholders here."
+msgid ""
+"Choose a shared template for reusable descriptions, amenities, and arrival "
+"instructions. Then fill only the apartment-specific overrides or private "
+"placeholders here."
 msgstr "选择可重复使用的描述、便利设施和抵达说明的共享模板。然后在此处仅填充特定于公寓的覆盖或私人占位符。"
 
 msgid "Create or edit shared templates in Bookings -> Apartment Content."
@@ -2292,19 +2310,29 @@ msgstr "在预订 -> 公寓内容中创建或编辑共享模板。"
 msgid "Assign a template below for this apartment."
 msgstr "为该公寓指定以下模板。"
 
-msgid "Open an apartment and assign the template in the Guest-facing Apartment Content section."
+msgid ""
+"Open an apartment and assign the template in the Guest-facing Apartment "
+"Content section."
 msgstr "打开公寓并在面向客人的公寓内容部分分配模板。"
 
-msgid "Add custom placeholders such as door_pin or wifi_password for values unique to this apartment."
+msgid ""
+"Add custom placeholders such as door_pin or wifi_password for values unique "
+"to this apartment."
 msgstr "添加自定义占位符，例如 Door_pin 或 wifi_password 作为该公寓特有的值。"
 
-msgid "Fill language override text only when this apartment should differ from the shared template."
+msgid ""
+"Fill language override text only when this apartment should differ from the "
+"shared template."
 msgstr "仅当该公寓与共享模板不同时才填写语言覆盖文本。"
 
-msgid "If one apartment needs different wording, fill an apartment-specific language override there. Overrides have priority over the template."
+msgid ""
+"If one apartment needs different wording, fill an apartment-specific "
+"language override there. Overrides have priority over the template."
 msgstr "如果一间公寓需要不同的措辞，请在那里填写公寓特定的语言覆盖。覆盖优先于模板。"
 
-msgid "For private values such as door PINs or Wi-Fi passwords, define custom placeholders in the apartment editor, not in the shared template."
+msgid ""
+"For private values such as door PINs or Wi-Fi passwords, define custom "
+"placeholders in the apartment editor, not in the shared template."
 msgstr "对于门 PIN 码或 Wi-Fi 密码等私有值，请在公寓编辑器中定义自定义占位符，而不是在共享模板中。"
 
 msgid "Manage Apartment Content Templates"
@@ -2313,8 +2341,15 @@ msgstr "管理公寓内容模板"
 msgid "Template Placeholders"
 msgstr "模板占位符"
 
-msgid "Use placeholders in templates and apartment texts as {{placeholder_key}}. Built-in keys include {{apartment_name}}, {{checkin_time}}, {{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, {{guest_name}}, {{date_from}}, and {{date_to}}."
-msgstr "在模板和单元文本中使用占位符作为 {{placeholder_key}}。内置键包括 {{apartment_name}}、{{checkin_time}}、{{checkout_time}}、{{capacity}}、{{site_name}}、{{booking_id}}、{{guest_name}}、{{date_from}} 和 {{date_to}}。"
+msgid ""
+"Use placeholders in templates and apartment texts as {{placeholder_key}}. "
+"Built-in keys include {{apartment_name}}, {{checkin_time}}, "
+"{{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, "
+"{{guest_name}}, {{date_from}}, and {{date_to}}."
+msgstr ""
+"在模板和单元文本中使用占位符作为 {{placeholder_key}}。内置键包括 "
+"{{apartment_name}}、{{checkin_time}}、{{checkout_time}}、{{capacity}}、{{site_name}}、{{booking_id}}、{{guest_name}}、{{date_from}}"
+" 和 {{date_to}}。"
 
 msgid "Template ID"
 msgstr "模板ID"
@@ -2358,10 +2393,14 @@ msgstr "抵达前几天发送"
 msgid "Legacy / default text"
 msgstr "旧版/默认文本"
 
-msgid "Templates can be assigned to multiple apartments. Apartment-specific multilingual text overrides the selected template."
+msgid ""
+"Templates can be assigned to multiple apartments. Apartment-specific "
+"multilingual text overrides the selected template."
 msgstr "模板可以分配给多个公寓。公寓特定的多语言文本会覆盖所选模板。"
 
-msgid "Choose an optional global template and override any language directly for this apartment."
+msgid ""
+"Choose an optional global template and override any language directly for "
+"this apartment."
 msgstr "选择一个可选的全局模板并直接覆盖该公寓的任何语言。"
 
 msgid "Arrival Instructions: %s"
@@ -2370,7 +2409,8 @@ msgstr "到达指示：%s"
 msgid "Here are the arrival instructions for your stay."
 msgstr "以下是您入住时的抵达说明。"
 
-msgid "Format: EUR=1,USD=1.08,CZK=24.50. Values are relative to base currency."
+msgid ""
+"Format: EUR=1,USD=1.08,CZK=24.50. Values are relative to base currency."
 msgstr "格式：欧元=1，美元=1.08，捷克克朗=24.50。价值是相对于基础货币的。"
 
 msgid "Invoice Prefix"
@@ -2382,13 +2422,21 @@ msgstr "用作发票编号格式中的{前缀}。示例：INV- 或 2026-。"
 msgid "Invoice Number Format"
 msgstr "发票号码格式"
 
-msgid "Supported placeholders: {prefix}, {id}, {group_id}, {yyyy}, {yy}, {mm}, {dd}, {date}, {date_dash}."
-msgstr "支持的占位符：{prefix}、{id}、{group_id}、{yyyy}、{yy}、{mm}、{dd}、{date}、{date_dash}。"
+msgid ""
+"Supported placeholders: {prefix}, {id}, {group_id}, {yyyy}, {yy}, {mm}, "
+"{dd}, {date}, {date_dash}."
+msgstr ""
+"支持的占位符：{prefix}、{id}、{group_id}、{yyyy}、{yy}、{mm}、{dd}、{date}、{date_dash}。"
 
-msgid "Open Stripe Dashboard -> Developers -> API keys and copy Publishable key (pk_...) and Secret key (sk_...)."
-msgstr "打开 Stripe Dashboard -> Developers -> API 密钥并复制可发布密钥 (pk_...) 和秘密密钥 (sk_...)。"
+msgid ""
+"Open Stripe Dashboard -> Developers -> API keys and copy Publishable key "
+"(pk_...) and Secret key (sk_...)."
+msgstr ""
+"打开 Stripe Dashboard -> Developers -> API 密钥并复制可发布密钥 (pk_...) 和秘密密钥 (sk_...)。"
 
-msgid "Copy Signing secret (whsec_...) from Stripe webhook details and paste it below."
+msgid ""
+"Copy Signing secret (whsec_...) from Stripe webhook details and paste it "
+"below."
 msgstr "从 Stripe webhook 详细信息中复制签名密钥 (whsec_...) 并将其粘贴到下面。"
 
 msgid "Mollie Gateway"
@@ -2400,23 +2448,35 @@ msgstr "莫莉 API 密钥"
 msgid "API key from Mollie Dashboard (test_... or live_...)."
 msgstr "来自 Mollie Dashboard 的 API 密钥（test_... 或 live_...）。"
 
-msgid "Shown after bank transfer booking submission (IBAN, variable symbol, due date, etc.)."
+msgid ""
+"Shown after bank transfer booking submission (IBAN, variable symbol, due "
+"date, etc.)."
 msgstr "提交银行转账预订后显示（IBAN、变量符号、截止日期等）。"
 
 #: includes/cpt.php
-msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions"
-msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions"
+msgid ""
+"vstrb_unit_description / vstrb_unit_amenities / "
+"vstrb_unit_arrival_instructions"
+msgstr ""
+"vstrb_unit_description / vstrb_unit_amenities / "
+"vstrb_unit_arrival_instructions"
 
 #: includes/cpt.php
-msgid "Language code for apartment content (e.g. cs, de, en or cs_CZ). If omitted, the site language is used."
+msgid ""
+"Language code for apartment content (e.g. cs, de, en or cs_CZ). If omitted, "
+"the site language is used."
 msgstr "公寓内容的语言代码（例如 cs、de、en 或 cs_CZ）。如果省略，将使用站点语言。"
 
 #: includes/cpt.php
-msgid "These shortcodes display the saved apartment description, amenities, or arrival instructions from the assigned content template and apartment-specific overrides."
+msgid ""
+"These shortcodes display the saved apartment description, amenities, or "
+"arrival instructions from the assigned content template and apartment-"
+"specific overrides."
 msgstr "这些短代码会显示来自已分配内容模板和公寓专属覆盖内容的已保存公寓描述、设施或到达说明。"
 
 #: includes/cpt.php
-msgid "Apartment-specific text has priority over the selected shared template."
+msgid ""
+"Apartment-specific text has priority over the selected shared template."
 msgstr "公寓专属文本优先于所选的共享模板。"
 
 #: includes/cpt.php
@@ -2436,20 +2496,37 @@ msgid "Frontend shortcodes for this apartment"
 msgstr "此公寓的前端短代码"
 
 #: includes/cpt.php
-msgid "Use these examples on pages where you want to show the saved apartment content. Add language=\"CODE\" to force a specific language."
+msgid ""
+"Use these examples on pages where you want to show the saved apartment "
+"content. Add language=\"CODE\" to force a specific language."
 msgstr "在需要显示已保存公寓内容的页面上使用这些示例。添加 language=\"CODE\" 可强制使用特定语言。"
 
-msgid "Create one or more reusable templates below for descriptions, amenities, arrival instructions, and bank transfer instructions."
+msgid ""
+"Create one or more reusable templates below for descriptions, amenities, "
+"arrival instructions, and bank transfer instructions."
 msgstr "在下方创建一个或多个可重复使用的模板，用于描述、设施、到达说明和银行转账说明。"
 
-msgid "Use placeholders such as {{apartment_name}}, {{invoice_number}}, {{payment_amount}}, {{payment_currency}}, {{door_pin}}, or {{wifi_password}} inside template text."
-msgstr "在模板文本中使用 {{apartment_name}}、{{invoice_number}}、{{payment_amount}}、{{payment_currency}}、{{door_pin}} 或 {{wifi_password}} 等占位符。"
+msgid ""
+"Use placeholders such as {{apartment_name}}, {{invoice_number}}, "
+"{{payment_amount}}, {{payment_currency}}, {{door_pin}}, or {{wifi_password}}"
+" inside template text."
+msgstr ""
+"在模板文本中使用 "
+"{{apartment_name}}、{{invoice_number}}、{{payment_amount}}、{{payment_currency}}、{{door_pin}}"
+" 或 {{wifi_password}} 等占位符。"
 
-msgid "Choose a shared template for reusable descriptions, amenities, arrival instructions, and bank transfer instructions. Then fill only the apartment-specific overrides or private placeholders here."
+msgid ""
+"Choose a shared template for reusable descriptions, amenities, arrival "
+"instructions, and bank transfer instructions. Then fill only the apartment-"
+"specific overrides or private placeholders here."
 msgstr "为可重复使用的描述、设施、到达说明和银行转账说明选择一个共享模板。然后只在这里填写该公寓专用的覆盖内容或私有占位符。"
 
-msgid "Shown to guests after choosing bank transfer. Supports placeholders such as {{invoice_number}}, {{payment_amount}}, and {{payment_currency}}."
-msgstr "在客人选择银行转账后显示。支持 {{invoice_number}}、{{payment_amount}} 和 {{payment_currency}} 等占位符。"
+msgid ""
+"Shown to guests after choosing bank transfer. Supports placeholders such as "
+"{{invoice_number}}, {{payment_amount}}, and {{payment_currency}}."
+msgstr ""
+"在客人选择银行转账后显示。支持 {{invoice_number}}、{{payment_amount}} 和 {{payment_currency}}"
+" 等占位符。"
 
 msgid "Clone Apartment"
 msgstr "克隆公寓"
@@ -2472,15 +2549,22 @@ msgid "No staff access rule found for this email."
 msgstr "未找到此电子邮件的员工访问规则。"
 
 #: includes/admin.php includes/shortcodes.php includes/staff-access.php
-msgid "Available fields: unit, dates, guests, status, source, customer, contact, price, note, booking_reference, guest_names. Use \"all\" to allow everything."
-msgstr "可用字段：unit, dates, guests, status, source, customer, contact, price, note, booking_reference, guest_names。使用 \"all\" 可允许全部字段。"
+msgid ""
+"Available fields: unit, dates, guests, status, source, customer, contact, "
+"price, note, booking_reference, guest_names. Use \"all\" to allow "
+"everything."
+msgstr ""
+"可用字段：unit, dates, guests, status, source, customer, contact, price, note, "
+"booking_reference, guest_names。使用 \"all\" 可允许全部字段。"
 
 #: includes/admin.php includes/shortcodes.php includes/staff-access.php
 msgid "Staff Access Rules"
 msgstr "员工访问规则"
 
 #: includes/admin.php includes/shortcodes.php includes/staff-access.php
-msgid "One rule per line: email|fields. These fields control both email notifications and the staff shortcode."
+msgid ""
+"One rule per line: email|fields. These fields control both email "
+"notifications and the staff shortcode."
 msgstr "每行一条规则：email|fields。这些字段同时控制电子邮件通知和员工短代码。"
 
 #: includes/admin.php includes/shortcodes.php includes/staff-access.php
@@ -2504,8 +2588,12 @@ msgid "Guests are checking out tomorrow for %s."
 msgstr "%s 的客人将于明天退房。"
 
 #: includes/admin.php includes/emails.php
-msgid "Available events: new_booking, registration, arrival, departure, ical_cancelled. Use \"all\" to receive every staff email."
-msgstr "可用事件：new_booking, registration, arrival, departure, ical_cancelled。使用 \"all\" 接收所有员工邮件。"
+msgid ""
+"Available events: new_booking, registration, arrival, departure, "
+"ical_cancelled. Use \"all\" to receive every staff email."
+msgstr ""
+"可用事件：new_booking, registration, arrival, departure, ical_cancelled。使用 "
+"\"all\" 接收所有员工邮件。"
 
 #: includes/emails.php
 msgid "iCal Reservation Cancelled: %s"
@@ -2532,74 +2620,99 @@ msgid "cleaner@example.com|unit,dates,guests|departure"
 msgstr "cleaner@example.com|unit,dates,guests|departure"
 
 #: includes/admin.php includes/emails.php
-msgid "One rule per line: email|fields|events. Fields control visible information; events control which emails are sent. The staff shortcode uses the fields part."
-msgstr "每行一条规则：email|fields|events。fields 控制可见信息；events 控制发送哪些邮件。员工短代码使用 fields 部分。"
+msgid ""
+"One rule per line: email|fields|events. Fields control visible information; "
+"events control which emails are sent. The staff shortcode uses the fields "
+"part."
+msgstr ""
+"每行一条规则：email|fields|events。fields 控制可见信息；events 控制发送哪些邮件。员工短代码使用 fields 部分。"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Mollie Webhook URL"
 msgstr "Mollie Webhook URL"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
-msgid "Seasonal prices (Christmas, New Year, weekend...) can be set in the \"Apartments -> Rates\" menu."
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
+msgid ""
+"Seasonal prices (Christmas, New Year, weekend...) can be set in the "
+"\"Apartments -> Rates\" menu."
 msgstr "季节价格（圣诞节、新年、周末等）可在 \"Apartments -> Rates\" 菜单中设置。"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "You do not have sufficient permissions to access this page."
 msgstr "您没有足够的权限访问此页面。"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Stay To"
 msgstr "入住结束"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Reference:"
 msgstr "参考："
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Default template"
 msgstr "默认模板"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
-msgid "Shows the booking form in USD with Stripe, Mollie, bank transfer, and cash payments enabled, displayed as a one-column grid for 3 months."
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
+msgid ""
+"Shows the booking form in USD with Stripe, Mollie, bank transfer, and cash "
+"payments enabled, displayed as a one-column grid for 3 months."
 msgstr "显示美元预订表单，启用 Stripe、Mollie、银行转账和现金付款，并以单列网格显示 3 个月。"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Mollie Success URL"
 msgstr "Mollie 成功 URL"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Stay From"
 msgstr "入住开始"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Template"
 msgstr "模板"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Showing guest registrations for booking #%d"
 msgstr "正在显示预订 #%d 的客人登记"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "State"
 msgstr "州/省"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Gateway:"
 msgstr "支付网关："
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Templates saved."
 msgstr "模板已保存。"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Payment card (Mollie)"
 msgstr "支付卡 (Mollie)"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Enable credit card payments via Mollie."
 msgstr "启用通过 Mollie 的信用卡付款。"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Export to CSV"
 msgstr "导出为 CSV"
 
@@ -2610,19 +2723,33 @@ msgstr "客人"
 msgid "cleaner@example.com|unit,dates,guests|departure|cs_CZ"
 msgstr "cleaner@example.com|unit,dates,guests|departure|cs_CZ"
 
-msgid "One rule per line: email|fields|events|language. Fields control visible information; events control which emails are sent. The optional language controls staff email language."
-msgstr "每行一条规则：email|fields|events|language。fields 控制可见信息；events 控制发送哪些邮件。可选的 language 控制员工邮件语言。"
+msgid ""
+"One rule per line: email|fields|events|language. Fields control visible "
+"information; events control which emails are sent. The optional language "
+"controls staff email language."
+msgstr ""
+"每行一条规则：email|fields|events|language。fields 控制可见信息；events 控制发送哪些邮件。可选的 "
+"language 控制员工邮件语言。"
 
-msgid "Language is optional; use locale codes such as cs_CZ, de_DE, or en_US. If omitted, the site language is used."
+msgid ""
+"Language is optional; use locale codes such as cs_CZ, de_DE, or en_US. If "
+"omitted, the site language is used."
 msgstr "language 为可选项；请使用 cs_CZ、de_DE 或 en_US 等 locale 代码。如未填写，将使用站点语言。"
 
 msgid "cleaner@example.com|unit,dates,guests|departure|cs_CZ|1"
 msgstr "cleaner@example.com|unit,dates,guests|departure|cs_CZ|1"
 
-msgid "One rule per line: email|fields|events|language|days_before. Fields control visible information; events control which emails are sent. The optional language controls staff email language."
-msgstr "每行一条规则：email|fields|events|language|days_before。fields 控制可见信息；events 控制发送哪些邮件。可选的 language 控制员工邮件语言。"
+msgid ""
+"One rule per line: email|fields|events|language|days_before. Fields control "
+"visible information; events control which emails are sent. The optional "
+"language controls staff email language."
+msgstr ""
+"每行一条规则：email|fields|events|language|days_before。fields 控制可见信息；events "
+"控制发送哪些邮件。可选的 language 控制员工邮件语言。"
 
-msgid "Days before is optional and applies to arrival/departure reminders; use 0 for the same day, 1 for one day before, 3 for three days before, etc."
+msgid ""
+"Days before is optional and applies to arrival/departure reminders; use 0 "
+"for the same day, 1 for one day before, 3 for three days before, etc."
 msgstr "days_before 为可选项，适用于到达/离开提醒；0 表示当天，1 表示提前一天，3 表示提前三天，依此类推。"
 
 msgid "Departure Reminder: %s"
@@ -2638,23 +2765,34 @@ msgid "Guests are arriving on %1$s for %2$s."
 msgstr "客人将于 %1$s 到达 %2$s。"
 
 #: includes/cpt.php
-msgid "Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title."
+msgid ""
+"Shows arrival instructions by matching an accommodation name from a URL "
+"parameter to the apartment title."
 msgstr "通过将 URL 参数中的住宿名称与公寓标题匹配来显示到达说明。"
 
 #: includes/cpt.php
-msgid "Use [vstrb_unit_arrival_instructions_by_name] on a public page when an external channel can only send the accommodation name in the URL."
-msgstr "当外部渠道只能在 URL 中发送住宿名称时，请在公开页面使用 [vstrb_unit_arrival_instructions_by_name]。"
+msgid ""
+"Use [vstrb_unit_arrival_instructions_by_name] on a public page when an "
+"external channel can only send the accommodation name in the URL."
+msgstr ""
+"当外部渠道只能在 URL 中发送住宿名称时，请在公开页面使用 [vstrb_unit_arrival_instructions_by_name]。"
 
 #: includes/cpt.php
-msgid "Shows arrival instructions by matching the accommodation URL parameter to an apartment title."
+msgid ""
+"Shows arrival instructions by matching the accommodation URL parameter to an"
+" apartment title."
 msgstr "通过将 URL 中的住宿参数与公寓标题匹配来显示到达说明。"
 
 #: includes/cpt.php
-msgid "Shows the apartment bank transfer instructions in Czech when available."
+msgid ""
+"Shows the apartment bank transfer instructions in Czech when available."
 msgstr "可用时以捷克语显示公寓银行转账说明。"
 
 #: includes/cpt.php
-msgid "These shortcodes display the saved apartment description, amenities, arrival instructions, or bank transfer instructions from the assigned content template and apartment-specific overrides."
+msgid ""
+"These shortcodes display the saved apartment description, amenities, arrival"
+" instructions, or bank transfer instructions from the assigned content "
+"template and apartment-specific overrides."
 msgstr "这些短代码会显示来自指定内容模板和公寓专属覆盖内容的已保存公寓描述、设施、到达说明或银行转账说明。"
 
 #: includes/cpt.php
@@ -2662,16 +2800,23 @@ msgid "Text shown when no unique apartment title is matched."
 msgstr "未匹配到唯一公寓标题时显示的文本。"
 
 #: includes/cpt.php
-msgid "Allow one unique partial match when the external channel sends a longer or shorter name."
+msgid ""
+"Allow one unique partial match when the external channel sends a longer or "
+"shorter name."
 msgstr "当外部渠道发送更长或更短的名称时，允许一个唯一的部分匹配。"
 
 #: includes/cpt.php
-msgid "GET parameter that contains the accommodation name. Default is unit_name."
+msgid ""
+"GET parameter that contains the accommodation name. Default is unit_name."
 msgstr "包含住宿名称的 GET 参数。默认值为 unit_name。"
 
 #: includes/cpt.php
-msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
-msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgid ""
+"vstrb_unit_description / vstrb_unit_amenities / "
+"vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgstr ""
+"vstrb_unit_description / vstrb_unit_amenities / "
+"vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
 
 #: includes/emails.php
 msgid "Payment Instructions"
@@ -2682,7 +2827,9 @@ msgid "Payment instructions"
 msgstr "付款说明"
 
 #: includes/shortcodes.php
-msgid "Booking was created, but bank transfer instructions are not configured. Please contact us."
+msgid ""
+"Booking was created, but bank transfer instructions are not configured. "
+"Please contact us."
 msgstr "预订已创建，但尚未配置银行转账说明。请联系我们。"
 
 #: includes/emails.php
@@ -2698,15 +2845,21 @@ msgid "If the card payment was not completed, use this link:"
 msgstr "如果银行卡付款未完成，请使用此链接:"
 
 #: includes/shortcodes.php
-msgid "Booking was created, but the card payment link could not be created. Please contact us."
+msgid ""
+"Booking was created, but the card payment link could not be created. Please "
+"contact us."
 msgstr "预订已创建，但无法创建银行卡付款链接。请联系我们。"
 
 #: includes/cpt.php
-msgid "Resolve the apartment from a URL parameter, useful for Booking.com links with [PROPERTY_NAME]."
+msgid ""
+"Resolve the apartment from a URL parameter, useful for Booking.com links "
+"with [PROPERTY_NAME]."
 msgstr "从 URL 参数解析公寓，适用于带有 [PROPERTY_NAME] 的 Booking.com 链接。"
 
 #: includes/cpt.php
-msgid "Guest registration form resolved from a Booking.com [PROPERTY_NAME] URL parameter."
+msgid ""
+"Guest registration form resolved from a Booking.com [PROPERTY_NAME] URL "
+"parameter."
 msgstr "根据 Booking.com [PROPERTY_NAME] URL 参数解析出的住客登记表。"
 
 #: includes/cpt.php
@@ -2714,31 +2867,47 @@ msgid "Text shown when no unique apartment is matched."
 msgstr "未匹配到唯一公寓时显示的文本。"
 
 #: includes/cpt.php
-msgid "Use [vstrb_unit_arrival_instructions_by_code] when you can put a stable apartment code into an external channel URL."
-msgstr "当可以在外部渠道 URL 中放入稳定的公寓代码时，请使用 [vstrb_unit_arrival_instructions_by_code]。"
+msgid ""
+"Use [vstrb_unit_arrival_instructions_by_code] when you can put a stable "
+"apartment code into an external channel URL."
+msgstr ""
+"当可以在外部渠道 URL 中放入稳定的公寓代码时，请使用 [vstrb_unit_arrival_instructions_by_code]。"
 
 #: includes/cpt.php
-msgid "Use [vstrb_unit_arrival_instructions_by_name] only when the external channel can send only an accommodation name; add that exact external name to the apartment aliases."
-msgstr "仅当外部渠道只能发送住宿名称时才使用 [vstrb_unit_arrival_instructions_by_name]；请将该准确的外部名称添加到公寓别名中。"
+msgid ""
+"Use [vstrb_unit_arrival_instructions_by_name] only when the external channel"
+" can send only an accommodation name; add that exact external name to the "
+"apartment aliases."
+msgstr ""
+"仅当外部渠道只能发送住宿名称时才使用 "
+"[vstrb_unit_arrival_instructions_by_name]；请将该准确的外部名称添加到公寓别名中。"
 
 #: includes/cpt.php
 msgid "GET parameter that contains the public code or accommodation name."
 msgstr "包含公共代码或住宿名称的 GET 参数。"
 
 #: includes/cpt.php
-msgid "Shows arrival instructions by matching a public apartment code from a URL parameter."
+msgid ""
+"Shows arrival instructions by matching a public apartment code from a URL "
+"parameter."
 msgstr "通过匹配 URL 参数中的公共公寓代码显示到达说明。"
 
 #: includes/cpt.php
-msgid "Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title or aliases."
+msgid ""
+"Shows arrival instructions by matching an accommodation name from a URL "
+"parameter to the apartment title or aliases."
 msgstr "通过将 URL 参数中的住宿名称与公寓标题或别名匹配来显示到达说明。"
 
 #: includes/cpt.php
-msgid "Shows arrival instructions by matching the unit_code URL parameter to a public apartment code."
+msgid ""
+"Shows arrival instructions by matching the unit_code URL parameter to a "
+"public apartment code."
 msgstr "通过将 unit_code URL 参数与公共公寓代码匹配来显示到达说明。"
 
 #: includes/cpt.php
-msgid "Shows arrival instructions by matching the accommodation URL parameter to an apartment title or alias."
+msgid ""
+"Shows arrival instructions by matching the accommodation URL parameter to an"
+" apartment title or alias."
 msgstr "通过将 accommodation URL 参数与公寓标题或别名匹配来显示到达说明。"
 
 #: includes/cpt.php
@@ -2746,7 +2915,9 @@ msgid "Public apartment code"
 msgstr "公共公寓代码"
 
 #: includes/cpt.php
-msgid "Use this stable code in external arrival-instruction links, for example ?unit_code=blue-house."
+msgid ""
+"Use this stable code in external arrival-instruction links, for example "
+"?unit_code=blue-house."
 msgstr "在外部到达说明链接中使用此稳定代码，例如 ?unit_code=blue-house。"
 
 #: includes/cpt.php
@@ -2754,7 +2925,9 @@ msgid "External accommodation names / aliases"
 msgstr "外部住宿名称 / 别名"
 
 #: includes/cpt.php
-msgid "One name per line. Used when an external channel sends its own accommodation name instead of your WordPress apartment title."
+msgid ""
+"One name per line. Used when an external channel sends its own accommodation"
+" name instead of your WordPress apartment title."
 msgstr "每行一个名称。当外部渠道发送自己的住宿名称而不是 WordPress 公寓标题时使用。"
 
 #: includes/admin.php includes/emails.php
@@ -2766,7 +2939,9 @@ msgid "Price offer saved and sent to the guest."
 msgstr "价格报价已保存并发送给客人。"
 
 #: includes/admin.php includes/emails.php
-msgid "Price offer was saved, but the email could not be sent. Check the guest email address."
+msgid ""
+"Price offer was saved, but the email could not be sent. Check the guest "
+"email address."
 msgstr "价格报价已保存，但无法发送电子邮件。请检查客人的电子邮件地址。"
 
 #: includes/admin.php includes/emails.php
@@ -2782,7 +2957,9 @@ msgid "Price offer"
 msgstr "价格报价"
 
 #: includes/admin.php includes/emails.php
-msgid "Generate a price from the current reservation dates, apply an optional one-time manual discount, and send the offer to the guest by email."
+msgid ""
+"Generate a price from the current reservation dates, apply an optional one-"
+"time manual discount, and send the offer to the guest by email."
 msgstr "根据当前预订日期生成价格，可选择应用一次性手动折扣，并通过电子邮件将报价发送给客人。"
 
 #: includes/admin.php includes/emails.php
@@ -2869,10 +3046,16 @@ msgstr "未找到价格报价。"
 msgid "Price offer link:"
 msgstr "价格报价链接："
 
-msgid "vstrb_unit_description / vstrb_unit_amenity_list / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
-msgstr "vstrb_unit_description / vstrb_unit_amenity_list / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgid ""
+"vstrb_unit_description / vstrb_unit_amenity_list / "
+"vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgstr ""
+"vstrb_unit_description / vstrb_unit_amenity_list / "
+"vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
 
-msgid "Select amenities available in this apartment. Labels can be translated globally in Bookings -> Amenities."
+msgid ""
+"Select amenities available in this apartment. Labels can be translated "
+"globally in Bookings -> Amenities."
 msgstr "选择此公寓可用的设施。标签可在“预订 -> 设施”中进行全局翻译。"
 
 msgid "Connectivity"
@@ -2890,7 +3073,9 @@ msgstr "类别"
 msgid "Safety"
 msgstr "安全"
 
-msgid "Removed the legacy `[vstrb_unit_amenities]` shortcode from the public shortcode list."
+msgid ""
+"Removed the legacy `[vstrb_unit_amenities]` shortcode from the public "
+"shortcode list."
 msgstr "已从公共 shortcode 列表中移除旧版 `[vstrb_unit_amenities]` shortcode。"
 
 msgid "Entertainment"
@@ -2908,32 +3093,46 @@ msgstr "户外"
 msgid "Rules"
 msgstr "规则"
 
-msgid "These shortcodes display the saved apartment description, translated amenity list, arrival instructions, or bank transfer instructions."
+msgid ""
+"These shortcodes display the saved apartment description, translated amenity"
+" list, arrival instructions, or bank transfer instructions."
 msgstr "这些 shortcode 显示已保存的公寓描述、已翻译的设施列表、到达说明或银行转账说明。"
 
-msgid "Added a translatable apartment amenities catalog with per-apartment amenity selection."
+msgid ""
+"Added a translatable apartment amenities catalog with per-apartment amenity "
+"selection."
 msgstr "新增可翻译的公寓设施目录，并支持按公寓选择设施。"
 
 msgid "Bedroom"
 msgstr "卧室"
 
-msgid "Expanded the default amenities catalog with TV, streaming platforms, game consoles, balcony, terrace, pool, sauna, parking, accessibility, family, kitchen, bathroom, safety, and outdoor equipment."
+msgid ""
+"Expanded the default amenities catalog with TV, streaming platforms, game "
+"consoles, balcony, terrace, pool, sauna, parking, accessibility, family, "
+"kitchen, bathroom, safety, and outdoor equipment."
 msgstr "扩展了默认设施目录，加入电视、流媒体平台、游戏主机、阳台、露台、泳池、桑拿、停车、无障碍、家庭、厨房、浴室、安全和户外设备。"
 
 msgid "Laundry"
 msgstr "洗衣"
 
-msgid "Manage a reusable amenities catalog (Wi-Fi, Netflix, parking, wellness, kitchen equipment, safety items, and more) and assign amenities per apartment."
+msgid ""
+"Manage a reusable amenities catalog (Wi-Fi, Netflix, parking, wellness, "
+"kitchen equipment, safety items, and more) and assign amenities per "
+"apartment."
 msgstr "管理可重复使用的设施目录（Wi‑Fi、Netflix、停车、康养、厨房设备、安全用品等），并为每个公寓分配设施。"
 
 #: includes/db.php amenity seed
 msgid "Kitchen"
 msgstr "厨房"
 
-msgid "Added `[vstrb_unit_amenity_list]` for displaying translated apartment amenities."
+msgid ""
+"Added `[vstrb_unit_amenity_list]` for displaying translated apartment "
+"amenities."
 msgstr "新增 `[vstrb_unit_amenity_list]` 用于显示已翻译的公寓设施。"
 
-msgid "Use the Amenities section in Basic Apartment Settings for the translated amenity list."
+msgid ""
+"Use the Amenities section in Basic Apartment Settings for the translated "
+"amenity list."
 msgstr "请使用公寓基本设置中的“设施”部分来管理翻译后的设施列表。"
 
 msgid "Edit Amenity"
@@ -3660,11 +3859,15 @@ msgid "YouTube Premium"
 msgstr "YouTube Premium"
 
 #: includes/shortcodes.php
-msgid "Arrival instructions are not available yet. They will be shown closer to your arrival date."
+msgid ""
+"Arrival instructions are not available yet. They will be shown closer to "
+"your arrival date."
 msgstr "抵达说明尚不可用。将在接近您的抵达日期时显示。"
 
 #: includes/cpt.php
-msgid "How many days before arrival the reservation matching shortcode may show arrival instructions. Use 0 for arrival day only."
+msgid ""
+"How many days before arrival the reservation matching shortcode may show "
+"arrival instructions. Use 0 for arrival day only."
 msgstr "预约匹配 shortcode 可在抵达前多少天显示抵达说明。使用 0 表示仅在抵达当天显示。"
 
 #: includes/cpt.php
@@ -3676,7 +3879,9 @@ msgid "Include payment details and generate invoice number"
 msgstr "包含付款信息并生成发票编号"
 
 #: includes/admin.php includes/emails.php
-msgid "Enable when you want to send bank/card payment details with this price offer. Leave disabled for a price-only offer."
+msgid ""
+"Enable when you want to send bank/card payment details with this price "
+"offer. Leave disabled for a price-only offer."
 msgstr "如果要在此报价中发送银行卡或银行转账付款信息，请启用。若仅发送价格报价，请保持禁用。"
 
 #: includes/admin.php includes/emails.php
@@ -3696,7 +3901,10 @@ msgid "The rule does not contain a supported booking notification event."
 msgstr "该规则不包含受支持的预订通知事件。"
 
 #: includes/admin.php
-msgid "Paste one staff rule to send a test email. Leave Booking ID empty to use the nearest matching upcoming booking. Test emails do not mark reminders as sent."
+msgid ""
+"Paste one staff rule to send a test email. Leave Booking ID empty to use the"
+" nearest matching upcoming booking. Test emails do not mark reminders as "
+"sent."
 msgstr "粘贴一条员工规则以发送测试邮件。留空预订 ID 时，将使用最近匹配的未来预订。测试邮件不会将提醒标记为已发送。"
 
 #: includes/emails.php
@@ -3704,11 +3912,15 @@ msgid "Test %1$s notification sent to %2$s for booking #%3$d."
 msgstr "预订 #%3$d 的测试 %1$s 通知已发送到 %2$s。"
 
 #: includes/emails.php
-msgid "Test notification could not be sent to %1$s for booking #%2$d. Check WordPress mail delivery/SMTP."
+msgid ""
+"Test notification could not be sent to %1$s for booking #%2$d. Check "
+"WordPress mail delivery/SMTP."
 msgstr "无法将预订 #%2$d 的测试通知发送到 %1$s。请检查 WordPress 邮件发送/SMTP。"
 
 #: includes/emails.php
-msgid "No matching booking was found for this test. Enter a booking ID or choose a rule whose reminder date matches an upcoming booking."
+msgid ""
+"No matching booking was found for this test. Enter a booking ID or choose a "
+"rule whose reminder date matches an upcoming booking."
 msgstr "未找到与此测试匹配的预订。请输入预订 ID，或选择提醒日期与未来预订匹配的规则。"
 
 #: includes/emails.php
@@ -3720,7 +3932,9 @@ msgid "Send test notification"
 msgstr "发送测试通知"
 
 #: includes/emails.php
-msgid "No valid staff access rule found. Use email|fields|events|language|days_before."
+msgid ""
+"No valid staff access rule found. Use "
+"email|fields|events|language|days_before."
 msgstr "未找到有效的员工访问规则。请使用 email|fields|events|language|days_before。"
 
 #: includes/admin.php
@@ -3796,7 +4010,9 @@ msgid "United States, Germany, Czech Republic..."
 msgstr "美国、德国、捷克共和国..."
 
 #: includes/admin.php
-msgid "Use any country or region. The optional country code is shown only in settings and helps keep records consistent."
+msgid ""
+"Use any country or region. The optional country code is shown only in "
+"settings and helps keep records consistent."
 msgstr "可使用任何国家或地区。可选的国家/地区代码仅在设置中显示，有助于保持记录一致。"
 
 #: includes/admin.php
@@ -3845,3 +4061,416 @@ msgstr "默认语言"
 
 msgid "Use system language"
 msgstr "使用系统语言"
+
+#: includes/content-generator.php
+msgid "%d error occurred."
+msgid_plural "%d errors occurred."
+msgstr[0] "发生 %d 个错误。"
+
+#: includes/content-generator.php
+msgid "%d new draft is ready."
+msgid_plural "%d new drafts are ready."
+msgstr[0] "%d 篇新草稿已准备好。"
+
+#: includes/content-generator.php
+msgid "%d new post was published."
+msgid_plural "%d new posts were published."
+msgstr[0] "已发布 %d 篇新文章。"
+
+#: includes/content-generator.php
+msgid "AI Post Generator"
+msgstr "AI 后置发生器"
+
+#: includes/content-generator.php
+msgid "AI content profile \"%s\" finished"
+msgstr "AI 内容简介“%s”完成"
+
+#: includes/content-generator.php
+msgid "AI generation profile"
+msgstr "AI一代简介"
+
+#: includes/content-generator.php
+msgid "AI generation profiles were saved and scheduled."
+msgstr "AI 生成配置文件已保存并计划。"
+
+#: includes/content-generator.php
+msgid "Add another profile"
+msgstr "添加另一个个人资料"
+
+#: includes/content-generator.php
+msgid "Add at least one URL or paste source text."
+msgstr "添加至少一个 URL 或粘贴源文本。"
+
+#: includes/content-generator.php
+msgid "Auto / no preference"
+msgstr "自动/无偏好"
+
+#: includes/content-generator.php
+msgid "Connector"
+msgstr "连接器"
+
+#: includes/content-generator.php
+msgid "Connector models"
+msgstr "连接器型号"
+
+#: includes/content-generator.php
+msgid "Content purpose"
+msgstr "内容目的"
+
+#: includes/content-generator.php
+msgid "Could not extract enough readable text from this URL."
+msgstr "无法从此 URL 中提取足够的可读文本。"
+
+#: includes/content-generator.php
+msgid "Create one useful summary post from the whole page or pasted text."
+msgstr "从整个页面或粘贴的文本创建一篇有用的摘要帖子。"
+
+#: includes/content-generator.php
+msgid "Create posts from articles"
+msgstr "从文章创建帖子"
+
+#: includes/content-generator.php
+msgid "Created post #%1$d: %2$s"
+msgstr "创建帖子#%1$d：%2$s"
+
+#: includes/content-generator.php
+msgid "Custom model ID"
+msgstr "自定义型号 ID"
+
+#: includes/content-generator.php
+msgid "Custom model ID:"
+msgstr "定制型号ID："
+
+#: includes/content-generator.php
+msgid "Custom prompt"
+msgstr "自定义提示"
+
+#: includes/content-generator.php
+msgid "Daily"
+msgstr "日常的"
+
+#: includes/content-generator.php
+msgid "Date"
+msgstr "日期"
+
+#: includes/content-generator.php
+msgid "Day of month"
+msgstr "一个月中的哪一天"
+
+#: includes/content-generator.php
+msgid "Default WordPress category"
+msgstr "默认 WordPress 类别"
+
+#: includes/content-generator.php
+msgid "Delete this profile"
+msgstr "删除此个人资料"
+
+#: includes/content-generator.php
+msgid "Draft"
+msgstr "草稿"
+
+#: includes/content-generator.php
+msgid "Enable automatic generation"
+msgstr "启用自动生成"
+
+#: includes/content-generator.php
+msgid ""
+"Enter one URL per line. In event mode, only concrete events are turned into "
+"posts; the source website itself is not summarized."
+msgstr "每行输入一个 URL。在事件模式下，只有具体的事件才会变成帖子；源网站本身没有总结。"
+
+#: includes/content-generator.php
+msgid ""
+"Example: Write in a friendly local tone, mention nearby attractions when "
+"supported by the source, and end with a short practical tip."
+msgstr "例如：用友好的当地语气写作，在消息来源支持的情况下提及附近的景点，并以简短的实用提示结束。"
+
+#: includes/content-generator.php
+msgid ""
+"Extract only concrete events, trips, concerts, festivals, workshops, dates, "
+"or offers from the source. Do not create a general website summary."
+msgstr "仅从源中提取具体的活动、旅行、音乐会、节日、研讨会、日期或优惠。不要创建一般性网站摘要。"
+
+#: includes/content-generator.php
+msgid "Find events and create posts"
+msgstr "查找活动并创建帖子"
+
+#: includes/content-generator.php
+msgid "Found %1$d separate items on %2$s."
+msgstr "在 %2$s 上找到了 %1$d 单独的项目。"
+
+#: includes/content-generator.php
+msgid "Friday"
+msgstr "星期五"
+
+#: includes/content-generator.php
+msgid "Generate posts"
+msgstr "生成帖子"
+
+#: includes/content-generator.php
+msgid ""
+"Generated posts will be assigned to this category. Leave default to use the "
+"normal WordPress post category behavior."
+msgstr "生成的帖子将分配到此类别。保留默认值以使用正常的 WordPress 帖子类别行为。"
+
+#: includes/content-generator.php
+msgid "Generation settings"
+msgstr "生成设置"
+
+#: includes/content-generator.php
+msgid "Languages"
+msgstr "语言"
+
+#: includes/content-generator.php
+msgid ""
+"Limits how many feed entries or linked articles can be generated from one "
+"source page in one run."
+msgstr "限制一次运行中可以从一个源页面生成的提要条目或链接文章的数量。"
+
+#: includes/content-generator.php
+msgid "Manual generation"
+msgstr "手动生成"
+
+#: includes/content-generator.php
+msgid "Max items per URL"
+msgstr "每个 URL 的最大物品数"
+
+#: includes/content-generator.php
+msgid "Monday"
+msgstr "周一"
+
+#: includes/content-generator.php
+msgid "Monthly"
+msgstr "每月"
+
+#: includes/content-generator.php
+msgid "New AI generation profile"
+msgstr "新一代 AI 型材"
+
+#: includes/content-generator.php
+msgid "Next run: %s"
+msgstr "下一次运行：%s"
+
+#: includes/content-generator.php
+msgid ""
+"No AI connectors were found. Configure AI providers in Settings -> "
+"Connectors."
+msgstr "未找到 AI 连接器。在“设置”->“连接器”中配置 AI 提供程序。"
+
+#: includes/content-generator.php
+msgid "No AI provider capable of text generation is connected in WordPress."
+msgstr "WordPress 中没有连接能够生成文本的 AI 提供程序。"
+
+#: includes/content-generator.php
+msgid "No concrete events were found in the pasted text."
+msgstr "在粘贴的文本中没有发现具体事件。"
+
+#: includes/content-generator.php
+msgid "No concrete events were found on %s. No website summary was generated."
+msgstr "在 %s 上没有发现具体事件。未生成网站摘要。"
+
+#: includes/content-generator.php
+msgid "No sources processed yet."
+msgstr "尚未处理任何来源。"
+
+#: includes/content-generator.php
+msgid "Notification email"
+msgstr "通知邮件"
+
+#: includes/content-generator.php
+msgid "Once monthly"
+msgstr "每月一次"
+
+#: includes/content-generator.php
+msgid "Once weekly"
+msgstr "每周一次"
+
+#: includes/content-generator.php
+msgid ""
+"Optional editorial instructions added to the selected content purpose. "
+"Source facts and structured JSON output rules still apply."
+msgstr "添加到所选内容目的的可选编辑说明。源事实和结构化 JSON 输出规则仍然适用。"
+
+#: includes/content-generator.php
+msgid ""
+"Optional style, audience, structure, or SEO instructions for this profile."
+msgstr "此配置文件的可选样式、受众、结构或 SEO 说明。"
+
+#: includes/content-generator.php
+msgid "Paste source text when you do not want to fetch content from a URL."
+msgstr "当您不想从 URL 获取内容时粘贴源文本。"
+
+#: includes/content-generator.php
+msgid "Pasted text is too short to generate a useful post."
+msgstr "粘贴的文本太短，无法生成有用的帖子。"
+
+#: includes/content-generator.php
+msgid "Post"
+msgstr "邮政"
+
+#: includes/content-generator.php
+msgid "Post category"
+msgstr "帖子类别"
+
+#: includes/content-generator.php
+msgid "Post status"
+msgstr "帖子状态"
+
+#: includes/content-generator.php
+msgid "Preferred model"
+msgstr "首选型号"
+
+#: includes/content-generator.php
+msgid "Price note"
+msgstr "价格备注"
+
+#: includes/content-generator.php
+msgid "Profile"
+msgstr "轮廓"
+
+#: includes/content-generator.php
+msgid "Profile name"
+msgstr "个人资料名称"
+
+#: includes/content-generator.php
+msgid "Profile: %s"
+msgstr "简介：%s"
+
+#: includes/content-generator.php
+msgid ""
+"Provider pricing changes over time. Verify final costs with the provider."
+msgstr "提供商的定价会随着时间的推移而变化。与提供商核实最终成本。"
+
+#: includes/content-generator.php
+msgid "Publish"
+msgstr "发布"
+
+#: includes/content-generator.php
+msgid "Recently processed sources"
+msgstr "最近处理的来源"
+
+#: includes/content-generator.php
+msgid "Saturday"
+msgstr "周六"
+
+#: includes/content-generator.php
+msgid "Save scheduled profiles"
+msgstr "保存预定的配置文件"
+
+#: includes/content-generator.php
+msgid "Schedule"
+msgstr "日程"
+
+#: includes/content-generator.php
+msgid "Scheduled AI generation profiles"
+msgstr "预定的 AI 生成配置文件"
+
+#: includes/content-generator.php
+msgid "See Anthropic pricing"
+msgstr "查看 Anthropic 定价"
+
+#: includes/content-generator.php
+msgid "See Google AI pricing"
+msgstr "查看 Google AI 定价"
+
+#: includes/content-generator.php
+msgid "See OpenAI pricing"
+msgstr "查看 OpenAI 定价"
+
+#: includes/content-generator.php
+msgid "Skipped duplicate source for %1$s. Existing post ID: %2$d"
+msgstr "跳过 %1$s 的重复源。现有帖子 ID：%2$d"
+
+#: includes/content-generator.php
+msgid "Source URLs"
+msgstr "来源 URL"
+
+#: includes/content-generator.php
+msgid "Source text"
+msgstr "源文本"
+
+#: includes/content-generator.php
+msgid "Summarize source page"
+msgstr "总结源页面"
+
+#: includes/content-generator.php
+msgid "Sunday"
+msgstr "星期日"
+
+#: includes/content-generator.php
+msgid "Test whether text generation is available."
+msgstr "测试文本生成是否可用。"
+
+#: includes/content-generator.php
+msgid "The AI event extraction response was not valid JSON."
+msgstr "AI 事件提取响应无效 JSON。"
+
+#: includes/content-generator.php
+msgid ""
+"The AI provider timed out. The OpenAI request timeout was increased for this"
+" feature, but the provider still did not answer in time. Try a shorter "
+"source text or generate fewer languages at once."
+msgstr "AI 提供程序超时。该功能增加了OpenAI请求超时，但提供商仍然没有及时回复。尝试较短的源文本或一次生成更少的语言。"
+
+#: includes/content-generator.php
+msgid "The AI response did not contain a usable title and content."
+msgstr "AI 响应不包含可用的标题和内容。"
+
+#: includes/content-generator.php
+msgid "The AI response was not valid structured JSON."
+msgstr "AI 响应不是有效的结构化 JSON。"
+
+#: includes/content-generator.php
+msgid ""
+"These are preferences passed to the WordPress AI Client. If a preferred "
+"model is not available, WordPress may use another compatible configured "
+"model."
+msgstr "这些是传递给 WordPress AI Client 的首选项。如果首选型号不可用，WordPress 可以使用其他兼容配置的型号。"
+
+#: includes/content-generator.php
+msgid ""
+"These instructions are added to this profile only. The generator still "
+"avoids unsupported facts and keeps the required WordPress post JSON format."
+msgstr "这些说明仅添加到此配置文件中。生成器仍然避免不受支持的事实，并保留所需的 WordPress 后 JSON 格式。"
+
+#: includes/content-generator.php
+msgid "Thursday"
+msgstr "周四"
+
+#: includes/content-generator.php
+msgid "Tuesday"
+msgstr "周二"
+
+#: includes/content-generator.php
+msgid "Turn each detected article or feed item into a separate post."
+msgstr "将每个检测到的文章或提要项目转换为单独的帖子。"
+
+#: includes/content-generator.php
+msgid "URL returned HTTP status %d."
+msgstr "URL 返回 HTTP 状态 %d。"
+
+#: includes/content-generator.php
+msgid "Wednesday"
+msgstr "周三"
+
+#: includes/content-generator.php
+msgid "Weekly"
+msgstr "每周"
+
+#: includes/content-generator.php
+msgid ""
+"WordPress AI Client is not available. This feature requires WordPress 7.0+ "
+"with a configured AI provider."
+msgstr "WordPress AI Client 不可用。此功能需要 WordPress 7.0+ 以及已配置的 AI 提供程序。"
+
+#: includes/content-generator.php
+msgid "WordPress AI text generation is available."
+msgstr "WordPress AI 文本生成可用。"
+
+#: includes/content-generator.php
+msgid "You do not have permission to access this page."
+msgstr "您没有访问此页面的权限。"
+
+#: includes/content-generator.php
+msgid "optional-model-id"
+msgstr "可选型号 ID"

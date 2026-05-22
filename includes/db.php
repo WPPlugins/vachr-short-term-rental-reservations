@@ -32,6 +32,7 @@ class VSTRB_DB {
 			'guest_registrations' => $p . 'vstrb_guest_registrations',
 			'invoices' => $p . 'vstrb_invoices',
 			'payments' => $p . 'vstrb_payments',
+			'ai_processed_sources' => $p . 'vstrb_ai_processed_sources',
 		];
 	}
 
@@ -45,6 +46,9 @@ class VSTRB_DB {
 		wp_clear_scheduled_hook('vstrb_ical_import_cron');
 		wp_clear_scheduled_hook('vstrb_arrival_instructions_cron');
 		wp_clear_scheduled_hook('vstrb_staff_departure_notifications_cron');
+		if (class_exists('VSTRB_Content_Generator')) {
+			VSTRB_Content_Generator::clear_scheduled_profiles();
+		}
 	}
 
 	public static function schedule_cron() {
@@ -56,6 +60,9 @@ class VSTRB_DB {
 		}
 		if (!wp_next_scheduled('vstrb_staff_departure_notifications_cron')) {
 			wp_schedule_event(time() + 900, 'daily', 'vstrb_staff_departure_notifications_cron');
+		}
+		if (class_exists('VSTRB_Content_Generator')) {
+			VSTRB_Content_Generator::reschedule_all_profiles();
 		}
 	}
 
@@ -359,6 +366,25 @@ class VSTRB_DB {
 			KEY status (status),
 			KEY provider_reference (provider_reference),
 			KEY gateway_session_id (gateway_session_id)
+		) $charset;";
+
+		$sql[] = "CREATE TABLE {$t['ai_processed_sources']} (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			source_hash CHAR(64) NOT NULL,
+			source_type VARCHAR(20) NOT NULL DEFAULT '',
+			source_ref TEXT NULL,
+			language VARCHAR(10) NOT NULL DEFAULT '',
+			post_id BIGINT UNSIGNED NULL,
+			post_title VARCHAR(255) NOT NULL DEFAULT '',
+			status VARCHAR(20) NOT NULL DEFAULT 'processed',
+			error_message TEXT NULL,
+			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+			updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+			PRIMARY KEY (id),
+			UNIQUE KEY source_hash (source_hash),
+			KEY post_id (post_id),
+			KEY language (language),
+			KEY status (status)
 		) $charset;";
 
 		foreach ($sql as $q) {

@@ -1,9 +1,4 @@
-﻿#: vachr-short-term-rental-reservations.php
-#: includes/cpt.php:120
-#: includes/cpt.php:121
-#: includes/cpt.php:260
-#: includes/admin.php:453
-﻿#
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Vachr Short-Term Rental Reservations\n"
@@ -15,6 +10,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Generator: POEdit\n"
 
 msgid "Bookings"
@@ -602,53 +598,107 @@ msgstr "Šablony obsahu apartmánu"
 msgid "How to use apartment content templates"
 msgstr "Jak používat šablony obsahu apartmánu"
 
-msgid "Create one or more reusable templates below for descriptions, amenities, and arrival instructions."
-msgstr "Vytvořte níže jednu nebo více znovupoužitelných šablon pro popisy, vybavení a instrukce k příjezdu."
+msgid ""
+"Create one or more reusable templates below for descriptions, amenities, and"
+" arrival instructions."
+msgstr ""
+"Vytvořte níže jednu nebo více znovupoužitelných šablon pro popisy, vybavení "
+"a instrukce k příjezdu."
 
-msgid "Create one or more reusable templates below for descriptions, amenities, arrival instructions, and bank transfer instructions."
-msgstr "Vytvořte níže jednu nebo více znovupoužitelných šablon pro popisy, vybavení, instrukce k příjezdu a pokyny k bankovnímu převodu."
+msgid ""
+"Create one or more reusable templates below for descriptions, amenities, "
+"arrival instructions, and bank transfer instructions."
+msgstr ""
+"Vytvořte níže jednu nebo více znovupoužitelných šablon pro popisy, vybavení,"
+" instrukce k příjezdu a pokyny k bankovnímu převodu."
 
-msgid "Use placeholders such as {{apartment_name}}, {{checkin_time}}, {{door_pin}}, or {{wifi_password}} inside template text."
-msgstr "V textu šablon používejte zástupné proměnné jako {{apartment_name}}, {{checkin_time}}, {{door_pin}} nebo {{wifi_password}}."
+msgid ""
+"Use placeholders such as {{apartment_name}}, {{checkin_time}}, {{door_pin}},"
+" or {{wifi_password}} inside template text."
+msgstr ""
+"V textu šablon používejte zástupné proměnné jako {{apartment_name}}, "
+"{{checkin_time}}, {{door_pin}} nebo {{wifi_password}}."
 
-msgid "Use placeholders such as {{apartment_name}}, {{invoice_number}}, {{payment_amount}}, {{payment_currency}}, {{door_pin}}, or {{wifi_password}} inside template text."
-msgstr "V textu šablon používejte zástupné proměnné jako {{apartment_name}}, {{invoice_number}}, {{payment_amount}}, {{payment_currency}}, {{door_pin}} nebo {{wifi_password}}."
+msgid ""
+"Use placeholders such as {{apartment_name}}, {{invoice_number}}, "
+"{{payment_amount}}, {{payment_currency}}, {{door_pin}}, or {{wifi_password}}"
+" inside template text."
+msgstr ""
+"V textu šablon používejte zástupné proměnné jako {{apartment_name}}, "
+"{{invoice_number}}, {{payment_amount}}, {{payment_currency}}, {{door_pin}} "
+"nebo {{wifi_password}}."
 
 msgid "Open Apartments"
 msgstr "Otevřít apartmány"
 
-msgid "Templates are shared; apartment placeholders and overrides are edited on each apartment."
-msgstr "Šablony jsou sdílené; zástupné proměnné a přepisy se upravují u každého apartmánu zvlášť."
+msgid ""
+"Templates are shared; apartment placeholders and overrides are edited on "
+"each apartment."
+msgstr ""
+"Šablony jsou sdílené; zástupné proměnné a přepisy se upravují u každého "
+"apartmánu zvlášť."
 
 msgid "Guest-facing Apartment Content"
 msgstr "Obsah viditelný pro hosty"
 
-msgid "Choose a shared template for reusable descriptions, amenities, and arrival instructions. Then fill only the apartment-specific overrides or private placeholders here."
-msgstr "Vyberte sdílenou šablonu pro opakovaně použitelné popisy, vybavení a instrukce k příjezdu. Potom zde vyplňte jen specifické přepisy nebo soukromé zástupné proměnné pro tento apartmán."
+msgid ""
+"Choose a shared template for reusable descriptions, amenities, and arrival "
+"instructions. Then fill only the apartment-specific overrides or private "
+"placeholders here."
+msgstr ""
+"Vyberte sdílenou šablonu pro opakovaně použitelné popisy, vybavení a "
+"instrukce k příjezdu. Potom zde vyplňte jen specifické přepisy nebo soukromé"
+" zástupné proměnné pro tento apartmán."
 
-msgid "Choose a shared template for reusable descriptions, amenities, arrival instructions, and bank transfer instructions. Then fill only the apartment-specific overrides or private placeholders here."
-msgstr "Vyberte sdílenou šablonu pro opakovaně použitelné popisy, vybavení, instrukce k příjezdu a pokyny k bankovnímu převodu. Potom zde vyplňte jen specifické přepisy nebo soukromé zástupné proměnné pro tento apartmán."
+msgid ""
+"Choose a shared template for reusable descriptions, amenities, arrival "
+"instructions, and bank transfer instructions. Then fill only the apartment-"
+"specific overrides or private placeholders here."
+msgstr ""
+"Vyberte sdílenou šablonu pro opakovaně použitelné popisy, vybavení, "
+"instrukce k příjezdu a pokyny k bankovnímu převodu. Potom zde vyplňte jen "
+"specifické přepisy nebo soukromé zástupné proměnné pro tento apartmán."
 
 msgid "Create or edit shared templates in Bookings -> Apartment Content."
-msgstr "Vytvářejte nebo upravujte sdílené šablony v Rezervace -> Obsah apartmánu."
+msgstr ""
+"Vytvářejte nebo upravujte sdílené šablony v Rezervace -> Obsah apartmánu."
 
 msgid "Assign a template below for this apartment."
 msgstr "Níže tomuto apartmánu přiřaďte šablonu."
 
-msgid "Open an apartment and assign the template in the Guest-facing Apartment Content section."
-msgstr "Otevřete apartmán a přiřaďte mu šablonu v sekci Obsah viditelný pro hosty."
+msgid ""
+"Open an apartment and assign the template in the Guest-facing Apartment "
+"Content section."
+msgstr ""
+"Otevřete apartmán a přiřaďte mu šablonu v sekci Obsah viditelný pro hosty."
 
-msgid "Add custom placeholders such as door_pin or wifi_password for values unique to this apartment."
-msgstr "Přidejte vlastní zástupné proměnné jako door_pin nebo wifi_password pro hodnoty jedinečné pro tento apartmán."
+msgid ""
+"Add custom placeholders such as door_pin or wifi_password for values unique "
+"to this apartment."
+msgstr ""
+"Přidejte vlastní zástupné proměnné jako door_pin nebo wifi_password pro "
+"hodnoty jedinečné pro tento apartmán."
 
-msgid "Fill language override text only when this apartment should differ from the shared template."
-msgstr "Texty přepisů podle jazyka vyplňte jen tehdy, když se má tento apartmán lišit od sdílené šablony."
+msgid ""
+"Fill language override text only when this apartment should differ from the "
+"shared template."
+msgstr ""
+"Texty přepisů podle jazyka vyplňte jen tehdy, když se má tento apartmán "
+"lišit od sdílené šablony."
 
-msgid "If one apartment needs different wording, fill an apartment-specific language override there. Overrides have priority over the template."
-msgstr "Pokud jeden apartmán potřebuje jiné znění, vyplňte zde přepis podle jazyka přímo pro tento apartmán. Tyto přepisy mají přednost před šablonou."
+msgid ""
+"If one apartment needs different wording, fill an apartment-specific "
+"language override there. Overrides have priority over the template."
+msgstr ""
+"Pokud jeden apartmán potřebuje jiné znění, vyplňte zde přepis podle jazyka "
+"přímo pro tento apartmán. Tyto přepisy mají přednost před šablonou."
 
-msgid "For private values such as door PINs or Wi-Fi passwords, define custom placeholders in the apartment editor, not in the shared template."
-msgstr "Pro soukromé hodnoty, jako je PIN ke dveřím nebo heslo k Wi-Fi, definujte vlastní zástupné proměnné v editoru apartmánu, ne ve sdílené šabloně."
+msgid ""
+"For private values such as door PINs or Wi-Fi passwords, define custom "
+"placeholders in the apartment editor, not in the shared template."
+msgstr ""
+"Pro soukromé hodnoty, jako je PIN ke dveřím nebo heslo k Wi-Fi, definujte "
+"vlastní zástupné proměnné v editoru apartmánu, ne ve sdílené šabloně."
 
 msgid "Manage Apartment Content Templates"
 msgstr "Spravovat šablony obsahu apartmánu"
@@ -656,8 +706,16 @@ msgstr "Spravovat šablony obsahu apartmánu"
 msgid "Template Placeholders"
 msgstr "Zástupné proměnné šablony"
 
-msgid "Use placeholders in templates and apartment texts as {{placeholder_key}}. Built-in keys include {{apartment_name}}, {{checkin_time}}, {{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, {{guest_name}}, {{date_from}}, and {{date_to}}."
-msgstr "V šablonách a textech apartmánu používejte zástupné proměnné jako {{placeholder_key}}. Vestavěné klíče zahrnují {{apartment_name}}, {{checkin_time}}, {{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, {{guest_name}}, {{date_from}} a {{date_to}}."
+msgid ""
+"Use placeholders in templates and apartment texts as {{placeholder_key}}. "
+"Built-in keys include {{apartment_name}}, {{checkin_time}}, "
+"{{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, "
+"{{guest_name}}, {{date_from}}, and {{date_to}}."
+msgstr ""
+"V šablonách a textech apartmánu používejte zástupné proměnné jako "
+"{{placeholder_key}}. Vestavěné klíče zahrnují {{apartment_name}}, "
+"{{checkin_time}}, {{checkout_time}}, {{capacity}}, {{site_name}}, "
+"{{booking_id}}, {{guest_name}}, {{date_from}} a {{date_to}}."
 
 msgid "Template ID"
 msgstr "ID šablony"
@@ -701,11 +759,19 @@ msgstr "Odeslat tolik dní před příjezdem"
 msgid "Legacy / default text"
 msgstr "Záložní / výchozí text"
 
-msgid "Templates can be assigned to multiple apartments. Apartment-specific multilingual text overrides the selected template."
-msgstr "Šablony lze přiřadit více apartmánům. Vícejazyčný text nastavený přímo u apartmánu má přednost před vybranou šablonou."
+msgid ""
+"Templates can be assigned to multiple apartments. Apartment-specific "
+"multilingual text overrides the selected template."
+msgstr ""
+"Šablony lze přiřadit více apartmánům. Vícejazyčný text nastavený přímo u "
+"apartmánu má přednost před vybranou šablonou."
 
-msgid "Choose an optional global template and override any language directly for this apartment."
-msgstr "Vyberte volitelnou globální šablonu a pro tento apartmán případně přepište libovolný jazyk přímo zde."
+msgid ""
+"Choose an optional global template and override any language directly for "
+"this apartment."
+msgstr ""
+"Vyberte volitelnou globální šablonu a pro tento apartmán případně přepište "
+"libovolný jazyk přímo zde."
 
 msgid "Arrival Instructions: %s"
 msgstr "Instrukce k příjezdu: %s"
@@ -1174,8 +1240,10 @@ msgid "Blur"
 msgstr "Rozmazání"
 
 msgid "Spread (Note: Text shadow might not support spread in all browsers)"
-msgstr "Roztažení (Poznámka: textový stín nemusí podporovat roztažení ve všech prohlížečích)"
-"Rozsah (Poznámka: Stín textu nemusí podporovat rozsah ve všech prohlížečích)"
+msgstr ""
+"Roztažení (Poznámka: textový stín nemusí podporovat roztažení ve všech "
+"prohlížečích)Rozsah (Poznámka: Stín textu nemusí podporovat rozsah ve všech "
+"prohlížečích)"
 
 msgid "Applies a shadow to the numbers (dates) inside the calendar."
 msgstr "Aplikuje stín na čísla (data) uvnitř kalendáře."
@@ -1195,7 +1263,8 @@ msgstr "Styling pro čísla dnů v mřížce kalendáře."
 msgid "Calendar Labels Font"
 msgstr "Písmo popisků kalendáře"
 
-msgid "Styling for the 'Available', 'Occupied', etc. labels below the calendar."
+msgid ""
+"Styling for the 'Available', 'Occupied', etc. labels below the calendar."
 msgstr "Styling pro popisky „Volno“, „Obsazeno“ atd. pod kalendářem."
 
 msgid "Section Headings"
@@ -1246,8 +1315,12 @@ msgstr "Vzhled"
 msgid "Booking Received: %s"
 msgstr "Rezervace přijata: %s"
 
-msgid "We received your booking request. We look forward to your visit and will contact you soon."
-msgstr "Obdrželi jsme vaši žádost o rezervaci. Těšíme se na vaši návštěvu a brzy vás budeme kontaktovat."
+msgid ""
+"We received your booking request. We look forward to your visit and will "
+"contact you soon."
+msgstr ""
+"Obdrželi jsme vaši žádost o rezervaci. Těšíme se na vaši návštěvu a brzy vás"
+" budeme kontaktovat."
 
 msgid "%1$s to %2$s"
 msgstr "%1$s až %2$s"
@@ -1971,8 +2044,12 @@ msgstr "Bankovní převod"
 msgid "Bank Transfer Instructions"
 msgstr "Pokyny k bankovnímu převodu"
 
-msgid "Shown to guests after choosing bank transfer. Supports placeholders such as {{invoice_number}}, {{payment_amount}}, and {{payment_currency}}."
-msgstr "Zobrazí se hostům po zvolení bankovního převodu. Podporuje zástupné proměnné jako {{invoice_number}}, {{payment_amount}} a {{payment_currency}}."
+msgid ""
+"Shown to guests after choosing bank transfer. Supports placeholders such as "
+"{{invoice_number}}, {{payment_amount}}, and {{payment_currency}}."
+msgstr ""
+"Zobrazí se hostům po zvolení bankovního převodu. Podporuje zástupné proměnné"
+" jako {{invoice_number}}, {{payment_amount}} a {{payment_currency}}."
 
 msgid "Bank Webhook Token"
 msgstr "Token bankovního webhooku"
@@ -2047,8 +2124,10 @@ msgid "Open Stripe Dashboard -> Developers -> Webhooks -> Add endpoint."
 msgstr "Otevřete Stripe Dashboard -> Vývojáři -> Webhooks -> Přidat endpoint."
 
 msgid "Optional. Leave empty to use current booking page URL."
-msgstr "Volitelné. Nechte prázdné pro použití aktuální URL rezervační stránky."
-"Volitelné. Nechte prázdné pro použití aktuální URL rezervační stránky."
+msgstr ""
+"Volitelné. Nechte prázdné pro použití aktuální URL rezervační "
+"stránky.Volitelné. Nechte prázdné pro použití aktuální URL rezervační "
+"stránky."
 
 msgid "Paid At"
 msgstr "Zaplaceno dne"
@@ -2144,16 +2223,19 @@ msgid "Unable to save invoice."
 msgstr "Fakturu se nepodařilo uložit."
 
 msgid "Use shortcode attributes to enable/disable payment methods per form."
-msgstr "Pomocí atributů shortcodu zapněte/vypněte platební metody pro jednotlivé formuláře."
-"Pomocí atributů shortcodu můžete povolit/zakázat platební metody pro "
-"formulář."
+msgstr ""
+"Pomocí atributů shortcodu zapněte/vypněte platební metody pro jednotlivé "
+"formuláře.Pomocí atributů shortcodu můžete povolit/zakázat platební metody "
+"pro formulář."
 
 msgid "Invoice Prefix"
 msgstr "Prefix faktury"
 
 msgid "Used as {prefix} in invoice number format. Example: INV- or 2026-."
-msgstr "Používá se jako {prefix} ve formátu čísla faktury. Příklad: INV- nebo 2026-."
-"Použito jako {prefix} ve formátu čísla faktury. Příklad: INV- nebo 2026-."
+msgstr ""
+"Používá se jako {prefix} ve formátu čísla faktury. Příklad: INV- nebo "
+"2026-.Použito jako {prefix} ve formátu čísla faktury. Příklad: INV- nebo "
+"2026-."
 
 msgid "Invoice Number Format"
 msgstr "Formát čísla faktury"
@@ -2256,16 +2338,24 @@ msgid "Include Refundable Deposit in Online Payment"
 msgstr "Zahrnout vratnou zálohu do online platby"
 
 #: includes/admin.php
-msgid "When enabled, card and bank transfer payments are charged including refundable deposit."
-msgstr "Pokud je zapnuto, platba kartou a bankovním převodem se účtuje včetně vratné zálohy."
+msgid ""
+"When enabled, card and bank transfer payments are charged including "
+"refundable deposit."
+msgstr ""
+"Pokud je zapnuto, platba kartou a bankovním převodem se účtuje včetně vratné"
+" zálohy."
 
 #: includes/admin.php
 msgid "All apartments (global)"
 msgstr "Všechny apartmány (globální)"
 
 #: includes/admin.php
-msgid "Choose All apartments to create a global rate. Apartment-specific matching rates override global rates."
-msgstr "Zvolte Všechny apartmány pro vytvoření globálního ceníku. Pravidla konkrétního apartmánu mají přednost před globálními pravidly."
+msgid ""
+"Choose All apartments to create a global rate. Apartment-specific matching "
+"rates override global rates."
+msgstr ""
+"Zvolte Všechny apartmány pro vytvoření globálního ceníku. Pravidla "
+"konkrétního apartmánu mají přednost před globálními pravidly."
 
 #: includes/admin.php
 msgid "All apartments"
@@ -2305,7 +2395,9 @@ msgstr "Apartmán se nepodařilo naklonovat."
 
 #: includes/cpt.php
 msgid "Apartment cloned as a draft. Review it and publish when ready."
-msgstr "Apartmán byl naklonován jako koncept. Zkontrolujte ho a publikujte, až bude připravený."
+msgstr ""
+"Apartmán byl naklonován jako koncept. Zkontrolujte ho a publikujte, až bude "
+"připravený."
 
 #: includes/admin.php
 msgid "Disable"
@@ -2325,7 +2417,9 @@ msgstr "Skupina ceníku byla vypnuta."
 
 #: includes/admin.php
 msgid "Rate group cloned as disabled. Edit it and enable it when ready."
-msgstr "Skupina ceníku byla naklonována jako vypnutá. Upravte ji a zapněte, až bude připravena."
+msgstr ""
+"Skupina ceníku byla naklonována jako vypnutá. Upravte ji a zapněte, až bude "
+"připravena."
 
 #: includes/admin.php includes/cpt.php
 msgid "copy"
@@ -2336,8 +2430,12 @@ msgid "Closed / Not Available Periods"
 msgstr "Uzavřené / nedostupné období"
 
 #: includes/cpt.php includes/shortcodes.php
-msgid "Use these rules for seasons when the apartment cannot be rented, for example winter closure."
-msgstr "Tato pravidla použijte pro období, kdy apartmán nelze pronajmout, například zimní uzavírka."
+msgid ""
+"Use these rules for seasons when the apartment cannot be rented, for example"
+" winter closure."
+msgstr ""
+"Tato pravidla použijte pro období, kdy apartmán nelze pronajmout, například "
+"zimní uzavírka."
 
 #: includes/cpt.php includes/shortcodes.php
 msgid "Specific date ranges"
@@ -2352,8 +2450,12 @@ msgid "Recurring day ranges every year"
 msgstr "Opakované rozsahy dnů každý rok"
 
 #: includes/cpt.php includes/shortcodes.php
-msgid "Enter month and day as MM-DD, for example 12-20 to 03-15. Ranges may cross New Year."
-msgstr "Zadejte měsíc a den jako MM-DD, například 12-20 až 03-15. Rozsahy mohou přecházet přes Nový rok."
+msgid ""
+"Enter month and day as MM-DD, for example 12-20 to 03-15. Ranges may cross "
+"New Year."
+msgstr ""
+"Zadejte měsíc a den jako MM-DD, například 12-20 až 03-15. Rozsahy mohou "
+"přecházet přes Nový rok."
 
 #: includes/cpt.php includes/shortcodes.php
 msgid "Closed"
@@ -2416,8 +2518,12 @@ msgid "1.5., 8.5., 24.12.-26.12."
 msgstr "1.5., 8.5., 24.12.-26.12."
 
 #: includes/admin.php
-msgid "Use day.month dates without a year. Separate multiple dates or ranges with commas or new lines."
-msgstr "Použijte data ve formátu den.měsíc bez roku. Více dat nebo rozsahů oddělte čárkami nebo novými řádky."
+msgid ""
+"Use day.month dates without a year. Separate multiple dates or ranges with "
+"commas or new lines."
+msgstr ""
+"Použijte data ve formátu den.měsíc bez roku. Více dat nebo rozsahů oddělte "
+"čárkami nebo novými řádky."
 
 #: includes/admin.php
 msgid "Weekdays:"
@@ -2428,20 +2534,35 @@ msgid "Annual dates:"
 msgstr "Roční data:"
 
 #: includes/cpt.php
-msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions"
-msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions"
+msgid ""
+"vstrb_unit_description / vstrb_unit_amenities / "
+"vstrb_unit_arrival_instructions"
+msgstr ""
+"vstrb_unit_description / vstrb_unit_amenities / "
+"vstrb_unit_arrival_instructions"
 
 #: includes/cpt.php
-msgid "Language code for apartment content (e.g. cs, de, en or cs_CZ). If omitted, the site language is used."
-msgstr "Kód jazyka pro obsah apartmánu (např. cs, de, en nebo cs_CZ). Pokud není vyplněn, použije se jazyk webu."
+msgid ""
+"Language code for apartment content (e.g. cs, de, en or cs_CZ). If omitted, "
+"the site language is used."
+msgstr ""
+"Kód jazyka pro obsah apartmánu (např. cs, de, en nebo cs_CZ). Pokud není "
+"vyplněn, použije se jazyk webu."
 
 #: includes/cpt.php
-msgid "These shortcodes display the saved apartment description, amenities, or arrival instructions from the assigned content template and apartment-specific overrides."
-msgstr "Tyto shortcody zobrazí uložený popis apartmánu, vybavení nebo pokyny k příjezdu z přiřazené šablony obsahu a z úprav pro konkrétní apartmán."
+msgid ""
+"These shortcodes display the saved apartment description, amenities, or "
+"arrival instructions from the assigned content template and apartment-"
+"specific overrides."
+msgstr ""
+"Tyto shortcody zobrazí uložený popis apartmánu, vybavení nebo pokyny k "
+"příjezdu z přiřazené šablony obsahu a z úprav pro konkrétní apartmán."
 
 #: includes/cpt.php
-msgid "Apartment-specific text has priority over the selected shared template."
-msgstr "Text pro konkrétní apartmán má přednost před vybranou sdílenou šablonou."
+msgid ""
+"Apartment-specific text has priority over the selected shared template."
+msgstr ""
+"Text pro konkrétní apartmán má přednost před vybranou sdílenou šablonou."
 
 #: includes/cpt.php
 msgid "Shows the apartment description in Czech when available."
@@ -2460,8 +2581,12 @@ msgid "Frontend shortcodes for this apartment"
 msgstr "Frontend shortcody pro tento apartmán"
 
 #: includes/cpt.php
-msgid "Use these examples on pages where you want to show the saved apartment content. Add language=\"CODE\" to force a specific language."
-msgstr "Tyto příklady použijte na stránkách, kde chcete zobrazit uložený obsah apartmánu. Přidejte language=\"CODE\", pokud chcete vynutit konkrétní jazyk."
+msgid ""
+"Use these examples on pages where you want to show the saved apartment "
+"content. Add language=\"CODE\" to force a specific language."
+msgstr ""
+"Tyto příklady použijte na stránkách, kde chcete zobrazit uložený obsah "
+"apartmánu. Přidejte language=\"CODE\", pokud chcete vynutit konkrétní jazyk."
 
 #: includes/admin.php
 msgid "Notifications"
@@ -2476,8 +2601,14 @@ msgid "cleaner@example.com"
 msgstr "uklizecka@example.com"
 
 #: includes/admin.php
-msgid "Optional. One email per line or separated by commas. These recipients receive only apartment, stay dates, and guest count for new bookings and guest registrations. Prices and guest contact details are not included."
-msgstr "Volitelné. Jeden e-mail na řádek nebo oddělený čárkami. Tito příjemci dostanou u nových rezervací a registrací hostů pouze apartmán, termín pobytu a počet hostů. Ceny ani kontaktní údaje hosta se neposílají."
+msgid ""
+"Optional. One email per line or separated by commas. These recipients "
+"receive only apartment, stay dates, and guest count for new bookings and "
+"guest registrations. Prices and guest contact details are not included."
+msgstr ""
+"Volitelné. Jeden e-mail na řádek nebo oddělený čárkami. Tito příjemci "
+"dostanou u nových rezervací a registrací hostů pouze apartmán, termín pobytu"
+" a počet hostů. Ceny ani kontaktní údaje hosta se neposílají."
 
 #: includes/emails.php
 msgid "Guests:"
@@ -2492,12 +2623,21 @@ msgid "cleaner@example.com|unit,dates,guests"
 msgstr "uklizecka@example.com|unit,dates,guests"
 
 #: includes/admin.php
-msgid "One rule per line: email|fields. These fields control both email notifications and the staff shortcode."
-msgstr "Jedno pravidlo na řádek: email|pole. Tato pole řídí e-mailová upozornění i provozní shortcode."
+msgid ""
+"One rule per line: email|fields. These fields control both email "
+"notifications and the staff shortcode."
+msgstr ""
+"Jedno pravidlo na řádek: email|pole. Tato pole řídí e-mailová upozornění i "
+"provozní shortcode."
 
 #: includes/admin.php
-msgid "Available fields: unit, dates, guests, status, source, customer, contact, price, note, booking_reference, guest_names. Use \"all\" to allow everything."
-msgstr "Dostupná pole: unit, dates, guests, status, source, customer, contact, price, note, booking_reference, guest_names. Hodnota „all“ povolí vše."
+msgid ""
+"Available fields: unit, dates, guests, status, source, customer, contact, "
+"price, note, booking_reference, guest_names. Use \"all\" to allow "
+"everything."
+msgstr ""
+"Dostupná pole: unit, dates, guests, status, source, customer, contact, "
+"price, note, booking_reference, guest_names. Hodnota „all“ povolí vše."
 
 #: includes/admin.php
 msgid "Staff page shortcode example:"
@@ -2520,8 +2660,12 @@ msgid "Guests are checking out tomorrow for %s."
 msgstr "Zítra odjíždějí hosté z %s."
 
 #: includes/admin.php includes/emails.php
-msgid "Available events: new_booking, registration, arrival, departure, ical_cancelled. Use \"all\" to receive every staff email."
-msgstr "Dostupné události: new_booking, registration, arrival, departure, ical_cancelled. Hodnota „all“ znamená všechny provozní e-maily."
+msgid ""
+"Available events: new_booking, registration, arrival, departure, "
+"ical_cancelled. Use \"all\" to receive every staff email."
+msgstr ""
+"Dostupné události: new_booking, registration, arrival, departure, "
+"ical_cancelled. Hodnota „all“ znamená všechny provozní e-maily."
 
 #: includes/emails.php
 msgid "iCal Reservation Cancelled: %s"
@@ -2548,74 +2692,105 @@ msgid "cleaner@example.com|unit,dates,guests|departure"
 msgstr "uklizecka@example.com|unit,dates,guests|departure"
 
 #: includes/admin.php includes/emails.php
-msgid "One rule per line: email|fields|events. Fields control visible information; events control which emails are sent. The staff shortcode uses the fields part."
-msgstr "Jedno pravidlo na řádek: email|pole|události. Pole určují viditelné informace; události určují, které e-maily se posílají. Provozní shortcode používá část s poli."
+msgid ""
+"One rule per line: email|fields|events. Fields control visible information; "
+"events control which emails are sent. The staff shortcode uses the fields "
+"part."
+msgstr ""
+"Jedno pravidlo na řádek: email|pole|události. Pole určují viditelné "
+"informace; události určují, které e-maily se posílají. Provozní shortcode "
+"používá část s poli."
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Mollie Webhook URL"
 msgstr "Mollie Webhook URL"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
-msgid "Seasonal prices (Christmas, New Year, weekend...) can be set in the \"Apartments -> Rates\" menu."
-msgstr "Sezónní ceny (Vánoce, Nový rok, víkend...) lze nastavit v menu „Apartmány -> Ceník“."
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
+msgid ""
+"Seasonal prices (Christmas, New Year, weekend...) can be set in the "
+"\"Apartments -> Rates\" menu."
+msgstr ""
+"Sezónní ceny (Vánoce, Nový rok, víkend...) lze nastavit v menu „Apartmány ->"
+" Ceník“."
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "You do not have sufficient permissions to access this page."
 msgstr "Nemáte dostatečná oprávnění pro přístup na tuto stránku."
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Stay To"
 msgstr "Pobyt do"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Reference:"
 msgstr "Odkaz:"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Default template"
 msgstr "Výchozí šablona"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
-msgid "Shows the booking form in USD with Stripe, Mollie, bank transfer, and cash payments enabled, displayed as a one-column grid for 3 months."
-msgstr "Zobrazí rezervační formulář v USD s povoleným Stripe, Mollie, bankovním převodem a platbou v hotovosti, jako jednosloupcovou mřížku na 3 měsíce."
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
+msgid ""
+"Shows the booking form in USD with Stripe, Mollie, bank transfer, and cash "
+"payments enabled, displayed as a one-column grid for 3 months."
+msgstr ""
+"Zobrazí rezervační formulář v USD s povoleným Stripe, Mollie, bankovním "
+"převodem a platbou v hotovosti, jako jednosloupcovou mřížku na 3 měsíce."
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Mollie Success URL"
 msgstr "Mollie URL po úspěchu"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Stay From"
 msgstr "Pobyt od"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Template"
 msgstr "Šablona"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Showing guest registrations for booking #%d"
 msgstr "Zobrazují se registrace hostů pro rezervaci č. %d"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "State"
 msgstr "Stát"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Gateway:"
 msgstr "Brána:"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Templates saved."
 msgstr "Šablony uloženy."
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Payment card (Mollie)"
 msgstr "Platební karta (Mollie)"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Enable credit card payments via Mollie."
 msgstr "Povolit platby kartou přes Mollie."
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Export to CSV"
 msgstr "Exportovat do CSV"
 
@@ -2626,20 +2801,40 @@ msgstr "hosté"
 msgid "cleaner@example.com|unit,dates,guests|departure|cs_CZ"
 msgstr "uklizecka@example.com|unit,dates,guests|departure|cs_CZ"
 
-msgid "One rule per line: email|fields|events|language. Fields control visible information; events control which emails are sent. The optional language controls staff email language."
-msgstr "Jedno pravidlo na radek: email|fields|events|language. Pole urcuji viditelne informace; udalosti urcuji, ktere e-maily se posilaji. Volitelny jazyk urcuje jazyk provoznich e-mailu."
+msgid ""
+"One rule per line: email|fields|events|language. Fields control visible "
+"information; events control which emails are sent. The optional language "
+"controls staff email language."
+msgstr ""
+"Jedno pravidlo na radek: email|fields|events|language. Pole urcuji viditelne"
+" informace; udalosti urcuji, ktere e-maily se posilaji. Volitelny jazyk "
+"urcuje jazyk provoznich e-mailu."
 
-msgid "Language is optional; use locale codes such as cs_CZ, de_DE, or en_US. If omitted, the site language is used."
-msgstr "Jazyk je volitelny; pouzijte kody locale jako cs_CZ, de_DE nebo en_US. Pokud neni vyplnen, pouzije se jazyk webu."
+msgid ""
+"Language is optional; use locale codes such as cs_CZ, de_DE, or en_US. If "
+"omitted, the site language is used."
+msgstr ""
+"Jazyk je volitelny; pouzijte kody locale jako cs_CZ, de_DE nebo en_US. Pokud"
+" neni vyplnen, pouzije se jazyk webu."
 
 msgid "cleaner@example.com|unit,dates,guests|departure|cs_CZ|1"
 msgstr "uklizecka@example.com|unit,dates,guests|departure|cs_CZ|1"
 
-msgid "One rule per line: email|fields|events|language|days_before. Fields control visible information; events control which emails are sent. The optional language controls staff email language."
-msgstr "Jedno pravidlo na radek: email|fields|events|language|days_before. Pole urcuji viditelne informace; udalosti urcuji, ktere e-maily se posilaji. Volitelny jazyk urcuje jazyk provoznich e-mailu."
+msgid ""
+"One rule per line: email|fields|events|language|days_before. Fields control "
+"visible information; events control which emails are sent. The optional "
+"language controls staff email language."
+msgstr ""
+"Jedno pravidlo na radek: email|fields|events|language|days_before. Pole "
+"urcuji viditelne informace; udalosti urcuji, ktere e-maily se posilaji. "
+"Volitelny jazyk urcuje jazyk provoznich e-mailu."
 
-msgid "Days before is optional and applies to arrival/departure reminders; use 0 for the same day, 1 for one day before, 3 for three days before, etc."
-msgstr "Pocet dni dopredu je volitelny a plati pro upozorneni na prijezd/odjezd; pouzijte 0 pro stejny den, 1 pro den predem, 3 pro tri dny predem atd."
+msgid ""
+"Days before is optional and applies to arrival/departure reminders; use 0 "
+"for the same day, 1 for one day before, 3 for three days before, etc."
+msgstr ""
+"Pocet dni dopredu je volitelny a plati pro upozorneni na prijezd/odjezd; "
+"pouzijte 0 pro stejny den, 1 pro den predem, 3 pro tri dny predem atd."
 
 msgid "Departure Reminder: %s"
 msgstr "Pripomenuti odjezdu: %s"
@@ -2654,48 +2849,94 @@ msgid "Guests are arriving on %1$s for %2$s."
 msgstr "Hoste prijizdeji dne %1$s do %2$s."
 
 #: includes/cpt.php
-msgid "Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title."
-msgstr "Zobrazí instrukce k příjezdu podle shody názvu ubytování z parametru URL s názvem apartmánu."
+msgid ""
+"Shows arrival instructions by matching an accommodation name from a URL "
+"parameter to the apartment title."
+msgstr ""
+"Zobrazí instrukce k příjezdu podle shody názvu ubytování z parametru URL s "
+"názvem apartmánu."
 
 #: includes/cpt.php
-msgid "Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title or aliases."
-msgstr "Zobrazí instrukce k příjezdu podle shody názvu ubytování z parametru URL s názvem apartmánu nebo aliasy."
+msgid ""
+"Shows arrival instructions by matching an accommodation name from a URL "
+"parameter to the apartment title or aliases."
+msgstr ""
+"Zobrazí instrukce k příjezdu podle shody názvu ubytování z parametru URL s "
+"názvem apartmánu nebo aliasy."
 
 #: includes/cpt.php
-msgid "Use [vstrb_unit_arrival_instructions_by_name] on a public page when an external channel can only send the accommodation name in the URL."
-msgstr "Použijte [vstrb_unit_arrival_instructions_by_name] na veřejné stránce, když externí kanál umí v URL poslat pouze název ubytování."
+msgid ""
+"Use [vstrb_unit_arrival_instructions_by_name] on a public page when an "
+"external channel can only send the accommodation name in the URL."
+msgstr ""
+"Použijte [vstrb_unit_arrival_instructions_by_name] na veřejné stránce, když "
+"externí kanál umí v URL poslat pouze název ubytování."
 
 #: includes/cpt.php
-msgid "Use [vstrb_unit_arrival_instructions_by_code] when you can put a stable apartment code into an external channel URL."
-msgstr "Použijte [vstrb_unit_arrival_instructions_by_code], když můžete do URL v externím kanálu vložit stabilní kód apartmánu."
+msgid ""
+"Use [vstrb_unit_arrival_instructions_by_code] when you can put a stable "
+"apartment code into an external channel URL."
+msgstr ""
+"Použijte [vstrb_unit_arrival_instructions_by_code], když můžete do URL v "
+"externím kanálu vložit stabilní kód apartmánu."
 
 #: includes/cpt.php
-msgid "Use [vstrb_unit_arrival_instructions_by_name] only when the external channel can send only an accommodation name; add that exact external name to the apartment aliases."
-msgstr "Použijte [vstrb_unit_arrival_instructions_by_name] jen tehdy, když externí kanál umí poslat pouze název ubytování; tento přesný externí název přidejte do aliasů apartmánu."
+msgid ""
+"Use [vstrb_unit_arrival_instructions_by_name] only when the external channel"
+" can send only an accommodation name; add that exact external name to the "
+"apartment aliases."
+msgstr ""
+"Použijte [vstrb_unit_arrival_instructions_by_name] jen tehdy, když externí "
+"kanál umí poslat pouze název ubytování; tento přesný externí název přidejte "
+"do aliasů apartmánu."
 
 #: includes/cpt.php
-msgid "Shows arrival instructions by matching the accommodation URL parameter to an apartment title."
-msgstr "Zobrazí instrukce k příjezdu podle shody parametru ubytování v URL s názvem apartmánu."
+msgid ""
+"Shows arrival instructions by matching the accommodation URL parameter to an"
+" apartment title."
+msgstr ""
+"Zobrazí instrukce k příjezdu podle shody parametru ubytování v URL s názvem "
+"apartmánu."
 
 #: includes/cpt.php
-msgid "Shows arrival instructions by matching the accommodation URL parameter to an apartment title or alias."
-msgstr "Zobrazí instrukce k příjezdu podle shody parametru ubytování v URL s názvem apartmánu nebo aliasem."
+msgid ""
+"Shows arrival instructions by matching the accommodation URL parameter to an"
+" apartment title or alias."
+msgstr ""
+"Zobrazí instrukce k příjezdu podle shody parametru ubytování v URL s názvem "
+"apartmánu nebo aliasem."
 
 #: includes/cpt.php
-msgid "Shows arrival instructions by matching a public apartment code from a URL parameter."
-msgstr "Zobrazí instrukce k příjezdu podle veřejného kódu apartmánu z parametru URL."
+msgid ""
+"Shows arrival instructions by matching a public apartment code from a URL "
+"parameter."
+msgstr ""
+"Zobrazí instrukce k příjezdu podle veřejného kódu apartmánu z parametru URL."
 
 #: includes/cpt.php
-msgid "Shows arrival instructions by matching the unit_code URL parameter to a public apartment code."
-msgstr "Zobrazí instrukce k příjezdu podle shody parametru unit_code v URL s veřejným kódem apartmánu."
+msgid ""
+"Shows arrival instructions by matching the unit_code URL parameter to a "
+"public apartment code."
+msgstr ""
+"Zobrazí instrukce k příjezdu podle shody parametru unit_code v URL s "
+"veřejným kódem apartmánu."
 
 #: includes/cpt.php
-msgid "Shows the apartment bank transfer instructions in Czech when available."
-msgstr "Zobrazí instrukce k bankovnímu převodu pro apartmán v češtině, pokud jsou dostupné."
+msgid ""
+"Shows the apartment bank transfer instructions in Czech when available."
+msgstr ""
+"Zobrazí instrukce k bankovnímu převodu pro apartmán v češtině, pokud jsou "
+"dostupné."
 
 #: includes/cpt.php
-msgid "These shortcodes display the saved apartment description, amenities, arrival instructions, or bank transfer instructions from the assigned content template and apartment-specific overrides."
-msgstr "Tyto shortcody zobrazují uložený popis apartmánu, vybavení, instrukce k příjezdu nebo instrukce k bankovnímu převodu z přiřazené šablony obsahu a přepisů pro konkrétní apartmán."
+msgid ""
+"These shortcodes display the saved apartment description, amenities, arrival"
+" instructions, or bank transfer instructions from the assigned content "
+"template and apartment-specific overrides."
+msgstr ""
+"Tyto shortcody zobrazují uložený popis apartmánu, vybavení, instrukce k "
+"příjezdu nebo instrukce k bankovnímu převodu z přiřazené šablony obsahu a "
+"přepisů pro konkrétní apartmán."
 
 #: includes/cpt.php
 msgid "Text shown when no unique apartment title is matched."
@@ -2706,20 +2947,34 @@ msgid "Text shown when no unique apartment is matched."
 msgstr "Text zobrazený, když se nenajde žádný jednoznačný apartmán."
 
 #: includes/cpt.php
-msgid "Resolve the apartment from a URL parameter, useful for Booking.com links with [PROPERTY_NAME]."
-msgstr "Najde apartmán podle parametru v URL, užitečné pro odkazy Booking.com s [PROPERTY_NAME]."
+msgid ""
+"Resolve the apartment from a URL parameter, useful for Booking.com links "
+"with [PROPERTY_NAME]."
+msgstr ""
+"Najde apartmán podle parametru v URL, užitečné pro odkazy Booking.com s "
+"[PROPERTY_NAME]."
 
 #: includes/cpt.php
-msgid "Guest registration form resolved from a Booking.com [PROPERTY_NAME] URL parameter."
-msgstr "Registrační formulář hosta určený podle parametru URL Booking.com [PROPERTY_NAME]."
+msgid ""
+"Guest registration form resolved from a Booking.com [PROPERTY_NAME] URL "
+"parameter."
+msgstr ""
+"Registrační formulář hosta určený podle parametru URL Booking.com "
+"[PROPERTY_NAME]."
 
 #: includes/cpt.php
-msgid "Allow one unique partial match when the external channel sends a longer or shorter name."
-msgstr "Povolí jednu jednoznačnou částečnou shodu, když externí kanál pošle delší nebo kratší název."
+msgid ""
+"Allow one unique partial match when the external channel sends a longer or "
+"shorter name."
+msgstr ""
+"Povolí jednu jednoznačnou částečnou shodu, když externí kanál pošle delší "
+"nebo kratší název."
 
 #: includes/cpt.php
-msgid "GET parameter that contains the accommodation name. Default is unit_name."
-msgstr "GET parametr obsahující název ubytování. Výchozí hodnota je unit_name."
+msgid ""
+"GET parameter that contains the accommodation name. Default is unit_name."
+msgstr ""
+"GET parametr obsahující název ubytování. Výchozí hodnota je unit_name."
 
 #: includes/cpt.php
 msgid "GET parameter that contains the public code or accommodation name."
@@ -2730,20 +2985,32 @@ msgid "Public apartment code"
 msgstr "Veřejný kód apartmánu"
 
 #: includes/cpt.php
-msgid "Use this stable code in external arrival-instruction links, for example ?unit_code=blue-house."
-msgstr "Tento stabilní kód použijte v externích odkazech na instrukce k příjezdu, například ?unit_code=blue-house."
+msgid ""
+"Use this stable code in external arrival-instruction links, for example "
+"?unit_code=blue-house."
+msgstr ""
+"Tento stabilní kód použijte v externích odkazech na instrukce k příjezdu, "
+"například ?unit_code=blue-house."
 
 #: includes/cpt.php
 msgid "External accommodation names / aliases"
 msgstr "Externí názvy ubytování / aliasy"
 
 #: includes/cpt.php
-msgid "One name per line. Used when an external channel sends its own accommodation name instead of your WordPress apartment title."
-msgstr "Jeden název na řádek. Používá se, když externí kanál posílá vlastní název ubytování místo názvu apartmánu ve WordPressu."
+msgid ""
+"One name per line. Used when an external channel sends its own accommodation"
+" name instead of your WordPress apartment title."
+msgstr ""
+"Jeden název na řádek. Používá se, když externí kanál posílá vlastní název "
+"ubytování místo názvu apartmánu ve WordPressu."
 
 #: includes/cpt.php
-msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
-msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgid ""
+"vstrb_unit_description / vstrb_unit_amenities / "
+"vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgstr ""
+"vstrb_unit_description / vstrb_unit_amenities / "
+"vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
 
 #: includes/emails.php
 msgid "Payment Instructions"
@@ -2754,8 +3021,12 @@ msgid "Payment instructions"
 msgstr "Platební pokyny"
 
 #: includes/shortcodes.php
-msgid "Booking was created, but bank transfer instructions are not configured. Please contact us."
-msgstr "Rezervace byla vytvořena, ale pokyny k bankovnímu převodu nejsou nastavené. Kontaktujte nás prosím."
+msgid ""
+"Booking was created, but bank transfer instructions are not configured. "
+"Please contact us."
+msgstr ""
+"Rezervace byla vytvořena, ale pokyny k bankovnímu převodu nejsou nastavené. "
+"Kontaktujte nás prosím."
 
 #: includes/emails.php
 msgid "Amount to pay:"
@@ -2770,8 +3041,12 @@ msgid "If the card payment was not completed, use this link:"
 msgstr "Pokud platba kartou nebyla dokončena, použijte tento odkaz:"
 
 #: includes/shortcodes.php
-msgid "Booking was created, but the card payment link could not be created. Please contact us."
-msgstr "Rezervace byla vytvořena, ale nepodařilo se vytvořit odkaz pro platbu kartou. Kontaktujte nás prosím."
+msgid ""
+"Booking was created, but the card payment link could not be created. Please "
+"contact us."
+msgstr ""
+"Rezervace byla vytvořena, ale nepodařilo se vytvořit odkaz pro platbu "
+"kartou. Kontaktujte nás prosím."
 
 #: includes/admin.php includes/emails.php
 msgid "Unable to generate the price offer."
@@ -2782,8 +3057,12 @@ msgid "Price offer saved and sent to the guest."
 msgstr "Cenová nabídka byla uložena a odeslána hostovi."
 
 #: includes/admin.php includes/emails.php
-msgid "Price offer was saved, but the email could not be sent. Check the guest email address."
-msgstr "Cenová nabídka byla uložena, ale email se nepodařilo odeslat. Zkontrolujte emailovou adresu hosta."
+msgid ""
+"Price offer was saved, but the email could not be sent. Check the guest "
+"email address."
+msgstr ""
+"Cenová nabídka byla uložena, ale email se nepodařilo odeslat. Zkontrolujte "
+"emailovou adresu hosta."
 
 #: includes/admin.php includes/emails.php
 msgid "Price offer saved."
@@ -2798,8 +3077,12 @@ msgid "Price offer"
 msgstr "Cenová nabídka"
 
 #: includes/admin.php includes/emails.php
-msgid "Generate a price from the current reservation dates, apply an optional one-time manual discount, and send the offer to the guest by email."
-msgstr "Vygenerujte cenu podle aktuálních dat rezervace, přidejte volitelnou jednorázovou ruční slevu a odešlete nabídku hostovi emailem."
+msgid ""
+"Generate a price from the current reservation dates, apply an optional one-"
+"time manual discount, and send the offer to the guest by email."
+msgstr ""
+"Vygenerujte cenu podle aktuálních dat rezervace, přidejte volitelnou "
+"jednorázovou ruční slevu a odešlete nabídku hostovi emailem."
 
 #: includes/admin.php includes/emails.php
 msgid "No discount"
@@ -2884,8 +3167,14 @@ msgstr "Odkaz na cenovou nabídku:"
 msgid "Translatable Apartment Amenities:"
 msgstr "Přeložitelné vybavení apartmánů:"
 
-msgid "Manage a reusable amenities catalog (Wi-Fi, Netflix, parking, wellness, kitchen equipment, safety items, and more) and assign amenities per apartment."
-msgstr "Spravujte znovupoužitelný katalog vybavení (Wi-Fi, Netflix, parkování, wellness, kuchyňské vybavení, bezpečnostní prvky a další) a přiřazujte vybavení jednotlivým apartmánům."
+msgid ""
+"Manage a reusable amenities catalog (Wi-Fi, Netflix, parking, wellness, "
+"kitchen equipment, safety items, and more) and assign amenities per "
+"apartment."
+msgstr ""
+"Spravujte znovupoužitelný katalog vybavení (Wi-Fi, Netflix, parkování, "
+"wellness, kuchyňské vybavení, bezpečnostní prvky a další) a přiřazujte "
+"vybavení jednotlivým apartmánům."
 
 msgid "Amenity deleted."
 msgstr "Vybavení bylo smazáno."
@@ -2948,32 +3237,67 @@ msgstr "Bezpečnost"
 msgid "Rules"
 msgstr "Pravidla"
 
-msgid "Select amenities available in this apartment. Labels can be translated globally in Bookings -> Amenities."
-msgstr "Vyberte vybavení dostupné v tomto apartmánu. Názvy lze překládat globálně v Rezervace -> Vybavení."
+msgid ""
+"Select amenities available in this apartment. Labels can be translated "
+"globally in Bookings -> Amenities."
+msgstr ""
+"Vyberte vybavení dostupné v tomto apartmánu. Názvy lze překládat globálně v "
+"Rezervace -> Vybavení."
 
-msgid "vstrb_unit_description / vstrb_unit_amenity_list / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
-msgstr "vstrb_unit_description / vstrb_unit_amenity_list / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgid ""
+"vstrb_unit_description / vstrb_unit_amenity_list / "
+"vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgstr ""
+"vstrb_unit_description / vstrb_unit_amenity_list / "
+"vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
 
-msgid "Added a translatable apartment amenities catalog with per-apartment amenity selection."
-msgstr "Přidán přeložitelný katalog vybavení apartmánů s výběrem vybavení pro jednotlivé apartmány."
+msgid ""
+"Added a translatable apartment amenities catalog with per-apartment amenity "
+"selection."
+msgstr ""
+"Přidán přeložitelný katalog vybavení apartmánů s výběrem vybavení pro "
+"jednotlivé apartmány."
 
-msgid "These shortcodes display the saved apartment description, translated amenity list, arrival instructions, or bank transfer instructions."
-msgstr "Tyto shortcody zobrazují uložený popis apartmánu, přeložený seznam vybavení, instrukce k příjezdu nebo pokyny k bankovnímu převodu."
+msgid ""
+"These shortcodes display the saved apartment description, translated amenity"
+" list, arrival instructions, or bank transfer instructions."
+msgstr ""
+"Tyto shortcody zobrazují uložený popis apartmánu, přeložený seznam vybavení,"
+" instrukce k příjezdu nebo pokyny k bankovnímu převodu."
 
-msgid "Expanded the default amenities catalog with TV, streaming platforms, game consoles, balcony, terrace, pool, sauna, parking, accessibility, family, kitchen, bathroom, safety, and outdoor equipment."
-msgstr "Rozšířen výchozí katalog vybavení o TV, streamovací platformy, herní konzole, balkon, terasu, bazén, saunu, parkování, bezbariérovost, rodinné vybavení, kuchyň, koupelnu, bezpečnost a venkovní vybavení."
+msgid ""
+"Expanded the default amenities catalog with TV, streaming platforms, game "
+"consoles, balcony, terrace, pool, sauna, parking, accessibility, family, "
+"kitchen, bathroom, safety, and outdoor equipment."
+msgstr ""
+"Rozšířen výchozí katalog vybavení o TV, streamovací platformy, herní "
+"konzole, balkon, terasu, bazén, saunu, parkování, bezbariérovost, rodinné "
+"vybavení, kuchyň, koupelnu, bezpečnost a venkovní vybavení."
 
-msgid "Added `[vstrb_unit_amenity_list]` for displaying translated apartment amenities."
-msgstr "Přidán `[vstrb_unit_amenity_list]` pro zobrazení přeloženého vybavení apartmánu."
+msgid ""
+"Added `[vstrb_unit_amenity_list]` for displaying translated apartment "
+"amenities."
+msgstr ""
+"Přidán `[vstrb_unit_amenity_list]` pro zobrazení přeloženého vybavení "
+"apartmánu."
 
-msgid "Use the Amenities section in Basic Apartment Settings for the translated amenity list."
-msgstr "Pro přeložený seznam vybavení použijte sekci Vybavení v základním nastavení apartmánu."
+msgid ""
+"Use the Amenities section in Basic Apartment Settings for the translated "
+"amenity list."
+msgstr ""
+"Pro přeložený seznam vybavení použijte sekci Vybavení v základním nastavení "
+"apartmánu."
 
-msgid "Removed the legacy `[vstrb_unit_amenities]` shortcode from the public shortcode list."
-msgstr "Z veřejného seznamu shortcodů byl odstraněn starý shortcode `[vstrb_unit_amenities]`."
+msgid ""
+"Removed the legacy `[vstrb_unit_amenities]` shortcode from the public "
+"shortcode list."
+msgstr ""
+"Z veřejného seznamu shortcodů byl odstraněn starý shortcode "
+"`[vstrb_unit_amenities]`."
 
 msgid "Shows the translated apartment amenity list in German when available."
-msgstr "Zobrazí přeložený seznam vybavení apartmánu v němčině, pokud je dostupný."
+msgstr ""
+"Zobrazí přeložený seznam vybavení apartmánu v němčině, pokud je dostupný."
 
 #: includes/db.php amenity seed
 msgid "Accessible-height bed"
@@ -3672,12 +3996,20 @@ msgid "YouTube Premium"
 msgstr "YouTube Premium"
 
 #: includes/shortcodes.php
-msgid "Arrival instructions are not available yet. They will be shown closer to your arrival date."
-msgstr "Pokyny k příjezdu zatím nejsou dostupné. Zobrazí se blíže k datu vašeho příjezdu."
+msgid ""
+"Arrival instructions are not available yet. They will be shown closer to "
+"your arrival date."
+msgstr ""
+"Pokyny k příjezdu zatím nejsou dostupné. Zobrazí se blíže k datu vašeho "
+"příjezdu."
 
 #: includes/cpt.php
-msgid "How many days before arrival the reservation matching shortcode may show arrival instructions. Use 0 for arrival day only."
-msgstr "Kolik dní před příjezdem může shortcode podle rezervace zobrazit pokyny k příjezdu. Použijte 0 pouze pro den příjezdu."
+msgid ""
+"How many days before arrival the reservation matching shortcode may show "
+"arrival instructions. Use 0 for arrival day only."
+msgstr ""
+"Kolik dní před příjezdem může shortcode podle rezervace zobrazit pokyny k "
+"příjezdu. Použijte 0 pouze pro den příjezdu."
 
 #: includes/cpt.php
 msgid "Text shown when arrival instructions are requested too early."
@@ -3688,8 +4020,12 @@ msgid "Include payment details and generate invoice number"
 msgstr "Zahrnout platební údaje a vygenerovat číslo faktury"
 
 #: includes/admin.php includes/emails.php
-msgid "Enable when you want to send bank/card payment details with this price offer. Leave disabled for a price-only offer."
-msgstr "Zapněte, pokud chcete s touto cenovou nabídkou poslat údaje pro platbu kartou nebo bankovním převodem. Nechte vypnuté pro nabídku pouze s cenou."
+msgid ""
+"Enable when you want to send bank/card payment details with this price "
+"offer. Leave disabled for a price-only offer."
+msgstr ""
+"Zapněte, pokud chcete s touto cenovou nabídkou poslat údaje pro platbu "
+"kartou nebo bankovním převodem. Nechte vypnuté pro nabídku pouze s cenou."
 
 #: includes/admin.php includes/emails.php
 msgid "required"
@@ -3708,32 +4044,52 @@ msgid "The rule does not contain a supported booking notification event."
 msgstr "Pravidlo neobsahuje podporovanou udalost upozorneni rezervace."
 
 #: includes/admin.php
-msgid "Paste one staff rule to send a test email. Leave Booking ID empty to use the nearest matching upcoming booking. Test emails do not mark reminders as sent."
-msgstr "Vlozte jedno pravidlo pro personal a odeslete testovaci e-mail. Kdyz nechate ID rezervace prazdne, pouzije se nejblizsi odpovidajici budouci rezervace. Testovaci e-maily neoznacuji pripominky jako odeslane."
+msgid ""
+"Paste one staff rule to send a test email. Leave Booking ID empty to use the"
+" nearest matching upcoming booking. Test emails do not mark reminders as "
+"sent."
+msgstr ""
+"Vlozte jedno pravidlo pro personal a odeslete testovaci e-mail. Kdyz nechate"
+" ID rezervace prazdne, pouzije se nejblizsi odpovidajici budouci rezervace. "
+"Testovaci e-maily neoznacuji pripominky jako odeslane."
 
 #: includes/emails.php
 msgid "Test %1$s notification sent to %2$s for booking #%3$d."
 msgstr "Testovaci upozorneni %1$s bylo odeslano na %2$s pro rezervaci #%3$d."
 
 #: includes/emails.php
-msgid "Test notification could not be sent to %1$s for booking #%2$d. Check WordPress mail delivery/SMTP."
-msgstr "Testovaci upozorneni se nepodarilo odeslat na %1$s pro rezervaci #%2$d. Zkontrolujte dorucovani e-mailu ve WordPressu/SMTP."
+msgid ""
+"Test notification could not be sent to %1$s for booking #%2$d. Check "
+"WordPress mail delivery/SMTP."
+msgstr ""
+"Testovaci upozorneni se nepodarilo odeslat na %1$s pro rezervaci #%2$d. "
+"Zkontrolujte dorucovani e-mailu ve WordPressu/SMTP."
 
 #: includes/emails.php
-msgid "No matching booking was found for this test. Enter a booking ID or choose a rule whose reminder date matches an upcoming booking."
-msgstr "Pro tento test nebyla nalezena odpovidajici rezervace. Zadejte ID rezervace nebo zvolte pravidlo, jehoz datum pripominky odpovida budouci rezervaci."
+msgid ""
+"No matching booking was found for this test. Enter a booking ID or choose a "
+"rule whose reminder date matches an upcoming booking."
+msgstr ""
+"Pro tento test nebyla nalezena odpovidajici rezervace. Zadejte ID rezervace "
+"nebo zvolte pravidlo, jehoz datum pripominky odpovida budouci rezervaci."
 
 #: includes/emails.php
 msgid "The selected booking is cancelled, so no staff notification was sent."
-msgstr "Vybrana rezervace je zrusena, proto nebylo odeslano zadne upozorneni pro personal."
+msgstr ""
+"Vybrana rezervace je zrusena, proto nebylo odeslano zadne upozorneni pro "
+"personal."
 
 #: includes/admin.php
 msgid "Send test notification"
 msgstr "Odeslat testovaci upozorneni"
 
 #: includes/emails.php
-msgid "No valid staff access rule found. Use email|fields|events|language|days_before."
-msgstr "Nebylo nalezeno platne pravidlo pristupu pro personal. Pouzijte email|pole|udalosti|jazyk|dni_predem."
+msgid ""
+"No valid staff access rule found. Use "
+"email|fields|events|language|days_before."
+msgstr ""
+"Nebylo nalezeno platne pravidlo pristupu pro personal. Pouzijte "
+"email|pole|udalosti|jazyk|dni_predem."
 
 #: includes/admin.php
 msgid "Tax Number"
@@ -3808,8 +4164,12 @@ msgid "United States, Germany, Czech Republic..."
 msgstr "Spojené státy, Německo, Česká republika..."
 
 #: includes/admin.php
-msgid "Use any country or region. The optional country code is shown only in settings and helps keep records consistent."
-msgstr "Použijte libovolnou zemi nebo region. Volitelný kód země se zobrazuje jen v nastavení a pomáhá udržet záznamy konzistentní."
+msgid ""
+"Use any country or region. The optional country code is shown only in "
+"settings and helps keep records consistent."
+msgstr ""
+"Použijte libovolnou zemi nebo region. Volitelný kód země se zobrazuje jen v "
+"nastavení a pomáhá udržet záznamy konzistentní."
 
 #: includes/admin.php
 msgid "Primary Tax ID Label"
@@ -3854,3 +4214,456 @@ msgstr "Výchozí jazyk faktur"
 #: includes/admin.php
 msgid "Default language"
 msgstr "Výchozí jazyk"
+
+#: includes/content-generator.php
+msgid "%d error occurred."
+msgid_plural "%d errors occurred."
+msgstr[0] "Došlo k %d chybě."
+msgstr[1] "Došlo k %d chybám."
+msgstr[2] "Došlo k %d chybám."
+
+#: includes/content-generator.php
+msgid "%d new draft is ready."
+msgid_plural "%d new drafts are ready."
+msgstr[0] "%d nový koncept je připraven."
+msgstr[1] "%d nové koncepty jsou připraveny."
+msgstr[2] "%d nových konceptů je připraveno."
+
+#: includes/content-generator.php
+msgid "%d new post was published."
+msgid_plural "%d new posts were published."
+msgstr[0] "%d nový příspěvek byl publikován."
+msgstr[1] "%d nové příspěvky byly publikovány."
+msgstr[2] "%d nových příspěvků bylo publikováno."
+
+#: includes/content-generator.php
+msgid "AI Post Generator"
+msgstr "Generátor AI příspěvků"
+
+#: includes/content-generator.php
+msgid "AI content profile \"%s\" finished"
+msgstr "Profil AI obsahu „%s“ dokončen"
+
+#: includes/content-generator.php
+msgid "AI generation profile"
+msgstr "Profil AI generování"
+
+#: includes/content-generator.php
+msgid "AI generation profiles were saved and scheduled."
+msgstr "Profily AI generování byly uloženy a naplánovány."
+
+#: includes/content-generator.php
+msgid "Add another profile"
+msgstr "Přidat další profil"
+
+#: includes/content-generator.php
+msgid "Add at least one URL or paste source text."
+msgstr "Přidejte alespoň jeden URL nebo vložte zdrojový text."
+
+#: includes/content-generator.php
+msgid "Auto / no preference"
+msgstr "Automaticky / bez preference"
+
+#: includes/content-generator.php
+msgid "Connector"
+msgstr "Konektor"
+
+#: includes/content-generator.php
+msgid "Connector models"
+msgstr "Modely konektorů"
+
+#: includes/content-generator.php
+msgid "Content purpose"
+msgstr "Účel obsahu"
+
+#: includes/content-generator.php
+msgid "Could not extract enough readable text from this URL."
+msgstr "Z tohoto URL nelze extrahovat dostatek čitelného textu."
+
+#: includes/content-generator.php
+msgid "Create one useful summary post from the whole page or pasted text."
+msgstr ""
+"Vytvořte jeden užitečný souhrnný příspěvek z celé stránky nebo vloženého "
+"textu."
+
+#: includes/content-generator.php
+msgid "Create posts from articles"
+msgstr "Vytvářejte příspěvky z článků"
+
+#: includes/content-generator.php
+msgid "Created post #%1$d: %2$s"
+msgstr "Vytvořen příspěvek #%1$d: %2$s"
+
+#: includes/content-generator.php
+msgid "Custom model ID"
+msgstr "Vlastní ID modelu"
+
+#: includes/content-generator.php
+msgid "Custom model ID:"
+msgstr "Vlastní ID modelu:"
+
+#: includes/content-generator.php
+msgid "Custom prompt"
+msgstr "Vlastní prompt"
+
+#: includes/content-generator.php
+msgid "Daily"
+msgstr "Denně"
+
+#: includes/content-generator.php
+msgid "Date"
+msgstr "Datum"
+
+#: includes/content-generator.php
+msgid "Day of month"
+msgstr "Den v měsíci"
+
+#: includes/content-generator.php
+msgid "Default WordPress category"
+msgstr "Výchozí kategorie WordPressu"
+
+#: includes/content-generator.php
+msgid "Delete this profile"
+msgstr "Smazat tento profil"
+
+#: includes/content-generator.php
+msgid "Draft"
+msgstr "Koncept"
+
+#: includes/content-generator.php
+msgid "Enable automatic generation"
+msgstr "Zapnout automatické generování"
+
+#: includes/content-generator.php
+msgid ""
+"Enter one URL per line. In event mode, only concrete events are turned into "
+"posts; the source website itself is not summarized."
+msgstr ""
+"Zadejte jeden URL na řádek. V režimu událostí se na příspěvky převádějí "
+"pouze konkrétní události; samotný zdrojový web není shrnut."
+
+#: includes/content-generator.php
+msgid ""
+"Example: Write in a friendly local tone, mention nearby attractions when "
+"supported by the source, and end with a short practical tip."
+msgstr ""
+"Příklad: Pište přátelským místním tónem, zmiňte zajímavosti v okolí, pokud "
+"to podporuje zdroj, a zakončete krátkým praktickým tipem."
+
+#: includes/content-generator.php
+msgid ""
+"Extract only concrete events, trips, concerts, festivals, workshops, dates, "
+"or offers from the source. Do not create a general website summary."
+msgstr ""
+"Ze zdroje extrahujte pouze konkrétní akce, výlety, koncerty, festivaly, "
+"workshopy, termíny nebo nabídky. Nevytvářejte obecné shrnutí webu."
+
+#: includes/content-generator.php
+msgid "Find events and create posts"
+msgstr "Vyhledávejte události a vytvářejte příspěvky"
+
+#: includes/content-generator.php
+msgid "Found %1$d separate items on %2$s."
+msgstr "Na %2$s byly nalezeny samostatné položky %1$d."
+
+#: includes/content-generator.php
+msgid "Friday"
+msgstr "Pátek"
+
+#: includes/content-generator.php
+msgid "Generate posts"
+msgstr "Generovat příspěvky"
+
+#: includes/content-generator.php
+msgid ""
+"Generated posts will be assigned to this category. Leave default to use the "
+"normal WordPress post category behavior."
+msgstr ""
+"Vygenerované příspěvky budou zařazeny do této kategorie. Chcete-li použít "
+"normální chování kategorií příspěvků WordPress, ponechte výchozí."
+
+#: includes/content-generator.php
+msgid "Generation settings"
+msgstr "Nastavení generování"
+
+#: includes/content-generator.php
+msgid "Languages"
+msgstr "Jazyky"
+
+#: includes/content-generator.php
+msgid ""
+"Limits how many feed entries or linked articles can be generated from one "
+"source page in one run."
+msgstr ""
+"Omezuje, kolik položek zdroje nebo propojených článků lze vygenerovat z "
+"jedné zdrojové stránky v jednom spuštění."
+
+#: includes/content-generator.php
+msgid "Manual generation"
+msgstr "Ruční generování"
+
+#: includes/content-generator.php
+msgid "Max items per URL"
+msgstr "Maximum položek na URL"
+
+#: includes/content-generator.php
+msgid "Monday"
+msgstr "Pondělí"
+
+#: includes/content-generator.php
+msgid "Monthly"
+msgstr "Měsíčně"
+
+#: includes/content-generator.php
+msgid "New AI generation profile"
+msgstr "Nový profil AI generování"
+
+#: includes/content-generator.php
+msgid "Next run: %s"
+msgstr "Další spuštění: %s"
+
+#: includes/content-generator.php
+msgid ""
+"No AI connectors were found. Configure AI providers in Settings -> "
+"Connectors."
+msgstr ""
+"Nebyly nalezeny žádné konektory AI. Nakonfigurujte poskytovatele AI v "
+"Nastavení -> Konektory."
+
+#: includes/content-generator.php
+msgid "No AI provider capable of text generation is connected in WordPress."
+msgstr ""
+"V WordPress není připojen žádný poskytovatel AI schopný generování textu."
+
+#: includes/content-generator.php
+msgid "No concrete events were found in the pasted text."
+msgstr "Ve vloženém textu nebyly nalezeny žádné konkrétní události."
+
+#: includes/content-generator.php
+msgid "No concrete events were found on %s. No website summary was generated."
+msgstr ""
+"Na %s nebyly nalezeny žádné konkrétní události. Nebyl vygenerován žádný "
+"souhrn webových stránek."
+
+#: includes/content-generator.php
+msgid "No sources processed yet."
+msgstr "Zatím nebyly zpracovány žádné zdroje."
+
+#: includes/content-generator.php
+msgid "Notification email"
+msgstr "E-mail pro upozornění"
+
+#: includes/content-generator.php
+msgid "Once monthly"
+msgstr "Jednou měsíčně"
+
+#: includes/content-generator.php
+msgid "Once weekly"
+msgstr "Jednou týdně"
+
+#: includes/content-generator.php
+msgid ""
+"Optional editorial instructions added to the selected content purpose. "
+"Source facts and structured JSON output rules still apply."
+msgstr ""
+"Volitelné redakční pokyny přidané k vybranému účelu obsahu. Stále platí "
+"zdrojová fakta a pravidla strukturovaného výstupu JSON."
+
+#: includes/content-generator.php
+msgid ""
+"Optional style, audience, structure, or SEO instructions for this profile."
+msgstr ""
+"Volitelný styl, publikum, struktura nebo pokyny pro SEO pro tento profil."
+
+#: includes/content-generator.php
+msgid "Paste source text when you do not want to fetch content from a URL."
+msgstr "Pokud nechcete načítat obsah ze URL, vložte zdrojový text."
+
+#: includes/content-generator.php
+msgid "Pasted text is too short to generate a useful post."
+msgstr "Vložený text je příliš krátký na vytvoření užitečného příspěvku."
+
+#: includes/content-generator.php
+msgid "Post"
+msgstr "Zveřejnit"
+
+#: includes/content-generator.php
+msgid "Post category"
+msgstr "Kategorie příspěvku"
+
+#: includes/content-generator.php
+msgid "Post status"
+msgstr "Stav příspěvku"
+
+#: includes/content-generator.php
+msgid "Preferred model"
+msgstr "Preferovaný model"
+
+#: includes/content-generator.php
+msgid "Price note"
+msgstr "Poznámka k ceně"
+
+#: includes/content-generator.php
+msgid "Profile"
+msgstr "Profil"
+
+#: includes/content-generator.php
+msgid "Profile name"
+msgstr "Název profilu"
+
+#: includes/content-generator.php
+msgid "Profile: %s"
+msgstr "Profil: %s"
+
+#: includes/content-generator.php
+msgid ""
+"Provider pricing changes over time. Verify final costs with the provider."
+msgstr ""
+"Ceny poskytovatelů se v průběhu času mění. Ověřte konečné náklady u "
+"poskytovatele."
+
+#: includes/content-generator.php
+msgid "Publish"
+msgstr "Publikovat"
+
+#: includes/content-generator.php
+msgid "Recently processed sources"
+msgstr "Nedávno zpracované zdroje"
+
+#: includes/content-generator.php
+msgid "Saturday"
+msgstr "Sobota"
+
+#: includes/content-generator.php
+msgid "Save scheduled profiles"
+msgstr "Uložit plánované profily"
+
+#: includes/content-generator.php
+msgid "Schedule"
+msgstr "Plán"
+
+#: includes/content-generator.php
+msgid "Scheduled AI generation profiles"
+msgstr "Plánované profily AI generování"
+
+#: includes/content-generator.php
+msgid "See Anthropic pricing"
+msgstr "Viz ceník Anthropic"
+
+#: includes/content-generator.php
+msgid "See Google AI pricing"
+msgstr "Viz ceník Google AI"
+
+#: includes/content-generator.php
+msgid "See OpenAI pricing"
+msgstr "Viz ceník OpenAI"
+
+#: includes/content-generator.php
+msgid "Skipped duplicate source for %1$s. Existing post ID: %2$d"
+msgstr "Vynechán duplicitní zdroj pro %1$s. ID stávajícího příspěvku: %2$d"
+
+#: includes/content-generator.php
+msgid "Source URLs"
+msgstr "Zdrojové URL"
+
+#: includes/content-generator.php
+msgid "Source text"
+msgstr "Zdrojový text"
+
+#: includes/content-generator.php
+msgid "Summarize source page"
+msgstr "Shrňte zdrojovou stránku"
+
+#: includes/content-generator.php
+msgid "Sunday"
+msgstr "Neděle"
+
+#: includes/content-generator.php
+msgid "Test whether text generation is available."
+msgstr "Otestujte, zda je k dispozici generování textu."
+
+#: includes/content-generator.php
+msgid "The AI event extraction response was not valid JSON."
+msgstr "Odpověď na extrakci události AI nebyla platná JSON."
+
+#: includes/content-generator.php
+msgid ""
+"The AI provider timed out. The OpenAI request timeout was increased for this"
+" feature, but the provider still did not answer in time. Try a shorter "
+"source text or generate fewer languages at once."
+msgstr ""
+"Vypršel časový limit poskytovatele AI. Pro tuto funkci byl prodloužen časový"
+" limit požadavku OpenAI, ale poskytovatel stále neodpověděl včas. Zkuste "
+"kratší zdrojový text nebo vygenerujte méně jazyků najednou."
+
+#: includes/content-generator.php
+msgid "The AI response did not contain a usable title and content."
+msgstr "Odpověď AI neobsahovala použitelný název a obsah."
+
+#: includes/content-generator.php
+msgid "The AI response was not valid structured JSON."
+msgstr "Odpověď AI nebyla platná strukturovaná JSON."
+
+#: includes/content-generator.php
+msgid ""
+"These are preferences passed to the WordPress AI Client. If a preferred "
+"model is not available, WordPress may use another compatible configured "
+"model."
+msgstr ""
+"Toto jsou preference předané WordPress AI Client. Pokud preferovaný model "
+"není k dispozici, WordPress může použít jiný kompatibilní nakonfigurovaný "
+"model."
+
+#: includes/content-generator.php
+msgid ""
+"These instructions are added to this profile only. The generator still "
+"avoids unsupported facts and keeps the required WordPress post JSON format."
+msgstr ""
+"Tyto pokyny jsou přidány pouze k tomuto profilu. Generátor se stále vyhýbá "
+"nepodporovaným faktům a zachovává požadovaný formát WordPress post JSON."
+
+#: includes/content-generator.php
+msgid "Thursday"
+msgstr "Čtvrtek"
+
+#: includes/content-generator.php
+msgid "Tuesday"
+msgstr "Úterý"
+
+#: includes/content-generator.php
+msgid "Turn each detected article or feed item into a separate post."
+msgstr ""
+"Udělejte z každého zjištěného článku nebo položky zdroje samostatný "
+"příspěvek."
+
+#: includes/content-generator.php
+msgid "URL returned HTTP status %d."
+msgstr "URL vrátil HTTP stav %d."
+
+#: includes/content-generator.php
+msgid "Wednesday"
+msgstr "Středa"
+
+#: includes/content-generator.php
+msgid "Weekly"
+msgstr "Týdně"
+
+#: includes/content-generator.php
+msgid ""
+"WordPress AI Client is not available. This feature requires WordPress 7.0+ "
+"with a configured AI provider."
+msgstr ""
+"WordPress AI Client není k dispozici. Tato funkce vyžaduje WordPress 7.0+ s "
+"nakonfigurovaným poskytovatelem AI."
+
+#: includes/content-generator.php
+msgid "WordPress AI text generation is available."
+msgstr "K dispozici je generování textu WordPress AI."
+
+#: includes/content-generator.php
+msgid "You do not have permission to access this page."
+msgstr "Nemáte oprávnění pro přístup k této stránce."
+
+#: includes/content-generator.php
+msgid "optional-model-id"
+msgstr "volitelne-id-modelu"

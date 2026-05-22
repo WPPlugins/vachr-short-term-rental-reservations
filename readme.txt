@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.2
-Stable tag: 1.9.29
+Stable tag: 2.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -364,7 +364,23 @@ Optional shortcode parameters:
 * `include_registrations="0"` - hide guest registration groups.
 * `status="all"` - include cancelled and blocked bookings too.
 
+= How can AI posts be generated automatically? =
+Open **Bookings -> AI Post Generator** and use **Scheduled AI generation profiles**. Each profile can have its own source URLs or pasted source text, custom prompt, languages, category, draft/publish status, notification email, and daily, weekly, or monthly schedule with a selected time.
+
+WordPress cron runs enabled profiles automatically. After each run, the configured notification email receives a summary telling whether new drafts are ready, posts were published, or errors occurred. The processed-source history is reused, so the same source is not generated repeatedly.
+
 == Changelog ==
+
+= 2.0.0 =
+* Added an AI Post Generator for WordPress 7.0+ AI Client: create posts from source URLs or pasted text, choose target languages, and avoid duplicate generation with a processed-source history table.
+* Improved AI Post Generator compatibility by avoiding optional model parameters unsupported by some AI providers.
+* Reduced AI prompt size and increased the OpenAI HTTP timeout for generated posts.
+* Added multi-item extraction for RSS/Atom feeds, pages with article blocks, and same-site article listings.
+* Added per-connector preferred model selection with provider pricing notes for the AI Post Generator.
+* Added content-purpose prompt presets so event pages can create posts only from concrete events instead of summarizing the whole website.
+* Added category selection for posts created by the AI Post Generator.
+* Added scheduled AI generation profiles with independent daily, weekly, or monthly cron timing and completion emails.
+* Added custom prompt instructions for manual and scheduled AI post generation.
 
 = 1.9.29 =
 * Fixed translations

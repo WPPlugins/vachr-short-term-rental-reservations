@@ -1,9 +1,4 @@
-﻿#: vachr-short-term-rental-reservations.php
-#: includes/cpt.php:120
-#: includes/cpt.php:121
-#: includes/cpt.php:260
-#: includes/admin.php:453
-﻿#
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Vachr Short-Term Rental Reservations\n"
@@ -15,6 +10,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: POEdit\n"
 
 msgid "Bookings"
@@ -371,7 +367,9 @@ msgid "Font Family"
 msgstr "ă•ă‚©ăłăă•ă‚ˇăźăŞăĽ"
 
 msgid "Enter font stack, e.g. 'Open Sans', sans-serif"
-msgstr "ă•ă‚©ăłăă‚ąă‚żăă‚Żă‚’ĺ…ĄĺŠ›ă—ă¦ăŹă ă•ă„ďĽäľ‹: 'Open Sans', sans-serifďĽ‰"
+msgstr ""
+"ă•ă‚©ăłăă‚ąă‚żăă‚Żă‚’ĺ…ĄĺŠ›ă—ă¦ăŹă ă•ă„ďĽäľ‹: 'Open Sans', "
+"sans-serifďĽ‰"
 
 msgid "Form Background"
 msgstr "ă•ă‚©ăĽă ă®čŚć™Ż"
@@ -440,7 +438,8 @@ msgid "Unit missing."
 msgstr "ă¦ă‹ăăăŚă‚ă‚Šăľă›ă‚“ă€‚"
 
 msgid "This apartment is temporarily unavailable for booking."
-msgstr "ă“ă®ă‚˘ă‘ăĽăăˇăłăăŻçŹľĺś¨äşç´„ă‚’ĺŹ—ă‘ä»ă‘ă¦ăŠă‚Šăľă›ă‚“ă€‚"
+msgstr ""
+"ă“ă®ă‚˘ă‘ăĽăăˇăłăăŻçŹľĺś¨äşç´„ă‚’ĺŹ—ă‘ä»ă‘ă¦ăŠă‚Šăľă›ă‚“ă€‚"
 
 msgid "Guests"
 msgstr "äşşć•°"
@@ -588,7 +587,8 @@ msgid "Booking Instructions"
 msgstr "äşç´„ć‰‹é †"
 
 msgid "Set amenities in the 'Amenities' box on the right (tags)."
-msgstr "ĺŹłĺ´ă®ă€Śă‚˘ăˇă‹ă†ă‚Łă€Ťăśăă‚Żă‚ąă§ă‚˘ăˇă‹ă†ă‚Łă‚’č¨­ĺ®šă—ă¦ăŹă ă•ă„ďĽă‚żă‚°ďĽ‰ă€‚"
+msgstr ""
+"ĺŹłĺ´ă®ă€Śă‚˘ăˇă‹ă†ă‚Łă€Ťăśăă‚Żă‚ąă§ă‚˘ăˇă‹ă†ă‚Łă‚’č¨­ĺ®šă—ă¦ăŹă ă•ă„ďĽă‚żă‚°ďĽ‰ă€‚"
 
 msgid "Currency"
 msgstr "é€šč˛¨"
@@ -645,7 +645,9 @@ msgid "iCal Export URL"
 msgstr "iCal ă‚¨ă‚Żă‚ąăťăĽă URL"
 
 msgid "Paste this URL into Airbnb/Booking as a calendar import."
-msgstr "ă“ă® URL ă‚’ Airbnb/Booking ă®ă‚«ă¬ăłă€ăĽă‚¤ăłăťăĽăă«č˛Ľă‚Šä»ă‘ă¦ăŹă ă•ă„ă€‚"
+msgstr ""
+"ă“ă® URL ă‚’ Airbnb/Booking "
+"ă®ă‚«ă¬ăłă€ăĽă‚¤ăłăťăĽăă«č˛Ľă‚Šä»ă‘ă¦ăŹă ă•ă„ă€‚"
 
 msgid "Configure Imports"
 msgstr "ă‚¤ăłăťăĽăč¨­ĺ®š"
@@ -738,7 +740,8 @@ msgid "Shortcode Guide & Examples"
 msgstr "ă‚·ă§ăĽăă‚łăĽă‰ă‚¬ă‚¤ă‰ă¨äľ‹"
 
 msgid "Number of months to display (e.g. 1, 3, 6, 12). Default is 1."
-msgstr "čˇ¨ç¤şă™ă‚‹ćść•°ďĽäľ‹ďĽš1ă€3ă€6ă€12ďĽ‰ă€‚ă‡ă•ă‚©ă«ăăŻ1ă§ă™ă€‚"
+msgstr ""
+"čˇ¨ç¤şă™ă‚‹ćść•°ďĽäľ‹ďĽš1ă€3ă€6ă€12ďĽ‰ă€‚ă‡ă•ă‚©ă«ăăŻ1ă§ă™ă€‚"
 
 msgid "Examples:"
 msgstr "äľ‹ďĽš"
@@ -750,7 +753,8 @@ msgid "Shows a full year calendar, 4 months per row."
 msgstr "ĺą´é–“ă‚«ă¬ăłă€ăĽă‚’1čˇŚ4ă¶ćśă§čˇ¨ç¤şă—ăľă™ă€‚"
 
 msgid "Shows the booking form with prices in USD."
-msgstr "äľˇć Ľă‚’ç±łă‰ă«ă§čˇ¨ç¤şă—ăźäşç´„ă•ă‚©ăĽă ă‚’čˇ¨ç¤şă—ăľă™ă€‚"
+msgstr ""
+"äľˇć Ľă‚’ç±łă‰ă«ă§čˇ¨ç¤şă—ăźäşç´„ă•ă‚©ăĽă ă‚’čˇ¨ç¤şă—ăľă™ă€‚"
 
 msgid "No active contact fields defined."
 msgstr "ćś‰ĺŠąăŞé€Łçµˇĺ…ă•ă‚ŁăĽă«ă‰ăŚĺ®šçľ©ă•ă‚Śă¦ă„ăľă›ă‚“ă€‚"
@@ -816,7 +820,9 @@ msgid "Application Rule"
 msgstr "é©ç”¨ă«ăĽă«"
 
 msgid "Most discounts should use %s or %s"
-msgstr "ă»ă¨ă‚“ă©ă®ĺ‰˛ĺĽ•ăŻ %s ăľăźăŻ %s ă‚’ä˝żç”¨ă™ă‚‹ĺż…č¦ăŚă‚ă‚Šăľă™"
+msgstr ""
+"ă»ă¨ă‚“ă©ă®ĺ‰˛ĺĽ•ăŻ %s ăľăźăŻ %s "
+"ă‚’ä˝żç”¨ă™ă‚‹ĺż…č¦ăŚă‚ă‚Šăľă™"
 
 msgid "Every Night (per unit)"
 msgstr "ćŻŽć™©ďĽ1ă¦ă‹ăăă‚ăźă‚ŠďĽ‰"
@@ -1000,7 +1006,8 @@ msgid "Calendar Text Outline"
 msgstr "ă‚«ă¬ăłă€ăĽă†ă‚­ă‚ąăă®ç¸ĺŹ–ă‚Š"
 
 msgid "Creates a slight shadow/outline for readability"
-msgstr "čŞ­ăżă‚„ă™ă•ă®ăźă‚ă«ă‚Źăšă‹ăŞĺ˝±/ç¸ĺŹ–ă‚Šă‚’ä˝śćă—ăľă™"
+msgstr ""
+"čŞ­ăżă‚„ă™ă•ă®ăźă‚ă«ă‚Źăšă‹ăŞĺ˝±/ç¸ĺŹ–ă‚Šă‚’ä˝śćă—ăľă™"
 
 msgid "Calendar Text Shadow"
 msgstr "ă‚«ă¬ăłă€ăĽă†ă‚­ă‚ąăă®ĺ˝±"
@@ -1018,7 +1025,9 @@ msgid "Blur"
 msgstr "ăĽă‹ă—"
 
 msgid "Spread (Note: Text shadow might not support spread in all browsers)"
-msgstr "ă‚ąă—ă¬ăă‰ (ćł¨: ă†ă‚­ă‚ąăă‚·ăŁă‰ă‚¦ăŻä¸€é¨ă®ă–ă©ă‚¦ă‚¶ă§ă‚ąă—ă¬ăă‰ă‚’ă‚µăťăĽăă—ă¦ă„ăŞă„ĺ ´ĺăŚă‚ă‚Šăľă™)"
+msgstr ""
+"ă‚ąă—ă¬ăă‰ (ćł¨: "
+"ă†ă‚­ă‚ąăă‚·ăŁă‰ă‚¦ăŻä¸€é¨ă®ă–ă©ă‚¦ă‚¶ă§ă‚ąă—ă¬ăă‰ă‚’ă‚µăťăĽăă—ă¦ă„ăŞă„ĺ ´ĺăŚă‚ă‚Šăľă™)"
 
 msgid "Applies a shadow to the numbers (dates) inside the calendar."
 msgstr "ă‚«ă¬ăłă€ăĽĺ†…ă®ć•°ĺ­—ďĽć—Ąä»ďĽ‰ă«ĺ˝±ă‚’é©ç”¨ă—ăľă™ă€‚"
@@ -1038,8 +1047,10 @@ msgstr "ă‚«ă¬ăłă€ăĽă‚°ăŞăă‰ĺ†…ă®
 msgid "Calendar Labels Font"
 msgstr "ă‚«ă¬ăłă€ăĽă©ă™ă«ă®ă•ă‚©ăłă"
 
-msgid "Styling for the 'Available', 'Occupied', etc. labels below the calendar."
-msgstr "ă‚«ă¬ăłă€ăĽă®ä¸‹ă«ă‚ă‚‹ă€Śäşç´„ĺŹŻč˝ă€Ťă€ă€Śäşç´„ć¸ăżă€ŤăŞă©ă®ă©ă™ă«ă®ă‚ąă‚żă‚¤ăŞăłă‚°ă€‚"
+msgid ""
+"Styling for the 'Available', 'Occupied', etc. labels below the calendar."
+msgstr ""
+"ă‚«ă¬ăłă€ăĽă®ä¸‹ă«ă‚ă‚‹ă€Śäşç´„ĺŹŻč˝ă€Ťă€ă€Śäşç´„ć¸ăżă€ŤăŞă©ă®ă©ă™ă«ă®ă‚ąă‚żă‚¤ăŞăłă‚°ă€‚"
 
 msgid "Section Headings"
 msgstr "ă‚»ă‚Żă‚·ă§ăłă®č¦‹ĺ‡şă—"
@@ -1274,7 +1285,8 @@ msgid "Please fill in all required fields."
 msgstr "ă™ăąă¦ă®ĺż…é ă•ă‚ŁăĽă«ă‰ă«ĺ…ĄĺŠ›ă—ă¦ăŹă ă•ă„ă€‚"
 
 msgid "Check-out must be after check-in."
-msgstr "ăă‚§ăă‚Żă‚˘ă‚¦ăć—ĄăŻăă‚§ăă‚Żă‚¤ăłć—Ąă‚ă‚ŠĺľŚă§ăŞă‘ă‚Śă°ăŞă‚Šăľă›ă‚“ă€‚"
+msgstr ""
+"ăă‚§ăă‚Żă‚˘ă‚¦ăć—ĄăŻăă‚§ăă‚Żă‚¤ăłć—Ąă‚ă‚ŠĺľŚă§ăŞă‘ă‚Śă°ăŞă‚Šăľă›ă‚“ă€‚"
 
 msgid "An error occurred. Please try again."
 msgstr "ă‚¨ă©ăĽăŚç™şç”źă—ăľă—ăźă€‚ă‚‚ă†ä¸€ĺş¦ăŠč©¦ă—ăŹă ă•ă„ă€‚"
@@ -1310,7 +1322,8 @@ msgid "Registration Received: %s"
 msgstr "ç™»éŚ˛ĺŹ—ä»: %s"
 
 msgid "Your registration details have been received. Thank you!"
-msgstr "ç™»éŚ˛ć…ĺ ±ă‚’ĺŹ—ă‘ä»ă‘ăľă—ăźă€‚ă‚ă‚ŠăŚă¨ă†ă”ă–ă„ăľă™ďĽ"
+msgstr ""
+"ç™»éŚ˛ć…ĺ ±ă‚’ĺŹ—ă‘ä»ă‘ăľă—ăźă€‚ă‚ă‚ŠăŚă¨ă†ă”ă–ă„ăľă™ďĽ"
 
 msgid "Delete this registration?"
 msgstr "ă“ă®ç™»éŚ˛ă‚’ĺ‰Šé™¤ă—ăľă™ă‹ďĽź"
@@ -1329,10 +1342,12 @@ msgstr "ă“ă‚“ă«ăˇăŻă€"
 
 #: includes/emails.php:269
 msgid "New guest registration received for %2$s (%1$d guest)"
-msgstr "%2$s ă®ć–°ă—ă„ă‚˛ă‚ąăç™»éŚ˛ă‚’ĺŹ—ă‘ä»ă‘ăľă—ăźďĽ%1$d ĺŤďĽ‰"
+msgstr ""
+"%2$s ă®ć–°ă—ă„ă‚˛ă‚ąăç™»éŚ˛ă‚’ĺŹ—ă‘ä»ă‘ăľă—ăźďĽ%1$d ĺŤďĽ‰"
 
 msgid "New guest registration received for %2$s (%1$d guests)"
-msgstr "%2$s ă®ć–°ă—ă„ă‚˛ă‚ąăç™»éŚ˛ă‚’ĺŹ—ă‘ä»ă‘ăľă—ăźďĽ%1$d ĺŤďĽ‰"
+msgstr ""
+"%2$s ă®ć–°ă—ă„ă‚˛ă‚ąăç™»éŚ˛ă‚’ĺŹ—ă‘ä»ă‘ăľă—ăźďĽ%1$d ĺŤďĽ‰"
 
 msgid "Booking Source"
 msgstr "äşç´„ĺ…"
@@ -1489,7 +1504,8 @@ msgstr "ăšă‚˘ăŞăłă‚°ă‚’ć›´ć–°ă§ăŤăľ
 
 #: includes/admin.php:2959
 msgid "Selected booking is not compatible with this registration group."
-msgstr "é¸ćŠžă—ăźäşç´„ăŻă“ă®ç™»éŚ˛ă‚°ă«ăĽă—ă¨äş’ćŹ›ć€§ăŚă‚ă‚Šăľă›ă‚“ă€‚"
+msgstr ""
+"é¸ćŠžă—ăźäşç´„ăŻă“ă®ç™»éŚ˛ă‚°ă«ăĽă—ă¨äş’ćŹ›ć€§ăŚă‚ă‚Šăľă›ă‚“ă€‚"
 
 #: includes/admin.php:2938 includes/admin.php:2942
 msgid "Registration group not found."
@@ -1580,7 +1596,8 @@ msgstr "äşç´„ĺ…:"
 
 #: includes/cpt.php:128
 msgid "Guest registration form with a custom heading in English."
-msgstr "č‹±čŞžă®ă‚«ă‚ąă‚żă č¦‹ĺ‡şă—ăŚä»ă„ăźă‚˛ă‚ąăç™»éŚ˛ă•ă‚©ăĽă ă€‚"
+msgstr ""
+"č‹±čŞžă®ă‚«ă‚ąă‚żă č¦‹ĺ‡şă—ăŚä»ă„ăźă‚˛ă‚ąăç™»éŚ˛ă•ă‚©ăĽă ă€‚"
 
 #: includes/cpt.php:118
 msgid "vstrb_guest_registration"
@@ -1629,7 +1646,10 @@ msgstr "iCal ă•ă‚ŁăĽă‰ăŚč¦‹ă¤ă‹ă‚Šăľ�
 #. translators: %d: number of removed future iCal blocks
 #: includes/admin.php:2530
 msgid "iCal feed deleted. Removed future imported blocks: %d"
-msgstr "iCal ă•ă‚ŁăĽă‰ăŚĺ‰Šé™¤ă•ă‚Śăľă—ăźă€‚ä»ŠĺľŚă‚¤ăłăťăĽăă•ă‚Śă‚‹ă–ă­ăă‚Żă‚’ĺ‰Šé™¤ă—ăľă—ăź: %d"
+msgstr ""
+"iCal "
+"ă•ă‚ŁăĽă‰ăŚĺ‰Šé™¤ă•ă‚Śăľă—ăźă€‚ä»ŠĺľŚă‚¤ăłăťăĽăă•ă‚Śă‚‹ă–ă­ăă‚Żă‚’ĺ‰Šé™¤ă—ăľă—ăź:"
+" %d"
 
 #: includes/admin.php:2254
 msgid "Spread"
@@ -1642,7 +1662,9 @@ msgstr "é€±ćś«"
 #. translators: 1: per unit/night rule, 2: weekend rule
 #: includes/admin.php:1927
 msgid "Most discounts should use %1$s or %2$s"
-msgstr "ă»ă¨ă‚“ă©ă®ĺ‰˛ĺĽ•ă§ăŻ %1$s ăľăźăŻ %2$s ă‚’ä˝żç”¨ă™ă‚‹ĺż…č¦ăŚă‚ă‚Šăľă™ă€‚"
+msgstr ""
+"ă»ă¨ă‚“ă©ă®ĺ‰˛ĺĽ•ă§ăŻ %1$s ăľăźăŻ %2$s "
+"ă‚’ä˝żç”¨ă™ă‚‹ĺż…č¦ăŚă‚ă‚Šăľă™ă€‚"
 
 #: includes/admin.php:1891
 msgid "(e.g. Summer Season, Long Stay Discount)"
@@ -1650,7 +1672,8 @@ msgstr "ďĽäľ‹ďĽšă‚µăžăĽă‚·ăĽă‚şăłă€�
 
 #: includes/admin.php:1228
 msgid "Comma separated 2-letter language codes, e.g. cs,en,de,pl."
-msgstr "ă‚«ăłăžĺŚşĺ‡ă‚Šă® 2 ć–‡ĺ­—ă®č¨€čŞžă‚łăĽă‰ă€‚äľ‹: csă€enă€deă€plă€‚"
+msgstr ""
+"ă‚«ăłăžĺŚşĺ‡ă‚Šă® 2 ć–‡ĺ­—ă®č¨€čŞžă‚łăĽă‰ă€‚äľ‹: csă€enă€deă€plă€‚"
 
 #: includes/admin.php:1225
 msgid "Available Languages"
@@ -1878,7 +1901,9 @@ msgid "No invoices or payments found."
 msgstr "č«‹ć±‚ć›¸ăľăźăŻć”Żć‰•ă„ăŚč¦‹ă¤ă‹ă‚Šăľă›ă‚“ă€‚"
 
 msgid "Open Stripe Dashboard -> Developers -> Webhooks -> Add endpoint."
-msgstr "Stripe ă€ăă‚·ăĄăśăĽă‰ -> é–‹ç™şč€… -> Webhook -> ă‚¨ăłă‰ăťă‚¤ăłăă®čż˝ĺŠ ă‚’é–‹ăŤăľă™ă€‚"
+msgstr ""
+"Stripe ă€ăă‚·ăĄăśăĽă‰ -> é–‹ç™şč€… -> Webhook -> "
+"ă‚¨ăłă‰ăťă‚¤ăłăă®čż˝ĺŠ ă‚’é–‹ăŤăľă™ă€‚"
 
 msgid "Optional. Leave empty to use current booking page URL."
 msgstr "任意。現在の予約ページURLを使用する場合は空のままにします。"
@@ -1887,7 +1912,8 @@ msgid "Paid At"
 msgstr "ć”Żć‰•ă„ĺ…"
 
 msgid "Paste keys below and save this page."
-msgstr "ä»Ąä¸‹ă®ă‚­ăĽă‚’č˛Ľă‚Šä»ă‘ă¦ă€ă“ă®ăšăĽă‚¸ă‚’äżťĺ­ă—ăľă™ă€‚"
+msgstr ""
+"ä»Ąä¸‹ă®ă‚­ăĽă‚’č˛Ľă‚Šä»ă‘ă¦ă€ă“ă®ăšăĽă‚¸ă‚’äżťĺ­ă—ăľă™ă€‚"
 
 msgid "Payment"
 msgstr "ć”Żć‰•ă„"
@@ -1899,7 +1925,8 @@ msgid "Payment has been successfully completed. Thank you!"
 msgstr "ć”Żć‰•ă„ăŻć­Łĺ¸¸ă«ĺ®Śäş†ă—ăľă—ăźă€‚ă‚ă‚ŠăŚă¨ă†ďĽ"
 
 msgid "Payment marked as paid and invoice matched."
-msgstr "ć”Żć‰•ă„ăŻć”Żć‰•ă„ć¸ăżă¨ă—ă¦ăžăĽă‚Żă•ă‚Śă€č«‹ć±‚ć›¸ăŻä¸€č‡´ă—ăľă—ăźă€‚"
+msgstr ""
+"ć”Żć‰•ă„ăŻć”Żć‰•ă„ć¸ăżă¨ă—ă¦ăžăĽă‚Żă•ă‚Śă€č«‹ć±‚ć›¸ăŻä¸€č‡´ă—ăľă—ăźă€‚"
 
 msgid "Payment Method"
 msgstr "ć”Żć‰•ć–ąćł•"
@@ -1929,10 +1956,13 @@ msgid "Settings"
 msgstr "č¨­ĺ®š"
 
 msgid "Shared secret token for bank callback endpoint."
-msgstr "éŠ€čˇŚă‚łăĽă«ăăă‚Ż ă‚¨ăłă‰ăťă‚¤ăłăă®ĺ…±ćś‰ç§ĺŻ†ăăĽă‚Żăłă€‚"
+msgstr ""
+"éŠ€čˇŚă‚łăĽă«ăăă‚Ż ă‚¨ăłă‰ăťă‚¤ăłăă®ĺ…±ćś‰ç§ĺŻ†ăăĽă‚Żăłă€‚"
 
 msgid "Signing secret from Stripe webhook endpoint (whsec_...)."
-msgstr "Stripe Webhook ă‚¨ăłă‰ăťă‚¤ăłă (whsec_...) ă‹ă‚‰ă®ç˝˛ĺŤă‚·ăĽă‚Żă¬ăăă€‚"
+msgstr ""
+"Stripe Webhook ă‚¨ăłă‰ăťă‚¤ăłă (whsec_...) "
+"ă‹ă‚‰ă®ç˝˛ĺŤă‚·ăĽă‚Żă¬ăăă€‚"
 
 msgid "Stripe Cancel URL"
 msgstr "ă‚ąăă©ă‚¤ă—ă‚­ăŁăłă‚»ă«URL"
@@ -1971,7 +2001,9 @@ msgid "Webhook URL"
 msgstr "Webhookă®URL"
 
 msgid "Enable credit card payments via Stripe."
-msgstr "Stripe çµŚç”±ă§ă®ă‚Żă¬ă‚¸ăă ă‚«ăĽă‰ć”Żć‰•ă„ă‚’ćś‰ĺŠąă«ă—ăľă™ă€‚"
+msgstr ""
+"Stripe çµŚç”±ă§ă®ă‚Żă¬ă‚¸ăă "
+"ă‚«ăĽă‰ć”Żć‰•ă„ă‚’ćś‰ĺŠąă«ă—ăľă™ă€‚"
 
 msgid "Enable bank transfer payments."
 msgstr "éŠ€čˇŚćŚŻčľĽă«ă‚ă‚‹ć”Żć‰•ă„ă‚’ćś‰ĺŠąă«ă—ăľă™ă€‚"
@@ -2007,7 +2039,8 @@ msgid "Please fill a valid 'From' date."
 msgstr "ćś‰ĺŠąăŞă€Śé–‹ĺ§‹ć—Ąă€Ťă‚’ĺ…ĄĺŠ›ă—ă¦ăŹă ă•ă„ă€‚"
 
 msgid "Please fill a valid 'To' date later than 'From'."
-msgstr "ă€Śé–‹ĺ§‹ć—Ąă€Ťă‚ă‚ŠĺľŚă®ćś‰ĺŠąăŞă€Śçµ‚äş†ć—Ąă€Ťă‚’ĺ…ĄĺŠ›ă—ă¦ăŹă ă•ă„ă€‚"
+msgstr ""
+"ă€Śé–‹ĺ§‹ć—Ąă€Ťă‚ă‚ŠĺľŚă®ćś‰ĺŠąăŞă€Śçµ‚äş†ć—Ąă€Ťă‚’ĺ…ĄĺŠ›ă—ă¦ăŹă ă•ă„ă€‚"
 
 msgid "Select at least one month."
 msgstr "ĺ°‘ăŞăŹă¨ă‚‚1ă¤ă®ćśă‚’é¸ćŠžă—ă¦ăŹă ă•ă„ă€‚"
@@ -2104,16 +2137,22 @@ msgid "Include Refundable Deposit in Online Payment"
 msgstr "ă‚Şăłă©ă‚¤ăłć±şć¸ă«čż”é‡‘ĺŹŻč˝ăŞă‡ăťă‚¸ăăă‚’ĺ«ă‚ă‚‹"
 
 #: includes/admin.php
-msgid "When enabled, card and bank transfer payments are charged including refundable deposit."
-msgstr "ćś‰ĺŠąă«ă™ă‚‹ă¨ă€ă‚«ăĽă‰ć±şć¸ă¨éŠ€čˇŚćŚŻčľĽă®č«‹ć±‚éˇŤă«čż”é‡‘ĺŹŻč˝ăŞă‡ăťă‚¸ăăăŚĺ«ăľă‚Śăľă™ă€‚"
+msgid ""
+"When enabled, card and bank transfer payments are charged including "
+"refundable deposit."
+msgstr ""
+"ćś‰ĺŠąă«ă™ă‚‹ă¨ă€ă‚«ăĽă‰ć±şć¸ă¨éŠ€čˇŚćŚŻčľĽă®č«‹ć±‚éˇŤă«čż”é‡‘ĺŹŻč˝ăŞă‡ăťă‚¸ăăăŚĺ«ăľă‚Śăľă™ă€‚"
 
 #: includes/admin.php
 msgid "All apartments (global)"
 msgstr "ă™ăąă¦ă®ă‚˘ă‘ăĽăăˇăłăďĽă‚°ă­ăĽăă«ďĽ‰"
 
 #: includes/admin.php
-msgid "Choose All apartments to create a global rate. Apartment-specific matching rates override global rates."
-msgstr "ă™ăąă¦ă®ă‚˘ă‘ăĽăăˇăłăă‚’é¸ćŠžă™ă‚‹ă¨ă€ă‚°ă­ăĽăă«ć–™é‡‘ă‚’ä˝śćă§ăŤăľă™ă€‚ä¸€č‡´ă™ă‚‹ă‚˘ă‘ăĽăăˇăłăĺ›şćś‰ă®ă«ăĽă«ăŻă€ă‚°ă­ăĽăă«ă«ăĽă«ă‚ă‚Šĺ„Şĺ…ă•ă‚Śăľă™ă€‚"
+msgid ""
+"Choose All apartments to create a global rate. Apartment-specific matching "
+"rates override global rates."
+msgstr ""
+"ă™ăąă¦ă®ă‚˘ă‘ăĽăăˇăłăă‚’é¸ćŠžă™ă‚‹ă¨ă€ă‚°ă­ăĽăă«ć–™é‡‘ă‚’ä˝śćă§ăŤăľă™ă€‚ä¸€č‡´ă™ă‚‹ă‚˘ă‘ăĽăăˇăłăĺ›şćś‰ă®ă«ăĽă«ăŻă€ă‚°ă­ăĽăă«ă«ăĽă«ă‚ă‚Šĺ„Şĺ…ă•ă‚Śăľă™ă€‚"
 
 #: includes/admin.php
 msgid "All apartments"
@@ -2129,7 +2168,8 @@ msgstr "ç„ˇĺŠą"
 
 #: includes/admin.php
 msgid "Disable to pause this rate without deleting it."
-msgstr "ĺ‰Šé™¤ă›ăšă«ă“ă®ć–™é‡‘ă‚’ä¸€ć™‚ĺść­˘ă™ă‚‹ă«ăŻç„ˇĺŠąă«ă—ăľă™ă€‚"
+msgstr ""
+"ĺ‰Šé™¤ă›ăšă«ă“ă®ć–™é‡‘ă‚’ä¸€ć™‚ĺść­˘ă™ă‚‹ă«ăŻç„ˇĺŠąă«ă—ăľă™ă€‚"
 
 #: includes/admin.php
 msgid "Always"
@@ -2157,7 +2197,8 @@ msgstr "ć–™é‡‘ă‚°ă«ăĽă—ă‚’ç„ˇĺŠąă«ă�
 
 #: includes/admin.php
 msgid "Rate group cloned as disabled. Edit it and enable it when ready."
-msgstr "ć–™é‡‘ă‚°ă«ăĽă—ă‚’ç„ˇĺŠąçŠ¶ć…‹ă§č¤‡čŁ˝ă—ăľă—ăźă€‚ç·¨é›†ă—ă¦ă€ćş–ĺ‚™ăŚă§ăŤăźă‚‰ćś‰ĺŠąă«ă—ă¦ăŹă ă•ă„ă€‚"
+msgstr ""
+"ć–™é‡‘ă‚°ă«ăĽă—ă‚’ç„ˇĺŠąçŠ¶ć…‹ă§č¤‡čŁ˝ă—ăľă—ăźă€‚ç·¨é›†ă—ă¦ă€ćş–ĺ‚™ăŚă§ăŤăźă‚‰ćś‰ĺŠąă«ă—ă¦ăŹă ă•ă„ă€‚"
 
 #: includes/admin.php
 msgid "copy"
@@ -2168,8 +2209,11 @@ msgid "Closed / Not Available Periods"
 msgstr "äĽ‘ćĄ­ / ĺ©ç”¨ä¸ŤĺŹŻćśźé–“"
 
 #: includes/cpt.php includes/shortcodes.php
-msgid "Use these rules for seasons when the apartment cannot be rented, for example winter closure."
-msgstr "ĺ†¬ĺ­ŁäĽ‘ćĄ­ăŞă©ă€ă‚˘ă‘ăĽăă‚’č˛¸ă—ĺ‡şă›ăŞă„ćśźé–“ă«ă“ă‚Śă‚‰ă®ă«ăĽă«ă‚’ä˝żç”¨ă—ăľă™ă€‚"
+msgid ""
+"Use these rules for seasons when the apartment cannot be rented, for example"
+" winter closure."
+msgstr ""
+"ĺ†¬ĺ­ŁäĽ‘ćĄ­ăŞă©ă€ă‚˘ă‘ăĽăă‚’č˛¸ă—ĺ‡şă›ăŞă„ćśźé–“ă«ă“ă‚Śă‚‰ă®ă«ăĽă«ă‚’ä˝żç”¨ă—ăľă™ă€‚"
 
 #: includes/cpt.php includes/shortcodes.php
 msgid "Specific date ranges"
@@ -2184,8 +2228,12 @@ msgid "Recurring day ranges every year"
 msgstr "ćŻŽĺą´çą°ă‚Ščż”ă™ć—Ąä»çŻ„ĺ›˛"
 
 #: includes/cpt.php includes/shortcodes.php
-msgid "Enter month and day as MM-DD, for example 12-20 to 03-15. Ranges may cross New Year."
-msgstr "ćść—Ąă‚’ MM-DD ĺ˝˘ĺĽŹă§ĺ…ĄĺŠ›ă—ăľă™ă€‚äľ‹: 12-20 ă‹ă‚‰ 03-15ă€‚çŻ„ĺ›˛ăŻĺą´ă‚’ăľăźăă“ă¨ăŚă§ăŤăľă™ă€‚"
+msgid ""
+"Enter month and day as MM-DD, for example 12-20 to 03-15. Ranges may cross "
+"New Year."
+msgstr ""
+"ćść—Ąă‚’ MM-DD ĺ˝˘ĺĽŹă§ĺ…ĄĺŠ›ă—ăľă™ă€‚äľ‹: 12-20 ă‹ă‚‰ "
+"03-15ă€‚çŻ„ĺ›˛ăŻĺą´ă‚’ăľăźăă“ă¨ăŚă§ăŤăľă™ă€‚"
 
 #: includes/cpt.php includes/shortcodes.php
 msgid "Closed"
@@ -2197,7 +2245,8 @@ msgstr "ć›ść—Ąă‚’ĺ°‘ăŞăŹă¨ă‚‚1ă¤é¸ćŠ
 
 #: includes/admin.php
 msgid "Fill at least one valid annual date or date range."
-msgstr "ćś‰ĺŠąăŞćŻŽĺą´ă®ć—Ąä»ăľăźăŻć—Ąä»çŻ„ĺ›˛ă‚’ĺ°‘ăŞăŹă¨ă‚‚1ă¤ĺ…ĄĺŠ›ă—ă¦ăŹă ă•ă„ă€‚"
+msgstr ""
+"ćś‰ĺŠąăŞćŻŽĺą´ă®ć—Ąä»ăľăźăŻć—Ąä»çŻ„ĺ›˛ă‚’ĺ°‘ăŞăŹă¨ă‚‚1ă¤ĺ…ĄĺŠ›ă—ă¦ăŹă ă•ă„ă€‚"
 
 #: includes/admin.php
 msgid "Selected weekdays"
@@ -2241,15 +2290,19 @@ msgstr "ć—Ą"
 
 #: includes/admin.php
 msgid "Applies by the start date of each billed night."
-msgstr "č«‹ć±‚ĺŻľč±ˇă¨ăŞă‚‹ĺ„ĺ®żćłŠć—Ąă®é–‹ĺ§‹ć—Ąă«ĺźşăĄă„ă¦é©ç”¨ă•ă‚Śăľă™ă€‚"
+msgstr ""
+"č«‹ć±‚ĺŻľč±ˇă¨ăŞă‚‹ĺ„ĺ®żćłŠć—Ąă®é–‹ĺ§‹ć—Ąă«ĺźşăĄă„ă¦é©ç”¨ă•ă‚Śăľă™ă€‚"
 
 #: includes/admin.php
 msgid "1.5., 8.5., 24.12.-26.12."
 msgstr "1.5., 8.5., 24.12.-26.12."
 
 #: includes/admin.php
-msgid "Use day.month dates without a year. Separate multiple dates or ranges with commas or new lines."
-msgstr "ĺą´ăŞă—ă®ć—Ą.ćśĺ˝˘ĺĽŹă®ć—Ąä»ă‚’ä˝żç”¨ă—ă¦ăŹă ă•ă„ă€‚č¤‡ć•°ă®ć—Ąä»ăľăźăŻçŻ„ĺ›˛ăŻă‚«ăłăžăľăźăŻć”ąčˇŚă§ĺŚşĺ‡ăŁă¦ăŹă ă•ă„ă€‚"
+msgid ""
+"Use day.month dates without a year. Separate multiple dates or ranges with "
+"commas or new lines."
+msgstr ""
+"ĺą´ăŞă—ă®ć—Ą.ćśĺ˝˘ĺĽŹă®ć—Ąä»ă‚’ä˝żç”¨ă—ă¦ăŹă ă•ă„ă€‚č¤‡ć•°ă®ć—Ąä»ăľăźăŻçŻ„ĺ›˛ăŻă‚«ăłăžăľăźăŻć”ąčˇŚă§ĺŚşĺ‡ăŁă¦ăŹă ă•ă„ă€‚"
 
 #: includes/admin.php
 msgid "Weekdays:"
@@ -2268,23 +2321,36 @@ msgstr "アパートメントのコンテンツ テンプレート"
 msgid "How to use apartment content templates"
 msgstr "アパートメント コンテンツ テンプレートの使用方法"
 
-msgid "Create one or more reusable templates below for descriptions, amenities, and arrival instructions."
+msgid ""
+"Create one or more reusable templates below for descriptions, amenities, and"
+" arrival instructions."
 msgstr "説明、アメニティ、到着手順などを記載する再利用可能なテンプレートを以下に 1 つ以上作成します。"
 
-msgid "Use placeholders such as {{apartment_name}}, {{checkin_time}}, {{door_pin}}, or {{wifi_password}} inside template text."
-msgstr "テンプレート テキスト内で、{{apartment_name}}、{{checkin_time}}、{{door_pin}}、または {{wifi_password}} などのプレースホルダーを使用します。"
+msgid ""
+"Use placeholders such as {{apartment_name}}, {{checkin_time}}, {{door_pin}},"
+" or {{wifi_password}} inside template text."
+msgstr ""
+"テンプレート テキスト内で、{{apartment_name}}、{{checkin_time}}、{{door_pin}}、または "
+"{{wifi_password}} などのプレースホルダーを使用します。"
 
 msgid "Open Apartments"
 msgstr "オープンアパートメント"
 
-msgid "Templates are shared; apartment placeholders and overrides are edited on each apartment."
+msgid ""
+"Templates are shared; apartment placeholders and overrides are edited on "
+"each apartment."
 msgstr "テンプレートは共有されます。アパートメントのプレースホルダーとオーバーライドは、各アパートメントで編集されます。"
 
 msgid "Guest-facing Apartment Content"
 msgstr "ゲスト用アパートメントのコンテンツ"
 
-msgid "Choose a shared template for reusable descriptions, amenities, and arrival instructions. Then fill only the apartment-specific overrides or private placeholders here."
-msgstr "再利用可能な説明、アメニティ、到着手順などの共有テンプレートを選択します。次に、アパートメント固有のオーバーライドまたはプライベート プレースホルダーのみをここに入力します。"
+msgid ""
+"Choose a shared template for reusable descriptions, amenities, and arrival "
+"instructions. Then fill only the apartment-specific overrides or private "
+"placeholders here."
+msgstr ""
+"再利用可能な説明、アメニティ、到着手順などの共有テンプレートを選択します。次に、アパートメント固有のオーバーライドまたはプライベート "
+"プレースホルダーのみをここに入力します。"
 
 msgid "Create or edit shared templates in Bookings -> Apartment Content."
 msgstr "[予約] -> [アパートメント コンテンツ] で共有テンプレートを作成または編集します。"
@@ -2292,20 +2358,34 @@ msgstr "[予約] -> [アパートメント コンテンツ] で共有テンプ�
 msgid "Assign a template below for this apartment."
 msgstr "このアパートメントに以下のテンプレートを割り当てます。"
 
-msgid "Open an apartment and assign the template in the Guest-facing Apartment Content section."
+msgid ""
+"Open an apartment and assign the template in the Guest-facing Apartment "
+"Content section."
 msgstr "アパートメントを開き、ゲスト向けアパートメント コンテンツ セクションでテンプレートを割り当てます。"
 
-msgid "Add custom placeholders such as door_pin or wifi_password for values unique to this apartment."
+msgid ""
+"Add custom placeholders such as door_pin or wifi_password for values unique "
+"to this apartment."
 msgstr "このアパートメントに固有の値として、door_pin や wifi_password などのカスタム プレースホルダーを追加します。"
 
-msgid "Fill language override text only when this apartment should differ from the shared template."
+msgid ""
+"Fill language override text only when this apartment should differ from the "
+"shared template."
 msgstr "このアパートメントが共有テンプレートと異なる必要がある場合にのみ、言語オーバーライド テキストを入力します。"
 
-msgid "If one apartment needs different wording, fill an apartment-specific language override there. Overrides have priority over the template."
-msgstr "1 つのアパートメントで異なる表現が必要な場合は、そこにアパートメント固有の言語のオーバーライドを入力します。オーバーライドはテンプレートよりも優先されます。"
+msgid ""
+"If one apartment needs different wording, fill an apartment-specific "
+"language override there. Overrides have priority over the template."
+msgstr ""
+"1 "
+"つのアパートメントで異なる表現が必要な場合は、そこにアパートメント固有の言語のオーバーライドを入力します。オーバーライドはテンプレートよりも優先されます。"
 
-msgid "For private values such as door PINs or Wi-Fi passwords, define custom placeholders in the apartment editor, not in the shared template."
-msgstr "ドアの PIN や Wi-Fi パスワードなどのプライベート値の場合は、共有テンプレートではなく、アパートメント エディターでカスタム プレースホルダーを定義します。"
+msgid ""
+"For private values such as door PINs or Wi-Fi passwords, define custom "
+"placeholders in the apartment editor, not in the shared template."
+msgstr ""
+"ドアの PIN や Wi-Fi パスワードなどのプライベート値の場合は、共有テンプレートではなく、アパートメント エディターでカスタム "
+"プレースホルダーを定義します。"
 
 msgid "Manage Apartment Content Templates"
 msgstr "アパートメントのコンテンツ テンプレートの管理"
@@ -2313,8 +2393,15 @@ msgstr "アパートメントのコンテンツ テンプレートの管理"
 msgid "Template Placeholders"
 msgstr "テンプレートのプレースホルダー"
 
-msgid "Use placeholders in templates and apartment texts as {{placeholder_key}}. Built-in keys include {{apartment_name}}, {{checkin_time}}, {{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, {{guest_name}}, {{date_from}}, and {{date_to}}."
-msgstr "テンプレートおよびアパートメント テキストでプレースホルダーを {{placeholder_key}} として使用します。組み込みキーには、{{apartment_name}}、{{checkin_time}}、{{checkout_time}}、{{capacity}}、{{site_name}}、{{booking_id}}、{{guest_name}}、{{date_from}}、および {{date_to}} が含まれます。"
+msgid ""
+"Use placeholders in templates and apartment texts as {{placeholder_key}}. "
+"Built-in keys include {{apartment_name}}, {{checkin_time}}, "
+"{{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, "
+"{{guest_name}}, {{date_from}}, and {{date_to}}."
+msgstr ""
+"テンプレートおよびアパートメント テキストでプレースホルダーを {{placeholder_key}} "
+"として使用します。組み込みキーには、{{apartment_name}}、{{checkin_time}}、{{checkout_time}}、{{capacity}}、{{site_name}}、{{booking_id}}、{{guest_name}}、{{date_from}}、および"
+" {{date_to}} が含まれます。"
 
 msgid "Template ID"
 msgstr "テンプレートID"
@@ -2358,10 +2445,15 @@ msgstr "到着の数日前に送信"
 msgid "Legacy / default text"
 msgstr "レガシー/デフォルトのテキスト"
 
-msgid "Templates can be assigned to multiple apartments. Apartment-specific multilingual text overrides the selected template."
-msgstr "テンプレートは複数のアパートメントに割り当てることができます。アパートメント固有の多言語テキストは、選択したテンプレートをオーバーライドします。"
+msgid ""
+"Templates can be assigned to multiple apartments. Apartment-specific "
+"multilingual text overrides the selected template."
+msgstr ""
+"テンプレートは複数のアパートメントに割り当てることができます。アパートメント固有の多言語テキストは、選択したテンプレートをオーバーライドします。"
 
-msgid "Choose an optional global template and override any language directly for this apartment."
+msgid ""
+"Choose an optional global template and override any language directly for "
+"this apartment."
 msgstr "オプションのグローバル テンプレートを選択し、このアパートメントの言語を直接オーバーライドします。"
 
 msgid "Arrival Instructions: %s"
@@ -2370,7 +2462,8 @@ msgstr "到着手順: %s"
 msgid "Here are the arrival instructions for your stay."
 msgstr "ご到着までの手順はこちらです。"
 
-msgid "Format: EUR=1,USD=1.08,CZK=24.50. Values are relative to base currency."
+msgid ""
+"Format: EUR=1,USD=1.08,CZK=24.50. Values are relative to base currency."
 msgstr "形式: EUR=1、USD=1.08、CZK=24.50。値は基本通貨を基準としています。"
 
 msgid "Invoice Prefix"
@@ -2382,13 +2475,22 @@ msgstr "請求書番号形式の {prefix} として使用されます。例: INV
 msgid "Invoice Number Format"
 msgstr "請求書番号の形式"
 
-msgid "Supported placeholders: {prefix}, {id}, {group_id}, {yyyy}, {yy}, {mm}, {dd}, {date}, {date_dash}."
-msgstr "サポートされているプレースホルダー: {prefix}、{id}、{group_id}、{yyyy}、{yy}、{mm}、{dd}、{date}、{date_dash}。"
+msgid ""
+"Supported placeholders: {prefix}, {id}, {group_id}, {yyyy}, {yy}, {mm}, "
+"{dd}, {date}, {date_dash}."
+msgstr ""
+"サポートされているプレースホルダー: "
+"{prefix}、{id}、{group_id}、{yyyy}、{yy}、{mm}、{dd}、{date}、{date_dash}。"
 
-msgid "Open Stripe Dashboard -> Developers -> API keys and copy Publishable key (pk_...) and Secret key (sk_...)."
-msgstr "Stripe ダッシュボード -> 開発者 -> API キーを開き、公開可能キー (pk_...) と秘密キー (sk_...) をコピーします。"
+msgid ""
+"Open Stripe Dashboard -> Developers -> API keys and copy Publishable key "
+"(pk_...) and Secret key (sk_...)."
+msgstr ""
+"Stripe ダッシュボード -> 開発者 -> API キーを開き、公開可能キー (pk_...) と秘密キー (sk_...) をコピーします。"
 
-msgid "Copy Signing secret (whsec_...) from Stripe webhook details and paste it below."
+msgid ""
+"Copy Signing secret (whsec_...) from Stripe webhook details and paste it "
+"below."
 msgstr "Stripe Webhook の詳細から署名シークレット (whsec_...) をコピーし、下に貼り付けます。"
 
 msgid "Mollie Gateway"
@@ -2400,23 +2502,36 @@ msgstr "モリー API キー"
 msgid "API key from Mollie Dashboard (test_... or live_...)."
 msgstr "Mollie ダッシュボードからの API キー (test_... または live_...)。"
 
-msgid "Shown after bank transfer booking submission (IBAN, variable symbol, due date, etc.)."
+msgid ""
+"Shown after bank transfer booking submission (IBAN, variable symbol, due "
+"date, etc.)."
 msgstr "銀行振込予約の送信後に表示されます（IBAN、可変記号、期限など）。"
 
 #: includes/cpt.php
-msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions"
-msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions"
+msgid ""
+"vstrb_unit_description / vstrb_unit_amenities / "
+"vstrb_unit_arrival_instructions"
+msgstr ""
+"vstrb_unit_description / vstrb_unit_amenities / "
+"vstrb_unit_arrival_instructions"
 
 #: includes/cpt.php
-msgid "Language code for apartment content (e.g. cs, de, en or cs_CZ). If omitted, the site language is used."
+msgid ""
+"Language code for apartment content (e.g. cs, de, en or cs_CZ). If omitted, "
+"the site language is used."
 msgstr "アパートメントコンテンツの言語コード (例: cs、de、en、cs_CZ)。省略するとサイトの言語が使用されます。"
 
 #: includes/cpt.php
-msgid "These shortcodes display the saved apartment description, amenities, or arrival instructions from the assigned content template and apartment-specific overrides."
-msgstr "これらのショートコードは、割り当てられたコンテンツテンプレートとアパートメント固有の上書きから、保存済みの説明、設備、到着案内を表示します。"
+msgid ""
+"These shortcodes display the saved apartment description, amenities, or "
+"arrival instructions from the assigned content template and apartment-"
+"specific overrides."
+msgstr ""
+"これらのショートコードは、割り当てられたコンテンツテンプレートとアパートメント固有の上書きから、保存済みの説明、設備、到着案内を表示します。"
 
 #: includes/cpt.php
-msgid "Apartment-specific text has priority over the selected shared template."
+msgid ""
+"Apartment-specific text has priority over the selected shared template."
 msgstr "アパートメント固有のテキストは、選択した共有テンプレートより優先されます。"
 
 #: includes/cpt.php
@@ -2436,20 +2551,39 @@ msgid "Frontend shortcodes for this apartment"
 msgstr "このアパートメントのフロントエンドショートコード"
 
 #: includes/cpt.php
-msgid "Use these examples on pages where you want to show the saved apartment content. Add language=\"CODE\" to force a specific language."
-msgstr "保存済みのアパートメントコンテンツを表示したいページで、これらの例を使用してください。特定の言語を指定するには language=\"CODE\" を追加します。"
+msgid ""
+"Use these examples on pages where you want to show the saved apartment "
+"content. Add language=\"CODE\" to force a specific language."
+msgstr ""
+"保存済みのアパートメントコンテンツを表示したいページで、これらの例を使用してください。特定の言語を指定するには language=\"CODE\" "
+"を追加します。"
 
-msgid "Create one or more reusable templates below for descriptions, amenities, arrival instructions, and bank transfer instructions."
+msgid ""
+"Create one or more reusable templates below for descriptions, amenities, "
+"arrival instructions, and bank transfer instructions."
 msgstr "説明、設備、到着案内、銀行振込案内用の再利用可能なテンプレートを下に1つ以上作成します。"
 
-msgid "Use placeholders such as {{apartment_name}}, {{invoice_number}}, {{payment_amount}}, {{payment_currency}}, {{door_pin}}, or {{wifi_password}} inside template text."
-msgstr "テンプレート本文では、{{apartment_name}}、{{invoice_number}}、{{payment_amount}}、{{payment_currency}}、{{door_pin}}、{{wifi_password}} などのプレースホルダーを使用できます。"
+msgid ""
+"Use placeholders such as {{apartment_name}}, {{invoice_number}}, "
+"{{payment_amount}}, {{payment_currency}}, {{door_pin}}, or {{wifi_password}}"
+" inside template text."
+msgstr ""
+"テンプレート本文では、{{apartment_name}}、{{invoice_number}}、{{payment_amount}}、{{payment_currency}}、{{door_pin}}、{{wifi_password}}"
+" などのプレースホルダーを使用できます。"
 
-msgid "Choose a shared template for reusable descriptions, amenities, arrival instructions, and bank transfer instructions. Then fill only the apartment-specific overrides or private placeholders here."
-msgstr "再利用可能な説明、設備、到着案内、銀行振込案内用の共有テンプレートを選択します。その後、このアパート固有の上書きや非公開プレースホルダーのみをここに入力します。"
+msgid ""
+"Choose a shared template for reusable descriptions, amenities, arrival "
+"instructions, and bank transfer instructions. Then fill only the apartment-"
+"specific overrides or private placeholders here."
+msgstr ""
+"再利用可能な説明、設備、到着案内、銀行振込案内用の共有テンプレートを選択します。その後、このアパート固有の上書きや非公開プレースホルダーのみをここに入力します。"
 
-msgid "Shown to guests after choosing bank transfer. Supports placeholders such as {{invoice_number}}, {{payment_amount}}, and {{payment_currency}}."
-msgstr "銀行振込を選択したゲストに表示されます。{{invoice_number}}、{{payment_amount}}、{{payment_currency}} などのプレースホルダーに対応しています。"
+msgid ""
+"Shown to guests after choosing bank transfer. Supports placeholders such as "
+"{{invoice_number}}, {{payment_amount}}, and {{payment_currency}}."
+msgstr ""
+"銀行振込を選択したゲストに表示されます。{{invoice_number}}、{{payment_amount}}、{{payment_currency}}"
+" などのプレースホルダーに対応しています。"
 
 msgid "Clone Apartment"
 msgstr "アパートメントを複製"
@@ -2478,16 +2612,24 @@ msgid "No staff access rule found for this email."
 msgstr "このメールアドレスのスタッフアクセスルールが見つかりません。"
 
 #: includes/admin.php includes/shortcodes.php includes/staff-access.php
-msgid "Available fields: unit, dates, guests, status, source, customer, contact, price, note, booking_reference, guest_names. Use \"all\" to allow everything."
-msgstr "利用可能なフィールド: unit, dates, guests, status, source, customer, contact, price, note, booking_reference, guest_names。すべてを許可するには \"all\" を使用してください。"
+msgid ""
+"Available fields: unit, dates, guests, status, source, customer, contact, "
+"price, note, booking_reference, guest_names. Use \"all\" to allow "
+"everything."
+msgstr ""
+"利用可能なフィールド: unit, dates, guests, status, source, customer, contact, price, "
+"note, booking_reference, guest_names。すべてを許可するには \"all\" を使用してください。"
 
 #: includes/admin.php includes/shortcodes.php includes/staff-access.php
 msgid "Staff Access Rules"
 msgstr "スタッフアクセスルール"
 
 #: includes/admin.php includes/shortcodes.php includes/staff-access.php
-msgid "One rule per line: email|fields. These fields control both email notifications and the staff shortcode."
-msgstr "1行に1つのルールを email|fields の形式で入力します。これらのフィールドは、メール通知とスタッフ用ショートコードの両方を制御します。"
+msgid ""
+"One rule per line: email|fields. These fields control both email "
+"notifications and the staff shortcode."
+msgstr ""
+"1行に1つのルールを email|fields の形式で入力します。これらのフィールドは、メール通知とスタッフ用ショートコードの両方を制御します。"
 
 #: includes/admin.php includes/shortcodes.php includes/staff-access.php
 msgid "cleaner@example.com|unit,dates,guests"
@@ -2510,8 +2652,12 @@ msgid "Guests are checking out tomorrow for %s."
 msgstr "%s のゲストは明日チェックアウトします。"
 
 #: includes/admin.php includes/emails.php
-msgid "Available events: new_booking, registration, arrival, departure, ical_cancelled. Use \"all\" to receive every staff email."
-msgstr "利用可能なイベント: new_booking, registration, arrival, departure, ical_cancelled。すべてのスタッフメールを受け取るには \"all\" を使用してください。"
+msgid ""
+"Available events: new_booking, registration, arrival, departure, "
+"ical_cancelled. Use \"all\" to receive every staff email."
+msgstr ""
+"利用可能なイベント: new_booking, registration, arrival, departure, "
+"ical_cancelled。すべてのスタッフメールを受け取るには \"all\" を使用してください。"
 
 #: includes/emails.php
 msgid "iCal Reservation Cancelled: %s"
@@ -2538,74 +2684,100 @@ msgid "cleaner@example.com|unit,dates,guests|departure"
 msgstr "cleaner@example.com|unit,dates,guests|departure"
 
 #: includes/admin.php includes/emails.php
-msgid "One rule per line: email|fields|events. Fields control visible information; events control which emails are sent. The staff shortcode uses the fields part."
-msgstr "1行に1つのルールを email|fields|events の形式で入力します。fields は表示情報を制御し、events は送信するメールを制御します。スタッフ用ショートコードは fields 部分を使用します。"
+msgid ""
+"One rule per line: email|fields|events. Fields control visible information; "
+"events control which emails are sent. The staff shortcode uses the fields "
+"part."
+msgstr ""
+"1行に1つのルールを email|fields|events の形式で入力します。fields は表示情報を制御し、events "
+"は送信するメールを制御します。スタッフ用ショートコードは fields 部分を使用します。"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Mollie Webhook URL"
 msgstr "Mollie Webhook URL"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
-msgid "Seasonal prices (Christmas, New Year, weekend...) can be set in the \"Apartments -> Rates\" menu."
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
+msgid ""
+"Seasonal prices (Christmas, New Year, weekend...) can be set in the "
+"\"Apartments -> Rates\" menu."
 msgstr "季節料金 (クリスマス、年末年始、週末など) は \"Apartments -> Rates\" メニューで設定できます。"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "You do not have sufficient permissions to access this page."
 msgstr "このページにアクセスするための十分な権限がありません。"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Stay To"
 msgstr "宿泊終了"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Reference:"
 msgstr "参照:"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Default template"
 msgstr "デフォルトテンプレート"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
-msgid "Shows the booking form in USD with Stripe, Mollie, bank transfer, and cash payments enabled, displayed as a one-column grid for 3 months."
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
+msgid ""
+"Shows the booking form in USD with Stripe, Mollie, bank transfer, and cash "
+"payments enabled, displayed as a one-column grid for 3 months."
 msgstr "Stripe、Mollie、銀行振込、現金支払いを有効にした USD の予約フォームを、3か月分の1列グリッドで表示します。"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Mollie Success URL"
 msgstr "Mollie 成功 URL"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Stay From"
 msgstr "宿泊開始"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Template"
 msgstr "テンプレート"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Showing guest registrations for booking #%d"
 msgstr "予約 #%d の宿泊者登録を表示しています"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "State"
 msgstr "州/地域"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Gateway:"
 msgstr "ゲートウェイ:"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Templates saved."
 msgstr "テンプレートを保存しました。"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Payment card (Mollie)"
 msgstr "支払いカード (Mollie)"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Enable credit card payments via Mollie."
 msgstr "Mollie によるクレジットカード決済を有効にします。"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Export to CSV"
 msgstr "CSV にエクスポート"
 
@@ -2616,19 +2788,34 @@ msgstr "宿泊者"
 msgid "cleaner@example.com|unit,dates,guests|departure|cs_CZ"
 msgstr "cleaner@example.com|unit,dates,guests|departure|cs_CZ"
 
-msgid "One rule per line: email|fields|events|language. Fields control visible information; events control which emails are sent. The optional language controls staff email language."
-msgstr "1行に1つのルールを email|fields|events|language の形式で入力します。fields は表示情報を制御し、events は送信するメールを制御します。任意の language はスタッフ用メールの言語を制御します。"
+msgid ""
+"One rule per line: email|fields|events|language. Fields control visible "
+"information; events control which emails are sent. The optional language "
+"controls staff email language."
+msgstr ""
+"1行に1つのルールを email|fields|events|language の形式で入力します。fields は表示情報を制御し、events "
+"は送信するメールを制御します。任意の language はスタッフ用メールの言語を制御します。"
 
-msgid "Language is optional; use locale codes such as cs_CZ, de_DE, or en_US. If omitted, the site language is used."
-msgstr "language は任意です。cs_CZ、de_DE、en_US などの locale コードを使用してください。省略するとサイトの言語が使用されます。"
+msgid ""
+"Language is optional; use locale codes such as cs_CZ, de_DE, or en_US. If "
+"omitted, the site language is used."
+msgstr ""
+"language は任意です。cs_CZ、de_DE、en_US などの locale コードを使用してください。省略するとサイトの言語が使用されます。"
 
 msgid "cleaner@example.com|unit,dates,guests|departure|cs_CZ|1"
 msgstr "cleaner@example.com|unit,dates,guests|departure|cs_CZ|1"
 
-msgid "One rule per line: email|fields|events|language|days_before. Fields control visible information; events control which emails are sent. The optional language controls staff email language."
-msgstr "1行に1つのルールを email|fields|events|language|days_before の形式で入力します。fields は表示情報を制御し、events は送信するメールを制御します。任意の language はスタッフ用メールの言語を制御します。"
+msgid ""
+"One rule per line: email|fields|events|language|days_before. Fields control "
+"visible information; events control which emails are sent. The optional "
+"language controls staff email language."
+msgstr ""
+"1行に1つのルールを email|fields|events|language|days_before の形式で入力します。fields "
+"は表示情報を制御し、events は送信するメールを制御します。任意の language はスタッフ用メールの言語を制御します。"
 
-msgid "Days before is optional and applies to arrival/departure reminders; use 0 for the same day, 1 for one day before, 3 for three days before, etc."
+msgid ""
+"Days before is optional and applies to arrival/departure reminders; use 0 "
+"for the same day, 1 for one day before, 3 for three days before, etc."
 msgstr "days_before は任意で、到着/出発リマインダーに適用されます。当日は 0、1日前は 1、3日前は 3 などを使用してください。"
 
 msgid "Departure Reminder: %s"
@@ -2644,40 +2831,60 @@ msgid "Guests are arriving on %1$s for %2$s."
 msgstr "ゲストは %1$s に %2$s へ到着します。"
 
 #: includes/cpt.php
-msgid "Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title."
+msgid ""
+"Shows arrival instructions by matching an accommodation name from a URL "
+"parameter to the apartment title."
 msgstr "URLパラメータの宿泊施設名をアパートメントのタイトルと照合して、到着案内を表示します。"
 
 #: includes/cpt.php
-msgid "Use [vstrb_unit_arrival_instructions_by_name] on a public page when an external channel can only send the accommodation name in the URL."
-msgstr "外部チャネルがURLで宿泊施設名しか送信できない場合は、公開ページで [vstrb_unit_arrival_instructions_by_name] を使用します。"
+msgid ""
+"Use [vstrb_unit_arrival_instructions_by_name] on a public page when an "
+"external channel can only send the accommodation name in the URL."
+msgstr ""
+"外部チャネルがURLで宿泊施設名しか送信できない場合は、公開ページで [vstrb_unit_arrival_instructions_by_name]"
+" を使用します。"
 
 #: includes/cpt.php
-msgid "Shows arrival instructions by matching the accommodation URL parameter to an apartment title."
+msgid ""
+"Shows arrival instructions by matching the accommodation URL parameter to an"
+" apartment title."
 msgstr "URLの宿泊施設パラメータをアパートメントタイトルと照合して到着案内を表示します。"
 
 #: includes/cpt.php
-msgid "Shows the apartment bank transfer instructions in Czech when available."
+msgid ""
+"Shows the apartment bank transfer instructions in Czech when available."
 msgstr "利用可能な場合、アパートメントの銀行振込案内をチェコ語で表示します。"
 
 #: includes/cpt.php
-msgid "These shortcodes display the saved apartment description, amenities, arrival instructions, or bank transfer instructions from the assigned content template and apartment-specific overrides."
-msgstr "これらのショートコードは、割り当てられたコンテンツテンプレートとアパートメント固有の上書きから、保存済みの説明、設備、到着案内、または銀行振込案内を表示します。"
+msgid ""
+"These shortcodes display the saved apartment description, amenities, arrival"
+" instructions, or bank transfer instructions from the assigned content "
+"template and apartment-specific overrides."
+msgstr ""
+"これらのショートコードは、割り当てられたコンテンツテンプレートとアパートメント固有の上書きから、保存済みの説明、設備、到着案内、または銀行振込案内を表示します。"
 
 #: includes/cpt.php
 msgid "Text shown when no unique apartment title is matched."
 msgstr "一意のアパートメントタイトルが一致しない場合に表示されるテキスト。"
 
 #: includes/cpt.php
-msgid "Allow one unique partial match when the external channel sends a longer or shorter name."
+msgid ""
+"Allow one unique partial match when the external channel sends a longer or "
+"shorter name."
 msgstr "外部チャネルが長い名前または短い名前を送信した場合に、1つの一意な部分一致を許可します。"
 
 #: includes/cpt.php
-msgid "GET parameter that contains the accommodation name. Default is unit_name."
+msgid ""
+"GET parameter that contains the accommodation name. Default is unit_name."
 msgstr "宿泊施設名を含むGETパラメータ。デフォルトは unit_name です。"
 
 #: includes/cpt.php
-msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
-msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgid ""
+"vstrb_unit_description / vstrb_unit_amenities / "
+"vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgstr ""
+"vstrb_unit_description / vstrb_unit_amenities / "
+"vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
 
 #: includes/emails.php
 msgid "Payment Instructions"
@@ -2688,7 +2895,9 @@ msgid "Payment instructions"
 msgstr "お支払い手順"
 
 #: includes/shortcodes.php
-msgid "Booking was created, but bank transfer instructions are not configured. Please contact us."
+msgid ""
+"Booking was created, but bank transfer instructions are not configured. "
+"Please contact us."
 msgstr "予約は作成されましたが、銀行振込の案内が設定されていません。お問い合わせください。"
 
 #: includes/emails.php
@@ -2704,15 +2913,21 @@ msgid "If the card payment was not completed, use this link:"
 msgstr "カード決済が完了していない場合は、このリンクをご利用ください:"
 
 #: includes/shortcodes.php
-msgid "Booking was created, but the card payment link could not be created. Please contact us."
+msgid ""
+"Booking was created, but the card payment link could not be created. Please "
+"contact us."
 msgstr "予約は作成されましたが、カード決済リンクを作成できませんでした。お問い合わせください。"
 
 #: includes/cpt.php
-msgid "Resolve the apartment from a URL parameter, useful for Booking.com links with [PROPERTY_NAME]."
+msgid ""
+"Resolve the apartment from a URL parameter, useful for Booking.com links "
+"with [PROPERTY_NAME]."
 msgstr "URLパラメータからアパートメントを特定します。Booking.com の [PROPERTY_NAME] を使ったリンクに便利です。"
 
 #: includes/cpt.php
-msgid "Guest registration form resolved from a Booking.com [PROPERTY_NAME] URL parameter."
+msgid ""
+"Guest registration form resolved from a Booking.com [PROPERTY_NAME] URL "
+"parameter."
 msgstr "Booking.com の [PROPERTY_NAME] URLパラメータから特定されるゲスト登録フォーム。"
 
 #: includes/cpt.php
@@ -2720,31 +2935,48 @@ msgid "Text shown when no unique apartment is matched."
 msgstr "一意のアパートメントが見つからない場合に表示されるテキスト。"
 
 #: includes/cpt.php
-msgid "Use [vstrb_unit_arrival_instructions_by_code] when you can put a stable apartment code into an external channel URL."
-msgstr "外部チャネルのURLに安定したアパートメントコードを入れられる場合は [vstrb_unit_arrival_instructions_by_code] を使用します。"
+msgid ""
+"Use [vstrb_unit_arrival_instructions_by_code] when you can put a stable "
+"apartment code into an external channel URL."
+msgstr ""
+"外部チャネルのURLに安定したアパートメントコードを入れられる場合は [vstrb_unit_arrival_instructions_by_code]"
+" を使用します。"
 
 #: includes/cpt.php
-msgid "Use [vstrb_unit_arrival_instructions_by_name] only when the external channel can send only an accommodation name; add that exact external name to the apartment aliases."
-msgstr "外部チャネルが宿泊施設名しか送信できない場合のみ [vstrb_unit_arrival_instructions_by_name] を使用し、その正確な外部名をアパートメントのエイリアスに追加します。"
+msgid ""
+"Use [vstrb_unit_arrival_instructions_by_name] only when the external channel"
+" can send only an accommodation name; add that exact external name to the "
+"apartment aliases."
+msgstr ""
+"外部チャネルが宿泊施設名しか送信できない場合のみ [vstrb_unit_arrival_instructions_by_name] "
+"を使用し、その正確な外部名をアパートメントのエイリアスに追加します。"
 
 #: includes/cpt.php
 msgid "GET parameter that contains the public code or accommodation name."
 msgstr "公開コードまたは宿泊施設名を含むGETパラメータ。"
 
 #: includes/cpt.php
-msgid "Shows arrival instructions by matching a public apartment code from a URL parameter."
+msgid ""
+"Shows arrival instructions by matching a public apartment code from a URL "
+"parameter."
 msgstr "URLパラメータの公開アパートメントコードと照合して到着案内を表示します。"
 
 #: includes/cpt.php
-msgid "Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title or aliases."
+msgid ""
+"Shows arrival instructions by matching an accommodation name from a URL "
+"parameter to the apartment title or aliases."
 msgstr "URLパラメータの宿泊施設名をアパートメントのタイトルまたはエイリアスと照合して到着案内を表示します。"
 
 #: includes/cpt.php
-msgid "Shows arrival instructions by matching the unit_code URL parameter to a public apartment code."
+msgid ""
+"Shows arrival instructions by matching the unit_code URL parameter to a "
+"public apartment code."
 msgstr "unit_code URLパラメータを公開アパートメントコードと照合して到着案内を表示します。"
 
 #: includes/cpt.php
-msgid "Shows arrival instructions by matching the accommodation URL parameter to an apartment title or alias."
+msgid ""
+"Shows arrival instructions by matching the accommodation URL parameter to an"
+" apartment title or alias."
 msgstr "accommodation URLパラメータをアパートメントのタイトルまたはエイリアスと照合して到着案内を表示します。"
 
 #: includes/cpt.php
@@ -2752,7 +2984,9 @@ msgid "Public apartment code"
 msgstr "公開アパートメントコード"
 
 #: includes/cpt.php
-msgid "Use this stable code in external arrival-instruction links, for example ?unit_code=blue-house."
+msgid ""
+"Use this stable code in external arrival-instruction links, for example "
+"?unit_code=blue-house."
 msgstr "この安定したコードを外部の到着案内リンクで使用します。例: ?unit_code=blue-house。"
 
 #: includes/cpt.php
@@ -2760,7 +2994,9 @@ msgid "External accommodation names / aliases"
 msgstr "外部の宿泊施設名 / エイリアス"
 
 #: includes/cpt.php
-msgid "One name per line. Used when an external channel sends its own accommodation name instead of your WordPress apartment title."
+msgid ""
+"One name per line. Used when an external channel sends its own accommodation"
+" name instead of your WordPress apartment title."
 msgstr "1行に1つの名前を入力します。外部チャネルがWordPressのアパートメントタイトルではなく独自の宿泊施設名を送信する場合に使用します。"
 
 #: includes/admin.php includes/emails.php
@@ -2772,7 +3008,9 @@ msgid "Price offer saved and sent to the guest."
 msgstr "料金オファーを保存し、宿泊者に送信しました。"
 
 #: includes/admin.php includes/emails.php
-msgid "Price offer was saved, but the email could not be sent. Check the guest email address."
+msgid ""
+"Price offer was saved, but the email could not be sent. Check the guest "
+"email address."
 msgstr "料金オファーは保存されましたが、メールを送信できませんでした。宿泊者のメールアドレスを確認してください。"
 
 #: includes/admin.php includes/emails.php
@@ -2788,7 +3026,9 @@ msgid "Price offer"
 msgstr "料金オファー"
 
 #: includes/admin.php includes/emails.php
-msgid "Generate a price from the current reservation dates, apply an optional one-time manual discount, and send the offer to the guest by email."
+msgid ""
+"Generate a price from the current reservation dates, apply an optional one-"
+"time manual discount, and send the offer to the guest by email."
 msgstr "現在の予約日程から料金を生成し、任意の一回限りの手動割引を適用して、宿泊者にメールでオファーを送信します。"
 
 #: includes/admin.php includes/emails.php
@@ -2875,10 +3115,16 @@ msgstr "料金オファーが見つかりません。"
 msgid "Price offer link:"
 msgstr "料金オファーリンク:"
 
-msgid "vstrb_unit_description / vstrb_unit_amenity_list / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
-msgstr "vstrb_unit_description / vstrb_unit_amenity_list / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgid ""
+"vstrb_unit_description / vstrb_unit_amenity_list / "
+"vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgstr ""
+"vstrb_unit_description / vstrb_unit_amenity_list / "
+"vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
 
-msgid "Select amenities available in this apartment. Labels can be translated globally in Bookings -> Amenities."
+msgid ""
+"Select amenities available in this apartment. Labels can be translated "
+"globally in Bookings -> Amenities."
 msgstr "このアパートで利用できる設備を選択します。ラベルは 予約 -> 設備 でグローバルに翻訳できます。"
 
 msgid "Connectivity"
@@ -2896,7 +3142,9 @@ msgstr "カテゴリー"
 msgid "Safety"
 msgstr "安全"
 
-msgid "Removed the legacy `[vstrb_unit_amenities]` shortcode from the public shortcode list."
+msgid ""
+"Removed the legacy `[vstrb_unit_amenities]` shortcode from the public "
+"shortcode list."
 msgstr "従来の `[vstrb_unit_amenities]` ショートコードを公開ショートコード一覧から削除しました。"
 
 msgid "Entertainment"
@@ -2914,32 +3162,47 @@ msgstr "屋外"
 msgid "Rules"
 msgstr "ルール"
 
-msgid "These shortcodes display the saved apartment description, translated amenity list, arrival instructions, or bank transfer instructions."
+msgid ""
+"These shortcodes display the saved apartment description, translated amenity"
+" list, arrival instructions, or bank transfer instructions."
 msgstr "これらのショートコードは、保存済みのアパート説明、翻訳済み設備リスト、到着案内、銀行振込案内を表示します。"
 
-msgid "Added a translatable apartment amenities catalog with per-apartment amenity selection."
+msgid ""
+"Added a translatable apartment amenities catalog with per-apartment amenity "
+"selection."
 msgstr "アパートごとの選択に対応した翻訳可能な設備カタログを追加しました。"
 
 msgid "Bedroom"
 msgstr "寝室"
 
-msgid "Expanded the default amenities catalog with TV, streaming platforms, game consoles, balcony, terrace, pool, sauna, parking, accessibility, family, kitchen, bathroom, safety, and outdoor equipment."
-msgstr "標準の設備カタログに、テレビ、ストリーミングプラットフォーム、ゲーム機、バルコニー、テラス、プール、サウナ、駐車場、アクセシビリティ、ファミリー、キッチン、バスルーム、安全、屋外設備を追加しました。"
+msgid ""
+"Expanded the default amenities catalog with TV, streaming platforms, game "
+"consoles, balcony, terrace, pool, sauna, parking, accessibility, family, "
+"kitchen, bathroom, safety, and outdoor equipment."
+msgstr ""
+"標準の設備カタログに、テレビ、ストリーミングプラットフォーム、ゲーム機、バルコニー、テラス、プール、サウナ、駐車場、アクセシビリティ、ファミリー、キッチン、バスルーム、安全、屋外設備を追加しました。"
 
 msgid "Laundry"
 msgstr "ランドリー"
 
-msgid "Manage a reusable amenities catalog (Wi-Fi, Netflix, parking, wellness, kitchen equipment, safety items, and more) and assign amenities per apartment."
+msgid ""
+"Manage a reusable amenities catalog (Wi-Fi, Netflix, parking, wellness, "
+"kitchen equipment, safety items, and more) and assign amenities per "
+"apartment."
 msgstr "Wi-Fi、Netflix、駐車場、ウェルネス、キッチン設備、安全用品などの再利用可能な設備カタログを管理し、アパートごとに割り当てます。"
 
 #: includes/db.php amenity seed
 msgid "Kitchen"
 msgstr "キッチン"
 
-msgid "Added `[vstrb_unit_amenity_list]` for displaying translated apartment amenities."
+msgid ""
+"Added `[vstrb_unit_amenity_list]` for displaying translated apartment "
+"amenities."
 msgstr "翻訳済みのアパート設備を表示する `[vstrb_unit_amenity_list]` を追加しました。"
 
-msgid "Use the Amenities section in Basic Apartment Settings for the translated amenity list."
+msgid ""
+"Use the Amenities section in Basic Apartment Settings for the translated "
+"amenity list."
 msgstr "翻訳済み設備リストには、アパート基本設定の設備セクションを使用してください。"
 
 msgid "Edit Amenity"
@@ -3666,11 +3929,15 @@ msgid "YouTube Premium"
 msgstr "YouTube Premium"
 
 #: includes/shortcodes.php
-msgid "Arrival instructions are not available yet. They will be shown closer to your arrival date."
+msgid ""
+"Arrival instructions are not available yet. They will be shown closer to "
+"your arrival date."
 msgstr "到着案内はまだ利用できません。到着日が近づくと表示されます。"
 
 #: includes/cpt.php
-msgid "How many days before arrival the reservation matching shortcode may show arrival instructions. Use 0 for arrival day only."
+msgid ""
+"How many days before arrival the reservation matching shortcode may show "
+"arrival instructions. Use 0 for arrival day only."
 msgstr "予約照合ショートコードが到着案内を表示できる到着前の日数です。到着日のみ表示する場合は0を使用します。"
 
 #: includes/cpt.php
@@ -3682,7 +3949,9 @@ msgid "Include payment details and generate invoice number"
 msgstr "支払い情報を含めて請求書番号を生成する"
 
 #: includes/admin.php includes/emails.php
-msgid "Enable when you want to send bank/card payment details with this price offer. Leave disabled for a price-only offer."
+msgid ""
+"Enable when you want to send bank/card payment details with this price "
+"offer. Leave disabled for a price-only offer."
 msgstr "この価格オファーに銀行振込またはカード決済の情報を含める場合に有効にします。価格のみのオファーの場合は無効のままにしてください。"
 
 #: includes/admin.php includes/emails.php
@@ -3702,19 +3971,27 @@ msgid "The rule does not contain a supported booking notification event."
 msgstr "このルールには対応している予約通知イベントが含まれていません。"
 
 #: includes/admin.php
-msgid "Paste one staff rule to send a test email. Leave Booking ID empty to use the nearest matching upcoming booking. Test emails do not mark reminders as sent."
-msgstr "テストメールを送信するスタッフルールを1つ貼り付けてください。予約IDを空にすると、条件に合う直近の今後の予約を使用します。テストメールではリマインダーを送信済みにしません。"
+msgid ""
+"Paste one staff rule to send a test email. Leave Booking ID empty to use the"
+" nearest matching upcoming booking. Test emails do not mark reminders as "
+"sent."
+msgstr ""
+"テストメールを送信するスタッフルールを1つ貼り付けてください。予約IDを空にすると、条件に合う直近の今後の予約を使用します。テストメールではリマインダーを送信済みにしません。"
 
 #: includes/emails.php
 msgid "Test %1$s notification sent to %2$s for booking #%3$d."
 msgstr "予約 #%3$d のテスト %1$s 通知を %2$s に送信しました。"
 
 #: includes/emails.php
-msgid "Test notification could not be sent to %1$s for booking #%2$d. Check WordPress mail delivery/SMTP."
+msgid ""
+"Test notification could not be sent to %1$s for booking #%2$d. Check "
+"WordPress mail delivery/SMTP."
 msgstr "予約 #%2$d のテスト通知を %1$s に送信できませんでした。WordPress のメール配信/SMTP を確認してください。"
 
 #: includes/emails.php
-msgid "No matching booking was found for this test. Enter a booking ID or choose a rule whose reminder date matches an upcoming booking."
+msgid ""
+"No matching booking was found for this test. Enter a booking ID or choose a "
+"rule whose reminder date matches an upcoming booking."
 msgstr "このテストに一致する予約が見つかりませんでした。予約IDを入力するか、今後の予約に一致するリマインダー日のルールを選択してください。"
 
 #: includes/emails.php
@@ -3726,8 +4003,11 @@ msgid "Send test notification"
 msgstr "テスト通知を送信"
 
 #: includes/emails.php
-msgid "No valid staff access rule found. Use email|fields|events|language|days_before."
-msgstr "有効なスタッフアクセスルールが見つかりません。email|fields|events|language|days_before を使用してください。"
+msgid ""
+"No valid staff access rule found. Use "
+"email|fields|events|language|days_before."
+msgstr ""
+"有効なスタッフアクセスルールが見つかりません。email|fields|events|language|days_before を使用してください。"
 
 #: includes/admin.php
 msgid "Tax Number"
@@ -3802,7 +4082,9 @@ msgid "United States, Germany, Czech Republic..."
 msgstr "アメリカ、ドイツ、チェコ共和国..."
 
 #: includes/admin.php
-msgid "Use any country or region. The optional country code is shown only in settings and helps keep records consistent."
+msgid ""
+"Use any country or region. The optional country code is shown only in "
+"settings and helps keep records consistent."
 msgstr "任意の国または地域を使用できます。任意の国コードは設定にのみ表示され、記録の一貫性を保つのに役立ちます。"
 
 #: includes/admin.php
@@ -3851,3 +4133,428 @@ msgstr "デフォルト言語"
 
 msgid "Use system language"
 msgstr "システム言語を使用"
+
+#: includes/content-generator.php
+msgid "%d error occurred."
+msgid_plural "%d errors occurred."
+msgstr[0] "%d件のエラーが発生しました。"
+
+#: includes/content-generator.php
+msgid "%d new draft is ready."
+msgid_plural "%d new drafts are ready."
+msgstr[0] "%d件の新しい下書きが準備できました。"
+
+#: includes/content-generator.php
+msgid "%d new post was published."
+msgid_plural "%d new posts were published."
+msgstr[0] "%d件の新しい投稿を公開しました。"
+
+#: includes/content-generator.php
+msgid "AI Post Generator"
+msgstr "AI ポストジェネレーター"
+
+#: includes/content-generator.php
+msgid "AI content profile \"%s\" finished"
+msgstr "AI コンテンツ プロファイル「%s」が終了しました"
+
+#: includes/content-generator.php
+msgid "AI generation profile"
+msgstr "AI世代プロフィール"
+
+#: includes/content-generator.php
+msgid "AI generation profiles were saved and scheduled."
+msgstr "AI 生成プロファイルが保存され、スケジュールされました。"
+
+#: includes/content-generator.php
+msgid "Add another profile"
+msgstr "別のプロファイルを追加する"
+
+#: includes/content-generator.php
+msgid "Add at least one URL or paste source text."
+msgstr "少なくとも 1 つの URL を追加するか、ソース テキストを貼り付けます。"
+
+#: includes/content-generator.php
+msgid "Auto / no preference"
+msgstr "自動 / 優先なし"
+
+#: includes/content-generator.php
+msgid "Connector"
+msgstr "コネクタ"
+
+#: includes/content-generator.php
+msgid "Connector models"
+msgstr "コネクタモデル"
+
+#: includes/content-generator.php
+msgid "Content purpose"
+msgstr "コンテンツの目的"
+
+#: includes/content-generator.php
+msgid "Could not extract enough readable text from this URL."
+msgstr "この URL から十分な可読テキストを抽出できませんでした。"
+
+#: includes/content-generator.php
+msgid "Create one useful summary post from the whole page or pasted text."
+msgstr "ページ全体または貼り付けたテキストから、有用な要約投稿を 1 つ作成します。"
+
+#: includes/content-generator.php
+msgid "Create posts from articles"
+msgstr "記事から投稿を作成する"
+
+#: includes/content-generator.php
+msgid "Created post #%1$d: %2$s"
+msgstr "投稿 #%1$d を作成しました: %2$s"
+
+#: includes/content-generator.php
+msgid "Custom model ID"
+msgstr "カスタムモデルID"
+
+#: includes/content-generator.php
+msgid "Custom model ID:"
+msgstr "カスタムモデルID:"
+
+#: includes/content-generator.php
+msgid "Custom prompt"
+msgstr "カスタムプロンプト"
+
+#: includes/content-generator.php
+msgid "Daily"
+msgstr "毎日"
+
+#: includes/content-generator.php
+msgid "Date"
+msgstr "日付"
+
+#: includes/content-generator.php
+msgid "Day of month"
+msgstr "月の日"
+
+#: includes/content-generator.php
+msgid "Default WordPress category"
+msgstr "デフォルトの WordPress カテゴリ"
+
+#: includes/content-generator.php
+msgid "Delete this profile"
+msgstr "このプロフィールを削除します"
+
+#: includes/content-generator.php
+msgid "Draft"
+msgstr "下書き"
+
+#: includes/content-generator.php
+msgid "Enable automatic generation"
+msgstr "自動生成を有効にする"
+
+#: includes/content-generator.php
+msgid ""
+"Enter one URL per line. In event mode, only concrete events are turned into "
+"posts; the source website itself is not summarized."
+msgstr ""
+"1 行に 1 つの URL を入力します。イベント モードでは、具体的なイベントのみが投稿に変換されます。ソース Web "
+"サイト自体は要約されていません。"
+
+#: includes/content-generator.php
+msgid ""
+"Example: Write in a friendly local tone, mention nearby attractions when "
+"supported by the source, and end with a short practical tip."
+msgstr "例: フレンドリーな地元の口調で書き、情報源がサポートしている場合は近くの観光スポットについて言及し、短い実用的なヒントで終わります。"
+
+#: includes/content-generator.php
+msgid ""
+"Extract only concrete events, trips, concerts, festivals, workshops, dates, "
+"or offers from the source. Do not create a general website summary."
+msgstr ""
+"ソースから具体的なイベント、旅行、コンサート、フェスティバル、ワークショップ、日付、オファーのみを抽出します。一般的な Web "
+"サイトの概要を作成しないでください。"
+
+#: includes/content-generator.php
+msgid "Find events and create posts"
+msgstr "イベントを検索して投稿を作成する"
+
+#: includes/content-generator.php
+msgid "Found %1$d separate items on %2$s."
+msgstr "%2$s で %1$d の別のアイテムが見つかりました。"
+
+#: includes/content-generator.php
+msgid "Friday"
+msgstr "金曜日"
+
+#: includes/content-generator.php
+msgid "Generate posts"
+msgstr "投稿を生成する"
+
+#: includes/content-generator.php
+msgid ""
+"Generated posts will be assigned to this category. Leave default to use the "
+"normal WordPress post category behavior."
+msgstr "生成された投稿はこのカテゴリに割り当てられます。デフォルトのままにして、通常の WordPress 投稿カテゴリの動作を使用します。"
+
+#: includes/content-generator.php
+msgid "Generation settings"
+msgstr "生成設定"
+
+#: includes/content-generator.php
+msgid "Languages"
+msgstr "言語"
+
+#: includes/content-generator.php
+msgid ""
+"Limits how many feed entries or linked articles can be generated from one "
+"source page in one run."
+msgstr "1 回の実行で 1 つのソース ページから生成できるフィード エントリまたはリンクされた記事の数を制限します。"
+
+#: includes/content-generator.php
+msgid "Manual generation"
+msgstr "手動生成"
+
+#: includes/content-generator.php
+msgid "Max items per URL"
+msgstr "URLごとの最大アイテム数"
+
+#: includes/content-generator.php
+msgid "Monday"
+msgstr "月曜日"
+
+#: includes/content-generator.php
+msgid "Monthly"
+msgstr "毎月"
+
+#: includes/content-generator.php
+msgid "New AI generation profile"
+msgstr "新しい AI 世代プロファイル"
+
+#: includes/content-generator.php
+msgid "Next run: %s"
+msgstr "次の実行: %s"
+
+#: includes/content-generator.php
+msgid ""
+"No AI connectors were found. Configure AI providers in Settings -> "
+"Connectors."
+msgstr "AI コネクタが見つかりませんでした。 [設定] -> [コネクタ] で AI プロバイダーを構成します。"
+
+#: includes/content-generator.php
+msgid "No AI provider capable of text generation is connected in WordPress."
+msgstr "WordPress にはテキスト生成可能な AI プロバイダーが接続されていません。"
+
+#: includes/content-generator.php
+msgid "No concrete events were found in the pasted text."
+msgstr "貼り付けられたテキストには具体的な出来事は見つかりませんでした。"
+
+#: includes/content-generator.php
+msgid "No concrete events were found on %s. No website summary was generated."
+msgstr "%s には具体的なイベントが見つかりませんでした。 Web サイトの概要は生成されませんでした。"
+
+#: includes/content-generator.php
+msgid "No sources processed yet."
+msgstr "まだ処理されたソースはありません。"
+
+#: includes/content-generator.php
+msgid "Notification email"
+msgstr "通知メール"
+
+#: includes/content-generator.php
+msgid "Once monthly"
+msgstr "毎月1回"
+
+#: includes/content-generator.php
+msgid "Once weekly"
+msgstr "週に1回"
+
+#: includes/content-generator.php
+msgid ""
+"Optional editorial instructions added to the selected content purpose. "
+"Source facts and structured JSON output rules still apply."
+msgstr "選択したコンテンツの目的に追加されたオプションの編集指示。ソース ファクトと構造化 JSON 出力ルールは引き続き適用されます。"
+
+#: includes/content-generator.php
+msgid ""
+"Optional style, audience, structure, or SEO instructions for this profile."
+msgstr "このプロファイルのオプションのスタイル、対象ユーザー、構造、または SEO 指示。"
+
+#: includes/content-generator.php
+msgid "Paste source text when you do not want to fetch content from a URL."
+msgstr "URL からコンテンツを取得したくない場合は、ソース テキストを貼り付けます。"
+
+#: includes/content-generator.php
+msgid "Pasted text is too short to generate a useful post."
+msgstr "貼り付けたテキストが短すぎるため、有用な投稿を生成できません。"
+
+#: includes/content-generator.php
+msgid "Post"
+msgstr "役職"
+
+#: includes/content-generator.php
+msgid "Post category"
+msgstr "投稿カテゴリー"
+
+#: includes/content-generator.php
+msgid "Post status"
+msgstr "投稿ステータス"
+
+#: includes/content-generator.php
+msgid "Preferred model"
+msgstr "推奨モデル"
+
+#: includes/content-generator.php
+msgid "Price note"
+msgstr "価格メモ"
+
+#: includes/content-generator.php
+msgid "Profile"
+msgstr "プロフィール"
+
+#: includes/content-generator.php
+msgid "Profile name"
+msgstr "プロファイル名"
+
+#: includes/content-generator.php
+msgid "Profile: %s"
+msgstr "プロフィール: %s"
+
+#: includes/content-generator.php
+msgid ""
+"Provider pricing changes over time. Verify final costs with the provider."
+msgstr "プロバイダーの価格は時間の経過とともに変化します。最終的な費用はプロバイダーに確認してください。"
+
+#: includes/content-generator.php
+msgid "Publish"
+msgstr "公開"
+
+#: includes/content-generator.php
+msgid "Recently processed sources"
+msgstr "最近処理されたソース"
+
+#: includes/content-generator.php
+msgid "Saturday"
+msgstr "土曜日"
+
+#: includes/content-generator.php
+msgid "Save scheduled profiles"
+msgstr "スケジュールされたプロファイルを保存する"
+
+#: includes/content-generator.php
+msgid "Schedule"
+msgstr "スケジュール"
+
+#: includes/content-generator.php
+msgid "Scheduled AI generation profiles"
+msgstr "スケジュールされた AI 生成プロファイル"
+
+#: includes/content-generator.php
+msgid "See Anthropic pricing"
+msgstr "Anthropic の価格を参照"
+
+#: includes/content-generator.php
+msgid "See Google AI pricing"
+msgstr "Google AI の価格を参照"
+
+#: includes/content-generator.php
+msgid "See OpenAI pricing"
+msgstr "OpenAI の価格を参照"
+
+#: includes/content-generator.php
+msgid "Skipped duplicate source for %1$s. Existing post ID: %2$d"
+msgstr "%1$s の重複したソースをスキップしました。既存の投稿ID: %2$d"
+
+#: includes/content-generator.php
+msgid "Source URLs"
+msgstr "ソース URLs"
+
+#: includes/content-generator.php
+msgid "Source text"
+msgstr "ソーステキスト"
+
+#: includes/content-generator.php
+msgid "Summarize source page"
+msgstr "ソースページの要約"
+
+#: includes/content-generator.php
+msgid "Sunday"
+msgstr "日曜日"
+
+#: includes/content-generator.php
+msgid "Test whether text generation is available."
+msgstr "テキスト生成が利用可能かどうかをテストします。"
+
+#: includes/content-generator.php
+msgid "The AI event extraction response was not valid JSON."
+msgstr "AI イベント抽出応答が有効な JSON ではありませんでした。"
+
+#: includes/content-generator.php
+msgid ""
+"The AI provider timed out. The OpenAI request timeout was increased for this"
+" feature, but the provider still did not answer in time. Try a shorter "
+"source text or generate fewer languages at once."
+msgstr ""
+"AI プロバイダーがタイムアウトしました。この機能では OpenAI "
+"要求のタイムアウトが増加しましたが、プロバイダーは依然として時間内に応答しませんでした。ソース "
+"テキストを短くするか、一度に生成する言語の数を減らしてください。"
+
+#: includes/content-generator.php
+msgid "The AI response did not contain a usable title and content."
+msgstr "AI 応答には、使用可能なタイトルとコンテンツが含まれていませんでした。"
+
+#: includes/content-generator.php
+msgid "The AI response was not valid structured JSON."
+msgstr "AI 応答は有効な構造化 JSON ではありませんでした。"
+
+#: includes/content-generator.php
+msgid ""
+"These are preferences passed to the WordPress AI Client. If a preferred "
+"model is not available, WordPress may use another compatible configured "
+"model."
+msgstr ""
+"これらは WordPress AI Client に渡される設定です。優先モデルが利用できない場合、WordPress "
+"は別の互換性のある構成モデルを使用することがあります。"
+
+#: includes/content-generator.php
+msgid ""
+"These instructions are added to this profile only. The generator still "
+"avoids unsupported facts and keeps the required WordPress post JSON format."
+msgstr ""
+"これらの指示は、このプロファイルにのみ追加されます。ジェネレーターは引き続きサポートされていない事実を回避し、必要な WordPress post "
+"JSON 形式を維持します。"
+
+#: includes/content-generator.php
+msgid "Thursday"
+msgstr "木曜日"
+
+#: includes/content-generator.php
+msgid "Tuesday"
+msgstr "火曜日"
+
+#: includes/content-generator.php
+msgid "Turn each detected article or feed item into a separate post."
+msgstr "検出された各記事またはフィード項目を個別の投稿に変換します。"
+
+#: includes/content-generator.php
+msgid "URL returned HTTP status %d."
+msgstr "URL は HTTP ステータス %d を返しました。"
+
+#: includes/content-generator.php
+msgid "Wednesday"
+msgstr "水曜日"
+
+#: includes/content-generator.php
+msgid "Weekly"
+msgstr "毎週"
+
+#: includes/content-generator.php
+msgid ""
+"WordPress AI Client is not available. This feature requires WordPress 7.0+ "
+"with a configured AI provider."
+msgstr ""
+"WordPress AI Client は使用できません。この機能には、AI プロバイダーが構成された WordPress 7.0 以降が必要です。"
+
+#: includes/content-generator.php
+msgid "WordPress AI text generation is available."
+msgstr "WordPress AI テキスト生成が可能です。"
+
+#: includes/content-generator.php
+msgid "You do not have permission to access this page."
+msgstr "このページにアクセスする権限がありません。"
+
+#: includes/content-generator.php
+msgid "optional-model-id"
+msgstr "オプションのモデルID"

@@ -1,9 +1,4 @@
-﻿#: vachr-short-term-rental-reservations.php
-#: includes/cpt.php:120
-#: includes/cpt.php:121
-#: includes/cpt.php:260
-#: includes/admin.php:453
-﻿#
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: Vachr Short-Term Rental Reservations\n"
@@ -15,6 +10,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: POEdit\n"
 
 msgid "Bookings"
@@ -588,8 +584,9 @@ msgid "Booking Instructions"
 msgstr "Instrucciones de reserva"
 
 msgid "Set amenities in the 'Amenities' box on the right (tags)."
-msgstr "Configura los servicios en el cuadro «Servicios» de la derecha (etiquetas)."
-"Establezca los servicios en el cuadro 'Servicios' de la derecha "
+msgstr ""
+"Configura los servicios en el cuadro «Servicios» de la derecha "
+"(etiquetas).Establezca los servicios en el cuadro 'Servicios' de la derecha "
 "(etiquetas)."
 
 msgid "Currency"
@@ -740,8 +737,10 @@ msgid "Shortcode Guide & Examples"
 msgstr "GuĂ­a y Ejemplos de Shortcodes"
 
 msgid "Number of months to display (e.g. 1, 3, 6, 12). Default is 1."
-msgstr "Número de meses que se mostrarán (p. ej. 1, 3, 6, 12). El valor predeterminado es 1."
-"NĂşmero de meses a mostrar (ej. 1, 3, 6, 12). El valor por defecto es 1."
+msgstr ""
+"Número de meses que se mostrarán (p. ej. 1, 3, 6, 12). El valor "
+"predeterminado es 1.NĂşmero de meses a mostrar (ej. 1, 3, 6, 12). El valor "
+"por defecto es 1."
 
 msgid "Examples:"
 msgstr "Ejemplos:"
@@ -1021,9 +1020,10 @@ msgid "Blur"
 msgstr "Desenfoque"
 
 msgid "Spread (Note: Text shadow might not support spread in all browsers)"
-msgstr "Extensión (Nota: la sombra de texto puede no admitir extensión en todos los navegadores)"
-"DifusiĂłn (Nota: La sombra del texto puede no soportar la difusiĂłn en todos "
-"los navegadores)"
+msgstr ""
+"Extensión (Nota: la sombra de texto puede no admitir extensión en todos los "
+"navegadores)DifusiĂłn (Nota: La sombra del texto puede no soportar la "
+"difusiĂłn en todos los navegadores)"
 
 msgid "Applies a shadow to the numbers (dates) inside the calendar."
 msgstr "Aplica una sombra a los nĂşmeros (fechas) dentro del calendario."
@@ -1038,15 +1038,18 @@ msgid "Bold"
 msgstr "Negrita"
 
 msgid "Styling for the day numbers in the calendar grid."
-msgstr "Estilo para los nĂşmeros de los dĂ­as en la cuadrĂ­cula del calendario."
+msgstr ""
+"Estilo para los nĂşmeros de los dĂ­as en la cuadrĂ­cula del calendario."
 
 msgid "Calendar Labels Font"
 msgstr "Fuente de las etiquetas del calendario"
 
-msgid "Styling for the 'Available', 'Occupied', etc. labels below the calendar."
-msgstr "Estilo de las etiquetas «Disponible», «Ocupado», etc. debajo del calendario."
-"Estilo para las etiquetas 'Disponible', 'Ocupado', etc. debajo del "
-"calendario."
+msgid ""
+"Styling for the 'Available', 'Occupied', etc. labels below the calendar."
+msgstr ""
+"Estilo de las etiquetas «Disponible», «Ocupado», etc. debajo del "
+"calendario.Estilo para las etiquetas 'Disponible', 'Ocupado', etc. debajo "
+"del calendario."
 
 msgid "Section Headings"
 msgstr "Encabezados de secciĂłn"
@@ -1587,8 +1590,10 @@ msgstr "Fuente de reserva:"
 
 #: includes/cpt.php:128
 msgid "Guest registration form with a custom heading in English."
-msgstr "Formulario de registro de huéspedes con un encabezado personalizado en inglés."
-"Formulario de registro de invitados con encabezado personalizado en inglĂ©s."
+msgstr ""
+"Formulario de registro de huéspedes con un encabezado personalizado en "
+"inglés.Formulario de registro de invitados con encabezado personalizado en "
+"inglĂ©s."
 
 #: includes/cpt.php:118
 msgid "vstrb_guest_registration"
@@ -1637,8 +1642,9 @@ msgstr "No se encontrĂł la fuente iCal."
 #. translators: %d: number of removed future iCal blocks
 #: includes/admin.php:2530
 msgid "iCal feed deleted. Removed future imported blocks: %d"
-msgstr "Feed iCal eliminado. Bloques futuros importados eliminados: %d"
-"Se eliminĂł el feed de iCal. Se eliminaron futuros bloques importados: %d"
+msgstr ""
+"Feed iCal eliminado. Bloques futuros importados eliminados: %dSe eliminĂł el"
+" feed de iCal. Se eliminaron futuros bloques importados: %d"
 
 #: includes/admin.php:2254
 msgid "Spread"
@@ -1803,9 +1809,10 @@ msgid "Auto-confirm Booking After Payment"
 msgstr "Confirmar reserva automĂˇticamente despuĂ©s del pago"
 
 msgid "Automatically set booking status to confirmed when payment is matched."
-msgstr "Establecer autom?ticamente el estado de la reserva como confirmado cuando se empareje el pago."
-"Establezca automĂˇticamente el estado de la reserva en confirmado cuando se "
-"iguale el pago."
+msgstr ""
+"Establecer autom?ticamente el estado de la reserva como confirmado cuando se"
+" empareje el pago.Establezca automĂˇticamente el estado de la reserva en "
+"confirmado cuando se iguale el pago."
 
 msgid "Bank Notify URL"
 msgstr "URL de notificaciĂłn bancaria"
@@ -1853,8 +1860,10 @@ msgid "Endpoint URL:"
 msgstr "URL del punto final:"
 
 msgid "Fill in billing details for selected payment method."
-msgstr "Rellena los datos de facturaci?n para el m?todo de pago seleccionado."
-"Complete los detalles de facturaciĂłn para el mĂ©todo de pago seleccionado."
+msgstr ""
+"Rellena los datos de facturaci?n para el m?todo de pago "
+"seleccionado.Complete los detalles de facturaciĂłn para el mĂ©todo de pago "
+"seleccionado."
 
 msgid "Invoice not found."
 msgstr "Factura no encontrada."
@@ -1890,12 +1899,15 @@ msgid "No invoices or payments found."
 msgstr "No se encontraron facturas ni pagos."
 
 msgid "Open Stripe Dashboard -> Developers -> Webhooks -> Add endpoint."
-msgstr "Abre Stripe Dashboard -> Developers -> Webhooks -> Add endpoint."
-"Abra Stripe Dashboard -> Desarrolladores -> Webhooks -> Agregar punto final."
+msgstr ""
+"Abre Stripe Dashboard -> Developers -> Webhooks -> Add endpoint.Abra Stripe "
+"Dashboard -> Desarrolladores -> Webhooks -> Agregar punto final."
 
 msgid "Optional. Leave empty to use current booking page URL."
-msgstr "Opcional. D?jalo vac?o para usar la URL actual de la p?gina de reserva."
-"Opcional. DĂ©jelo vacĂ­o para usar la URL de la pĂˇgina de reserva actual."
+msgstr ""
+"Opcional. D?jalo vac?o para usar la URL actual de la p?gina de "
+"reserva.Opcional. DĂ©jelo vacĂ­o para usar la URL de la pĂˇgina de reserva "
+"actual."
 
 msgid "Paid At"
 msgstr "Pagado en"
@@ -1943,13 +1955,14 @@ msgid "Settings"
 msgstr "Ajustes"
 
 msgid "Shared secret token for bank callback endpoint."
-msgstr "Token secreto compartido para el endpoint de callback del banco."
-"Token secreto compartido para el punto final de devoluciĂłn de llamada "
-"bancaria."
+msgstr ""
+"Token secreto compartido para el endpoint de callback del banco.Token "
+"secreto compartido para el punto final de devoluciĂłn de llamada bancaria."
 
 msgid "Signing secret from Stripe webhook endpoint (whsec_...)."
-msgstr "Secreto de firma del endpoint de webhook de Stripe (whsec_...)."
-"Secreto de firma desde el punto final del webhook de Stripe (whsec_...)."
+msgstr ""
+"Secreto de firma del endpoint de webhook de Stripe (whsec_...).Secreto de "
+"firma desde el punto final del webhook de Stripe (whsec_...)."
 
 msgid "Stripe Cancel URL"
 msgstr "URL de cancelaciĂłn de franja"
@@ -1982,9 +1995,10 @@ msgid "Unable to save invoice."
 msgstr "No se puede guardar la factura."
 
 msgid "Use shortcode attributes to enable/disable payment methods per form."
-msgstr "Usa atributos de shortcode para activar/desactivar m?todos de pago por formulario."
-"Utilice atributos de shortcode para habilitar/deshabilitar mĂ©todos de pago "
-"por formulario."
+msgstr ""
+"Usa atributos de shortcode para activar/desactivar m?todos de pago por "
+"formulario.Utilice atributos de shortcode para habilitar/deshabilitar "
+"mĂ©todos de pago por formulario."
 
 msgid "Webhook URL"
 msgstr "URL de webhook"
@@ -2123,16 +2137,25 @@ msgid "Include Refundable Deposit in Online Payment"
 msgstr "Incluir depĂłsito reembolsable en el pago en lĂ­nea"
 
 #: includes/admin.php
-msgid "When enabled, card and bank transfer payments are charged including refundable deposit."
-msgstr "Cuando estĂˇ activado, los pagos con tarjeta y transferencia bancaria se cobran incluyendo el depĂłsito reembolsable."
+msgid ""
+"When enabled, card and bank transfer payments are charged including "
+"refundable deposit."
+msgstr ""
+"Cuando estĂˇ activado, los pagos con tarjeta y transferencia bancaria se "
+"cobran incluyendo el depĂłsito reembolsable."
 
 #: includes/admin.php
 msgid "All apartments (global)"
 msgstr "Todos los apartamentos (global)"
 
 #: includes/admin.php
-msgid "Choose All apartments to create a global rate. Apartment-specific matching rates override global rates."
-msgstr "Elige Todos los apartamentos para crear una tarifa global. Las reglas especĂ­ficas del apartamento que coincidan tienen prioridad sobre las reglas globales."
+msgid ""
+"Choose All apartments to create a global rate. Apartment-specific matching "
+"rates override global rates."
+msgstr ""
+"Elige Todos los apartamentos para crear una tarifa global. Las reglas "
+"especĂ­ficas del apartamento que coincidan tienen prioridad sobre las reglas"
+" globales."
 
 #: includes/admin.php
 msgid "All apartments"
@@ -2176,7 +2199,9 @@ msgstr "Grupo de tarifas desactivado."
 
 #: includes/admin.php
 msgid "Rate group cloned as disabled. Edit it and enable it when ready."
-msgstr "Grupo de tarifas clonado como desactivado. EdĂ­talo y actĂ­valo cuando estĂ© listo."
+msgstr ""
+"Grupo de tarifas clonado como desactivado. EdĂ­talo y actĂ­valo cuando estĂ©"
+" listo."
 
 #: includes/admin.php
 msgid "copy"
@@ -2187,8 +2212,12 @@ msgid "Closed / Not Available Periods"
 msgstr "Periodos cerrados / no disponibles"
 
 #: includes/cpt.php includes/shortcodes.php
-msgid "Use these rules for seasons when the apartment cannot be rented, for example winter closure."
-msgstr "Use estas reglas para temporadas en las que el apartamento no se puede alquilar, por ejemplo el cierre de invierno."
+msgid ""
+"Use these rules for seasons when the apartment cannot be rented, for example"
+" winter closure."
+msgstr ""
+"Use estas reglas para temporadas en las que el apartamento no se puede "
+"alquilar, por ejemplo el cierre de invierno."
 
 #: includes/cpt.php includes/shortcodes.php
 msgid "Specific date ranges"
@@ -2203,8 +2232,12 @@ msgid "Recurring day ranges every year"
 msgstr "Rangos de dĂ­as recurrentes cada aĂ±o"
 
 #: includes/cpt.php includes/shortcodes.php
-msgid "Enter month and day as MM-DD, for example 12-20 to 03-15. Ranges may cross New Year."
-msgstr "Introduzca mes y dĂ­a como MM-DD, por ejemplo 12-20 a 03-15. Los rangos pueden cruzar el AĂ±o Nuevo."
+msgid ""
+"Enter month and day as MM-DD, for example 12-20 to 03-15. Ranges may cross "
+"New Year."
+msgstr ""
+"Introduzca mes y dĂ­a como MM-DD, por ejemplo 12-20 a 03-15. Los rangos "
+"pueden cruzar el AĂ±o Nuevo."
 
 #: includes/cpt.php includes/shortcodes.php
 msgid "Closed"
@@ -2267,8 +2300,12 @@ msgid "1.5., 8.5., 24.12.-26.12."
 msgstr "1.5., 8.5., 24.12.-26.12."
 
 #: includes/admin.php
-msgid "Use day.month dates without a year. Separate multiple dates or ranges with commas or new lines."
-msgstr "Use fechas dĂ­a.mes sin aĂ±o. Separe varias fechas o rangos con comas o nuevas lĂ­neas."
+msgid ""
+"Use day.month dates without a year. Separate multiple dates or ranges with "
+"commas or new lines."
+msgstr ""
+"Use fechas dĂ­a.mes sin aĂ±o. Separe varias fechas o rangos con comas o "
+"nuevas lĂ­neas."
 
 #: includes/admin.php
 msgid "Weekdays:"
@@ -2287,44 +2324,86 @@ msgstr "Plantillas de contenido de apartamentos"
 msgid "How to use apartment content templates"
 msgstr "Cómo utilizar plantillas de contenido de apartamentos"
 
-msgid "Create one or more reusable templates below for descriptions, amenities, and arrival instructions."
-msgstr "Cree una o más plantillas reutilizables a continuación para descripciones, servicios e instrucciones de llegada."
+msgid ""
+"Create one or more reusable templates below for descriptions, amenities, and"
+" arrival instructions."
+msgstr ""
+"Cree una o más plantillas reutilizables a continuación para descripciones, "
+"servicios e instrucciones de llegada."
 
-msgid "Use placeholders such as {{apartment_name}}, {{checkin_time}}, {{door_pin}}, or {{wifi_password}} inside template text."
-msgstr "Utilice marcadores de posición como {{apartment_name}}, {{checkin_time}}, {{door_pin}} o {{wifi_password}} dentro del texto de la plantilla."
+msgid ""
+"Use placeholders such as {{apartment_name}}, {{checkin_time}}, {{door_pin}},"
+" or {{wifi_password}} inside template text."
+msgstr ""
+"Utilice marcadores de posición como {{apartment_name}}, {{checkin_time}}, "
+"{{door_pin}} o {{wifi_password}} dentro del texto de la plantilla."
 
 msgid "Open Apartments"
 msgstr "Apartamentos abiertos"
 
-msgid "Templates are shared; apartment placeholders and overrides are edited on each apartment."
-msgstr "Las plantillas se comparten; Los marcadores de posición y las anulaciones de apartamentos se editan en cada apartamento."
+msgid ""
+"Templates are shared; apartment placeholders and overrides are edited on "
+"each apartment."
+msgstr ""
+"Las plantillas se comparten; Los marcadores de posición y las anulaciones de"
+" apartamentos se editan en cada apartamento."
 
 msgid "Guest-facing Apartment Content"
 msgstr "Contenido del apartamento orientado a los huéspedes"
 
-msgid "Choose a shared template for reusable descriptions, amenities, and arrival instructions. Then fill only the apartment-specific overrides or private placeholders here."
-msgstr "Elija una plantilla compartida para descripciones, servicios e instrucciones de llegada reutilizables. Luego complete aquí solo las anulaciones específicas del apartamento o los marcadores de posición privados."
+msgid ""
+"Choose a shared template for reusable descriptions, amenities, and arrival "
+"instructions. Then fill only the apartment-specific overrides or private "
+"placeholders here."
+msgstr ""
+"Elija una plantilla compartida para descripciones, servicios e instrucciones"
+" de llegada reutilizables. Luego complete aquí solo las anulaciones "
+"específicas del apartamento o los marcadores de posición privados."
 
 msgid "Create or edit shared templates in Bookings -> Apartment Content."
-msgstr "Cree o edite plantillas compartidas en Reservas -> Contenido del apartamento."
+msgstr ""
+"Cree o edite plantillas compartidas en Reservas -> Contenido del "
+"apartamento."
 
 msgid "Assign a template below for this apartment."
 msgstr "Asigne una plantilla a continuación para este apartamento."
 
-msgid "Open an apartment and assign the template in the Guest-facing Apartment Content section."
-msgstr "Abra un apartamento y asigne la plantilla en la sección Contenido del apartamento orientado a los huéspedes."
+msgid ""
+"Open an apartment and assign the template in the Guest-facing Apartment "
+"Content section."
+msgstr ""
+"Abra un apartamento y asigne la plantilla en la sección Contenido del "
+"apartamento orientado a los huéspedes."
 
-msgid "Add custom placeholders such as door_pin or wifi_password for values unique to this apartment."
-msgstr "Agregue marcadores de posición personalizados como door_pin o wifi_password para valores exclusivos de este apartamento."
+msgid ""
+"Add custom placeholders such as door_pin or wifi_password for values unique "
+"to this apartment."
+msgstr ""
+"Agregue marcadores de posición personalizados como door_pin o wifi_password "
+"para valores exclusivos de este apartamento."
 
-msgid "Fill language override text only when this apartment should differ from the shared template."
-msgstr "Complete el texto de anulación de idioma solo cuando este apartamento difiera de la plantilla compartida."
+msgid ""
+"Fill language override text only when this apartment should differ from the "
+"shared template."
+msgstr ""
+"Complete el texto de anulación de idioma solo cuando este apartamento "
+"difiera de la plantilla compartida."
 
-msgid "If one apartment needs different wording, fill an apartment-specific language override there. Overrides have priority over the template."
-msgstr "Si un apartamento necesita una redacción diferente, complete allí una anulación de idioma específica del apartamento. Las anulaciones tienen prioridad sobre la plantilla."
+msgid ""
+"If one apartment needs different wording, fill an apartment-specific "
+"language override there. Overrides have priority over the template."
+msgstr ""
+"Si un apartamento necesita una redacción diferente, complete allí una "
+"anulación de idioma específica del apartamento. Las anulaciones tienen "
+"prioridad sobre la plantilla."
 
-msgid "For private values such as door PINs or Wi-Fi passwords, define custom placeholders in the apartment editor, not in the shared template."
-msgstr "Para valores privados, como PIN de puertas o contraseñas de Wi-Fi, defina marcadores de posición personalizados en el editor de apartamentos, no en la plantilla compartida."
+msgid ""
+"For private values such as door PINs or Wi-Fi passwords, define custom "
+"placeholders in the apartment editor, not in the shared template."
+msgstr ""
+"Para valores privados, como PIN de puertas o contraseñas de Wi-Fi, defina "
+"marcadores de posición personalizados en el editor de apartamentos, no en la"
+" plantilla compartida."
 
 msgid "Manage Apartment Content Templates"
 msgstr "Administrar plantillas de contenido de apartamentos"
@@ -2332,8 +2411,16 @@ msgstr "Administrar plantillas de contenido de apartamentos"
 msgid "Template Placeholders"
 msgstr "Marcadores de posición de plantilla"
 
-msgid "Use placeholders in templates and apartment texts as {{placeholder_key}}. Built-in keys include {{apartment_name}}, {{checkin_time}}, {{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, {{guest_name}}, {{date_from}}, and {{date_to}}."
-msgstr "Utilice marcadores de posición en plantillas y textos de apartamentos como {{placeholder_key}}. Las claves integradas incluyen {{apartment_name}}, {{checkin_time}}, {{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, {{guest_name}}, {{date_from}} y {{date_to}}."
+msgid ""
+"Use placeholders in templates and apartment texts as {{placeholder_key}}. "
+"Built-in keys include {{apartment_name}}, {{checkin_time}}, "
+"{{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, "
+"{{guest_name}}, {{date_from}}, and {{date_to}}."
+msgstr ""
+"Utilice marcadores de posición en plantillas y textos de apartamentos como "
+"{{placeholder_key}}. Las claves integradas incluyen {{apartment_name}}, "
+"{{checkin_time}}, {{checkout_time}}, {{capacity}}, {{site_name}}, "
+"{{booking_id}}, {{guest_name}}, {{date_from}} y {{date_to}}."
 
 msgid "Template ID"
 msgstr "ID de plantilla"
@@ -2369,7 +2456,9 @@ msgid "Arrival Instructions"
 msgstr "Instrucciones de llegada"
 
 msgid "Email arrival instructions automatically before check-in"
-msgstr "Instrucciones de llegada por correo electrónico automáticamente antes del check-in"
+msgstr ""
+"Instrucciones de llegada por correo electrónico automáticamente antes del "
+"check-in"
 
 msgid "Send days before arrival"
 msgstr "Enviar días antes de la llegada"
@@ -2377,11 +2466,19 @@ msgstr "Enviar días antes de la llegada"
 msgid "Legacy / default text"
 msgstr "Texto heredado/predeterminado"
 
-msgid "Templates can be assigned to multiple apartments. Apartment-specific multilingual text overrides the selected template."
-msgstr "Se pueden asignar plantillas a varios apartamentos. El texto multilingüe específico del apartamento anula la plantilla seleccionada."
+msgid ""
+"Templates can be assigned to multiple apartments. Apartment-specific "
+"multilingual text overrides the selected template."
+msgstr ""
+"Se pueden asignar plantillas a varios apartamentos. El texto multilingüe "
+"específico del apartamento anula la plantilla seleccionada."
 
-msgid "Choose an optional global template and override any language directly for this apartment."
-msgstr "Elija una plantilla global opcional y anule cualquier idioma directamente para este apartamento."
+msgid ""
+"Choose an optional global template and override any language directly for "
+"this apartment."
+msgstr ""
+"Elija una plantilla global opcional y anule cualquier idioma directamente "
+"para este apartamento."
 
 msgid "Arrival Instructions: %s"
 msgstr "Instrucciones de llegada: %s"
@@ -2389,26 +2486,43 @@ msgstr "Instrucciones de llegada: %s"
 msgid "Here are the arrival instructions for your stay."
 msgstr "Aquí están las instrucciones de llegada para su estancia."
 
-msgid "Format: EUR=1,USD=1.08,CZK=24.50. Values are relative to base currency."
-msgstr "Formato: EUR=1,USD=1,08,CZK=24,50. Los valores son relativos a la moneda base."
+msgid ""
+"Format: EUR=1,USD=1.08,CZK=24.50. Values are relative to base currency."
+msgstr ""
+"Formato: EUR=1,USD=1,08,CZK=24,50. Los valores son relativos a la moneda "
+"base."
 
 msgid "Invoice Prefix"
 msgstr "Prefijo de factura"
 
 msgid "Used as {prefix} in invoice number format. Example: INV- or 2026-."
-msgstr "Se utiliza como {prefijo} en formato de número de factura. Ejemplo: INV- o 2026-."
+msgstr ""
+"Se utiliza como {prefijo} en formato de número de factura. Ejemplo: INV- o "
+"2026-."
 
 msgid "Invoice Number Format"
 msgstr "Formato del número de factura"
 
-msgid "Supported placeholders: {prefix}, {id}, {group_id}, {yyyy}, {yy}, {mm}, {dd}, {date}, {date_dash}."
-msgstr "Marcadores de posición admitidos: {prefijo}, {id}, {group_id}, {aaaa}, {aa}, {mm}, {dd}, {fecha}, {date_dash}."
+msgid ""
+"Supported placeholders: {prefix}, {id}, {group_id}, {yyyy}, {yy}, {mm}, "
+"{dd}, {date}, {date_dash}."
+msgstr ""
+"Marcadores de posición admitidos: {prefijo}, {id}, {group_id}, {aaaa}, {aa},"
+" {mm}, {dd}, {fecha}, {date_dash}."
 
-msgid "Open Stripe Dashboard -> Developers -> API keys and copy Publishable key (pk_...) and Secret key (sk_...)."
-msgstr "Abra Stripe Dashboard -> Desarrolladores -> Claves API y copie la clave publicable (pk_...) y la clave secreta (sk_...)."
+msgid ""
+"Open Stripe Dashboard -> Developers -> API keys and copy Publishable key "
+"(pk_...) and Secret key (sk_...)."
+msgstr ""
+"Abra Stripe Dashboard -> Desarrolladores -> Claves API y copie la clave "
+"publicable (pk_...) y la clave secreta (sk_...)."
 
-msgid "Copy Signing secret (whsec_...) from Stripe webhook details and paste it below."
-msgstr "Copie el secreto de firma (whsec_...) de los detalles del webhook de Stripe y péguelo a continuación."
+msgid ""
+"Copy Signing secret (whsec_...) from Stripe webhook details and paste it "
+"below."
+msgstr ""
+"Copie el secreto de firma (whsec_...) de los detalles del webhook de Stripe "
+"y péguelo a continuación."
 
 msgid "Mollie Gateway"
 msgstr "Puerta de enlace de Mollie"
@@ -2419,56 +2533,109 @@ msgstr "Clave API de Mollie"
 msgid "API key from Mollie Dashboard (test_... or live_...)."
 msgstr "Clave API de Mollie Dashboard (test_... o live_...)."
 
-msgid "Shown after bank transfer booking submission (IBAN, variable symbol, due date, etc.)."
-msgstr "Se muestra después del envío de la reserva de transferencia bancaria (IBAN, símbolo variable, fecha de vencimiento, etc.)."
+msgid ""
+"Shown after bank transfer booking submission (IBAN, variable symbol, due "
+"date, etc.)."
+msgstr ""
+"Se muestra después del envío de la reserva de transferencia bancaria (IBAN, "
+"símbolo variable, fecha de vencimiento, etc.)."
 
 #: includes/cpt.php
-msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions"
-msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions"
+msgid ""
+"vstrb_unit_description / vstrb_unit_amenities / "
+"vstrb_unit_arrival_instructions"
+msgstr ""
+"vstrb_unit_description / vstrb_unit_amenities / "
+"vstrb_unit_arrival_instructions"
 
 #: includes/cpt.php
-msgid "Language code for apartment content (e.g. cs, de, en or cs_CZ). If omitted, the site language is used."
-msgstr "Codigo de idioma para el contenido del apartamento (por ejemplo, cs, de, en o cs_CZ). Si se omite, se usa el idioma del sitio."
+msgid ""
+"Language code for apartment content (e.g. cs, de, en or cs_CZ). If omitted, "
+"the site language is used."
+msgstr ""
+"Codigo de idioma para el contenido del apartamento (por ejemplo, cs, de, en "
+"o cs_CZ). Si se omite, se usa el idioma del sitio."
 
 #: includes/cpt.php
-msgid "These shortcodes display the saved apartment description, amenities, or arrival instructions from the assigned content template and apartment-specific overrides."
-msgstr "Estos shortcodes muestran la descripcion guardada del apartamento, los servicios o las instrucciones de llegada desde la plantilla de contenido asignada y las anulaciones especificas del apartamento."
+msgid ""
+"These shortcodes display the saved apartment description, amenities, or "
+"arrival instructions from the assigned content template and apartment-"
+"specific overrides."
+msgstr ""
+"Estos shortcodes muestran la descripcion guardada del apartamento, los "
+"servicios o las instrucciones de llegada desde la plantilla de contenido "
+"asignada y las anulaciones especificas del apartamento."
 
 #: includes/cpt.php
-msgid "Apartment-specific text has priority over the selected shared template."
-msgstr "El texto especifico del apartamento tiene prioridad sobre la plantilla compartida seleccionada."
+msgid ""
+"Apartment-specific text has priority over the selected shared template."
+msgstr ""
+"El texto especifico del apartamento tiene prioridad sobre la plantilla "
+"compartida seleccionada."
 
 #: includes/cpt.php
 msgid "Shows the apartment description in Czech when available."
-msgstr "Muestra la descripcion del apartamento en checo cuando esta disponible."
+msgstr ""
+"Muestra la descripcion del apartamento en checo cuando esta disponible."
 
 #: includes/cpt.php
 msgid "Shows the apartment amenities text in German when available."
-msgstr "Muestra el texto de servicios del apartamento en aleman cuando esta disponible."
+msgstr ""
+"Muestra el texto de servicios del apartamento en aleman cuando esta "
+"disponible."
 
 #: includes/cpt.php
 msgid "Shows the apartment arrival instructions in English when available."
-msgstr "Muestra las instrucciones de llegada del apartamento en ingles cuando estan disponibles."
+msgstr ""
+"Muestra las instrucciones de llegada del apartamento en ingles cuando estan "
+"disponibles."
 
 #: includes/cpt.php
 msgid "Frontend shortcodes for this apartment"
 msgstr "Shortcodes de frontend para este apartamento"
 
 #: includes/cpt.php
-msgid "Use these examples on pages where you want to show the saved apartment content. Add language=\"CODE\" to force a specific language."
-msgstr "Use estos ejemplos en las paginas donde quiera mostrar el contenido guardado del apartamento. Anada language=\"CODE\" para forzar un idioma especifico."
+msgid ""
+"Use these examples on pages where you want to show the saved apartment "
+"content. Add language=\"CODE\" to force a specific language."
+msgstr ""
+"Use estos ejemplos en las paginas donde quiera mostrar el contenido guardado"
+" del apartamento. Anada language=\"CODE\" para forzar un idioma especifico."
 
-msgid "Create one or more reusable templates below for descriptions, amenities, arrival instructions, and bank transfer instructions."
-msgstr "Cree a continuación una o varias plantillas reutilizables para descripciones, servicios, instrucciones de llegada e instrucciones de transferencia bancaria."
+msgid ""
+"Create one or more reusable templates below for descriptions, amenities, "
+"arrival instructions, and bank transfer instructions."
+msgstr ""
+"Cree a continuación una o varias plantillas reutilizables para "
+"descripciones, servicios, instrucciones de llegada e instrucciones de "
+"transferencia bancaria."
 
-msgid "Use placeholders such as {{apartment_name}}, {{invoice_number}}, {{payment_amount}}, {{payment_currency}}, {{door_pin}}, or {{wifi_password}} inside template text."
-msgstr "Use marcadores de posición como {{apartment_name}}, {{invoice_number}}, {{payment_amount}}, {{payment_currency}}, {{door_pin}} o {{wifi_password}} dentro del texto de la plantilla."
+msgid ""
+"Use placeholders such as {{apartment_name}}, {{invoice_number}}, "
+"{{payment_amount}}, {{payment_currency}}, {{door_pin}}, or {{wifi_password}}"
+" inside template text."
+msgstr ""
+"Use marcadores de posición como {{apartment_name}}, {{invoice_number}}, "
+"{{payment_amount}}, {{payment_currency}}, {{door_pin}} o {{wifi_password}} "
+"dentro del texto de la plantilla."
 
-msgid "Choose a shared template for reusable descriptions, amenities, arrival instructions, and bank transfer instructions. Then fill only the apartment-specific overrides or private placeholders here."
-msgstr "Elija una plantilla compartida para descripciones, servicios, instrucciones de llegada e instrucciones de transferencia bancaria reutilizables. Después, complete aquí solo las anulaciones específicas del apartamento o los marcadores privados."
+msgid ""
+"Choose a shared template for reusable descriptions, amenities, arrival "
+"instructions, and bank transfer instructions. Then fill only the apartment-"
+"specific overrides or private placeholders here."
+msgstr ""
+"Elija una plantilla compartida para descripciones, servicios, instrucciones "
+"de llegada e instrucciones de transferencia bancaria reutilizables. Después,"
+" complete aquí solo las anulaciones específicas del apartamento o los "
+"marcadores privados."
 
-msgid "Shown to guests after choosing bank transfer. Supports placeholders such as {{invoice_number}}, {{payment_amount}}, and {{payment_currency}}."
-msgstr "Se muestra a los huéspedes después de elegir transferencia bancaria. Admite marcadores como {{invoice_number}}, {{payment_amount}} y {{payment_currency}}."
+msgid ""
+"Shown to guests after choosing bank transfer. Supports placeholders such as "
+"{{invoice_number}}, {{payment_amount}}, and {{payment_currency}}."
+msgstr ""
+"Se muestra a los huéspedes después de elegir transferencia bancaria. Admite "
+"marcadores como {{invoice_number}}, {{payment_amount}} y "
+"{{payment_currency}}."
 
 msgid "Clone Apartment"
 msgstr "Clonar apartamento"
@@ -2480,7 +2647,8 @@ msgid "Sorry, you are not allowed to clone this apartment."
 msgstr "Lo siento, no está autorizado para clonar este apartamento."
 
 msgid "Apartment cloned as a draft. Review it and publish when ready."
-msgstr "Apartamento clonado como borrador. Revísalo y publica cuando esté listo."
+msgstr ""
+"Apartamento clonado como borrador. Revísalo y publica cuando esté listo."
 
 msgid "— All Apartments —"
 msgstr "— Todos los apartamentos —"
@@ -2497,16 +2665,26 @@ msgid "No staff access rule found for this email."
 msgstr "No se encontro ninguna regla de acceso del personal para este correo."
 
 #: includes/admin.php includes/shortcodes.php includes/staff-access.php
-msgid "Available fields: unit, dates, guests, status, source, customer, contact, price, note, booking_reference, guest_names. Use \"all\" to allow everything."
-msgstr "Campos disponibles: unit, dates, guests, status, source, customer, contact, price, note, booking_reference, guest_names. Usa \"all\" para permitirlo todo."
+msgid ""
+"Available fields: unit, dates, guests, status, source, customer, contact, "
+"price, note, booking_reference, guest_names. Use \"all\" to allow "
+"everything."
+msgstr ""
+"Campos disponibles: unit, dates, guests, status, source, customer, contact, "
+"price, note, booking_reference, guest_names. Usa \"all\" para permitirlo "
+"todo."
 
 #: includes/admin.php includes/shortcodes.php includes/staff-access.php
 msgid "Staff Access Rules"
 msgstr "Reglas de acceso del personal"
 
 #: includes/admin.php includes/shortcodes.php includes/staff-access.php
-msgid "One rule per line: email|fields. These fields control both email notifications and the staff shortcode."
-msgstr "Una regla por linea: email|fields. Estos campos controlan tanto las notificaciones por correo como el shortcode del personal."
+msgid ""
+"One rule per line: email|fields. These fields control both email "
+"notifications and the staff shortcode."
+msgstr ""
+"Una regla por linea: email|fields. Estos campos controlan tanto las "
+"notificaciones por correo como el shortcode del personal."
 
 #: includes/admin.php includes/shortcodes.php includes/staff-access.php
 msgid "cleaner@example.com|unit,dates,guests"
@@ -2529,8 +2707,12 @@ msgid "Guests are checking out tomorrow for %s."
 msgstr "Los huespedes salen manana de %s."
 
 #: includes/admin.php includes/emails.php
-msgid "Available events: new_booking, registration, arrival, departure, ical_cancelled. Use \"all\" to receive every staff email."
-msgstr "Eventos disponibles: new_booking, registration, arrival, departure, ical_cancelled. Usa \"all\" para recibir todos los correos del personal."
+msgid ""
+"Available events: new_booking, registration, arrival, departure, "
+"ical_cancelled. Use \"all\" to receive every staff email."
+msgstr ""
+"Eventos disponibles: new_booking, registration, arrival, departure, "
+"ical_cancelled. Usa \"all\" para recibir todos los correos del personal."
 
 #: includes/emails.php
 msgid "iCal Reservation Cancelled: %s"
@@ -2557,78 +2739,116 @@ msgid "cleaner@example.com|unit,dates,guests|departure"
 msgstr "cleaner@example.com|unit,dates,guests|departure"
 
 #: includes/admin.php includes/emails.php
-msgid "One rule per line: email|fields|events. Fields control visible information; events control which emails are sent. The staff shortcode uses the fields part."
-msgstr "Una regla por linea: email|fields|events. Los campos controlan la informacion visible; los eventos controlan que correos se envian. El shortcode del personal usa la parte de campos."
+msgid ""
+"One rule per line: email|fields|events. Fields control visible information; "
+"events control which emails are sent. The staff shortcode uses the fields "
+"part."
+msgstr ""
+"Una regla por linea: email|fields|events. Los campos controlan la "
+"informacion visible; los eventos controlan que correos se envian. El "
+"shortcode del personal usa la parte de campos."
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
-msgid "If you like this plugin and find it useful, please consider a small donation to support further development and maintenance. Help me keep it free!"
-msgstr "Si te gusta este plugin y te resulta util, considera hacer una pequena donacion para apoyar su desarrollo y mantenimiento. Ayudame a mantenerlo gratis!"
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
+msgid ""
+"If you like this plugin and find it useful, please consider a small donation"
+" to support further development and maintenance. Help me keep it free!"
+msgstr ""
+"Si te gusta este plugin y te resulta util, considera hacer una pequena "
+"donacion para apoyar su desarrollo y mantenimiento. Ayudame a mantenerlo "
+"gratis!"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
-msgid "Seasonal prices (Christmas, New Year, weekend...) can be set in the \"Apartments -> Rates\" menu."
-msgstr "Los precios de temporada (Navidad, Ano Nuevo, fin de semana...) se pueden configurar en el menu \"Apartments -> Rates\"."
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
+msgid ""
+"Seasonal prices (Christmas, New Year, weekend...) can be set in the "
+"\"Apartments -> Rates\" menu."
+msgstr ""
+"Los precios de temporada (Navidad, Ano Nuevo, fin de semana...) se pueden "
+"configurar en el menu \"Apartments -> Rates\"."
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "You do not have sufficient permissions to access this page."
 msgstr "No tienes permisos suficientes para acceder a esta pagina."
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Stay To"
 msgstr "Estancia hasta"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Reference:"
 msgstr "Referencia:"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Default template"
 msgstr "Plantilla predeterminada"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
-msgid "Shows the booking form in USD with Stripe, Mollie, bank transfer, and cash payments enabled, displayed as a one-column grid for 3 months."
-msgstr "Muestra el formulario de reserva en USD con Stripe, Mollie, transferencia bancaria y pago en efectivo activados, en una cuadricula de una columna durante 3 meses."
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
+msgid ""
+"Shows the booking form in USD with Stripe, Mollie, bank transfer, and cash "
+"payments enabled, displayed as a one-column grid for 3 months."
+msgstr ""
+"Muestra el formulario de reserva en USD con Stripe, Mollie, transferencia "
+"bancaria y pago en efectivo activados, en una cuadricula de una columna "
+"durante 3 meses."
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Mollie Success URL"
 msgstr "URL de exito de Mollie"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Stay From"
 msgstr "Estancia desde"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Mollie Webhook URL"
 msgstr "URL de webhook de Mollie"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Template"
 msgstr "Plantilla"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Showing guest registrations for booking #%d"
 msgstr "Mostrando registros de huespedes para la reserva #%d"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "State"
 msgstr "Provincia/Estado"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Gateway:"
 msgstr "Pasarela:"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Templates saved."
 msgstr "Plantillas guardadas."
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Payment card (Mollie)"
 msgstr "Tarjeta de pago (Mollie)"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Enable credit card payments via Mollie."
 msgstr "Activar pagos con tarjeta mediante Mollie."
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php
+#: includes/rest.php
 msgid "Export to CSV"
 msgstr "Exportar a CSV"
 
@@ -2639,20 +2859,40 @@ msgstr "huespedes"
 msgid "cleaner@example.com|unit,dates,guests|departure|cs_CZ"
 msgstr "cleaner@example.com|unit,dates,guests|departure|cs_CZ"
 
-msgid "One rule per line: email|fields|events|language. Fields control visible information; events control which emails are sent. The optional language controls staff email language."
-msgstr "Una regla por linea: email|fields|events|language. Los campos controlan la informacion visible; los eventos controlan que correos se envian. El idioma opcional controla el idioma de los correos del personal."
+msgid ""
+"One rule per line: email|fields|events|language. Fields control visible "
+"information; events control which emails are sent. The optional language "
+"controls staff email language."
+msgstr ""
+"Una regla por linea: email|fields|events|language. Los campos controlan la "
+"informacion visible; los eventos controlan que correos se envian. El idioma "
+"opcional controla el idioma de los correos del personal."
 
-msgid "Language is optional; use locale codes such as cs_CZ, de_DE, or en_US. If omitted, the site language is used."
-msgstr "El idioma es opcional; usa codigos locale como cs_CZ, de_DE o en_US. Si se omite, se usa el idioma del sitio."
+msgid ""
+"Language is optional; use locale codes such as cs_CZ, de_DE, or en_US. If "
+"omitted, the site language is used."
+msgstr ""
+"El idioma es opcional; usa codigos locale como cs_CZ, de_DE o en_US. Si se "
+"omite, se usa el idioma del sitio."
 
 msgid "cleaner@example.com|unit,dates,guests|departure|cs_CZ|1"
 msgstr "cleaner@example.com|unit,dates,guests|departure|cs_CZ|1"
 
-msgid "One rule per line: email|fields|events|language|days_before. Fields control visible information; events control which emails are sent. The optional language controls staff email language."
-msgstr "Una regla por linea: email|fields|events|language|days_before. Los campos controlan la informacion visible; los eventos controlan que correos se envian. El idioma opcional controla el idioma de los correos del personal."
+msgid ""
+"One rule per line: email|fields|events|language|days_before. Fields control "
+"visible information; events control which emails are sent. The optional "
+"language controls staff email language."
+msgstr ""
+"Una regla por linea: email|fields|events|language|days_before. Los campos "
+"controlan la informacion visible; los eventos controlan que correos se "
+"envian. El idioma opcional controla el idioma de los correos del personal."
 
-msgid "Days before is optional and applies to arrival/departure reminders; use 0 for the same day, 1 for one day before, 3 for three days before, etc."
-msgstr "Dias antes es opcional y se aplica a recordatorios de llegada/salida; usa 0 para el mismo dia, 1 para un dia antes, 3 para tres dias antes, etc."
+msgid ""
+"Days before is optional and applies to arrival/departure reminders; use 0 "
+"for the same day, 1 for one day before, 3 for three days before, etc."
+msgstr ""
+"Dias antes es opcional y se aplica a recordatorios de llegada/salida; usa 0 "
+"para el mismo dia, 1 para un dia antes, 3 para tres dias antes, etc."
 
 msgid "Departure Reminder: %s"
 msgstr "Recordatorio de salida: %s"
@@ -2667,40 +2907,73 @@ msgid "Guests are arriving on %1$s for %2$s."
 msgstr "Los huespedes llegan el %1$s a %2$s."
 
 #: includes/cpt.php
-msgid "Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title."
-msgstr "Muestra las instrucciones de llegada comparando el nombre del alojamiento de un parametro de URL con el titulo del apartamento."
+msgid ""
+"Shows arrival instructions by matching an accommodation name from a URL "
+"parameter to the apartment title."
+msgstr ""
+"Muestra las instrucciones de llegada comparando el nombre del alojamiento de"
+" un parametro de URL con el titulo del apartamento."
 
 #: includes/cpt.php
-msgid "Use [vstrb_unit_arrival_instructions_by_name] on a public page when an external channel can only send the accommodation name in the URL."
-msgstr "Usa [vstrb_unit_arrival_instructions_by_name] en una pagina publica cuando un canal externo solo pueda enviar el nombre del alojamiento en la URL."
+msgid ""
+"Use [vstrb_unit_arrival_instructions_by_name] on a public page when an "
+"external channel can only send the accommodation name in the URL."
+msgstr ""
+"Usa [vstrb_unit_arrival_instructions_by_name] en una pagina publica cuando "
+"un canal externo solo pueda enviar el nombre del alojamiento en la URL."
 
 #: includes/cpt.php
-msgid "Shows arrival instructions by matching the accommodation URL parameter to an apartment title."
-msgstr "Muestra las instrucciones de llegada comparando el parametro de alojamiento de la URL con el titulo de un apartamento."
+msgid ""
+"Shows arrival instructions by matching the accommodation URL parameter to an"
+" apartment title."
+msgstr ""
+"Muestra las instrucciones de llegada comparando el parametro de alojamiento "
+"de la URL con el titulo de un apartamento."
 
 #: includes/cpt.php
-msgid "Shows the apartment bank transfer instructions in Czech when available."
-msgstr "Muestra las instrucciones de transferencia bancaria del apartamento en checo cuando estan disponibles."
+msgid ""
+"Shows the apartment bank transfer instructions in Czech when available."
+msgstr ""
+"Muestra las instrucciones de transferencia bancaria del apartamento en checo"
+" cuando estan disponibles."
 
 #: includes/cpt.php
-msgid "These shortcodes display the saved apartment description, amenities, arrival instructions, or bank transfer instructions from the assigned content template and apartment-specific overrides."
-msgstr "Estos shortcodes muestran la descripcion guardada del apartamento, los servicios, las instrucciones de llegada o las instrucciones de transferencia bancaria desde la plantilla de contenido asignada y las sustituciones especificas del apartamento."
+msgid ""
+"These shortcodes display the saved apartment description, amenities, arrival"
+" instructions, or bank transfer instructions from the assigned content "
+"template and apartment-specific overrides."
+msgstr ""
+"Estos shortcodes muestran la descripcion guardada del apartamento, los "
+"servicios, las instrucciones de llegada o las instrucciones de transferencia"
+" bancaria desde la plantilla de contenido asignada y las sustituciones "
+"especificas del apartamento."
 
 #: includes/cpt.php
 msgid "Text shown when no unique apartment title is matched."
 msgstr "Texto mostrado cuando no se encuentra un titulo de apartamento unico."
 
 #: includes/cpt.php
-msgid "Allow one unique partial match when the external channel sends a longer or shorter name."
-msgstr "Permite una unica coincidencia parcial cuando el canal externo envia un nombre mas largo o mas corto."
+msgid ""
+"Allow one unique partial match when the external channel sends a longer or "
+"shorter name."
+msgstr ""
+"Permite una unica coincidencia parcial cuando el canal externo envia un "
+"nombre mas largo o mas corto."
 
 #: includes/cpt.php
-msgid "GET parameter that contains the accommodation name. Default is unit_name."
-msgstr "Parametro GET que contiene el nombre del alojamiento. El valor predeterminado es unit_name."
+msgid ""
+"GET parameter that contains the accommodation name. Default is unit_name."
+msgstr ""
+"Parametro GET que contiene el nombre del alojamiento. El valor "
+"predeterminado es unit_name."
 
 #: includes/cpt.php
-msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
-msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgid ""
+"vstrb_unit_description / vstrb_unit_amenities / "
+"vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgstr ""
+"vstrb_unit_description / vstrb_unit_amenities / "
+"vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
 
 #: includes/emails.php
 msgid "Payment Instructions"
@@ -2711,8 +2984,12 @@ msgid "Payment instructions"
 msgstr "Instrucciones de pago"
 
 #: includes/shortcodes.php
-msgid "Booking was created, but bank transfer instructions are not configured. Please contact us."
-msgstr "La reserva se ha creado, pero las instrucciones de transferencia bancaria no están configuradas. Póngase en contacto con nosotros."
+msgid ""
+"Booking was created, but bank transfer instructions are not configured. "
+"Please contact us."
+msgstr ""
+"La reserva se ha creado, pero las instrucciones de transferencia bancaria no"
+" están configuradas. Póngase en contacto con nosotros."
 
 #: includes/emails.php
 msgid "Amount to pay:"
@@ -2727,64 +3004,111 @@ msgid "If the card payment was not completed, use this link:"
 msgstr "Si el pago con tarjeta no se completó, use este enlace:"
 
 #: includes/shortcodes.php
-msgid "Booking was created, but the card payment link could not be created. Please contact us."
-msgstr "La reserva se ha creado, pero no se pudo crear el enlace de pago con tarjeta. Póngase en contacto con nosotros."
+msgid ""
+"Booking was created, but the card payment link could not be created. Please "
+"contact us."
+msgstr ""
+"La reserva se ha creado, pero no se pudo crear el enlace de pago con "
+"tarjeta. Póngase en contacto con nosotros."
 
 #: includes/cpt.php
-msgid "Resolve the apartment from a URL parameter, useful for Booking.com links with [PROPERTY_NAME]."
-msgstr "Resuelve el apartamento desde un parametro de URL, util para enlaces de Booking.com con [PROPERTY_NAME]."
+msgid ""
+"Resolve the apartment from a URL parameter, useful for Booking.com links "
+"with [PROPERTY_NAME]."
+msgstr ""
+"Resuelve el apartamento desde un parametro de URL, util para enlaces de "
+"Booking.com con [PROPERTY_NAME]."
 
 #: includes/cpt.php
-msgid "Guest registration form resolved from a Booking.com [PROPERTY_NAME] URL parameter."
-msgstr "Formulario de registro de huespedes resuelto desde un parametro de URL [PROPERTY_NAME] de Booking.com."
+msgid ""
+"Guest registration form resolved from a Booking.com [PROPERTY_NAME] URL "
+"parameter."
+msgstr ""
+"Formulario de registro de huespedes resuelto desde un parametro de URL "
+"[PROPERTY_NAME] de Booking.com."
 
 #: includes/cpt.php
 msgid "Text shown when no unique apartment is matched."
 msgstr "Texto mostrado cuando no se encuentra un apartamento unico."
 
 #: includes/cpt.php
-msgid "Use [vstrb_unit_arrival_instructions_by_code] when you can put a stable apartment code into an external channel URL."
-msgstr "Usa [vstrb_unit_arrival_instructions_by_code] cuando puedas incluir un codigo estable del apartamento en la URL de un canal externo."
+msgid ""
+"Use [vstrb_unit_arrival_instructions_by_code] when you can put a stable "
+"apartment code into an external channel URL."
+msgstr ""
+"Usa [vstrb_unit_arrival_instructions_by_code] cuando puedas incluir un "
+"codigo estable del apartamento en la URL de un canal externo."
 
 #: includes/cpt.php
-msgid "Use [vstrb_unit_arrival_instructions_by_name] only when the external channel can send only an accommodation name; add that exact external name to the apartment aliases."
-msgstr "Usa [vstrb_unit_arrival_instructions_by_name] solo cuando el canal externo solo pueda enviar un nombre de alojamiento; anade ese nombre externo exacto a los alias del apartamento."
+msgid ""
+"Use [vstrb_unit_arrival_instructions_by_name] only when the external channel"
+" can send only an accommodation name; add that exact external name to the "
+"apartment aliases."
+msgstr ""
+"Usa [vstrb_unit_arrival_instructions_by_name] solo cuando el canal externo "
+"solo pueda enviar un nombre de alojamiento; anade ese nombre externo exacto "
+"a los alias del apartamento."
 
 #: includes/cpt.php
 msgid "GET parameter that contains the public code or accommodation name."
-msgstr "Parametro GET que contiene el codigo publico o el nombre del alojamiento."
+msgstr ""
+"Parametro GET que contiene el codigo publico o el nombre del alojamiento."
 
 #: includes/cpt.php
-msgid "Shows arrival instructions by matching a public apartment code from a URL parameter."
-msgstr "Muestra instrucciones de llegada haciendo coincidir un codigo publico de apartamento desde un parametro de URL."
+msgid ""
+"Shows arrival instructions by matching a public apartment code from a URL "
+"parameter."
+msgstr ""
+"Muestra instrucciones de llegada haciendo coincidir un codigo publico de "
+"apartamento desde un parametro de URL."
 
 #: includes/cpt.php
-msgid "Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title or aliases."
-msgstr "Muestra instrucciones de llegada haciendo coincidir un nombre de alojamiento de un parametro de URL con el titulo o los alias del apartamento."
+msgid ""
+"Shows arrival instructions by matching an accommodation name from a URL "
+"parameter to the apartment title or aliases."
+msgstr ""
+"Muestra instrucciones de llegada haciendo coincidir un nombre de alojamiento"
+" de un parametro de URL con el titulo o los alias del apartamento."
 
 #: includes/cpt.php
-msgid "Shows arrival instructions by matching the unit_code URL parameter to a public apartment code."
-msgstr "Muestra instrucciones de llegada haciendo coincidir el parametro de URL unit_code con un codigo publico de apartamento."
+msgid ""
+"Shows arrival instructions by matching the unit_code URL parameter to a "
+"public apartment code."
+msgstr ""
+"Muestra instrucciones de llegada haciendo coincidir el parametro de URL "
+"unit_code con un codigo publico de apartamento."
 
 #: includes/cpt.php
-msgid "Shows arrival instructions by matching the accommodation URL parameter to an apartment title or alias."
-msgstr "Muestra instrucciones de llegada haciendo coincidir el parametro de URL accommodation con el titulo o un alias del apartamento."
+msgid ""
+"Shows arrival instructions by matching the accommodation URL parameter to an"
+" apartment title or alias."
+msgstr ""
+"Muestra instrucciones de llegada haciendo coincidir el parametro de URL "
+"accommodation con el titulo o un alias del apartamento."
 
 #: includes/cpt.php
 msgid "Public apartment code"
 msgstr "Codigo publico del apartamento"
 
 #: includes/cpt.php
-msgid "Use this stable code in external arrival-instruction links, for example ?unit_code=blue-house."
-msgstr "Usa este codigo estable en enlaces externos de instrucciones de llegada, por ejemplo ?unit_code=blue-house."
+msgid ""
+"Use this stable code in external arrival-instruction links, for example "
+"?unit_code=blue-house."
+msgstr ""
+"Usa este codigo estable en enlaces externos de instrucciones de llegada, por"
+" ejemplo ?unit_code=blue-house."
 
 #: includes/cpt.php
 msgid "External accommodation names / aliases"
 msgstr "Nombres externos del alojamiento / alias"
 
 #: includes/cpt.php
-msgid "One name per line. Used when an external channel sends its own accommodation name instead of your WordPress apartment title."
-msgstr "Un nombre por linea. Se usa cuando un canal externo envia su propio nombre de alojamiento en lugar del titulo del apartamento en WordPress."
+msgid ""
+"One name per line. Used when an external channel sends its own accommodation"
+" name instead of your WordPress apartment title."
+msgstr ""
+"Un nombre por linea. Se usa cuando un canal externo envia su propio nombre "
+"de alojamiento en lugar del titulo del apartamento en WordPress."
 
 #: includes/admin.php includes/emails.php
 msgid "Unable to generate the price offer."
@@ -2795,8 +3119,12 @@ msgid "Price offer saved and sent to the guest."
 msgstr "La oferta de precio se guard? y se envi? al hu?sped."
 
 #: includes/admin.php includes/emails.php
-msgid "Price offer was saved, but the email could not be sent. Check the guest email address."
-msgstr "La oferta de precio se guard?, pero no se pudo enviar el correo electr?nico. Comprueba la direcci?n del hu?sped."
+msgid ""
+"Price offer was saved, but the email could not be sent. Check the guest "
+"email address."
+msgstr ""
+"La oferta de precio se guard?, pero no se pudo enviar el correo electr?nico."
+" Comprueba la direcci?n del hu?sped."
 
 #: includes/admin.php includes/emails.php
 msgid "Price offer saved."
@@ -2811,8 +3139,13 @@ msgid "Price offer"
 msgstr "Oferta de precio"
 
 #: includes/admin.php includes/emails.php
-msgid "Generate a price from the current reservation dates, apply an optional one-time manual discount, and send the offer to the guest by email."
-msgstr "Genera un precio a partir de las fechas actuales de la reserva, aplica un descuento manual opcional de una sola vez y env?a la oferta al hu?sped por correo electr?nico."
+msgid ""
+"Generate a price from the current reservation dates, apply an optional one-"
+"time manual discount, and send the offer to the guest by email."
+msgstr ""
+"Genera un precio a partir de las fechas actuales de la reserva, aplica un "
+"descuento manual opcional de una sola vez y env?a la oferta al hu?sped por "
+"correo electr?nico."
 
 #: includes/admin.php includes/emails.php
 msgid "No discount"
@@ -2876,7 +3209,9 @@ msgstr "Introduce una direcci?n de correo v?lida para la oferta de precio."
 
 #: includes/admin.php includes/emails.php
 msgid "Price offer saved and sent to the selected email address."
-msgstr "La oferta de precio se guard? y se envi? a la direcci?n de correo seleccionada."
+msgstr ""
+"La oferta de precio se guard? y se envi? a la direcci?n de correo "
+"seleccionada."
 
 #: includes/admin.php includes/emails.php
 msgid "Send offer to email"
@@ -2898,11 +3233,19 @@ msgstr "Oferta de precio no encontrada."
 msgid "Price offer link:"
 msgstr "Enlace de la oferta de precio:"
 
-msgid "vstrb_unit_description / vstrb_unit_amenity_list / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
-msgstr "vstrb_unit_description / vstrb_unit_amenity_list / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgid ""
+"vstrb_unit_description / vstrb_unit_amenity_list / "
+"vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgstr ""
+"vstrb_unit_description / vstrb_unit_amenity_list / "
+"vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
 
-msgid "Select amenities available in this apartment. Labels can be translated globally in Bookings -> Amenities."
-msgstr "Selecciona los servicios disponibles en este apartamento. Las etiquetas se pueden traducir globalmente en Reservas -> Servicios."
+msgid ""
+"Select amenities available in this apartment. Labels can be translated "
+"globally in Bookings -> Amenities."
+msgstr ""
+"Selecciona los servicios disponibles en este apartamento. Las etiquetas se "
+"pueden traducir globalmente en Reservas -> Servicios."
 
 msgid "Connectivity"
 msgstr "Conectividad"
@@ -2919,8 +3262,12 @@ msgstr "Categoría"
 msgid "Safety"
 msgstr "Seguridad"
 
-msgid "Removed the legacy `[vstrb_unit_amenities]` shortcode from the public shortcode list."
-msgstr "Se eliminó el shortcode heredado `[vstrb_unit_amenities]` de la lista pública de shortcodes."
+msgid ""
+"Removed the legacy `[vstrb_unit_amenities]` shortcode from the public "
+"shortcode list."
+msgstr ""
+"Se eliminó el shortcode heredado `[vstrb_unit_amenities]` de la lista "
+"pública de shortcodes."
 
 msgid "Entertainment"
 msgstr "Entretenimiento"
@@ -2937,33 +3284,62 @@ msgstr "Exterior"
 msgid "Rules"
 msgstr "Reglas"
 
-msgid "These shortcodes display the saved apartment description, translated amenity list, arrival instructions, or bank transfer instructions."
-msgstr "Estos shortcodes muestran la descripción guardada del apartamento, la lista traducida de servicios, las instrucciones de llegada o las instrucciones de transferencia bancaria."
+msgid ""
+"These shortcodes display the saved apartment description, translated amenity"
+" list, arrival instructions, or bank transfer instructions."
+msgstr ""
+"Estos shortcodes muestran la descripción guardada del apartamento, la lista "
+"traducida de servicios, las instrucciones de llegada o las instrucciones de "
+"transferencia bancaria."
 
-msgid "Added a translatable apartment amenities catalog with per-apartment amenity selection."
-msgstr "Se añadió un catálogo traducible de servicios del apartamento con selección por apartamento."
+msgid ""
+"Added a translatable apartment amenities catalog with per-apartment amenity "
+"selection."
+msgstr ""
+"Se añadió un catálogo traducible de servicios del apartamento con selección "
+"por apartamento."
 
 msgid "Bedroom"
 msgstr "Dormitorio"
 
-msgid "Expanded the default amenities catalog with TV, streaming platforms, game consoles, balcony, terrace, pool, sauna, parking, accessibility, family, kitchen, bathroom, safety, and outdoor equipment."
-msgstr "Se amplió el catálogo predeterminado de servicios con TV, plataformas de streaming, videoconsolas, balcón, terraza, piscina, sauna, aparcamiento, accesibilidad, familia, cocina, baño, seguridad y equipamiento exterior."
+msgid ""
+"Expanded the default amenities catalog with TV, streaming platforms, game "
+"consoles, balcony, terrace, pool, sauna, parking, accessibility, family, "
+"kitchen, bathroom, safety, and outdoor equipment."
+msgstr ""
+"Se amplió el catálogo predeterminado de servicios con TV, plataformas de "
+"streaming, videoconsolas, balcón, terraza, piscina, sauna, aparcamiento, "
+"accesibilidad, familia, cocina, baño, seguridad y equipamiento exterior."
 
 msgid "Laundry"
 msgstr "Lavandería"
 
-msgid "Manage a reusable amenities catalog (Wi-Fi, Netflix, parking, wellness, kitchen equipment, safety items, and more) and assign amenities per apartment."
-msgstr "Gestiona un catálogo reutilizable de servicios (Wi-Fi, Netflix, aparcamiento, bienestar, equipamiento de cocina, elementos de seguridad y más) y asigna servicios por apartamento."
+msgid ""
+"Manage a reusable amenities catalog (Wi-Fi, Netflix, parking, wellness, "
+"kitchen equipment, safety items, and more) and assign amenities per "
+"apartment."
+msgstr ""
+"Gestiona un catálogo reutilizable de servicios (Wi-Fi, Netflix, "
+"aparcamiento, bienestar, equipamiento de cocina, elementos de seguridad y "
+"más) y asigna servicios por apartamento."
 
 #: includes/db.php amenity seed
 msgid "Kitchen"
 msgstr "Cocina"
 
-msgid "Added `[vstrb_unit_amenity_list]` for displaying translated apartment amenities."
-msgstr "Se añadió `[vstrb_unit_amenity_list]` para mostrar servicios traducidos del apartamento."
+msgid ""
+"Added `[vstrb_unit_amenity_list]` for displaying translated apartment "
+"amenities."
+msgstr ""
+"Se añadió `[vstrb_unit_amenity_list]` para mostrar servicios traducidos del "
+"apartamento."
 
-msgid "Use the Amenities section in Basic Apartment Settings for the translated amenity list."
-msgstr "Usa la sección Servicios en los ajustes básicos del apartamento para la lista traducida de servicios."
+msgid ""
+"Use the Amenities section in Basic Apartment Settings for the translated "
+"amenity list."
+msgstr ""
+"Usa la sección Servicios en los ajustes básicos del apartamento para la "
+"lista traducida de servicios."
 
 msgid "Edit Amenity"
 msgstr "Editar servicio"
@@ -2990,7 +3366,9 @@ msgid "Wellness"
 msgstr "Bienestar"
 
 msgid "Shows the translated apartment amenity list in German when available."
-msgstr "Muestra la lista traducida de servicios del apartamento en alemán cuando está disponible."
+msgstr ""
+"Muestra la lista traducida de servicios del apartamento en alemán cuando "
+"está disponible."
 
 #: includes/db.php amenity seed
 msgid "Accessible-height bed"
@@ -3689,24 +4067,38 @@ msgid "YouTube Premium"
 msgstr "YouTube Premium"
 
 #: includes/shortcodes.php
-msgid "Arrival instructions are not available yet. They will be shown closer to your arrival date."
-msgstr "Las instrucciones de llegada aún no están disponibles. Se mostrarán más cerca de la fecha de llegada."
+msgid ""
+"Arrival instructions are not available yet. They will be shown closer to "
+"your arrival date."
+msgstr ""
+"Las instrucciones de llegada aún no están disponibles. Se mostrarán más "
+"cerca de la fecha de llegada."
 
 #: includes/cpt.php
-msgid "How many days before arrival the reservation matching shortcode may show arrival instructions. Use 0 for arrival day only."
-msgstr "Cuántos días antes de la llegada puede mostrar instrucciones el shortcode de reserva. Use 0 solo para el día de llegada."
+msgid ""
+"How many days before arrival the reservation matching shortcode may show "
+"arrival instructions. Use 0 for arrival day only."
+msgstr ""
+"Cuántos días antes de la llegada puede mostrar instrucciones el shortcode de"
+" reserva. Use 0 solo para el día de llegada."
 
 #: includes/cpt.php
 msgid "Text shown when arrival instructions are requested too early."
-msgstr "Texto mostrado cuando las instrucciones de llegada se solicitan demasiado pronto."
+msgstr ""
+"Texto mostrado cuando las instrucciones de llegada se solicitan demasiado "
+"pronto."
 
 #: includes/admin.php includes/emails.php
 msgid "Include payment details and generate invoice number"
 msgstr "Incluir datos de pago y generar número de factura"
 
 #: includes/admin.php includes/emails.php
-msgid "Enable when you want to send bank/card payment details with this price offer. Leave disabled for a price-only offer."
-msgstr "Actívelo si desea enviar los datos de pago por banco o tarjeta con esta oferta de precio. Déjelo desactivado para enviar solo la oferta de precio."
+msgid ""
+"Enable when you want to send bank/card payment details with this price "
+"offer. Leave disabled for a price-only offer."
+msgstr ""
+"Actívelo si desea enviar los datos de pago por banco o tarjeta con esta "
+"oferta de precio. Déjelo desactivado para enviar solo la oferta de precio."
 
 #: includes/admin.php includes/emails.php
 msgid "required"
@@ -3725,32 +4117,53 @@ msgid "The rule does not contain a supported booking notification event."
 msgstr "La regla no contiene un evento de notificacion de reserva compatible."
 
 #: includes/admin.php
-msgid "Paste one staff rule to send a test email. Leave Booking ID empty to use the nearest matching upcoming booking. Test emails do not mark reminders as sent."
-msgstr "Pega una regla de personal para enviar un email de prueba. Deja el ID de reserva vacio para usar la proxima reserva coincidente. Los emails de prueba no marcan los recordatorios como enviados."
+msgid ""
+"Paste one staff rule to send a test email. Leave Booking ID empty to use the"
+" nearest matching upcoming booking. Test emails do not mark reminders as "
+"sent."
+msgstr ""
+"Pega una regla de personal para enviar un email de prueba. Deja el ID de "
+"reserva vacio para usar la proxima reserva coincidente. Los emails de prueba"
+" no marcan los recordatorios como enviados."
 
 #: includes/emails.php
 msgid "Test %1$s notification sent to %2$s for booking #%3$d."
 msgstr "Notificacion de prueba %1$s enviada a %2$s para la reserva #%3$d."
 
 #: includes/emails.php
-msgid "Test notification could not be sent to %1$s for booking #%2$d. Check WordPress mail delivery/SMTP."
-msgstr "No se pudo enviar la notificacion de prueba a %1$s para la reserva #%2$d. Revisa la entrega de correo de WordPress/SMTP."
+msgid ""
+"Test notification could not be sent to %1$s for booking #%2$d. Check "
+"WordPress mail delivery/SMTP."
+msgstr ""
+"No se pudo enviar la notificacion de prueba a %1$s para la reserva #%2$d. "
+"Revisa la entrega de correo de WordPress/SMTP."
 
 #: includes/emails.php
-msgid "No matching booking was found for this test. Enter a booking ID or choose a rule whose reminder date matches an upcoming booking."
-msgstr "No se encontro una reserva coincidente para esta prueba. Introduce un ID de reserva o elige una regla cuya fecha de recordatorio coincida con una reserva futura."
+msgid ""
+"No matching booking was found for this test. Enter a booking ID or choose a "
+"rule whose reminder date matches an upcoming booking."
+msgstr ""
+"No se encontro una reserva coincidente para esta prueba. Introduce un ID de "
+"reserva o elige una regla cuya fecha de recordatorio coincida con una "
+"reserva futura."
 
 #: includes/emails.php
 msgid "The selected booking is cancelled, so no staff notification was sent."
-msgstr "La reserva seleccionada esta cancelada, por lo que no se envio ninguna notificacion al personal."
+msgstr ""
+"La reserva seleccionada esta cancelada, por lo que no se envio ninguna "
+"notificacion al personal."
 
 #: includes/admin.php
 msgid "Send test notification"
 msgstr "Enviar notificacion de prueba"
 
 #: includes/emails.php
-msgid "No valid staff access rule found. Use email|fields|events|language|days_before."
-msgstr "No se encontro una regla valida de acceso del personal. Usa email|fields|events|language|days_before."
+msgid ""
+"No valid staff access rule found. Use "
+"email|fields|events|language|days_before."
+msgstr ""
+"No se encontro una regla valida de acceso del personal. Usa "
+"email|fields|events|language|days_before."
 
 #: includes/admin.php
 msgid "Tax Number"
@@ -3774,7 +4187,9 @@ msgstr "País del proveedor"
 
 #: includes/admin.php
 msgid "Controls invoice labels for Czech or German billing details."
-msgstr "Controla las etiquetas de factura para los datos de facturación checos o alemanes."
+msgstr ""
+"Controla las etiquetas de factura para los datos de facturación checos o "
+"alemanes."
 
 #: includes/admin.php
 msgid "Supplier Billing Details"
@@ -3825,8 +4240,12 @@ msgid "United States, Germany, Czech Republic..."
 msgstr "Estados Unidos, Alemania, República Checa..."
 
 #: includes/admin.php
-msgid "Use any country or region. The optional country code is shown only in settings and helps keep records consistent."
-msgstr "Use cualquier país o región. El código de país opcional solo se muestra en los ajustes y ayuda a mantener los registros coherentes."
+msgid ""
+"Use any country or region. The optional country code is shown only in "
+"settings and helps keep records consistent."
+msgstr ""
+"Use cualquier país o región. El código de país opcional solo se muestra en "
+"los ajustes y ayuda a mantener los registros coherentes."
 
 #: includes/admin.php
 msgid "Primary Tax ID Label"
@@ -3862,7 +4281,8 @@ msgstr "Predeterminado del sitio"
 
 #: includes/admin.php
 msgid "Language used for printable invoice pages and PDF output."
-msgstr "Idioma utilizado para las páginas imprimibles de factura y la salida PDF."
+msgstr ""
+"Idioma utilizado para las páginas imprimibles de factura y la salida PDF."
 
 #: includes/admin.php
 msgid "Default invoice language"
@@ -3874,3 +4294,460 @@ msgstr "Idioma predeterminado"
 
 msgid "Use system language"
 msgstr "Usar idioma del sistema"
+
+#: includes/content-generator.php
+msgid "%d error occurred."
+msgid_plural "%d errors occurred."
+msgstr[0] "Se produjo un error %d."
+msgstr[1] "Se produjeron errores %d."
+
+#: includes/content-generator.php
+msgid "%d new draft is ready."
+msgid_plural "%d new drafts are ready."
+msgstr[0] "%d el nuevo borrador está listo."
+msgstr[1] "%d nuevos borradores están listos."
+
+#: includes/content-generator.php
+msgid "%d new post was published."
+msgid_plural "%d new posts were published."
+msgstr[0] "%d se publicó una nueva publicación."
+msgstr[1] "%d se publicaron nuevas publicaciones."
+
+#: includes/content-generator.php
+msgid "AI Post Generator"
+msgstr "AI Generador de publicaciones"
+
+#: includes/content-generator.php
+msgid "AI content profile \"%s\" finished"
+msgstr "Perfil de contenido AI \"%s\" terminado"
+
+#: includes/content-generator.php
+msgid "AI generation profile"
+msgstr "Perfil de generación AI"
+
+#: includes/content-generator.php
+msgid "AI generation profiles were saved and scheduled."
+msgstr "Se guardaron y programaron los perfiles de generación AI."
+
+#: includes/content-generator.php
+msgid "Add another profile"
+msgstr "Añadir otro perfil"
+
+#: includes/content-generator.php
+msgid "Add at least one URL or paste source text."
+msgstr "Agregue al menos un URL o pegue el texto fuente."
+
+#: includes/content-generator.php
+msgid "Auto / no preference"
+msgstr "Automático/sin preferencia"
+
+#: includes/content-generator.php
+msgid "Connector"
+msgstr "Conector"
+
+#: includes/content-generator.php
+msgid "Connector models"
+msgstr "Modelos de conectores"
+
+#: includes/content-generator.php
+msgid "Content purpose"
+msgstr "Propósito del contenido"
+
+#: includes/content-generator.php
+msgid "Could not extract enough readable text from this URL."
+msgstr "No se pudo extraer suficiente texto legible de este URL."
+
+#: includes/content-generator.php
+msgid "Create one useful summary post from the whole page or pasted text."
+msgstr ""
+"Cree una publicación resumida útil a partir de toda la página o del texto "
+"pegado."
+
+#: includes/content-generator.php
+msgid "Create posts from articles"
+msgstr "Crear publicaciones a partir de artículos"
+
+#: includes/content-generator.php
+msgid "Created post #%1$d: %2$s"
+msgstr "Publicación creada #%1$d: %2$s"
+
+#: includes/content-generator.php
+msgid "Custom model ID"
+msgstr "ID de modelo personalizado"
+
+#: includes/content-generator.php
+msgid "Custom model ID:"
+msgstr "ID de modelo personalizado:"
+
+#: includes/content-generator.php
+msgid "Custom prompt"
+msgstr "Mensaje personalizado"
+
+#: includes/content-generator.php
+msgid "Daily"
+msgstr "A diario"
+
+#: includes/content-generator.php
+msgid "Date"
+msgstr "Fecha"
+
+#: includes/content-generator.php
+msgid "Day of month"
+msgstr "Día del mes"
+
+#: includes/content-generator.php
+msgid "Default WordPress category"
+msgstr "Categoría WordPress predeterminada"
+
+#: includes/content-generator.php
+msgid "Delete this profile"
+msgstr "Eliminar este perfil"
+
+#: includes/content-generator.php
+msgid "Draft"
+msgstr "Borrador"
+
+#: includes/content-generator.php
+msgid "Enable automatic generation"
+msgstr "Habilitar la generación automática"
+
+#: includes/content-generator.php
+msgid ""
+"Enter one URL per line. In event mode, only concrete events are turned into "
+"posts; the source website itself is not summarized."
+msgstr ""
+"Ingrese un URL por línea. En el modo de evento, sólo los eventos concretos "
+"se convierten en publicaciones; el sitio web de origen en sí no está "
+"resumido."
+
+#: includes/content-generator.php
+msgid ""
+"Example: Write in a friendly local tone, mention nearby attractions when "
+"supported by the source, and end with a short practical tip."
+msgstr ""
+"Ejemplo: escriba en un tono local amigable, mencione atracciones cercanas "
+"cuando la fuente lo apoye y termine con un breve consejo práctico."
+
+#: includes/content-generator.php
+msgid ""
+"Extract only concrete events, trips, concerts, festivals, workshops, dates, "
+"or offers from the source. Do not create a general website summary."
+msgstr ""
+"Extraiga únicamente eventos, viajes, conciertos, festivales, talleres, "
+"fechas u ofertas concretos de la fuente. No cree un resumen general del "
+"sitio web."
+
+#: includes/content-generator.php
+msgid "Find events and create posts"
+msgstr "Encuentra eventos y crea publicaciones."
+
+#: includes/content-generator.php
+msgid "Found %1$d separate items on %2$s."
+msgstr "Se encontraron elementos separados %1$d en %2$s."
+
+#: includes/content-generator.php
+msgid "Friday"
+msgstr "Viernes"
+
+#: includes/content-generator.php
+msgid "Generate posts"
+msgstr "Generar publicaciones"
+
+#: includes/content-generator.php
+msgid ""
+"Generated posts will be assigned to this category. Leave default to use the "
+"normal WordPress post category behavior."
+msgstr ""
+"Las publicaciones generadas se asignarán a esta categoría. Deje el valor "
+"predeterminado para usar el comportamiento normal de categoría de "
+"publicación WordPress."
+
+#: includes/content-generator.php
+msgid "Generation settings"
+msgstr "Configuración de generación"
+
+#: includes/content-generator.php
+msgid "Languages"
+msgstr "Idiomas"
+
+#: includes/content-generator.php
+msgid ""
+"Limits how many feed entries or linked articles can be generated from one "
+"source page in one run."
+msgstr ""
+"Limita la cantidad de entradas de feeds o artículos vinculados que se pueden"
+" generar desde una página de origen en una sola ejecución."
+
+#: includes/content-generator.php
+msgid "Manual generation"
+msgstr "Generación manual"
+
+#: includes/content-generator.php
+msgid "Max items per URL"
+msgstr "Número máximo de artículos por URL"
+
+#: includes/content-generator.php
+msgid "Monday"
+msgstr "Lunes"
+
+#: includes/content-generator.php
+msgid "Monthly"
+msgstr "Mensual"
+
+#: includes/content-generator.php
+msgid "New AI generation profile"
+msgstr "Nuevo perfil de generación AI"
+
+#: includes/content-generator.php
+msgid "Next run: %s"
+msgstr "Próxima ejecución: %s"
+
+#: includes/content-generator.php
+msgid ""
+"No AI connectors were found. Configure AI providers in Settings -> "
+"Connectors."
+msgstr ""
+"No se encontraron conectores AI. Configure los proveedores AI en "
+"Configuración -> Conectores."
+
+#: includes/content-generator.php
+msgid "No AI provider capable of text generation is connected in WordPress."
+msgstr ""
+"No hay ningún proveedor AI capaz de generar texto conectado en WordPress."
+
+#: includes/content-generator.php
+msgid "No concrete events were found in the pasted text."
+msgstr "No se encontraron eventos concretos en el texto pegado."
+
+#: includes/content-generator.php
+msgid "No concrete events were found on %s. No website summary was generated."
+msgstr ""
+"No se encontraron eventos concretos en %s. No se generó ningún resumen del "
+"sitio web."
+
+#: includes/content-generator.php
+msgid "No sources processed yet."
+msgstr "Aún no se han procesado fuentes."
+
+#: includes/content-generator.php
+msgid "Notification email"
+msgstr "Correo electrónico de notificación"
+
+#: includes/content-generator.php
+msgid "Once monthly"
+msgstr "Una vez al mes"
+
+#: includes/content-generator.php
+msgid "Once weekly"
+msgstr "Una vez por semana"
+
+#: includes/content-generator.php
+msgid ""
+"Optional editorial instructions added to the selected content purpose. "
+"Source facts and structured JSON output rules still apply."
+msgstr ""
+"Instrucciones editoriales opcionales agregadas al propósito del contenido "
+"seleccionado. Se siguen aplicando los datos fuente y las reglas de salida "
+"estructuradas JSON."
+
+#: includes/content-generator.php
+msgid ""
+"Optional style, audience, structure, or SEO instructions for this profile."
+msgstr ""
+"Estilo, audiencia, estructura o instrucciones de SEO opcionales para este "
+"perfil."
+
+#: includes/content-generator.php
+msgid "Paste source text when you do not want to fetch content from a URL."
+msgstr "Pegue el texto fuente cuando no desee recuperar contenido de un URL."
+
+#: includes/content-generator.php
+msgid "Pasted text is too short to generate a useful post."
+msgstr "El texto pegado es demasiado corto para generar una publicación útil."
+
+#: includes/content-generator.php
+msgid "Post"
+msgstr "Correo"
+
+#: includes/content-generator.php
+msgid "Post category"
+msgstr "Categoría de publicación"
+
+#: includes/content-generator.php
+msgid "Post status"
+msgstr "Estado de la publicación"
+
+#: includes/content-generator.php
+msgid "Preferred model"
+msgstr "Modelo preferido"
+
+#: includes/content-generator.php
+msgid "Price note"
+msgstr "Nota de precio"
+
+#: includes/content-generator.php
+msgid "Profile"
+msgstr "Perfil"
+
+#: includes/content-generator.php
+msgid "Profile name"
+msgstr "Nombre del perfil"
+
+#: includes/content-generator.php
+msgid "Profile: %s"
+msgstr "Perfil: %s"
+
+#: includes/content-generator.php
+msgid ""
+"Provider pricing changes over time. Verify final costs with the provider."
+msgstr ""
+"Los precios de los proveedores cambian con el tiempo. Verificar costos "
+"finales con el proveedor."
+
+#: includes/content-generator.php
+msgid "Publish"
+msgstr "Publicar"
+
+#: includes/content-generator.php
+msgid "Recently processed sources"
+msgstr "Fuentes procesadas recientemente"
+
+#: includes/content-generator.php
+msgid "Saturday"
+msgstr "Sábado"
+
+#: includes/content-generator.php
+msgid "Save scheduled profiles"
+msgstr "Guardar perfiles programados"
+
+#: includes/content-generator.php
+msgid "Schedule"
+msgstr "Cronograma"
+
+#: includes/content-generator.php
+msgid "Scheduled AI generation profiles"
+msgstr "Perfiles de generación programados AI"
+
+#: includes/content-generator.php
+msgid "See Anthropic pricing"
+msgstr "Ver precios de Anthropic"
+
+#: includes/content-generator.php
+msgid "See Google AI pricing"
+msgstr "Ver precios de Google AI"
+
+#: includes/content-generator.php
+msgid "See OpenAI pricing"
+msgstr "Ver precios de OpenAI"
+
+#: includes/content-generator.php
+msgid "Skipped duplicate source for %1$s. Existing post ID: %2$d"
+msgstr "Fuente duplicada omitida para %1$s. ID de publicación existente: %2$d"
+
+#: includes/content-generator.php
+msgid "Source URLs"
+msgstr "Fuente URLs"
+
+#: includes/content-generator.php
+msgid "Source text"
+msgstr "Texto fuente"
+
+#: includes/content-generator.php
+msgid "Summarize source page"
+msgstr "Resumir la página fuente"
+
+#: includes/content-generator.php
+msgid "Sunday"
+msgstr "Domingo"
+
+#: includes/content-generator.php
+msgid "Test whether text generation is available."
+msgstr "Pruebe si la generación de texto está disponible."
+
+#: includes/content-generator.php
+msgid "The AI event extraction response was not valid JSON."
+msgstr "La respuesta de extracción del evento AI no era válida JSON."
+
+#: includes/content-generator.php
+msgid ""
+"The AI provider timed out. The OpenAI request timeout was increased for this"
+" feature, but the provider still did not answer in time. Try a shorter "
+"source text or generate fewer languages at once."
+msgstr ""
+"Se agotó el tiempo de espera del proveedor AI. Se aumentó el tiempo de "
+"espera de la solicitud OpenAI para esta función, pero el proveedor aún no "
+"respondió a tiempo. Pruebe con un texto fuente más corto o genere menos "
+"idiomas a la vez."
+
+#: includes/content-generator.php
+msgid "The AI response did not contain a usable title and content."
+msgstr "La respuesta AI no contenía ningún título ni contenido utilizable."
+
+#: includes/content-generator.php
+msgid "The AI response was not valid structured JSON."
+msgstr "La respuesta AI no era una JSON estructurada válida."
+
+#: includes/content-generator.php
+msgid ""
+"These are preferences passed to the WordPress AI Client. If a preferred "
+"model is not available, WordPress may use another compatible configured "
+"model."
+msgstr ""
+"Estas son preferencias pasadas al WordPress AI Client. Si un modelo "
+"preferido no está disponible, WordPress puede usar otro modelo configurado "
+"compatible."
+
+#: includes/content-generator.php
+msgid ""
+"These instructions are added to this profile only. The generator still "
+"avoids unsupported facts and keeps the required WordPress post JSON format."
+msgstr ""
+"Estas instrucciones se agregan únicamente a este perfil. El generador aún "
+"evita hechos no respaldados y mantiene el formato WordPress posterior a JSON"
+" requerido."
+
+#: includes/content-generator.php
+msgid "Thursday"
+msgstr "Jueves"
+
+#: includes/content-generator.php
+msgid "Tuesday"
+msgstr "Martes"
+
+#: includes/content-generator.php
+msgid "Turn each detected article or feed item into a separate post."
+msgstr ""
+"Convierta cada artículo o elemento del feed detectado en una publicación "
+"separada."
+
+#: includes/content-generator.php
+msgid "URL returned HTTP status %d."
+msgstr "URL devolvió el estado HTTP %d."
+
+#: includes/content-generator.php
+msgid "Wednesday"
+msgstr "Miércoles"
+
+#: includes/content-generator.php
+msgid "Weekly"
+msgstr "Semanalmente"
+
+#: includes/content-generator.php
+msgid ""
+"WordPress AI Client is not available. This feature requires WordPress 7.0+ "
+"with a configured AI provider."
+msgstr ""
+"WordPress AI Client no está disponible. Esta función requiere WordPress 7.0+"
+" con un proveedor AI configurado."
+
+#: includes/content-generator.php
+msgid "WordPress AI text generation is available."
+msgstr "WordPress AI La generación de texto está disponible."
+
+#: includes/content-generator.php
+msgid "You do not have permission to access this page."
+msgstr "No tienes permiso para acceder a esta página."
+
+#: includes/content-generator.php
+msgid "optional-model-id"
+msgstr "ID-modelo-opcional"

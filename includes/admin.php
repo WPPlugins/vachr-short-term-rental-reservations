@@ -1198,7 +1198,6 @@ class VSTRB_Admin {
 
 	public static function register() {
 		add_action('admin_init', [__CLASS__, 'handle_export']);
-		add_action('admin_init', [__CLASS__, 'handle_print_invoice']);
 		add_menu_page(
 			__('Bookings', 'vachr-short-term-rental-reservations'),
 			__('Bookings', 'vachr-short-term-rental-reservations'),
@@ -1209,7 +1208,6 @@ class VSTRB_Admin {
 			26
 		);
         add_submenu_page('vstrb', __('Guest Registrations', 'vachr-short-term-rental-reservations'), __('Guest Registrations', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-guests', [__CLASS__, 'page_guest_registrations']);
-        add_submenu_page('vstrb', __('Invoices & Transactions', 'vachr-short-term-rental-reservations'), __('Invoices & Transactions', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-transactions', [__CLASS__, 'page_transactions']);
 		add_submenu_page('vstrb', __('Calendar', 'vachr-short-term-rental-reservations'), __('Calendar', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-calendar', [__CLASS__, 'page_calendar']);
 		add_submenu_page('vstrb', __('Rates', 'vachr-short-term-rental-reservations'), __('Rates', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-rates', [__CLASS__, 'page_rates']);
         add_submenu_page('vstrb', __('Services', 'vachr-short-term-rental-reservations'), __('Services', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-services', [__CLASS__, 'page_services']);
@@ -1219,6 +1217,44 @@ class VSTRB_Admin {
         add_submenu_page('vstrb', __('iCal Imports', 'vachr-short-term-rental-reservations'), __('iCal Imports', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-ical', [__CLASS__, 'page_ical']);
         add_submenu_page('vstrb', __('Styling', 'vachr-short-term-rental-reservations'), __('Styling', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-styling', [__CLASS__, 'page_styling']);
         add_submenu_page('vstrb', __('Settings', 'vachr-short-term-rental-reservations'), __('Settings', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-general', [__CLASS__, 'page_general']);
+		add_submenu_page('vstrb', __('Pro Features', 'vachr-short-term-rental-reservations'), __('Pro Features', 'vachr-short-term-rental-reservations'), 'manage_options', 'vstrb-pro-features', [__CLASS__, 'page_pro_features']);
+	}
+
+	public static function page_pro_features() {
+		$pro_url = apply_filters('vstrb_pro_features_url', 'https://vachr.cz');
+		?>
+		<div class="wrap">
+			<h1><?php esc_html_e('Vachr Reservations Pro', 'vachr-short-term-rental-reservations'); ?></h1>
+			<p style="max-width:760px;font-size:15px">
+				<?php esc_html_e('The free plugin covers the core reservation workflow. The Pro add-on is designed for owners who want to save admin time, publish fresh local content, and keep billing records connected to every booking.', 'vachr-short-term-rental-reservations'); ?>
+			</p>
+			<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:980px;margin-top:18px">
+				<div style="background:#fff;border:1px solid #dcdcde;padding:18px">
+					<h2 style="margin-top:0"><?php esc_html_e('AI content generator', 'vachr-short-term-rental-reservations'); ?></h2>
+					<p><?php esc_html_e('Create WordPress posts from source URLs or pasted text, then publish them in selected languages as drafts or live posts.', 'vachr-short-term-rental-reservations'); ?></p>
+					<ul style="list-style:disc;margin-left:20px">
+						<li><?php esc_html_e('Turn local event pages, attraction pages, and travel tips into guest-friendly articles.', 'vachr-short-term-rental-reservations'); ?></li>
+						<li><?php esc_html_e('Schedule daily, weekly, or monthly generation profiles for regular fresh content.', 'vachr-short-term-rental-reservations'); ?></li>
+						<li><?php esc_html_e('Avoid duplicate posts with processed-source history and reuse your preferred categories and languages.', 'vachr-short-term-rental-reservations'); ?></li>
+					</ul>
+				</div>
+				<div style="background:#fff;border:1px solid #dcdcde;padding:18px">
+					<h2 style="margin-top:0"><?php esc_html_e('Invoicing and transactions', 'vachr-short-term-rental-reservations'); ?></h2>
+					<p><?php esc_html_e('Keep invoices, payment references, billing details, payment status, and paid timestamps together with each booking.', 'vachr-short-term-rental-reservations'); ?></p>
+					<ul style="list-style:disc;margin-left:20px">
+						<li><?php esc_html_e('Generate invoice numbers and printable invoice pages for saved booking records.', 'vachr-short-term-rental-reservations'); ?></li>
+						<li><?php esc_html_e('Track card, bank transfer, cash, and manual payment statuses in one transaction view.', 'vachr-short-term-rental-reservations'); ?></li>
+						<li><?php esc_html_e('Use billing details from guest registrations and bookings without copying data between tools.', 'vachr-short-term-rental-reservations'); ?></li>
+					</ul>
+				</div>
+			</div>
+			<p style="margin-top:20px">
+				<a class="button button-primary" href="<?php echo esc_url($pro_url); ?>" target="_blank" rel="noopener noreferrer">
+					<?php esc_html_e('Learn more about Pro', 'vachr-short-term-rental-reservations'); ?>
+				</a>
+			</p>
+		</div>
+		<?php
 	}
 
 	public static function page_dashboard() {
