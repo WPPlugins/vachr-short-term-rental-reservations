@@ -4667,3 +4667,60 @@ msgstr "Nemáte oprávnění pro přístup k této stránce."
 #: includes/content-generator.php
 msgid "optional-model-id"
 msgstr "volitelne-id-modelu"
+
+#: includes/admin.php
+msgid "Pro Features"
+msgstr "Pro funkce"
+
+#: includes/admin.php
+msgid "Vachr Reservations Pro"
+msgstr "Vachr Reservations Pro"
+
+#: includes/admin.php
+msgid "The free plugin covers the core reservation workflow. The Pro add-on is designed for owners who want to save admin time, publish fresh local content, and keep billing records connected to every booking."
+msgstr "Bezplatný plugin pokrývá základní rezervační workflow. Doplněk Pro je určen majitelům, kteří chtějí šetřit čas s administrativou, publikovat čerstvý lokální obsah a mít fakturační záznamy propojené s každou rezervací."
+
+#: includes/admin.php
+msgid "AI content generator"
+msgstr "Generátor AI obsahu"
+
+#: includes/admin.php
+msgid "Create WordPress posts from source URLs or pasted text, then publish them in selected languages as drafts or live posts."
+msgstr "Vytvářejte příspěvky WordPressu ze zdrojových URL nebo vloženého textu a publikujte je ve vybraných jazycích jako koncepty nebo živé příspěvky."
+
+#: includes/admin.php
+msgid "Turn local event pages, attraction pages, and travel tips into guest-friendly articles."
+msgstr "Proměňte stránky místních akcí, atrakcí a cestovních tipů na články užitečné pro hosty."
+
+#: includes/admin.php
+msgid "Schedule daily, weekly, or monthly generation profiles for regular fresh content."
+msgstr "Naplánujte denní, týdenní nebo měsíční profily generování pro pravidelný nový obsah."
+
+#: includes/admin.php
+msgid "Avoid duplicate posts with processed-source history and reuse your preferred categories and languages."
+msgstr "Vyhněte se duplicitním příspěvkům díky historii zpracovaných zdrojů a znovu používejte preferované kategorie a jazyky."
+
+#: includes/admin.php
+msgid "Invoicing and transactions"
+msgstr "Fakturace a transakce"
+
+#: includes/admin.php
+msgid "Keep invoices, payment references, billing details, payment status, and paid timestamps together with each booking."
+msgstr "Mějte faktury, platební reference, fakturační údaje, stav platby a čas zaplacení pohromadě u každé rezervace."
+
+#: includes/admin.php
+msgid "Generate invoice numbers and printable invoice pages for saved booking records."
+msgstr "Generujte čísla faktur a tisknutelné stránky faktur pro uložené záznamy rezervací."
+
+#: includes/admin.php
+msgid "Track card, bank transfer, cash, and manual payment statuses in one transaction view."
+msgstr "Sledujte stavy plateb kartou, bankovním převodem, hotově i ručně v jednom přehledu transakcí."
+
+#: includes/admin.php
+msgid "Use billing details from guest registrations and bookings without copying data between tools."
+msgstr "Používejte fakturační údaje z registrací hostů a rezervací bez kopírování dat mezi nástroji."
+
+#: includes/admin.php
+msgid "Learn more about Pro"
+msgstr "Zjistit více o Pro"
+

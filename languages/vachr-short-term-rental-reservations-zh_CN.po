@@ -4474,3 +4474,60 @@ msgstr "您没有访问此页面的权限。"
 #: includes/content-generator.php
 msgid "optional-model-id"
 msgstr "可选型号 ID"
+
+#: includes/admin.php
+msgid "Pro Features"
+msgstr "Pro 功能"
+
+#: includes/admin.php
+msgid "Vachr Reservations Pro"
+msgstr "Vachr Reservations Pro"
+
+#: includes/admin.php
+msgid "The free plugin covers the core reservation workflow. The Pro add-on is designed for owners who want to save admin time, publish fresh local content, and keep billing records connected to every booking."
+msgstr "免费插件覆盖核心预订流程。Pro 附加组件专为希望节省管理时间、发布新的本地内容，并将账单记录与每个预订关联的业主而设计。"
+
+#: includes/admin.php
+msgid "AI content generator"
+msgstr "AI 内容生成器"
+
+#: includes/admin.php
+msgid "Create WordPress posts from source URLs or pasted text, then publish them in selected languages as drafts or live posts."
+msgstr "从来源 URL 或粘贴的文本创建 WordPress 文章，并以草稿或已发布文章的形式发布到所选语言。"
+
+#: includes/admin.php
+msgid "Turn local event pages, attraction pages, and travel tips into guest-friendly articles."
+msgstr "将本地活动页面、景点页面和旅行建议转换为适合客人阅读的文章。"
+
+#: includes/admin.php
+msgid "Schedule daily, weekly, or monthly generation profiles for regular fresh content."
+msgstr "安排每日、每周或每月生成配置，以定期获得新内容。"
+
+#: includes/admin.php
+msgid "Avoid duplicate posts with processed-source history and reuse your preferred categories and languages."
+msgstr "通过已处理来源历史避免重复文章，并重复使用你偏好的分类和语言。"
+
+#: includes/admin.php
+msgid "Invoicing and transactions"
+msgstr "发票和交易"
+
+#: includes/admin.php
+msgid "Keep invoices, payment references, billing details, payment status, and paid timestamps together with each booking."
+msgstr "将发票、付款参考、账单详情、付款状态和付款时间与每个预订保存在一起。"
+
+#: includes/admin.php
+msgid "Generate invoice numbers and printable invoice pages for saved booking records."
+msgstr "为已保存的预订记录生成发票号码和可打印的发票页面。"
+
+#: includes/admin.php
+msgid "Track card, bank transfer, cash, and manual payment statuses in one transaction view."
+msgstr "在一个交易视图中跟踪银行卡、银行转账、现金和手动付款状态。"
+
+#: includes/admin.php
+msgid "Use billing details from guest registrations and bookings without copying data between tools."
+msgstr "直接使用客人登记和预订中的账单详情，无需在工具之间复制数据。"
+
+#: includes/admin.php
+msgid "Learn more about Pro"
+msgstr "了解更多 Pro 信息"
+

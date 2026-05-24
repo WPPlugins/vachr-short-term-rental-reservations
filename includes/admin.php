@@ -1221,7 +1221,17 @@ class VSTRB_Admin {
 	}
 
 	public static function page_pro_features() {
-		$pro_url = apply_filters('vstrb_pro_features_url', 'https://vachr.cz');
+		$locale = function_exists('determine_locale') ? determine_locale() : get_locale();
+		$language = strtolower(substr((string) $locale, 0, 2));
+		$pro_urls = [
+			'cs' => 'https://vachr.cz/cs/vachr-short-term-rental-reservations-pro/',
+			'de' => 'https://vachr.cz/de/vachr-short-term-rental-reservations-pro/',
+		];
+		$pro_url = apply_filters(
+			'vstrb_pro_features_url',
+			$pro_urls[$language] ?? 'https://vachr.cz/vachr-short-term-rental-reservations-pro/',
+			$locale
+		);
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e('Vachr Reservations Pro', 'vachr-short-term-rental-reservations'); ?></h1>

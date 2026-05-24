@@ -4558,3 +4558,60 @@ msgstr "このページにアクセスする権限がありません。"
 #: includes/content-generator.php
 msgid "optional-model-id"
 msgstr "オプションのモデルID"
+
+#: includes/admin.php
+msgid "Pro Features"
+msgstr "Pro 機能"
+
+#: includes/admin.php
+msgid "Vachr Reservations Pro"
+msgstr "Vachr Reservations Pro"
+
+#: includes/admin.php
+msgid "The free plugin covers the core reservation workflow. The Pro add-on is designed for owners who want to save admin time, publish fresh local content, and keep billing records connected to every booking."
+msgstr "無料プラグインは予約ワークフローの中核をカバーします。Pro アドオンは、管理時間を減らし、新しい地域コンテンツを公開し、請求記録を各予約に結び付けたいオーナー向けに設計されています。"
+
+#: includes/admin.php
+msgid "AI content generator"
+msgstr "AI コンテンツ生成"
+
+#: includes/admin.php
+msgid "Create WordPress posts from source URLs or pasted text, then publish them in selected languages as drafts or live posts."
+msgstr "ソース URL または貼り付けたテキストから WordPress 投稿を作成し、選択した言語で下書きまたは公開済み投稿として公開できます。"
+
+#: includes/admin.php
+msgid "Turn local event pages, attraction pages, and travel tips into guest-friendly articles."
+msgstr "地域イベント、観光スポット、旅行のヒントを、ゲストに役立つ記事へ変換します。"
+
+#: includes/admin.php
+msgid "Schedule daily, weekly, or monthly generation profiles for regular fresh content."
+msgstr "毎日、毎週、毎月の生成プロファイルを予約して、定期的に新しいコンテンツを追加できます。"
+
+#: includes/admin.php
+msgid "Avoid duplicate posts with processed-source history and reuse your preferred categories and languages."
+msgstr "処理済みソース履歴で重複投稿を避け、好みのカテゴリーと言語を再利用できます。"
+
+#: includes/admin.php
+msgid "Invoicing and transactions"
+msgstr "請求書と取引"
+
+#: includes/admin.php
+msgid "Keep invoices, payment references, billing details, payment status, and paid timestamps together with each booking."
+msgstr "請求書、支払い参照、請求先情報、支払い状況、支払い日時を各予約と一緒に管理します。"
+
+#: includes/admin.php
+msgid "Generate invoice numbers and printable invoice pages for saved booking records."
+msgstr "保存された予約記録に対して請求書番号と印刷可能な請求書ページを生成します。"
+
+#: includes/admin.php
+msgid "Track card, bank transfer, cash, and manual payment statuses in one transaction view."
+msgstr "カード、銀行振込、現金、手動支払いの状況を 1 つの取引画面で追跡します。"
+
+#: includes/admin.php
+msgid "Use billing details from guest registrations and bookings without copying data between tools."
+msgstr "ツール間でデータをコピーせずに、ゲスト登録と予約の請求先情報を利用できます。"
+
+#: includes/admin.php
+msgid "Learn more about Pro"
+msgstr "Pro の詳細を見る"
+

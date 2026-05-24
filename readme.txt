@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.2
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -370,6 +370,10 @@ Open **Bookings -> AI Post Generator** and use **Scheduled AI generation profile
 WordPress cron runs enabled profiles automatically. After each run, the configured notification email receives a summary telling whether new drafts are ready, posts were published, or errors occurred. The processed-source history is reused, so the same source is not generated repeatedly.
 
 == Changelog ==
+
+= 2.0.1 =
+* Added localized Pro feature descriptions in the free plugin admin screen.
+* Added localized Pro information links for Czech and German sites, with English as the default fallback.
 
 = 2.0.0 =
 * Added an AI Post Generator for WordPress 7.0+ AI Client: create posts from source URLs or pasted text, choose target languages, and avoid duplicate generation with a processed-source history table.

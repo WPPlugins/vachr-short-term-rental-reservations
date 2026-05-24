@@ -4705,3 +4705,60 @@ msgstr "U heeft geen toestemming om deze pagina te bezoeken."
 #: includes/content-generator.php
 msgid "optional-model-id"
 msgstr "optionele-model-id"
+
+#: includes/admin.php
+msgid "Pro Features"
+msgstr "Pro-functies"
+
+#: includes/admin.php
+msgid "Vachr Reservations Pro"
+msgstr "Vachr Reservations Pro"
+
+#: includes/admin.php
+msgid "The free plugin covers the core reservation workflow. The Pro add-on is designed for owners who want to save admin time, publish fresh local content, and keep billing records connected to every booking."
+msgstr "De gratis plugin dekt de belangrijkste reserveringsworkflow. De Pro-add-on is bedoeld voor eigenaren die administratietijd willen besparen, verse lokale content willen publiceren en factuurgegevens aan elke boeking willen koppelen."
+
+#: includes/admin.php
+msgid "AI content generator"
+msgstr "AI-contentgenerator"
+
+#: includes/admin.php
+msgid "Create WordPress posts from source URLs or pasted text, then publish them in selected languages as drafts or live posts."
+msgstr "Maak WordPress-berichten van bron-URL’s of geplakte tekst en publiceer ze in geselecteerde talen als concepten of live berichten."
+
+#: includes/admin.php
+msgid "Turn local event pages, attraction pages, and travel tips into guest-friendly articles."
+msgstr "Zet lokale evenementpagina’s, attractiepagina’s en reistips om in gastvriendelijke artikelen."
+
+#: includes/admin.php
+msgid "Schedule daily, weekly, or monthly generation profiles for regular fresh content."
+msgstr "Plan dagelijkse, wekelijkse of maandelijkse generatieprofielen voor regelmatig nieuwe content."
+
+#: includes/admin.php
+msgid "Avoid duplicate posts with processed-source history and reuse your preferred categories and languages."
+msgstr "Voorkom dubbele berichten met de geschiedenis van verwerkte bronnen en hergebruik je voorkeurscategorieën en talen."
+
+#: includes/admin.php
+msgid "Invoicing and transactions"
+msgstr "Facturen en transacties"
+
+#: includes/admin.php
+msgid "Keep invoices, payment references, billing details, payment status, and paid timestamps together with each booking."
+msgstr "Bewaar facturen, betalingsreferenties, factuurgegevens, betalingsstatus en betaalmomenten bij elke boeking."
+
+#: includes/admin.php
+msgid "Generate invoice numbers and printable invoice pages for saved booking records."
+msgstr "Genereer factuurnummers en afdrukbare factuurpagina’s voor opgeslagen boekingen."
+
+#: includes/admin.php
+msgid "Track card, bank transfer, cash, and manual payment statuses in one transaction view."
+msgstr "Volg kaartbetalingen, bankoverschrijvingen, contante en handmatige betalingen in één transactieoverzicht."
+
+#: includes/admin.php
+msgid "Use billing details from guest registrations and bookings without copying data between tools."
+msgstr "Gebruik factuurgegevens uit gastregistraties en boekingen zonder gegevens tussen tools te kopiëren."
+
+#: includes/admin.php
+msgid "Learn more about Pro"
+msgstr "Meer informatie over Pro"
+
