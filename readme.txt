@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.2
-Stable tag: 2.0.1
+Stable tag: 2.0.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,6 +29,7 @@ Need help with setup? I offer one-time WordPress setup for short-term rentals, i
 * **Flexible Discounts & Pricing:** Create advanced seasonal pricing, weekend rates, and dynamic discounts based on stay duration or specific conditions.
 * **Rental Season Control:** Close apartments for exact date ranges, recurring months, or recurring day ranges when the property is not available.
 * **Online Payments & Flexible Checkout:** Accept online card payments via Stripe or Mollie, and optionally enable bank transfer or cash payment methods.
+* **Czech QR Payments:** Show a local SPD QR payment code for CZK bank transfers, Czech invoices, and price offers when the supplier account uses a CZ IBAN.
 * **Invoices & Transactions:** Keep payment records, invoice numbers, billing details, payment status, and paid timestamps connected to each booking.
 * **Custom Registration Forms:** Build your own registration forms with custom fields to collect exactly the guest data you need.
 * **Guest Registration Matching:** Link guest registrations to bookings, review unpaired records, and correct the apartment or booking assignment from the admin panel.
@@ -37,10 +38,11 @@ Need help with setup? I offer one-time WordPress setup for short-term rentals, i
 * **Multilingual Apartment Content:** Manage reusable templates for apartment descriptions, amenities, and arrival instructions, with per-apartment overrides.
 * **Automated Arrival Instructions:** Send arrival instructions to confirmed guests a configurable number of days before check-in.
 * **Staff Access Rules:** Send limited booking or registration details to cleaners and staff, and expose the same limited data through a password-protected page shortcode.
-* **Total Visual Control:** Easily customize the look and feel of your booking calendars and forms to match your site's design.
+* **Total Visual Control:** Customize booking calendars and forms with a live desktop or mobile preview before publishing your changes.
 * **Two-Way iCal Integration:** Automatic synchronization with major travel agencies (Airbnb, Booking.com, VRBO) to eliminate the risk of overbooking.
 * **Fully Translatable:** Ready for international guests with multi-language support and easy translation management.
 * **Lightweight & Fast:** Optimized for performance to ensure your site remains quick for visitors.
+* **Google Vacation Rental SEO (Pro):** The optional Pro add-on generates editable `VacationRental` JSON-LD from apartment settings, including descriptions, photos, address, coordinates, capacity, amenities, pricing information, and other accommodation details.
 
 == Screenshots ==
 
@@ -91,7 +93,13 @@ Optional parameters:
 * `enable_bank_transfer="1"` - show bank transfer payment. Configure default bank instructions in **Apartments -> Settings -> Payments & Invoices**, or translated per-apartment instructions in **Bookings -> Apartment Content**.
 * `enable_cash="1"` - show cash payment.
 
-Example: `[vstrb_booking_form unit="YOUR_ID" language="de"]`
+Billing details in the booking form are optional for all payment methods. Guests can enable them with **Add Billing Details** when they need an invoice. Card and bank-transfer payments without billing details create only a payment record; bank-transfer instructions and Czech QR payments use the booking ID as the payment reference and variable symbol.
+* `show_gender="0"` - hide the gender field (shown by default).
+* `show_country="1"` - show an optional ISO 3166-1 country selector (hidden by default).
+* `show_children="0"` - hide the children field and use one combined guest count instead. Adults and children are shown separately by default; capacity and prices use their combined total.
+* `country="CZ"` - preselect an ISO 3166-1 country. If omitted, the form detects it from the shortcode or page language.
+
+Example: `[vstrb_booking_form unit="YOUR_ID" language="de" show_gender="0" show_country="1" country="DE"]`
 
 Payment example with Mollie and bank transfer:
 `[vstrb_booking_form unit="YOUR_ID" enable_mollie="1" enable_bank_transfer="1" enable_cash="1"]`
@@ -151,7 +159,27 @@ Template texts support placeholders in double braces. Built-in placeholders incl
 * `{{booking_id}}` - available in arrival instruction emails.
 * `{{guest_name}}` - available in arrival instruction emails.
 * `{{date_from}}` and `{{date_to}}` - available in arrival instruction emails.
-* `{{invoice_number}}`, `{{payment_amount}}`, and `{{payment_currency}}` - available in bank transfer instructions after booking submission.
+
+Bank transfer templates additionally support:
+
+* `{{iban}}` - the supplier account in international IBAN format.
+* `{{account_number}}` and `{{bank_account}}` - the domestic account number. A Czech IBAN is converted to formats such as `19-2000145399/0800`.
+* `{{account_country}}` - the two-letter IBAN country code, for example `CZ`.
+* `{{invoice_number}}` - the generated invoice number.
+* `{{variable_symbol}}` - digits extracted from the invoice number, limited to the last 10 digits.
+* `{{payment_reference}}` - the full invoice number used as the payment reference.
+* `{{payment_amount}}` and `{{payment_amount_due}}` - the amount to pay.
+* `{{payment_currency}}` - the payment currency, for example `CZK`.
+* `{{amount}}` and `{{currency}}` - short aliases for the payment amount and currency.
+
+Example bank transfer template:
+
+`
+Amount: {{payment_amount}} {{payment_currency}}
+IBAN: {{iban}}
+Variable symbol: {{variable_symbol}}
+Reference: {{payment_reference}}
+`
 
 Bank transfer callbacks use the generic **Bank Notify URL** from settings. The endpoint accepts JSON, form-encoded payloads, and simple XML bodies. It recognizes common wrapper keys such as `transaction`, `payment`, `data`, `entry`, or `accountStatement`, and common aliases:
 
@@ -365,11 +393,70 @@ Optional shortcode parameters:
 * `status="all"` - include cancelled and blocked bookings too.
 
 = How can AI posts be generated automatically? =
-Open **Bookings -> AI Post Generator** and use **Scheduled AI generation profiles**. Each profile can have its own source URLs or pasted source text, custom prompt, languages, category, draft/publish status, notification email, and daily, weekly, or monthly schedule with a selected time.
+Open **Bookings -> AI Post Generator** and use **Scheduled AI generation profiles**. Each profile can have its own source URLs, pasted source text, or an AI research prompt built from location, radius, date range, event types, source-link rules, and extra instructions. Profiles also include languages, category, draft/publish status, notification email, and daily, every-2-days, every-3-days, weekly, or monthly schedule with a selected time.
 
 WordPress cron runs enabled profiles automatically. After each run, the configured notification email receives a summary telling whether new drafts are ready, posts were published, or errors occurred. The processed-source history is reused, so the same source is not generated repeatedly.
 
+= Can I add Google Vacation Rental structured data? =
+Yes, with the optional **Vachr Short-Term Rental Reservations Pro** add-on. Open **Bookings -> Google SEO Data**, select an apartment, and generate editable `VacationRental` JSON-LD from its existing settings.
+
+The generator reuses the apartment name, description or content template, capacity, check-in and check-out times, base price, currency, featured image, and amenities. You can then complete the address, coordinates, room details, floor size, languages, ratings, reviews, and at least eight accommodation photos.
+
+Place the generated structured data on the public apartment detail page with:
+
+`[vstrb_vacation_rental_schema unit="YOUR_ID"]`
+
+Structured data helps search engines understand the accommodation, but Google does not guarantee a rich result. Displaying live prices and availability in Google Vacation Rentals requires a separate Google Hotel Center integration.
+
 == Changelog ==
+
+= 2.0.11 =
+* Added an isolated live preview to the Styling administration page.
+* Styling changes are now previewed immediately without affecting the published booking calendar or form until they are saved.
+* Added desktop and mobile preview widths.
+* The preview includes representative available, occupied, selected, check-in, check-out, discount, and surcharge calendar states.
+* Added live previews for calendar colors, typography, headings, price badges, form background, maximum width, and booking button styling.
+* Added preview support for an external custom CSS URL when Custom CSS mode is enabled.
+
+= 2.0.10 =
+* Fixed missing QR code rendering after a frontend bank-transfer booking by always loading the QR scripts with the booking form.
+
+= 2.0.9 =
+* Matched payment and optional billing labels to the booking form font across WordPress themes.
+
+= 2.0.8 =
+* Made billing details optional for card, bank-transfer, and cash payments.
+* Added an explicit **Add Billing Details** checkbox to the booking form and issue an invoice only when selected.
+* Kept bank-transfer instructions, Czech QR payments, and payment matching available without an invoice by using the booking ID as the payment reference.
+
+= 2.0.7 =
+* Fixed the searchable country selector border color so it matches the other booking form fields.
+
+= 2.0.6 =
+* Fixed theme conflicts that could expose a black border around the searchable country selector.
+* Limited the country field to a standard half-row width on desktop while keeping it full-width on mobile.
+
+= 2.0.5 =
+* Matched the searchable country dropdown width, typography, borders, spacing, and focus state to the other booking form fields.
+
+= 2.0.4 =
+* Added an ISO 3166-1 country selector to the optional booking country field.
+* Added country preselection through the `country` shortcode attribute or the current form/page language.
+* Added an integrated searchable country dropdown with search by localized name or ISO code.
+* Added an optional children field; apartment capacity and per-person pricing use adults plus children.
+* Added dedicated adults, children, and customer country columns to the bookings database table.
+
+= 2.0.3 =
+* Limited booking form guest counts to each apartment's configured capacity.
+* Added booking form shortcode options to hide gender and show a country field.
+
+= 2.0.2 =
+* Added public documentation for the optional Pro Google Vacation Rental SEO generator and its `[vstrb_vacation_rental_schema]` shortcode.
+* Added Czech SPD QR payment codes for CZK bank transfers, printable invoices, and public price offers when the supplier uses a Czech IBAN.
+* Renamed the supplier bank account setting to IBAN and added localized guidance explaining Czech QR payment support.
+* Added bank payment template placeholders for IBAN, domestic account number, account country, amount, currency, invoice number, variable symbol, and payment reference.
+* Added automatic conversion of Czech IBAN accounts to domestic account format for `{{account_number}}` and `{{bank_account}}`.
+* Updated the template editor guidance, bundled translations, and payment documentation.
 
 = 2.0.1 =
 * Added localized Pro feature descriptions in the free plugin admin screen.
@@ -383,8 +470,10 @@ WordPress cron runs enabled profiles automatically. After each run, the configur
 * Added per-connector preferred model selection with provider pricing notes for the AI Post Generator.
 * Added content-purpose prompt presets so event pages can create posts only from concrete events instead of summarizing the whole website.
 * Added category selection for posts created by the AI Post Generator.
-* Added scheduled AI generation profiles with independent daily, weekly, or monthly cron timing and completion emails.
+* Added scheduled AI generation profiles with independent daily, every-2-days, every-3-days, weekly, or monthly cron timing and completion emails.
 * Added custom prompt instructions for manual and scheduled AI post generation.
+* Added AI research prompt generation so profiles can create a post from one concrete AI-selected event without requiring source URLs or pasted text.
+* Added AI research prompt fields and a final prompt preview so site owners can fill simple parameters instead of writing prompts from scratch.
 
 = 1.9.29 =
 * Fixed translations

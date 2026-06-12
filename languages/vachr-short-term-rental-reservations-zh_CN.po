@@ -3950,8 +3950,16 @@ msgid "Czech Republic"
 msgstr "捷克共和国"
 
 #: includes/admin.php
-msgid "Bank account"
-msgstr "银行账户"
+msgid "IBAN"
+msgstr "IBAN"
+
+#: includes/admin.php
+msgid ""
+"Enter the bank account in IBAN format. For a Czech IBAN beginning with CZ, "
+"a QR payment code is shown automatically for CZK payments."
+msgstr ""
+"请以 IBAN 格式输入银行账户。对于以 CZ 开头的捷克 IBAN，"
+"使用 CZK 付款时将自动显示二维码付款代码。"
 
 #: includes/admin.php
 msgid "Supplier Country"
@@ -4530,4 +4538,3 @@ msgstr "直接使用客人登记和预订中的账单详情，无需在工具之
 #: includes/admin.php
 msgid "Learn more about Pro"
 msgstr "了解更多 Pro 信息"
-

@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Vachr Short-Term Rental Reservations
  * Description: A professional short-term rental booking engine for WordPress. Includes advanced seasonal pricing (Summer, Winter, Holidays), dynamic discounts, and multi-currency support. Sync effortlessly with Airbnb, Booking.com, and more via two-way iCal integration. Features a responsive frontend calendar, customizable contact fields, additional services (cleaning, parking, etc.), and automated email notifications. Lightweight, collision-protected, and fully translatable.
- * Version: 2.0.1
+ * Version: 2.0.11
  * Author: Radomir Vachr
  * Author URI: https://vachr.cz
  * License: GPLv2 or later
@@ -23,7 +23,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('VSTRB_VERSION', '2.0.1');
+define('VSTRB_VERSION', '2.0.11');
 define('VSTRB_PLUGIN_FILE', __FILE__);
 define('VSTRB_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('VSTRB_PLUGIN_URL', plugin_dir_url(__FILE__));
@@ -41,9 +41,11 @@ add_action('init', function() {
 }, 0);
 
 require_once VSTRB_PLUGIN_DIR . 'includes/db.php';
+require_once VSTRB_PLUGIN_DIR . 'includes/countries.php';
 require_once VSTRB_PLUGIN_DIR . 'includes/staff-access.php';
 require_once VSTRB_PLUGIN_DIR . 'includes/cpt.php';
 require_once VSTRB_PLUGIN_DIR . 'includes/shortcodes.php';
+require_once VSTRB_PLUGIN_DIR . 'includes/payment-qr.php';
 require_once VSTRB_PLUGIN_DIR . 'includes/rest.php';
 require_once VSTRB_PLUGIN_DIR . 'includes/admin.php';
 require_once VSTRB_PLUGIN_DIR . 'includes/ical.php';
@@ -67,8 +69,12 @@ add_action('plugins_loaded', function() {
 
 add_action('wp_enqueue_scripts', function() {
 	wp_register_style('vstrb-theme-integration', VSTRB_PLUGIN_URL . 'assets/theme-integration.css', [], VSTRB_VERSION);
-	wp_register_style('vstrb-frontend', VSTRB_PLUGIN_URL . 'assets/frontend.css', ['vstrb-theme-integration'], VSTRB_VERSION);
-	wp_register_script('vstrb-frontend', VSTRB_PLUGIN_URL . 'assets/frontend.js', ['wp-api-fetch'], VSTRB_VERSION, true);
+	wp_register_style('vstrb-tom-select', VSTRB_PLUGIN_URL . 'assets/vendor/tom-select/tom-select.default.min.css', [], '2.6.1');
+	wp_register_style('vstrb-frontend', VSTRB_PLUGIN_URL . 'assets/frontend.css', ['vstrb-theme-integration', 'vstrb-tom-select'], VSTRB_VERSION);
+	wp_register_script('vstrb-qrcode', VSTRB_PLUGIN_URL . 'assets/vendor/qrcodejs/qrcode.min.js', [], '1.0.0', true);
+	wp_register_script('vstrb-payment-qr', VSTRB_PLUGIN_URL . 'assets/payment-qr.js', ['vstrb-qrcode'], VSTRB_VERSION, true);
+	wp_register_script('vstrb-tom-select', VSTRB_PLUGIN_URL . 'assets/vendor/tom-select/tom-select.complete.min.js', [], '2.6.1', true);
+	wp_register_script('vstrb-frontend', VSTRB_PLUGIN_URL . 'assets/frontend.js', ['wp-api-fetch', 'vstrb-payment-qr', 'vstrb-tom-select'], VSTRB_VERSION, true);
 
 	wp_localize_script('vstrb-frontend', 'VSTRB', VSTRB_Shortcodes::get_localization_data());
 });

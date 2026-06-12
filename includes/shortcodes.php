@@ -119,6 +119,14 @@ class VSTRB_Shortcodes {
 		return $map[$key] ?? $language;
 	}
 
+	private static function country_from_locale($locale) {
+		$locale = str_replace('-', '_', sanitize_text_field((string) $locale));
+		if (preg_match('/^[a-z]{2}_([A-Z]{2})$/', $locale, $matches) && VSTRB_Countries::is_valid($matches[1])) {
+			return $matches[1];
+		}
+		return '';
+	}
+
 	private static function load_textdomain_for_locale($locale) {
 		$locale = sanitize_text_field((string) $locale);
 		if ($locale === '') {
@@ -230,6 +238,7 @@ class VSTRB_Shortcodes {
 	private static function build_unit_placeholder_values($unit_id, $locale = '', $context = []) {
 		$unit_id = (int) $unit_id;
 		$lang = self::normalize_locale_code($locale);
+		$supplier_account = VSTRB_Payment_QR::supplier_account_details();
 		$values = [
 			'apartment_id' => (string) $unit_id,
 			'apartment_name' => get_the_title($unit_id),
@@ -239,6 +248,10 @@ class VSTRB_Shortcodes {
 			'checkin_time' => (string) get_post_meta($unit_id, '_vstrb_checkin', true),
 			'checkout_time' => (string) get_post_meta($unit_id, '_vstrb_checkout', true),
 			'capacity' => (string) get_post_meta($unit_id, '_vstrb_capacity', true),
+			'iban' => (string) ($supplier_account['iban'] ?? ''),
+			'bank_account' => (string) ($supplier_account['account_number'] ?? ''),
+			'account_number' => (string) ($supplier_account['account_number'] ?? ''),
+			'account_country' => (string) ($supplier_account['country'] ?? ''),
 		];
 
 		foreach ($context as $key => $value) {
@@ -246,6 +259,13 @@ class VSTRB_Shortcodes {
 				$values[strtolower((string) $key)] = (string) $value;
 			}
 		}
+		$invoice_number = (string) ($values['invoice_number'] ?? '');
+		$payment_reference = (string) ($values['payment_reference'] ?? $invoice_number);
+		$variable_symbol = preg_replace('/\D+/', '', $payment_reference);
+		$values['variable_symbol'] = $variable_symbol !== '' ? substr($variable_symbol, -10) : '';
+		$values['payment_reference'] = $payment_reference;
+		$values['amount'] = (string) ($values['payment_amount'] ?? $values['payment_amount_due'] ?? '');
+		$values['currency'] = (string) ($values['payment_currency'] ?? '');
 
 		$custom = get_post_meta($unit_id, '_vstrb_content_placeholders', true);
 		if (is_array($custom)) {
@@ -1211,10 +1231,13 @@ class VSTRB_Shortcodes {
 				'data-currency' => true,
 				'data-language' => true,
 				'data-i18n' => true,
+				'hidden' => true,
+				'role' => true,
 			],
 			'span' => [
 				'class' => true,
 				'style' => true,
+				'aria-hidden' => true,
 			],
 			'form' => [
 				'id' => true,
@@ -1244,11 +1267,15 @@ class VSTRB_Shortcodes {
 			'button' => [
 				'type' => true,
 				'class' => true,
+				'aria-expanded' => true,
 			],
 			'select' => [
 				'name' => true,
 				'class' => true,
 				'required' => true,
+				'autocomplete' => true,
+				'tabindex' => true,
+				'aria-hidden' => true,
 				'data-field' => true,
 			],
 			'option' => [
@@ -1303,15 +1330,31 @@ class VSTRB_Shortcodes {
 		if (!wp_style_is('vstrb-theme-integration', 'registered')) {
 			wp_register_style('vstrb-theme-integration', VSTRB_PLUGIN_URL . 'assets/theme-integration.css', [], VSTRB_VERSION);
 		}
+		if (!wp_style_is('vstrb-tom-select', 'registered')) {
+			wp_register_style('vstrb-tom-select', VSTRB_PLUGIN_URL . 'assets/vendor/tom-select/tom-select.default.min.css', [], '2.6.1');
+		}
 		if (!wp_style_is('vstrb-frontend', 'registered')) {
-			wp_register_style('vstrb-frontend', VSTRB_PLUGIN_URL . 'assets/frontend.css', ['vstrb-theme-integration'], VSTRB_VERSION);
+			wp_register_style('vstrb-frontend', VSTRB_PLUGIN_URL . 'assets/frontend.css', ['vstrb-theme-integration', 'vstrb-tom-select'], VSTRB_VERSION);
+		}
+		if (!wp_script_is('vstrb-tom-select', 'registered')) {
+			wp_register_script('vstrb-tom-select', VSTRB_PLUGIN_URL . 'assets/vendor/tom-select/tom-select.complete.min.js', [], '2.6.1', true);
+		}
+		if (!wp_script_is('vstrb-qrcode', 'registered')) {
+			wp_register_script('vstrb-qrcode', VSTRB_PLUGIN_URL . 'assets/vendor/qrcodejs/qrcode.min.js', [], '1.0.0', true);
+		}
+		if (!wp_script_is('vstrb-payment-qr', 'registered')) {
+			wp_register_script('vstrb-payment-qr', VSTRB_PLUGIN_URL . 'assets/payment-qr.js', ['vstrb-qrcode'], VSTRB_VERSION, true);
 		}
 		if (!wp_script_is('vstrb-frontend', 'registered')) {
-			wp_register_script('vstrb-frontend', VSTRB_PLUGIN_URL . 'assets/frontend.js', ['wp-api-fetch'], VSTRB_VERSION, true);
+			wp_register_script('vstrb-frontend', VSTRB_PLUGIN_URL . 'assets/frontend.js', ['wp-api-fetch', 'vstrb-payment-qr', 'vstrb-tom-select'], VSTRB_VERSION, true);
 		}
 
 		wp_enqueue_style('vstrb-theme-integration');
+		wp_enqueue_style('vstrb-tom-select');
 		wp_enqueue_style('vstrb-frontend');
+		wp_enqueue_script('vstrb-tom-select');
+		wp_enqueue_script('vstrb-qrcode');
+		wp_enqueue_script('vstrb-payment-qr');
 		wp_enqueue_script('vstrb-frontend');
 		wp_localize_script('vstrb-frontend', 'VSTRB', self::get_localization_data());
 
@@ -1658,6 +1701,10 @@ class VSTRB_Shortcodes {
 				'enable_mollie' => '0',
 				'enable_bank_transfer' => '0',
 				'enable_cash' => '0',
+				'show_gender' => '1',
+				'show_country' => '0',
+				'show_children' => '1',
+				'country' => '',
 			],
 			$atts,
 			'vstrb_booking_form'
@@ -1685,6 +1732,19 @@ class VSTRB_Shortcodes {
 		$enable_mollie = self::parse_bool_shortcode_att($atts['enable_mollie'], false);
 		$enable_bank_transfer = self::parse_bool_shortcode_att($atts['enable_bank_transfer'], false);
 		$enable_cash = self::parse_bool_shortcode_att($atts['enable_cash'], false);
+		$show_gender = self::parse_bool_shortcode_att($atts['show_gender'], true);
+		$show_country = self::parse_bool_shortcode_att($atts['show_country'], false);
+		$show_children = self::parse_bool_shortcode_att($atts['show_children'], true);
+		$capacity = max(0, (int) get_post_meta($unit_id, '_vstrb_capacity', true));
+		$countries = $show_country ? VSTRB_Countries::all($language_locale) : [];
+		$selected_country = strtoupper(sanitize_text_field($atts['country']));
+		if (!VSTRB_Countries::is_valid($selected_country)) {
+			$country_locale = $language_locale;
+			if ($country_locale === '') {
+				$country_locale = function_exists('determine_locale') ? determine_locale() : get_locale();
+			}
+			$selected_country = self::country_from_locale($country_locale);
+		}
 		$payment_methods = [];
 		if ($enable_stripe) {
 			$payment_methods['card_stripe'] = __('Payment card (Stripe)', 'vachr-short-term-rental-reservations');
@@ -1718,10 +1778,23 @@ class VSTRB_Shortcodes {
 			<input type="hidden" class="vstrb-date-to" />
 		  </div>
 		  
+		  <?php if ($show_children): ?>
+		  <div class="vstrb-row vstrb-row-half">
+			<div class="vstrb-field">
+			  <label><?php esc_html_e('Adults', 'vachr-short-term-rental-reservations'); ?></label>
+			  <input type="number" class="vstrb-guests vstrb-adults" min="1" <?php if ($capacity > 0): ?>max="<?php echo esc_attr($capacity); ?>"<?php endif; ?> value="1" />
+			</div>
+			<div class="vstrb-field">
+			  <label><?php esc_html_e('Children', 'vachr-short-term-rental-reservations'); ?></label>
+			  <input type="number" class="vstrb-children" min="0" <?php if ($capacity > 0): ?>max="<?php echo esc_attr(max(0, $capacity - 1)); ?>"<?php endif; ?> value="0" />
+			</div>
+		  </div>
+		  <?php else: ?>
 		  <div class="vstrb-row">
 			<label><?php esc_html_e('Guests', 'vachr-short-term-rental-reservations'); ?></label>
-			<input type="number" class="vstrb-guests" min="1" value="1" />
+			<input type="number" class="vstrb-guests" min="1" <?php if ($capacity > 0): ?>max="<?php echo esc_attr($capacity); ?>"<?php endif; ?> value="1" />
 		  </div>
+		  <?php endif; ?>
 
 		  <?php 
 		  $vis = get_option('vstrb_visual_settings', []);
@@ -1781,6 +1854,7 @@ class VSTRB_Shortcodes {
 			  <input type="text" class="vstrb-lastname" name="last_name" autocomplete="family-name" required />
 			</div>
 		  </div>
+		  <?php if ($show_gender): ?>
 		  <div class="vstrb-row">
 			<label><?php esc_html_e('Gender', 'vachr-short-term-rental-reservations'); ?></label>
 			<select class="vstrb-gender">
@@ -1789,6 +1863,18 @@ class VSTRB_Shortcodes {
 				<option value="other"><?php esc_html_e('Other', 'vachr-short-term-rental-reservations'); ?></option>
 			</select>
 		  </div>
+		  <?php endif; ?>
+		  <?php if ($show_country): ?>
+		  <div class="vstrb-row vstrb-country-field">
+			<label><?php esc_html_e('Country', 'vachr-short-term-rental-reservations'); ?></label>
+			<select class="vstrb-country" name="country" autocomplete="country">
+				<option value=""><?php esc_html_e('Select country', 'vachr-short-term-rental-reservations'); ?></option>
+				<?php foreach ($countries as $country_code => $country_name): ?>
+				<option value="<?php echo esc_attr($country_code); ?>" <?php selected($selected_country, $country_code); ?>><?php echo esc_html($country_name . ' (' . $country_code . ')'); ?></option>
+				<?php endforeach; ?>
+			</select>
+		  </div>
+		  <?php endif; ?>
 		  <div class="vstrb-row">
 			<label><?php esc_html_e('Email', 'vachr-short-term-rental-reservations'); ?> *</label>
 			<input type="email" class="vstrb-email" name="email" autocomplete="email" required />
@@ -1834,9 +1920,14 @@ class VSTRB_Shortcodes {
 				<?php endforeach; ?>
 			</div>
 		  </div>
-		  <div class="vstrb-billing-box vstrb-booking-billing-box" style="display:none">
-			<label class="vstrb-label-block"><?php esc_html_e('Billing Details', 'vachr-short-term-rental-reservations'); ?></label>
-			<?php echo wp_kses(self::render_billing_fields('book_billing_', 'vstrb-book-', true), self::get_allowed_markup()); ?>
+		  <div class="vstrb-billing-box vstrb-booking-billing-box">
+			<label class="vstrb-label-block">
+				<input type="checkbox" class="vstrb-book-billing-enabled" value="1">
+				<?php esc_html_e('Add Billing Details', 'vachr-short-term-rental-reservations'); ?>
+			</label>
+			<div class="vstrb-booking-billing-fields" style="display:none">
+				<?php echo wp_kses(self::render_billing_fields('book_billing_', 'vstrb-book-', true), self::get_allowed_markup()); ?>
+			</div>
 		  </div>
 		  <?php endif; ?>
 
@@ -1928,6 +2019,8 @@ class VSTRB_Shortcodes {
 			'errorLoadingServices' => esc_html__('Error loading services.', 'vachr-short-term-rental-reservations'),
 			'missingContact' => esc_html__('Fill in all required fields (indicated by *).', 'vachr-short-term-rental-reservations'),
 			'missingBilling' => esc_html__('Fill in billing details for selected payment method.', 'vachr-short-term-rental-reservations'),
+			'invalidCountry' => esc_html__('Select a valid country.', 'vachr-short-term-rental-reservations'),
+			'searchCountry' => esc_html__('Search country...', 'vachr-short-term-rental-reservations'),
 			'paymentRedirecting' => esc_html__('Redirecting to payment gateway...', 'vachr-short-term-rental-reservations'),
 			'paymentInstructionsTitle' => esc_html__('Payment instructions', 'vachr-short-term-rental-reservations'),
 			'paymentInstructionsMissing' => esc_html__('Booking was created, but bank transfer instructions are not configured. Please contact us.', 'vachr-short-term-rental-reservations'),
@@ -1937,9 +2030,11 @@ class VSTRB_Shortcodes {
 			'checkout' => esc_html__('Check-out', 'vachr-short-term-rental-reservations'),
 			'transition' => esc_html__('Transition', 'vachr-short-term-rental-reservations'),
 			/* translators: %1$d: minimum number of nights. */
-			'minStay' => sprintf(esc_html__('Minimum stay is %1$d nights.', 'vachr-short-term-rental-reservations'), '%d'),
+			'minStay' => str_replace('%1$d', '%d', esc_html__('Minimum stay is %1$d nights.', 'vachr-short-term-rental-reservations')),
 			/* translators: %1$d: maximum number of nights. */
-			'maxStay' => sprintf(esc_html__('Maximum stay is %1$d nights.', 'vachr-short-term-rental-reservations'), '%d'),
+			'maxStay' => str_replace('%1$d', '%d', esc_html__('Maximum stay is %1$d nights.', 'vachr-short-term-rental-reservations')),
+			/* translators: %1$d: maximum number of guests. */
+			'maxGuests' => str_replace('%1$d', '%d', esc_html__('Maximum number of guests is %1$d.', 'vachr-short-term-rental-reservations')),
 			'captchaError' => esc_html__('Please answer the security question correctly.', 'vachr-short-term-rental-reservations'),
 			'robotError' => esc_html__('Robots are not allowed!', 'vachr-short-term-rental-reservations'),
 			'mon' => esc_html__('Mo', 'vachr-short-term-rental-reservations'),

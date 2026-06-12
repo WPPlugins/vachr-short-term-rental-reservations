@@ -221,9 +221,12 @@ class VSTRB_DB {
 			date_from DATE NOT NULL,
 			date_to DATE NOT NULL,
 			guests INT NOT NULL DEFAULT 1,
+			adults INT NOT NULL DEFAULT 1,
+			children INT NOT NULL DEFAULT 0,
 			customer_name VARCHAR(190) NULL,
 			customer_lastname VARCHAR(190) NULL,
 			customer_gender VARCHAR(20) NULL,
+			customer_country CHAR(2) NOT NULL DEFAULT '',
 			customer_email VARCHAR(190) NULL,
 			customer_phone VARCHAR(64) NULL,
 			note TEXT NULL,
@@ -387,9 +390,22 @@ class VSTRB_DB {
 			KEY status (status)
 		) $charset;";
 
+		$bookings_table_exists = $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $t['bookings'])) === $t['bookings'];
+		$needs_guest_split_migration = !$bookings_table_exists || !$wpdb->get_var("SHOW COLUMNS FROM {$t['bookings']} LIKE 'adults'");
 		foreach ($sql as $q) {
 			dbDelta($q);
 		}
+
+		// Split total guests into adults and children while keeping guests as the total.
+		if ($needs_guest_split_migration) {
+			$wpdb->query("UPDATE {$t['bookings']} SET adults = GREATEST(1, guests)");
+		}
+		$wpdb->query(
+			"UPDATE {$t['bookings']} b
+			 INNER JOIN {$t['booking_meta']} m ON m.booking_id = b.id AND m.meta_key = 'customer_country'
+			 SET b.customer_country = UPPER(m.meta_value)
+			 WHERE b.customer_country = '' AND CHAR_LENGTH(m.meta_value) = 2"
+		);
 
 		// Add source/booking_reference to guest_registrations if missing (migration for existing installs)
 		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS source VARCHAR(100) NOT NULL DEFAULT ''");

@@ -114,6 +114,7 @@ class VSTRB_Emails {
 	private static function build_unit_placeholder_values($unit_id, $locale = '', $booking = null) {
 		$unit_id = (int) $unit_id;
 		$lang = self::normalize_locale_code($locale);
+		$supplier_account = VSTRB_Payment_QR::supplier_account_details();
 		$guest_name = '';
 		if ($booking) {
 			$guest_name = trim((string) ($booking->customer_name ?? '') . ' ' . (string) ($booking->customer_lastname ?? ''));
@@ -134,17 +135,29 @@ class VSTRB_Emails {
 			'guest_email' => $booking ? (string) ($booking->customer_email ?? '') : '',
 			'date_from' => $booking ? (string) ($booking->date_from ?? '') : '',
 			'date_to' => $booking ? (string) ($booking->date_to ?? '') : '',
+			'iban' => (string) ($supplier_account['iban'] ?? ''),
+			'bank_account' => (string) ($supplier_account['account_number'] ?? ''),
+			'account_number' => (string) ($supplier_account['account_number'] ?? ''),
+			'account_country' => (string) ($supplier_account['country'] ?? ''),
 		];
 		if ($booking && !empty($booking->id)) {
 			$payment_amount = self::safe_text(self::get_booking_meta_value((int) $booking->id, 'payment_amount_due'));
 			$payment_currency = self::safe_text(self::get_booking_meta_value((int) $booking->id, 'payment_currency'));
 			$values['invoice_number'] = self::safe_text(self::get_booking_meta_value((int) $booking->id, 'invoice_number'));
+			$values['payment_reference'] = self::safe_text(self::get_booking_meta_value((int) $booking->id, 'payment_reference'));
 			$values['payment_amount'] = $payment_amount;
 			$values['payment_amount_due'] = $payment_amount;
 			$values['payment_currency'] = $payment_currency !== '' ? $payment_currency : (string) ($booking->currency ?? '');
 			$values['total'] = (string) ($booking->total_price ?? '');
 			$values['total_price'] = (string) ($booking->total_price ?? '');
 		}
+		$invoice_number = (string) ($values['invoice_number'] ?? '');
+		$payment_reference = (string) ($values['payment_reference'] ?? $invoice_number);
+		$variable_symbol = preg_replace('/\D+/', '', $payment_reference);
+		$values['variable_symbol'] = $variable_symbol !== '' ? substr($variable_symbol, -10) : '';
+		$values['payment_reference'] = $payment_reference;
+		$values['amount'] = (string) ($values['payment_amount'] ?? $values['payment_amount_due'] ?? '');
+		$values['currency'] = (string) ($values['payment_currency'] ?? '');
 
 		$custom = get_post_meta($unit_id, '_vstrb_content_placeholders', true);
 		if (is_array($custom)) {
@@ -683,6 +696,18 @@ class VSTRB_Emails {
 		$payment_status = self::safe_text($meta_map['payment_status'] ?? '');
 		$payment_url = ($include_payment_details && $payment_status !== 'paid') ? esc_url_raw((string) ($meta_map['payment_gateway_url'] ?? '')) : '';
 		$bank_instructions = $include_payment_details ? self::resolve_unit_content((int) $booking->unit_id, 'bank_transfer_instructions', $locale, $booking) : '';
+		$invoice_number = self::safe_text($meta_map['invoice_number'] ?? '');
+		$payment_amount_due = (float) self::safe_text($meta_map['payment_amount_due'] ?? '');
+		if ($payment_amount_due <= 0) {
+			$payment_amount_due = $display_total;
+		}
+		$payment_qr_payload = $include_payment_details
+			? VSTRB_Payment_QR::payload(
+				$payment_amount_due,
+				$display_currency,
+				$invoice_number
+			)
+			: '';
 		/* translators: %s: rental unit title. */
 		$title = sprintf(__('Price Offer: %s', 'vachr-short-term-rental-reservations'), $unit_title);
 		status_header(200);
@@ -710,6 +735,7 @@ class VSTRB_Emails {
 				.vstrb-price-offer-summary pre{white-space:pre-wrap;font-family:inherit;margin:0;line-height:1.55}
 				.vstrb-price-offer-bank{background:#f6f7f7;padding:12px;border:1px solid #dcdcde;margin-top:16px}
 				.vstrb-price-offer-bank pre{white-space:pre-wrap;font-family:inherit;margin:8px 0 0;line-height:1.55}
+				.vstrb-payment-qr-code img,.vstrb-payment-qr-code canvas{display:block;max-width:180px;height:auto}
 			</style>
 		</head>
 		<body <?php body_class('vstrb-price-offer-page'); ?>>
@@ -725,21 +751,28 @@ class VSTRB_Emails {
 					<?php if ($payment_url !== '') : ?>
 						<a class="vstrb-price-offer-link" href="<?php echo esc_url($payment_url); ?>"><?php esc_html_e('Pay by card', 'vachr-short-term-rental-reservations'); ?></a>
 					<?php endif; ?>
-					<?php if (trim($bank_instructions) !== '') : ?>
+					<?php if (trim($bank_instructions) !== '' || $payment_qr_payload !== '') : ?>
 						<a class="vstrb-price-offer-link secondary" href="#vstrb-bank-transfer"><?php esc_html_e('Bank transfer', 'vachr-short-term-rental-reservations'); ?></a>
 					<?php endif; ?>
 				</div>
 				<?php if ($summary_block !== '') : ?>
 					<section class="vstrb-price-offer-summary"><pre><?php echo esc_html($summary_block); ?></pre></section>
 				<?php endif; ?>
-				<?php if (trim($bank_instructions) !== '') : ?>
-					<section id="vstrb-bank-transfer" class="vstrb-price-offer-bank"><strong><?php esc_html_e('Bank Transfer Instructions', 'vachr-short-term-rental-reservations'); ?></strong><pre><?php echo esc_html($bank_instructions); ?></pre></section>
+				<?php if (trim($bank_instructions) !== '' || $payment_qr_payload !== '') : ?>
+					<section id="vstrb-bank-transfer" class="vstrb-price-offer-bank">
+						<strong><?php esc_html_e('Bank Transfer Instructions', 'vachr-short-term-rental-reservations'); ?></strong>
+						<?php if (trim($bank_instructions) !== '') : ?>
+							<pre><?php echo esc_html($bank_instructions); ?></pre>
+						<?php endif; ?>
+						<?php VSTRB_Payment_QR::render($payment_qr_payload); ?>
+					</section>
 				<?php endif; ?>
 				<?php if (trim($note) !== '') : ?>
 					<section class="vstrb-price-offer-note"><strong><?php esc_html_e('Note:', 'vachr-short-term-rental-reservations'); ?></strong><br><?php echo nl2br(esc_html($note)); ?></section>
 				<?php endif; ?>
 			</main>
 			<?php wp_footer(); ?>
+			<?php if ($payment_qr_payload !== '') VSTRB_Payment_QR::render_assets(); ?>
 		</body>
 		</html>
 		<?php

@@ -443,7 +443,18 @@ class VSTRB_iCal {
 			return substr($val, 0, 4) . '-' . substr($val, 4, 2) . '-' . substr($val, 6, 2);
 		}
 
-		$site_tz = function_exists('wp_timezone') ? wp_timezone() : new DateTimeZone('UTC');
+		$timezone_string = (string) get_option('timezone_string', '');
+		if ($timezone_string === '') {
+			$offset = (float) get_option('gmt_offset', 0);
+			$sign = $offset < 0 ? '-' : '+';
+			$offset = abs($offset);
+			$timezone_string = sprintf('%s%02d:%02d', $sign, floor($offset), round(($offset - floor($offset)) * 60));
+		}
+		try {
+			$site_tz = new DateTimeZone($timezone_string);
+		} catch (Exception $e) {
+			$site_tz = new DateTimeZone('UTC');
+		}
 		$src_tz = $site_tz;
 		if ($meta['tzid'] !== '') {
 			try {
@@ -675,6 +686,8 @@ class VSTRB_iCal {
 				'date_from'=>$df,
 				'date_to'=>$dt,
 				'guests'=>1,
+				'adults'=>1,
+				'children'=>0,
 				'currency'=> (get_post_meta($unit_id, '_vstrb_currency', true) ?: 'EUR'),
 				'ical_uid' => $ical_uid,
 				'ical_summary' => $ical_summary,

@@ -126,8 +126,12 @@
   function toggleBookingBillingBox(root) {
     const box = qs(root, '.vstrb-booking-billing-box');
     if (!box) return;
-    const method = selectedPaymentMethod(root);
-    box.style.display = paymentNeedsBilling(method) ? 'block' : 'none';
+    const enabled = qs(root, '.vstrb-book-billing-enabled')?.checked || false;
+    const fields = qs(box, '.vstrb-booking-billing-fields');
+    if (fields) fields.style.display = enabled ? 'block' : 'none';
+    qsa(box, 'input:not(.vstrb-book-billing-enabled)').forEach(input => {
+      input.disabled = !enabled;
+    });
   }
 
   function contactFullName(firstName, lastName) {
@@ -437,13 +441,97 @@
     }
   }
 
+  function guestCounts(root) {
+    const adultInput = qs(root, '.vstrb-guests');
+    const childInput = qs(root, '.vstrb-children');
+    const adults = Math.max(1, parseInt(adultInput?.value || '1', 10) || 1);
+    const children = Math.max(0, parseInt(childInput?.value || '0', 10) || 0);
+    return { adults, children, guests: adults + children };
+  }
+
+  function preselectCountryFromPageLanguage(root) {
+    const select = qs(root, '.vstrb-country');
+    if (!select || select.value) return;
+
+    const pageLanguage = (document.documentElement.lang || '').replace('-', '_');
+    const parts = pageLanguage.split('_');
+    const languageCountries = {
+      cs: 'CZ', de: 'DE', en: 'US', es: 'ES', fr: 'FR', it: 'IT',
+      nl: 'NL', pl: 'PL', pt: 'PT', ru: 'RU', sk: 'SK', uk: 'UA',
+      zh: 'CN', ja: 'JP'
+    };
+    const country = (parts[1] || languageCountries[parts[0]?.toLowerCase()] || '').toUpperCase();
+    if (country && Array.from(select.options).some(option => option.value === country)) {
+      select.value = country;
+    }
+  }
+
+  function initCountrySelect(root) {
+    const select = qs(root, '.vstrb-country');
+    if (!select || typeof window.TomSelect !== 'function' || select.tomselect) return;
+
+    const i18n = getI18n(root);
+    const nativeStyle = window.getComputedStyle(select);
+    const nativeStyles = {
+      backgroundColor: nativeStyle.backgroundColor,
+      borderColor: nativeStyle.borderTopColor,
+      borderRadius: nativeStyle.borderTopLeftRadius,
+      color: nativeStyle.color,
+      fontFamily: nativeStyle.fontFamily,
+      fontSize: nativeStyle.fontSize,
+      lineHeight: nativeStyle.lineHeight
+    };
+    const nativeHeight = select.getBoundingClientRect().height;
+    new window.TomSelect(select, {
+      allowEmptyOption: true,
+      closeAfterSelect: true,
+      create: false,
+      maxItems: 1,
+      plugins: ['dropdown_input'],
+      searchField: ['text', 'value'],
+      onInitialize() {
+        const wrapperStyle = this.wrapper.style;
+        wrapperStyle.setProperty('--vstrb-country-background', nativeStyles.backgroundColor);
+        wrapperStyle.setProperty('--vstrb-country-border-color', nativeStyles.borderColor);
+        wrapperStyle.setProperty('--vstrb-country-border-radius', nativeStyles.borderRadius);
+        wrapperStyle.setProperty('--vstrb-country-color', nativeStyles.color);
+        wrapperStyle.setProperty('--vstrb-country-font-family', nativeStyles.fontFamily);
+        wrapperStyle.setProperty('--vstrb-country-font-size', nativeStyles.fontSize);
+        wrapperStyle.setProperty('--vstrb-country-line-height', nativeStyles.lineHeight);
+        wrapperStyle.setProperty('--vstrb-country-min-height', `${Math.max(42, nativeHeight)}px`);
+        if (this.control_input) {
+          this.control_input.placeholder = i18n?.searchCountry || 'Search country...';
+        }
+      }
+    });
+  }
+
+  function enforceGuestCapacity(root, changedInput) {
+    const adultInput = qs(root, '.vstrb-guests');
+    const childInput = qs(root, '.vstrb-children');
+    const capacity = parseInt(adultInput?.max || '0', 10);
+    if (!adultInput || !childInput || capacity <= 0) return;
+
+    const counts = guestCounts(root);
+    if (counts.guests <= capacity) return;
+
+    if (changedInput === childInput) {
+      childInput.value = Math.max(0, capacity - counts.adults);
+    } else {
+      if (counts.children >= capacity) {
+        childInput.value = Math.max(0, capacity - 1);
+      }
+      adultInput.value = Math.max(1, capacity - Math.min(counts.children, capacity - 1));
+    }
+  }
+
   async function quote(root) {
     const i18n = getI18n(root);
     const unitId = root.dataset.unit;
     const df = qs(root, '.vstrb-date-from')?.value;
     const dt = qs(root, '.vstrb-date-to')?.value;
     const currency = root.dataset.currency || 'EUR';
-    const guests = parseInt(qs(root, '.vstrb-guests')?.value || '1', 10);
+    const { guests } = guestCounts(root);
     const checks = qsa(root, '.vstrb-svc-check:checked').map(i => parseInt(i.value, 10));
     if (!df || !dt) {
       resetQuote(root);
@@ -461,6 +549,7 @@
     } catch (e) {
       if (e?.data?.error === 'min_stay_violation') resetQuote(root, (i18n?.minStay || 'Minimum stay is %d nights.').replace('%d', e.data.limit));
       else if (e?.data?.error === 'max_stay_violation') resetQuote(root, (i18n?.maxStay || 'Maximum stay is %d nights.').replace('%d', e.data.limit));
+      else if (e?.data?.error === 'guest_capacity_violation') resetQuote(root, (i18n?.maxGuests || 'Maximum number of guests is %d.').replace('%d', e.data.limit));
       else if (e?.data?.error === 'unit_closed') resetQuote(root, i18n?.occupied || 'Dates are already occupied.');
       else resetQuote(root);
     }
@@ -472,11 +561,12 @@
     const df = qs(root, '.vstrb-date-from')?.value;
     const dt = qs(root, '.vstrb-date-to')?.value;
     const currency = root.dataset.currency || 'EUR';
-    const guests = parseInt(qs(root, '.vstrb-guests')?.value || '1', 10);
+    const { adults, children, guests } = guestCounts(root);
     const services = qsa(root, '.vstrb-svc-check:checked').map(i => parseInt(i.value, 10));
     const name = qs(root, '.vstrb-name')?.value || '';
     const lastname = qs(root, '.vstrb-lastname')?.value || '';
-    const gender = qs(root, '.vstrb-gender')?.value || 'male';
+    const gender = qs(root, '.vstrb-gender')?.value || '';
+    const country = qs(root, '.vstrb-country')?.value?.trim?.() || '';
     const email = qs(root, '.vstrb-email')?.value || '';
     const phonePrefix = qs(root, '.vstrb-phone-prefix')?.value || '';
     const phoneNum = qs(root, '.vstrb-phone')?.value || '';
@@ -488,7 +578,7 @@
     const captchaToken = captchaRow?.dataset?.captchaToken || '';
     const paymentMethod = selectedPaymentMethod(root) || 'cash';
     const hasPaymentMethods = root.dataset.hasPaymentMethods === '1';
-    const billingEnabled = hasPaymentMethods && paymentNeedsBilling(paymentMethod);
+    const billingEnabled = hasPaymentMethods && (qs(root, '.vstrb-book-billing-enabled')?.checked || false);
     if (billingEnabled) {
       fixCompanyIdAutofill(root, name, lastname);
       fillBillingNameFromContact(root, name, lastname);
@@ -523,6 +613,13 @@
       return;
     }
 
+    const guestInput = qs(root, '.vstrb-guests');
+    const maxGuests = parseInt(guestInput?.max || '0', 10);
+    if (maxGuests > 0 && guests > maxGuests) {
+      msg.textContent = (i18n?.maxGuests || 'Maximum number of guests is %d.').replace('%d', maxGuests);
+      return;
+    }
+
     if (!name || !lastname || !email || !phoneNum || !captcha) {
       msg.textContent = i18n?.missingContact || 'Fill in all required fields.';
       return;
@@ -536,7 +633,7 @@
       const res = await api({
         path: '/vstrb/v1/book',
         method: 'POST',
-        data: { unit_id: unitId, date_from: df, date_to: dt, guests, services, name, lastname, gender, email, phone, note, confirm_now: confirmNow, hp, captcha, captcha_token: captchaToken, custom_fields: customFields, currency, locale: getLocale(root), payment_method: paymentMethod, billing }
+        data: { unit_id: unitId, date_from: df, date_to: dt, guests, adults, children, services, name, lastname, gender, country, email, phone, note, confirm_now: confirmNow, hp, captcha, captcha_token: captchaToken, custom_fields: customFields, currency, locale: getLocale(root), payment_method: paymentMethod, billing }
       });
 
       if (res?.payment_redirect_url) {
@@ -571,13 +668,15 @@
       else if (e?.data?.error === 'missing_contact') msg.textContent = i18n?.missingContact || 'Provide name and email.';
       else if (e?.data?.error === 'min_stay_violation') msg.textContent = (i18n?.minStay || 'Minimum stay is %d nights.').replace('%d', e.data.limit);
       else if (e?.data?.error === 'max_stay_violation') msg.textContent = (i18n?.maxStay || 'Maximum stay is %d nights.').replace('%d', e.data.limit);
+      else if (e?.data?.error === 'guest_capacity_violation') msg.textContent = (i18n?.maxGuests || 'Maximum number of guests is %d.').replace('%d', e.data.limit);
       else if (e?.data?.error === 'captcha_invalid') msg.textContent = i18n?.captchaError || 'Captcha failed.';
       else if (e?.data?.error === 'missing_billing') msg.textContent = i18n?.missingBilling || 'Fill in billing details for selected payment method.';
+      else if (e?.data?.error === 'invalid_country') msg.textContent = i18n?.invalidCountry || 'Select a valid country.';
       else if (e?.data?.error === 'robot_detected') msg.textContent = i18n?.robotError || 'Robot detected.';
       else msg.textContent = i18n?.error || 'Error sending.';
 
       // Append detailed error if available and not one of the above known ones for better UX/Debugging
-      if (e?.data?.error && !['date_conflict', 'unit_closed', 'missing_contact', 'missing_billing', 'min_stay_violation', 'max_stay_violation', 'captcha_invalid', 'robot_detected'].includes(e.data.error)) {
+      if (e?.data?.error && !['date_conflict', 'unit_closed', 'missing_contact', 'missing_billing', 'invalid_country', 'min_stay_violation', 'max_stay_violation', 'guest_capacity_violation', 'captcha_invalid', 'robot_detected'].includes(e.data.error)) {
         msg.textContent += ' (' + e.data.error + ')';
       }
     }
@@ -604,7 +703,23 @@
     instructions.textContent = res.payment_instructions || '';
     box.appendChild(instructions);
 
+    if (res.payment_qr_payload) {
+      const qr = document.createElement('div');
+      qr.className = 'vstrb-payment-qr';
+      qr.dataset.vstrbPaymentQr = res.payment_qr_payload;
+
+      const qrTitle = document.createElement('strong');
+      qrTitle.textContent = `${i18n?.paymentBank || 'Bank transfer'} (QR)`;
+      qr.appendChild(qrTitle);
+
+      const qrCode = document.createElement('div');
+      qrCode.className = 'vstrb-payment-qr-code';
+      qr.appendChild(qrCode);
+      box.appendChild(qr);
+    }
+
     root.parentNode.insertBefore(box, root.nextSibling);
+    window.VSTRBPaymentQR?.render(box);
     root.style.display = 'none';
     box.scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
@@ -618,6 +733,8 @@
 
     document.querySelectorAll('.vstrb-booking').forEach(async (root) => {
       const i18n = getI18n(root);
+      preselectCountryFromPageLanguage(root);
+      initCountrySelect(root);
       // Admin: Inject Confirm Checkbox
       if (window.VSTRB?.isAdmin) {
         const btnRow = qs(root, '.vstrb-submit')?.parentNode;
@@ -640,14 +757,15 @@
 
       ['change', 'input'].forEach(ev => {
         root.addEventListener(ev, (e) => {
-          if (e.target.matches('.vstrb-date-from,.vstrb-date-to,.vstrb-guests,.vstrb-svc-check')) quote(root);
+          if (e.target.matches('.vstrb-guests,.vstrb-children')) enforceGuestCapacity(root, e.target);
+          if (e.target.matches('.vstrb-date-from,.vstrb-date-to,.vstrb-guests,.vstrb-children,.vstrb-svc-check')) quote(root);
         });
       });
       root.addEventListener('change', (e) => {
         if (e.target.matches('.vstrb-payment-method')) {
-          toggleBookingBillingBox(root);
           setTimeout(() => fixCompanyIdAutofill(root), 300);
         }
+        if (e.target.matches('.vstrb-book-billing-enabled')) toggleBookingBillingBox(root);
         if (e.target.matches('.vstrb-book-billing-company-id,.vstrb-book-billing-name')) fixCompanyIdAutofill(root);
       });
       root.addEventListener('input', (e) => {

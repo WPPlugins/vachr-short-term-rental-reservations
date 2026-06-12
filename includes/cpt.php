@@ -456,7 +456,7 @@ class VSTRB_CPT {
 			];
 		}
 		echo '<details style="margin:10px 0;padding:10px;border:1px solid #dcdcde;background:#fff"><summary><strong>' . esc_html__('Template Placeholders', 'vachr-short-term-rental-reservations') . '</strong></summary>';
-		echo '<p style="color:#666">' . esc_html__('Use placeholders in templates and apartment texts as {{placeholder_key}}. Built-in keys include {{apartment_name}}, {{checkin_time}}, {{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, {{guest_name}}, {{date_from}}, and {{date_to}}.', 'vachr-short-term-rental-reservations') . '</p>';
+		echo '<p style="color:#666">' . esc_html__('Use {{iban}} for IBAN, {{account_number}} or {{bank_account}} for the domestic account number, and {{account_country}} for the country code. Other payment keys include {{invoice_number}}, {{variable_symbol}}, {{payment_amount}}, and {{payment_currency}}.', 'vachr-short-term-rental-reservations') . '</p>';
 		echo '<div id="vstrb-content-placeholders">';
 		$idx = 0;
 		foreach ($placeholders as $key => $row) {
@@ -715,7 +715,7 @@ class VSTRB_CPT {
 		echo '<p><label>' . esc_html__('Template', 'vachr-short-term-rental-reservations') . '<br>';
 		self::render_template_select('_vstrb_bank_transfer_instructions_template_id', $bank_transfer_template, $templates);
 		echo '</label></p>';
-		echo '<p style="color:#666">' . esc_html__('Shown to guests after choosing bank transfer. Supports placeholders such as {{invoice_number}}, {{payment_amount}}, and {{payment_currency}}.', 'vachr-short-term-rental-reservations') . '</p>';
+		echo '<p style="color:#666">' . esc_html__('Shown to guests after choosing bank transfer. Use {{iban}} for IBAN; {{account_number}} or {{bank_account}} for the domestic account number; {{account_country}} for the country; and {{variable_symbol}} or {{invoice_number}} as the reference.', 'vachr-short-term-rental-reservations') . '</p>';
 		self::render_i18n_textareas('vstrb_bank_transfer_instructions_i18n', $bank_transfer_i18n, 5);
 		echo '</details>';
 		echo '<p style="color:#666">'.esc_html__('Use the Amenities section in Basic Apartment Settings for the translated amenity list.', 'vachr-short-term-rental-reservations').'</p>';

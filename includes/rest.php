@@ -50,6 +50,7 @@ class VSTRB_REST {
 	private static function build_unit_placeholder_values($unit_id, $locale = '', $context = []) {
 		$unit_id = (int) $unit_id;
 		$lang = self::normalize_content_language_code($locale);
+		$supplier_account = VSTRB_Payment_QR::supplier_account_details();
 		$values = [
 			'apartment_id' => (string) $unit_id,
 			'apartment_name' => get_the_title($unit_id),
@@ -59,6 +60,10 @@ class VSTRB_REST {
 			'checkin_time' => (string) get_post_meta($unit_id, '_vstrb_checkin', true),
 			'checkout_time' => (string) get_post_meta($unit_id, '_vstrb_checkout', true),
 			'capacity' => (string) get_post_meta($unit_id, '_vstrb_capacity', true),
+			'iban' => (string) ($supplier_account['iban'] ?? ''),
+			'bank_account' => (string) ($supplier_account['account_number'] ?? ''),
+			'account_number' => (string) ($supplier_account['account_number'] ?? ''),
+			'account_country' => (string) ($supplier_account['country'] ?? ''),
 		];
 
 		foreach ($context as $key => $value) {
@@ -66,6 +71,13 @@ class VSTRB_REST {
 				$values[strtolower((string) $key)] = (string) $value;
 			}
 		}
+		$invoice_number = (string) ($values['invoice_number'] ?? '');
+		$payment_reference = (string) ($values['payment_reference'] ?? $invoice_number);
+		$variable_symbol = preg_replace('/\D+/', '', $payment_reference);
+		$values['variable_symbol'] = $variable_symbol !== '' ? substr($variable_symbol, -10) : '';
+		$values['payment_reference'] = $payment_reference;
+		$values['amount'] = (string) ($values['payment_amount'] ?? $values['payment_amount_due'] ?? '');
+		$values['currency'] = (string) ($values['payment_currency'] ?? '');
 
 		$custom = get_post_meta($unit_id, '_vstrb_content_placeholders', true);
 		if (is_array($custom)) {
@@ -440,12 +452,12 @@ class VSTRB_REST {
 			'{prefix}' => $prefix,
 			'{id}' => (string) $id,
 			'{group_id}' => (string) $id,
-			'{yyyy}' => wp_date('Y', $now),
-			'{yy}' => wp_date('y', $now),
-			'{mm}' => wp_date('m', $now),
-			'{dd}' => wp_date('d', $now),
-			'{date}' => wp_date('Ymd', $now),
-			'{date_dash}' => wp_date('Y-m-d', $now),
+			'{yyyy}' => date_i18n('Y', $now),
+			'{yy}' => date_i18n('y', $now),
+			'{mm}' => date_i18n('m', $now),
+			'{dd}' => date_i18n('d', $now),
+			'{date}' => date_i18n('Ymd', $now),
+			'{date_dash}' => date_i18n('Y-m-d', $now),
 		]);
 
 		$invoice_no = trim((string) $invoice_no);
@@ -2604,7 +2616,9 @@ class VSTRB_REST {
 		$unit_id = (int)($data['unit_id'] ?? 0);
 		$date_from = self::sanitize_scalar_text($data['date_from'] ?? '');
 		$date_to = self::sanitize_scalar_text($data['date_to'] ?? '');
-		$guests = max(1, (int)($data['guests'] ?? 1));
+		$adults = max(1, (int)($data['adults'] ?? $data['guests'] ?? 1));
+		$children = max(0, (int)($data['children'] ?? 0));
+		$guests = $adults + $children;
 		$services = isset($data['services']) && is_array($data['services']) ? $data['services'] : [];
 		$currency = self::sanitize_currency_code($data['currency'] ?? 'EUR');
 		$locale = self::sanitize_scalar_text($data['locale'] ?? '');
@@ -2623,6 +2637,10 @@ class VSTRB_REST {
 		if (strtotime($date_to) <= strtotime($date_from)) return new WP_REST_Response(['error'=>'invalid_range'], 400);
 		if (self::has_closed_calendar_date($unit_id, $date_from, $date_to)) {
 			return new WP_REST_Response(['error'=>'unit_closed'], 409);
+		}
+		$capacity = max(0, (int) get_post_meta($unit_id, '_vstrb_capacity', true));
+		if ($capacity > 0 && $guests > $capacity) {
+			return new WP_REST_Response(['error'=>'guest_capacity_violation', 'limit'=>$capacity], 400);
 		}
 
 		[$base, $nights, $discount_total, $surcharge_total, , $discount_breakdown, $discount_lines, $surcharge_lines] = self::base_price($unit_id, $date_from, $date_to, $guests, $currency, false, false, $locale);
@@ -2670,13 +2688,16 @@ class VSTRB_REST {
 		$unit_id = (int)($data['unit_id'] ?? 0);
 		$date_from = self::sanitize_scalar_text($data['date_from'] ?? '');
 		$date_to = self::sanitize_scalar_text($data['date_to'] ?? '');
-		$guests = max(1, (int)($data['guests'] ?? 1));
+		$adults = max(1, (int)($data['adults'] ?? $data['guests'] ?? 1));
+		$children = max(0, (int)($data['children'] ?? 0));
+		$guests = $adults + $children;
 		$services = isset($data['services']) && is_array($data['services']) ? $data['services'] : [];
 		$currency = self::sanitize_currency_code($data['currency'] ?? 'EUR');
 		$locale = self::sanitize_scalar_text($data['locale'] ?? '');
 		$name = self::sanitize_scalar_text($data['name'] ?? '');
 		$lastname = self::sanitize_scalar_text($data['lastname'] ?? '');
 		$gender = self::sanitize_scalar_text($data['gender'] ?? '');
+		$country = strtoupper(self::sanitize_scalar_text($data['country'] ?? ''));
 		$email = self::sanitize_scalar_email($data['email'] ?? '');
 		$phone = self::sanitize_scalar_text($data['phone'] ?? '');
 		$note = sanitize_textarea_field($data['note'] ?? '');
@@ -2699,8 +2720,20 @@ class VSTRB_REST {
 			'billing_zip'        => self::sanitize_scalar_text($billing_raw['zip'] ?? ''),
 			'billing_country'    => self::sanitize_scalar_text($billing_raw['country'] ?? ''),
 		];
-		if ($billing['billing_name'] === '' && $billing['billing_company_id'] === '') {
+		if ($billing_enabled && $billing['billing_name'] === '' && $billing['billing_company_id'] === '') {
 			$billing['billing_name'] = trim($name . ' ' . $lastname);
+		}
+		if (!$billing_enabled) {
+			$billing = [
+				'billing_enabled' => 0,
+				'billing_name' => '',
+				'billing_company_id' => '',
+				'billing_vat_id' => '',
+				'billing_street' => '',
+				'billing_city' => '',
+				'billing_zip' => '',
+				'billing_country' => '',
+			];
 		}
 
 		if (!VSTRB_DB::unit_exists($unit_id)) {
@@ -2726,10 +2759,17 @@ class VSTRB_REST {
 		if (self::has_closed_calendar_date($unit_id, $date_from, $date_to)) {
 			return new WP_REST_Response(['error'=>'unit_closed'], 409);
 		}
+		$capacity = max(0, (int) get_post_meta($unit_id, '_vstrb_capacity', true));
+		if ($capacity > 0 && $guests > $capacity) {
+			return new WP_REST_Response(['error'=>'guest_capacity_violation', 'limit'=>$capacity], 400);
+		}
 		if (!$name || !$lastname || !$email || !$phone) {
 			return new WP_REST_Response(['error'=>'missing_contact'], 400);
 		}
-		if (in_array($payment_method, ['card', 'bank_transfer'], true)) {
+		if ($country !== '' && !VSTRB_Countries::is_valid($country)) {
+			return new WP_REST_Response(['error'=>'invalid_country'], 400);
+		}
+		if ($billing_enabled) {
 			if (
 				($billing['billing_name'] === '' && $billing['billing_company_id'] === '') ||
 				$billing['billing_street'] === '' ||
@@ -2739,7 +2779,6 @@ class VSTRB_REST {
 			) {
 				return new WP_REST_Response(['error' => 'missing_billing'], 400);
 			}
-			$billing['billing_enabled'] = 1;
 		}
 
 		$get_meta = function($key) use ($unit_id, $currency) {
@@ -2793,6 +2832,7 @@ class VSTRB_REST {
 			? $total_with_deposit
 			: $total;
 		$invoice_number = '';
+		$payment_reference = '';
 		$invoice_id = 0;
 		$payment_status = 'pending_cash';
 		if ($payment_method === 'card') {
@@ -2806,7 +2846,7 @@ class VSTRB_REST {
 		} elseif ($payment_method === 'cash') {
 			$payment_provider = 'cash';
 		}
-		$should_issue_invoice = in_array($payment_method, ['card', 'bank_transfer'], true) || !empty($billing['billing_enabled']);
+		$should_issue_invoice = !empty($billing['billing_enabled']);
 
 		$status = 'pending';
 		// Admin: Allow immediate confirmation
@@ -2826,9 +2866,12 @@ class VSTRB_REST {
 			'date_from' => $date_from,
 			'date_to' => $date_to,
 			'guests' => $guests,
+			'adults' => $adults,
+			'children' => $children,
 			'customer_name' => $name,
 			'customer_lastname' => $lastname,
 			'customer_gender' => $gender,
+			'customer_country' => $country,
 			'customer_email' => $email,
 			'customer_phone' => $phone,
 			'note' => $note,
@@ -2925,6 +2968,8 @@ class VSTRB_REST {
 			self::booking_meta_upsert($booking_id, 'billing_zip', $billing['billing_zip']);
 			self::booking_meta_upsert($booking_id, 'billing_country', $billing['billing_country']);
 		}
+		$payment_reference = $invoice_number !== '' ? $invoice_number : (string) $booking_id;
+		self::booking_meta_upsert($booking_id, 'payment_reference', $payment_reference);
 		self::booking_meta_upsert($booking_id, 'payment_method', $payment_method);
 		self::booking_meta_upsert($booking_id, 'payment_status', $payment_status);
 		if ($payment_provider !== '') {
@@ -2968,6 +3013,7 @@ class VSTRB_REST {
 		$payment_instructions = '';
 		$payment_instructions_missing = false;
 		$payment_gateway_error = '';
+		$payment_qr_payload = '';
 		if ($payment_method === 'card' && $payment_provider === 'stripe') {
 			$referer_url = self::get_request_referer_url($req);
 			$success_url = (string) get_option('vstrb_payment_stripe_success_url', '');
@@ -3053,6 +3099,7 @@ class VSTRB_REST {
 			$payment_instructions = self::resolve_unit_content($unit_id, 'bank_transfer_instructions', $locale, [
 				'booking_id' => $booking_id,
 				'invoice_number' => $invoice_number,
+				'payment_reference' => $payment_reference,
 				'payment_amount' => number_format_i18n((float) $payment_amount_due, 2),
 				'payment_amount_due' => number_format_i18n((float) $payment_amount_due, 2),
 				'payment_currency' => $currency,
@@ -3067,6 +3114,11 @@ class VSTRB_REST {
 				'date_to' => $date_to,
 			]);
 			$payment_instructions_missing = ($payment_instructions === '');
+			$payment_qr_payload = VSTRB_Payment_QR::payload(
+				$payment_amount_due,
+				$currency,
+				$payment_reference
+			);
 		}
 
 		// Email notifications are sent after payment setup so card payment links can be included.
@@ -3092,6 +3144,7 @@ class VSTRB_REST {
 			'payment_redirect_url' => ($payment_redirect_url !== '' ? $payment_redirect_url : null),
 			'payment_instructions' => ($payment_instructions !== '' ? $payment_instructions : null),
 			'payment_instructions_missing' => $payment_instructions_missing,
+			'payment_qr_payload' => ($payment_qr_payload !== '' ? $payment_qr_payload : null),
 			'payment_error' => ($payment_gateway_error !== '' ? $payment_gateway_error : null),
 		], 201);
 	}

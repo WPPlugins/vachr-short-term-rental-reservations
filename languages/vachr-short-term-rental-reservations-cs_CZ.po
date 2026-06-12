@@ -620,13 +620,17 @@ msgstr ""
 "{{checkin_time}}, {{door_pin}} nebo {{wifi_password}}."
 
 msgid ""
-"Use placeholders such as {{apartment_name}}, {{invoice_number}}, "
-"{{payment_amount}}, {{payment_currency}}, {{door_pin}}, or {{wifi_password}}"
-" inside template text."
+"Bank transfer templates support {{iban}}, {{bank_account}}, "
+"{{account_number}}, {{invoice_number}}, {{variable_symbol}}, "
+"{{payment_reference}}, {{payment_amount}}, {{payment_amount_due}}, and "
+"{{payment_currency}}. Short aliases {{amount}} and {{currency}} are also "
+"available."
 msgstr ""
-"V textu šablon používejte zástupné proměnné jako {{apartment_name}}, "
-"{{invoice_number}}, {{payment_amount}}, {{payment_currency}}, {{door_pin}} "
-"nebo {{wifi_password}}."
+"Šablony pro bankovní převod podporují {{iban}}, {{bank_account}}, "
+"{{account_number}}, {{invoice_number}}, {{variable_symbol}}, "
+"{{payment_reference}}, {{payment_amount}}, {{payment_amount_due}} a "
+"{{payment_currency}}. K dispozici jsou také krátké aliasy {{amount}} a "
+"{{currency}}."
 
 msgid "Open Apartments"
 msgstr "Otevřít apartmány"
@@ -707,15 +711,15 @@ msgid "Template Placeholders"
 msgstr "Zástupné proměnné šablony"
 
 msgid ""
-"Use placeholders in templates and apartment texts as {{placeholder_key}}. "
-"Built-in keys include {{apartment_name}}, {{checkin_time}}, "
-"{{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, "
-"{{guest_name}}, {{date_from}}, and {{date_to}}."
+"Use placeholders as {{placeholder_key}}. Payment keys include {{iban}}, "
+"{{bank_account}}, {{account_number}}, {{invoice_number}}, "
+"{{variable_symbol}}, {{payment_reference}}, {{payment_amount}}, "
+"{{payment_amount_due}}, and {{payment_currency}}."
 msgstr ""
-"V šablonách a textech apartmánu používejte zástupné proměnné jako "
-"{{placeholder_key}}. Vestavěné klíče zahrnují {{apartment_name}}, "
-"{{checkin_time}}, {{checkout_time}}, {{capacity}}, {{site_name}}, "
-"{{booking_id}}, {{guest_name}}, {{date_from}} a {{date_to}}."
+"Používejte zástupné proměnné ve tvaru {{placeholder_key}}. Platební klíče "
+"zahrnují {{iban}}, {{bank_account}}, {{account_number}}, "
+"{{invoice_number}}, {{variable_symbol}}, {{payment_reference}}, "
+"{{payment_amount}}, {{payment_amount_due}} a {{payment_currency}}."
 
 msgid "Template ID"
 msgstr "ID šablony"
@@ -1784,6 +1788,35 @@ msgstr "- vybrat -"
 msgid "Maximum stay is %1$d nights."
 msgstr "Maximální délka pobytu je %1$d nocí."
 
+#. translators: %1$d: maximum number of guests.
+#: includes/shortcodes.php
+msgid "Maximum number of guests is %1$d."
+msgstr "Maximální počet hostů je %1$d."
+
+#: includes/shortcodes.php includes/admin.php
+msgid "Adults"
+msgstr "Dospělí"
+
+#: includes/shortcodes.php includes/admin.php
+msgid "Children"
+msgstr "Děti"
+
+#: includes/shortcodes.php includes/admin.php
+msgid "Select country"
+msgstr "Vyberte zemi"
+
+#: includes/shortcodes.php
+msgid "Select a valid country."
+msgstr "Vyberte platnou zemi."
+
+#: includes/shortcodes.php
+msgid "Search country..."
+msgstr "Vyhledat zemi..."
+
+#: includes/shortcodes.php
+msgid "Search country"
+msgstr "Vyhledat zemi"
+
 #. translators: %d: number of nights
 #: includes/shortcodes.php:676
 msgid "Minimum stay is %1$d nights."
@@ -2045,11 +2078,15 @@ msgid "Bank Transfer Instructions"
 msgstr "Pokyny k bankovnímu převodu"
 
 msgid ""
-"Shown to guests after choosing bank transfer. Supports placeholders such as "
-"{{invoice_number}}, {{payment_amount}}, and {{payment_currency}}."
+"Shown to guests after choosing bank transfer. Use {{iban}}, "
+"{{bank_account}}, or {{account_number}} for the supplier account; "
+"{{payment_amount}} and {{payment_currency}} for the payment; and "
+"{{variable_symbol}} or {{invoice_number}} as the reference."
 msgstr ""
-"Zobrazí se hostům po zvolení bankovního převodu. Podporuje zástupné proměnné"
-" jako {{invoice_number}}, {{payment_amount}} a {{payment_currency}}."
+"Zobrazí se hostům po zvolení bankovního převodu. Pro účet dodavatele použijte "
+"{{iban}}, {{bank_account}} nebo {{account_number}}; pro platbu "
+"{{payment_amount}} a {{payment_currency}}; jako referenci "
+"{{variable_symbol}} nebo {{invoice_number}}."
 
 msgid "Bank Webhook Token"
 msgstr "Token bankovního webhooku"
@@ -4104,8 +4141,16 @@ msgid "Czech Republic"
 msgstr "Česká republika"
 
 #: includes/admin.php
-msgid "Bank account"
-msgstr "Bankovní účet"
+msgid "IBAN"
+msgstr "IBAN"
+
+#: includes/admin.php
+msgid ""
+"Enter the bank account in IBAN format. For a Czech IBAN beginning with CZ, "
+"a QR payment code is shown automatically for CZK payments."
+msgstr ""
+"Zadejte číslo bankovního účtu ve formátu IBAN. U českého IBANu začínajícího "
+"na CZ se pro platby v CZK automaticky zobrazí QR platba."
 
 #: includes/admin.php
 msgid "Supplier Country"
@@ -4724,3 +4769,48 @@ msgstr "Používejte fakturační údaje z registrací hostů a rezervací bez k
 msgid "Learn more about Pro"
 msgstr "Zjistit více o Pro"
 
+#: includes/admin.php
+msgid ""
+"Use {{iban}} for the international account format, {{account_number}} or "
+"{{bank_account}} for the domestic account number, and {{account_country}} "
+"for the two-letter country code."
+msgstr ""
+"Pro mezinárodní formát účtu použijte {{iban}}, pro domácí číslo účtu "
+"{{account_number}} nebo {{bank_account}} a pro dvoupísmenný kód země "
+"{{account_country}}."
+
+#: includes/admin.php
+msgid ""
+"Payment templates also support {{invoice_number}}, {{variable_symbol}}, "
+"{{payment_reference}}, {{payment_amount}}, {{payment_amount_due}}, and "
+"{{payment_currency}}. Short aliases {{amount}} and {{currency}} are "
+"available."
+msgstr ""
+"Platební šablony podporují také {{invoice_number}}, {{variable_symbol}}, "
+"{{payment_reference}}, {{payment_amount}}, {{payment_amount_due}} a "
+"{{payment_currency}}. K dispozici jsou krátké aliasy {{amount}} a "
+"{{currency}}."
+
+#: includes/cpt.php
+msgid ""
+"Use {{iban}} for IBAN, {{account_number}} or {{bank_account}} for the "
+"domestic account number, and {{account_country}} for the country code. "
+"Other payment keys include {{invoice_number}}, {{variable_symbol}}, "
+"{{payment_amount}}, and {{payment_currency}}."
+msgstr ""
+"Pro IBAN použijte {{iban}}, pro domácí číslo účtu {{account_number}} nebo "
+"{{bank_account}} a pro kód země {{account_country}}. Další platební klíče "
+"jsou {{invoice_number}}, {{variable_symbol}}, {{payment_amount}} a "
+"{{payment_currency}}."
+
+#: includes/cpt.php
+msgid ""
+"Shown to guests after choosing bank transfer. Use {{iban}} for IBAN; "
+"{{account_number}} or {{bank_account}} for the domestic account number; "
+"{{account_country}} for the country; and {{variable_symbol}} or "
+"{{invoice_number}} as the reference."
+msgstr ""
+"Zobrazí se hostům po zvolení bankovního převodu. Pro IBAN použijte "
+"{{iban}}, pro domácí číslo účtu {{account_number}} nebo {{bank_account}}, "
+"pro zemi {{account_country}} a jako referenci {{variable_symbol}} nebo "
+"{{invoice_number}}."
