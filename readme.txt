@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.2
-Stable tag: 2.0.12
+Stable tag: 2.0.13
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -409,6 +409,9 @@ Place the generated structured data on the public apartment detail page with:
 Structured data helps search engines understand the accommodation, but Google does not guarantee a rich result. Displaying live prices and availability in Google Vacation Rentals requires a separate Google Hotel Center integration.
 
 == Changelog ==
+
+= 2.0.13 =
+* Fixed an incomplete 2.0.12 package: bundled the previously missing payment QR and country-list files (`includes/payment-qr.php`, `includes/countries.php`, `assets/payment-qr.js`) and the `assets/vendor` libraries (tom-select, qrcodejs) that the plugin requires.
 
 = 2.0.12 =
 * Added an isolated live preview to the Styling administration page.
