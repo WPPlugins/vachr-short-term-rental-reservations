@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.2
-Stable tag: 2.0.11
+Stable tag: 2.0.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -410,7 +410,7 @@ Structured data helps search engines understand the accommodation, but Google do
 
 == Changelog ==
 
-= 2.0.11 =
+= 2.0.12 =
 * Added an isolated live preview to the Styling administration page.
 * Styling changes are now previewed immediately without affecting the published booking calendar or form until they are saved.
 * Added desktop and mobile preview widths.
