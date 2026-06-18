@@ -487,6 +487,27 @@ class VSTRB_Admin {
 		return $invoice_number;
 	}
 
+	public static function issue_invoice_for_booking($booking_id) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+		$booking_id = (int) $booking_id;
+		if ($booking_id <= 0) {
+			return '';
+		}
+
+		$booking = $wpdb->get_row($wpdb->prepare(
+			"SELECT id, total_price, currency FROM {$t['bookings']} WHERE id=%d",
+			$booking_id
+		), ARRAY_A); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		if (!$booking) {
+			return '';
+		}
+
+		$total = isset($booking['total_price']) ? (float) $booking['total_price'] : 0.0;
+		$currency = strtoupper((string) ($booking['currency'] ?? 'EUR'));
+		return self::ensure_offer_invoice_number($booking_id, $total, $currency);
+	}
+
 	private static function booking_service_ids($booking_id) {
 		global $wpdb;
 		$t = VSTRB_DB::tables();
@@ -2209,6 +2230,10 @@ class VSTRB_Admin {
 			}
 			echo '<a href="' . esc_url($editUrl) . '" class="button button-small">' . esc_html($is_imported_row ? __('Edit note', 'vachr-short-term-rental-reservations') : __('Edit', 'vachr-short-term-rental-reservations')) . '</a> ';
 			echo '<a href="' . esc_url($editUrl) . '#vstrb-price-offer" class="button button-small">' . esc_html__('Offer', 'vachr-short-term-rental-reservations') . '</a> ';
+			do_action('vstrb_booking_row_actions', $r, [
+				'invoice_row' => $invoice_row,
+				'payment_row' => $payment_row,
+			]);
 			$registrations_url = admin_url('admin.php?page=vstrb-guests&unit_id=' . (int) $r['unit_id'] . '&booking_id=' . (int) $r['id']);
 			echo '<a href="' . esc_url($registrations_url) . '" class="button button-small" title="' . esc_attr__('View guest registrations', 'vachr-short-term-rental-reservations') . '">' . esc_html_x('R', 'Abbreviation for Registrations button', 'vachr-short-term-rental-reservations') . '</a> ';
 			echo '<a href="' . esc_url($deleteUrl) . '" onclick="return confirm(\''.esc_js(__('Delete this booking?', 'vachr-short-term-rental-reservations')).'\')" class="button button-small button-link-delete" style="color:#a00">' . esc_html__('Delete', 'vachr-short-term-rental-reservations') . '</a>';

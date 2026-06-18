@@ -4815,3 +4815,43 @@ msgstr "Usa datos de facturación de registros de huéspedes y reservas sin copi
 #: includes/admin.php
 msgid "Learn more about Pro"
 msgstr "Más información sobre Pro"
+
+#: includes/admin.php
+msgid "%1$s to %2$s"
+msgstr "%1$s a %2$s"
+
+#: includes/admin.php
+msgid "Adults"
+msgstr "Adultos"
+
+#: includes/admin.php
+msgid "Children"
+msgstr "Niños"
+
+#: includes/admin.php
+msgid "Maximum number of guests is %1$d."
+msgstr "El número máximo de huéspedes es %1$d."
+
+#: includes/admin.php
+msgid "Search country"
+msgstr "Buscar país"
+
+#: includes/admin.php
+msgid "Search country..."
+msgstr "Buscar país..."
+
+#: includes/admin.php
+msgid "Select a valid country."
+msgstr "Seleccione un país válido."
+
+#: includes/admin.php
+msgid "Select country"
+msgstr "Seleccionar país"
+
+#: includes/admin.php
+msgid "Staff Notification Emails"
+msgstr "Correos electrónicos de notificación del personal"
+
+#: includes/admin.php
+msgid "cleaner@example.com"
+msgstr "limpiador@example.com"

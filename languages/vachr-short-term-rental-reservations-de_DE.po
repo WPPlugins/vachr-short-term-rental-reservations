@@ -4805,3 +4805,47 @@ msgstr "Nutzen Sie Rechnungsdaten aus Gästeregistrierungen und Buchungen, ohne 
 #: includes/admin.php
 msgid "Learn more about Pro"
 msgstr "Mehr über Pro erfahren"
+
+#: includes/admin.php
+msgid "%1$s to %2$s"
+msgstr "%1$s bis %2$s"
+
+#: includes/admin.php
+msgid "Adults"
+msgstr "Erwachsene"
+
+#: includes/admin.php
+msgid "Children"
+msgstr "Kinder"
+
+#: includes/admin.php
+msgid "Guests"
+msgstr "Gäste"
+
+#: includes/admin.php
+msgid "Maximum number of guests is %1$d."
+msgstr "Die maximale Anzahl der Gäste ist %1$d."
+
+#: includes/admin.php
+msgid "Search country"
+msgstr "Land suchen"
+
+#: includes/admin.php
+msgid "Search country..."
+msgstr "Land suchen..."
+
+#: includes/admin.php
+msgid "Select a valid country."
+msgstr "Wählen Sie ein gültiges Land."
+
+#: includes/admin.php
+msgid "Select country"
+msgstr "Land auswählen"
+
+#: includes/admin.php
+msgid "Staff Notification Emails"
+msgstr "Benachrichtigungse-Mails des Personals"
+
+#: includes/admin.php
+msgid "cleaner@example.com"
+msgstr "hausmeister@example.com"

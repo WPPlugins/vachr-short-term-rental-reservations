@@ -4784,3 +4784,43 @@ msgstr "Используйте платежные данные из регист
 #: includes/admin.php
 msgid "Learn more about Pro"
 msgstr "Подробнее о Pro"
+
+#: includes/admin.php
+msgid "%1$s to %2$s"
+msgstr "%1$s до %2$s"
+
+#: includes/admin.php
+msgid "Adults"
+msgstr "Взрослые"
+
+#: includes/admin.php
+msgid "Children"
+msgstr "Дети"
+
+#: includes/admin.php
+msgid "Maximum number of guests is %1$d."
+msgstr "Максимальное количество гостей - %1$d."
+
+#: includes/admin.php
+msgid "Search country"
+msgstr "Поиск страны"
+
+#: includes/admin.php
+msgid "Search country..."
+msgstr "Поиск страны..."
+
+#: includes/admin.php
+msgid "Select a valid country."
+msgstr "Выберите действительную страну."
+
+#: includes/admin.php
+msgid "Select country"
+msgstr "Выберите страну"
+
+#: includes/admin.php
+msgid "Staff Notification Emails"
+msgstr "Письма с уведомлениями сотрудников"
+
+#: includes/admin.php
+msgid "cleaner@example.com"
+msgstr "уборщик@example.com"

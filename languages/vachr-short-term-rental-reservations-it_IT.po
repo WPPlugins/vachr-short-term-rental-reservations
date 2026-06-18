@@ -4798,3 +4798,43 @@ msgstr "Usa i dati di fatturazione da registrazioni ospiti e prenotazioni senza 
 #: includes/admin.php
 msgid "Learn more about Pro"
 msgstr "Scopri di più su Pro"
+
+#: includes/admin.php
+msgid "%1$s to %2$s"
+msgstr "%1$s fino a %2$s"
+
+#: includes/admin.php
+msgid "Adults"
+msgstr "Adulti"
+
+#: includes/admin.php
+msgid "Children"
+msgstr "Bambini"
+
+#: includes/admin.php
+msgid "Maximum number of guests is %1$d."
+msgstr "Il numero massimo di ospiti è %1$d."
+
+#: includes/admin.php
+msgid "Search country"
+msgstr "Cercare un paese"
+
+#: includes/admin.php
+msgid "Search country..."
+msgstr "Cercare un paese..."
+
+#: includes/admin.php
+msgid "Select a valid country."
+msgstr "Selezionare un paese valido."
+
+#: includes/admin.php
+msgid "Select country"
+msgstr "Selezionare un paese"
+
+#: includes/admin.php
+msgid "Staff Notification Emails"
+msgstr "E-mail di notifica del personale"
+
+#: includes/admin.php
+msgid "cleaner@example.com"
+msgstr "addetto_pulizie@example.com"

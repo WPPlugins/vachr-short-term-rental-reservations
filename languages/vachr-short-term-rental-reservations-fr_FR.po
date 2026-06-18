@@ -4819,3 +4819,47 @@ msgstr "Utilisez les informations de facturation issues des inscriptions voyageu
 #: includes/admin.php
 msgid "Learn more about Pro"
 msgstr "En savoir plus sur Pro"
+
+#: includes/admin.php
+msgid "%1$s to %2$s"
+msgstr "%1$s à %2$s"
+
+#: includes/admin.php
+msgid "Adults"
+msgstr "Adultes"
+
+#: includes/admin.php
+msgid "Children"
+msgstr "Enfants"
+
+#: includes/admin.php
+msgid "Guests"
+msgstr "Voyageurs"
+
+#: includes/admin.php
+msgid "Maximum number of guests is %1$d."
+msgstr "Le nombre maximum de voyageurs est %1$d."
+
+#: includes/admin.php
+msgid "Search country"
+msgstr "Rechercher un pays"
+
+#: includes/admin.php
+msgid "Search country..."
+msgstr "Rechercher un pays..."
+
+#: includes/admin.php
+msgid "Select a valid country."
+msgstr "Sélectionnez un pays valide."
+
+#: includes/admin.php
+msgid "Select country"
+msgstr "Sélectionner un pays"
+
+#: includes/admin.php
+msgid "Staff Notification Emails"
+msgstr "E-mails de notification du personnel"
+
+#: includes/admin.php
+msgid "cleaner@example.com"
+msgstr "nettoyant@example.com"

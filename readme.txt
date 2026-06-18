@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.2
-Stable tag: 2.0.13
+Stable tag: 2.0.15
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -410,8 +410,13 @@ Structured data helps search engines understand the accommodation, but Google do
 
 == Changelog ==
 
-= 2.0.13 =
+= 2.0.15 =
+* Added an admin extension hook for booking row actions so Pro modules can add booking-specific invoice actions.
+* Added a public admin helper for issuing an invoice for an existing booking through the invoicing workflow.
+
+= 2.0.14 =
 * Fixed an incomplete 2.0.12 package: bundled the previously missing payment QR and country-list files (`includes/payment-qr.php`, `includes/countries.php`, `assets/payment-qr.js`) and the `assets/vendor` libraries (tom-select, qrcodejs) that the plugin requires.
+* Added translations
 
 = 2.0.12 =
 * Added an isolated live preview to the Styling administration page.

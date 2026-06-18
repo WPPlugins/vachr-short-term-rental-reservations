@@ -4772,3 +4772,43 @@ msgstr "Korzystaj z danych rozliczeniowych z rejestracji gości i rezerwacji bez
 #: includes/admin.php
 msgid "Learn more about Pro"
 msgstr "Dowiedz się więcej o Pro"
+
+#: includes/admin.php
+msgid "%1$s to %2$s"
+msgstr "%1$s do %2$s"
+
+#: includes/admin.php
+msgid "Adults"
+msgstr "Dorośli"
+
+#: includes/admin.php
+msgid "Children"
+msgstr "Dzieci"
+
+#: includes/admin.php
+msgid "Maximum number of guests is %1$d."
+msgstr "Maksymalna liczba gości to %1$d."
+
+#: includes/admin.php
+msgid "Search country"
+msgstr "Szukaj kraju"
+
+#: includes/admin.php
+msgid "Search country..."
+msgstr "Szukaj kraju..."
+
+#: includes/admin.php
+msgid "Select a valid country."
+msgstr "Wybierz ważny kraj."
+
+#: includes/admin.php
+msgid "Select country"
+msgstr "Wybierz kraj"
+
+#: includes/admin.php
+msgid "Staff Notification Emails"
+msgstr "Wiadomości e-mail z powiadomieniami pracowników"
+
+#: includes/admin.php
+msgid "cleaner@example.com"
+msgstr "sprzataczka@example.com"

@@ -4538,3 +4538,43 @@ msgstr "直接使用客人登记和预订中的账单详情，无需在工具之
 #: includes/admin.php
 msgid "Learn more about Pro"
 msgstr "了解更多 Pro 信息"
+
+#: includes/admin.php
+msgid "%1$s to %2$s"
+msgstr "%1$s至%2$s"
+
+#: includes/admin.php
+msgid "Adults"
+msgstr "成人"
+
+#: includes/admin.php
+msgid "Children"
+msgstr "儿童"
+
+#: includes/admin.php
+msgid "Maximum number of guests is %1$d."
+msgstr "最多客人数为%1$d。"
+
+#: includes/admin.php
+msgid "Search country"
+msgstr "搜索国家"
+
+#: includes/admin.php
+msgid "Search country..."
+msgstr "搜索国家..."
+
+#: includes/admin.php
+msgid "Select a valid country."
+msgstr "选择有效国家。"
+
+#: includes/admin.php
+msgid "Select country"
+msgstr "选择国家"
+
+#: includes/admin.php
+msgid "Staff Notification Emails"
+msgstr "员工通知电子邮件"
+
+#: includes/admin.php
+msgid "cleaner@example.com"
+msgstr "清洁员@example.com"

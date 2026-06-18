@@ -4769,3 +4769,43 @@ msgstr "Gebruik factuurgegevens uit gastregistraties en boekingen zonder gegeven
 #: includes/admin.php
 msgid "Learn more about Pro"
 msgstr "Meer informatie over Pro"
+
+#: includes/admin.php
+msgid "%1$s to %2$s"
+msgstr "%1$s tot %2$s"
+
+#: includes/admin.php
+msgid "Adults"
+msgstr "Volwassenen"
+
+#: includes/admin.php
+msgid "Children"
+msgstr "Kinderen"
+
+#: includes/admin.php
+msgid "Maximum number of guests is %1$d."
+msgstr "Het maximale aantal gasten is %1$d."
+
+#: includes/admin.php
+msgid "Search country"
+msgstr "Land zoeken"
+
+#: includes/admin.php
+msgid "Search country..."
+msgstr "Land zoeken..."
+
+#: includes/admin.php
+msgid "Select a valid country."
+msgstr "Selecteer een geldig land."
+
+#: includes/admin.php
+msgid "Select country"
+msgstr "Land selecteren"
+
+#: includes/admin.php
+msgid "Staff Notification Emails"
+msgstr "E-mails voor personeelsmeldingen"
+
+#: includes/admin.php
+msgid "cleaner@example.com"
+msgstr "schoonmaker@example.com"
