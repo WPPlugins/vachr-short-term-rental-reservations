@@ -84,15 +84,21 @@ class VSTRB_iCal {
 
 		$unit_id = (int)$req->get_param('unit_id');
 		$token = sanitize_text_field($req->get_param('token'));
+		$direct_only = self::is_direct_only_export($req);
 
 		if (!VSTRB_DB::unit_exists($unit_id)) return new WP_REST_Response('unit_not_found', 404);
 
 		$saved = get_post_meta($unit_id, '_vstrb_ical_token', true);
 		if (!$saved || !hash_equals($saved, $token)) return new WP_REST_Response('forbidden', 403);
 
+		$where = "unit_id=%d AND status IN ('pending','confirmed','blocked')";
+		if ($direct_only) {
+			$where .= " AND (source IS NULL OR LEFT(source, 5) <> 'ical_')";
+		}
+
 		$rows = $wpdb->get_results($wpdb->prepare(
 			"SELECT id, date_from, date_to, status, source FROM {$t['bookings']}
-			 WHERE unit_id=%d AND status IN ('pending','confirmed','blocked')",
+			 WHERE {$where}",
 			$unit_id
 		), ARRAY_A); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom table query.
 
@@ -124,7 +130,25 @@ class VSTRB_iCal {
 				'Content-Type' => 'text/calendar; charset=UTF-8',
 				'Content-Disposition' => 'inline; filename="unit-' . $unit_id . '.ics"',
 			]);
+	}
+
+	private static function is_direct_only_export($req) {
+		if (!($req instanceof WP_REST_Request)) {
+			return false;
 		}
+
+		$route = (string) $req->get_route();
+		if (strpos($route, '/vstrb/v1/ical/export/direct') === 0) {
+			return true;
+		}
+
+		$scope = strtolower(sanitize_text_field((string) $req->get_param('scope')));
+		if (in_array($scope, ['direct', 'internal', 'local'], true)) {
+			return true;
+		}
+
+		return (bool) rest_sanitize_boolean($req->get_param('direct_only'));
+	}
 
 	private static function escape($s) {
 		$s = (string)$s;

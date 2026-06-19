@@ -5391,11 +5391,15 @@ class VSTRB_Admin {
 			update_post_meta($unit_id, '_vstrb_ical_token', $token);
 		}
 		$export_url = rest_url("vstrb/v1/ical/export/{$unit_id}/{$token}.ics");
+		$direct_export_url = rest_url("vstrb/v1/ical/export/direct/{$unit_id}/{$token}.ics");
 
 		echo '<div style="background:#fff;padding:15px;border:1px solid #ccd0d4;margin:20px 0;max-width:800px">';
 		echo '<h2>' . esc_html__('iCal Export Link', 'vachr-short-term-rental-reservations') . '</h2>';
 		echo '<p>' . esc_html__('Use this link to sync THIS apartment to other channels (Airbnb, Booking.com, etc):', 'vachr-short-term-rental-reservations') . '</p>';
+		echo '<p><strong>' . esc_html__('All reservations, including imported iCal blocks', 'vachr-short-term-rental-reservations') . '</strong></p>';
 		echo '<p><input style="width:100%;font-family:monospace;background:#f9f9f9" readonly value="'.esc_attr($export_url).'" onclick="this.select()" /></p>';
+		echo '<p><strong>' . esc_html__('Direct booking-system reservations only', 'vachr-short-term-rental-reservations') . '</strong></p>';
+		echo '<p><input style="width:100%;font-family:monospace;background:#f9f9f9" readonly value="'.esc_attr($direct_export_url).'" onclick="this.select()" /></p>';
 		echo '</div>';
 
 		// Delete action

@@ -1004,9 +1004,13 @@ class VSTRB_CPT {
 			update_post_meta($post->ID, '_vstrb_ical_token', $token);
 		}
 		$export_url = rest_url("vstrb/v1/ical/export/{$post->ID}/{$token}.ics");
+		$direct_export_url = rest_url("vstrb/v1/ical/export/direct/{$post->ID}/{$token}.ics");
 
 		echo '<p><strong>'.esc_html__('iCal Export URL', 'vachr-short-term-rental-reservations').'</strong></p>';
+		echo '<p><strong>'.esc_html__('All reservations, including imported iCal blocks', 'vachr-short-term-rental-reservations').'</strong></p>';
 		echo '<p><input style="width:100%" readonly value="'.esc_attr($export_url).'" /></p>';
+		echo '<p><strong>'.esc_html__('Direct booking-system reservations only', 'vachr-short-term-rental-reservations').'</strong></p>';
+		echo '<p><input style="width:100%" readonly value="'.esc_attr($direct_export_url).'" /></p>';
 		echo '<p style="color:#666">'.esc_html__('Paste this URL into Airbnb/Booking as a calendar import.', 'vachr-short-term-rental-reservations').'</p>';
 		echo '<p><a class="button button-secondary" href="'.esc_url(admin_url('admin.php?page=vstrb-ical&unit_id='.$post->ID)).'">'.esc_html__('Configure Imports', 'vachr-short-term-rental-reservations').'</a></p>';
 	}

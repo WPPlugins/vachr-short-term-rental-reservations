@@ -1385,6 +1385,12 @@ class VSTRB_REST {
 			'permission_callback' => '__return_true',
 		]);
 
+		register_rest_route('vstrb/v1', '/ical/export/direct/(?P<unit_id>\d+)/(?P<token>[a-zA-Z0-9]+)\.ics', [
+			'methods' => 'GET',
+			'callback' => ['VSTRB_iCal', 'export'],
+			'permission_callback' => '__return_true',
+		]);
+
 		register_rest_route('vstrb/v1', '/contact-fields', [
 			'methods' => 'GET',
 			'callback' => [__CLASS__, 'contact_fields'],
