@@ -4,7 +4,7 @@ Tags: booking, rental, calendar, ical, reservation
 Requires at least: 5.0
 Tested up to: 7.0
 Requires PHP: 7.2
-Stable tag: 2.0.16
+Stable tag: 2.0.17
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -409,6 +409,10 @@ Place the generated structured data on the public apartment detail page with:
 Structured data helps search engines understand the accommodation, but Google does not guarantee a rich result. Displaying live prices and availability in Google Vacation Rentals requires a separate Google Hotel Center integration.
 
 == Changelog ==
+
+= 2.0.17 =
+* Fixed iCal import safety so HTTP errors, invalid calendar responses, or empty parsed feeds do not remove existing imported reservations.
+* Changed iCal cancellation cleanup to mark missing imported reservations as cancelled first, then permanently delete only old unlinked cancelled records after a retention period.
 
 = 2.0.16 =
 * Added a separate iCal export URL for direct booking-system reservations only, excluding imported external iCal blocks.

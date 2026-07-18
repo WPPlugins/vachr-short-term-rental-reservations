@@ -5413,7 +5413,7 @@ class VSTRB_Admin {
 			), ARRAY_A); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table query.
 			$deleted_feed = $wpdb->delete($t['ical_feeds'], ['id' => $id, 'unit_id' => $unit_id]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
 			if ($deleted_feed) {
-				$removed_future_blocks = 0;
+				$changed_future_blocks = 0;
 				$provider = isset($feed['provider']) ? sanitize_text_field((string) $feed['provider']) : '';
 				if ($provider !== '') {
 					$remaining_provider_feeds = (int) $wpdb->get_var($wpdb->prepare(
@@ -5422,15 +5422,15 @@ class VSTRB_Admin {
 						$provider
 					)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom table query.
 					if ($remaining_provider_feeds === 0) {
-						$removed_future_blocks = VSTRB_iCal::cleanup_future_blocks_for_provider($unit_id, $provider);
+						$changed_future_blocks = VSTRB_iCal::cleanup_future_blocks_for_provider($unit_id, $provider);
 					}
 				}
 
-				if ($removed_future_blocks > 0) {
+				if ($changed_future_blocks > 0) {
 					echo '<div class="notice notice-success"><p>' . esc_html(sprintf(
-						/* translators: %d: number of removed future iCal blocks */
-						__('iCal feed deleted. Removed future imported blocks: %d', 'vachr-short-term-rental-reservations'),
-						(int) $removed_future_blocks
+						/* translators: %d: number of cancelled or removed future iCal blocks */
+						__('iCal feed deleted. Cancelled or removed future imported blocks: %d', 'vachr-short-term-rental-reservations'),
+						(int) $changed_future_blocks
 					)) . '</p></div>';
 				} else {
 					echo '<div class="notice notice-success"><p>' . esc_html__('iCal feed deleted.', 'vachr-short-term-rental-reservations') . '</p></div>';

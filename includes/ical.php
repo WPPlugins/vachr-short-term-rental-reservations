@@ -10,6 +10,9 @@ if (!defined('ABSPATH')) exit;
 class VSTRB_iCal {
 	// iCal sync relies on custom table queries and transactions by design.
 	// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+	const CANCELLED_META_KEY = '_vstrb_ical_cancelled_at';
+	const CANCELLED_PURGE_DAYS = 14;
+
 	public static function detect_provider($url) {
 		$url = strtolower($url);
 		// Airbnb - supports multiple country domains
@@ -201,9 +204,17 @@ class VSTRB_iCal {
 				$wpdb->update($t['ical_feeds'], ['last_error'=>$res->get_error_message(), 'last_import_at'=>current_time('mysql')], ['id'=>$f['id']]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
 				continue;
 			}
+			$response_code = (int) wp_remote_retrieve_response_code($res);
+			if ($response_code < 200 || $response_code >= 300) {
+				$wpdb->update($t['ical_feeds'], ['last_error'=>sprintf('iCal source returned HTTP %d.', $response_code), 'last_import_at'=>current_time('mysql')], ['id'=>$f['id']]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+				continue;
+			}
 			$body = wp_remote_retrieve_body($res);
 			try {
 				$events = self::parse_ics_events($body);
+				if (empty($events)) {
+					throw new Exception('No valid iCal events found; cleanup skipped to protect existing reservations.');
+				}
 				$n = self::upsert_blocks_from_events($unit_id, $events, $provider);
 				$imported += $n;
 				$wpdb->update($t['ical_feeds'], ['last_error'=>null, 'last_import_at'=>current_time('mysql')], ['id'=>$f['id']]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
@@ -248,6 +259,28 @@ class VSTRB_iCal {
 			return 0;
 		}
 
+		$deleted_services = $wpdb->query(
+			$wpdb->prepare(
+				"DELETE FROM {$t['booking_services']} WHERE booking_id IN ({$id_placeholders})", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+				...$ids
+			)
+		); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+		if ($deleted_services === false) {
+			$wpdb->query('ROLLBACK'); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table transaction.
+			return 0;
+		}
+
+		$deleted_meta = $wpdb->query(
+			$wpdb->prepare(
+				"DELETE FROM {$t['booking_meta']} WHERE booking_id IN ({$id_placeholders})", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+				...$ids
+			)
+		); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+		if ($deleted_meta === false) {
+			$wpdb->query('ROLLBACK'); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table transaction.
+			return 0;
+		}
+
 		$deleted_bookings = $wpdb->query(
 			$wpdb->prepare(
 				"DELETE FROM {$t['bookings']} WHERE unit_id=%d AND id IN ({$id_placeholders})", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
@@ -268,6 +301,88 @@ class VSTRB_iCal {
 		return (int) $deleted_bookings;
 	}
 
+	private static function upsert_booking_meta($booking_id, $meta_key, $meta_value) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+
+		$booking_id = (int) $booking_id;
+		$meta_key = sanitize_key((string) $meta_key);
+		if ($booking_id <= 0 || $meta_key === '') {
+			return false;
+		}
+
+		$existing_id = (int) $wpdb->get_var($wpdb->prepare(
+			"SELECT id FROM {$t['booking_meta']} WHERE booking_id=%d AND meta_key=%s ORDER BY id DESC LIMIT 1",
+			$booking_id,
+			$meta_key
+		)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+
+		if ($existing_id > 0) {
+			return false !== $wpdb->update(
+				$t['booking_meta'],
+				['meta_value' => (string) $meta_value],
+				['id' => $existing_id]
+			); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+		}
+
+		return false !== $wpdb->insert(
+			$t['booking_meta'],
+			[
+				'booking_id' => $booking_id,
+				'meta_key' => $meta_key,
+				'meta_value' => (string) $meta_value,
+			]
+		); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+	}
+
+	private static function delete_booking_meta($booking_id, $meta_key) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+
+		$booking_id = (int) $booking_id;
+		$meta_key = sanitize_key((string) $meta_key);
+		if ($booking_id <= 0 || $meta_key === '') {
+			return false;
+		}
+
+		return false !== $wpdb->delete(
+			$t['booking_meta'],
+			[
+				'booking_id' => $booking_id,
+				'meta_key' => $meta_key,
+			]
+		); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+	}
+
+	private static function lock_booking_days($unit_id, $booking_id, $date_from, $date_to) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+
+		$unit_id = (int) $unit_id;
+		$booking_id = (int) $booking_id;
+		if ($unit_id <= 0 || $booking_id <= 0 || strtotime($date_to) <= strtotime($date_from)) {
+			return false;
+		}
+
+		$d1 = new DateTime($date_from);
+		$d2 = new DateTime($date_to);
+		while ($d1 < $d2) {
+			$day = $d1->format('Y-m-d');
+			$ins = $wpdb->query($wpdb->prepare(
+				"INSERT IGNORE INTO {$t['booking_days']} (unit_id, day, booking_id) VALUES (%d, %s, %d)",
+				$unit_id,
+				$day,
+				$booking_id
+			)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+			if ($ins !== 1) {
+				return false;
+			}
+			$d1->modify('+1 day');
+		}
+
+		return true;
+	}
+
 	private static function should_skip_import_event($event, $provider, $external_booking_id = null) {
 		$provider = self::normalize_provider((string) $provider);
 		$summary = strtolower(trim((string) ($event['summary'] ?? '')));
@@ -282,6 +397,76 @@ class VSTRB_iCal {
 		}
 
 		return false;
+	}
+
+	private static function has_external_links($booking_id) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+
+		$booking_id = (int) $booking_id;
+		if ($booking_id <= 0) {
+			return true;
+		}
+
+		$linked_counts = [
+			(int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$t['guest_registrations']} WHERE booking_id=%d", $booking_id)),
+			(int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$t['invoices']} WHERE booking_id=%d", $booking_id)),
+			(int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$t['payments']} WHERE booking_id=%d", $booking_id)),
+			(int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM {$t['booking_services']} WHERE booking_id=%d", $booking_id)),
+		]; // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table queries.
+
+		foreach ($linked_counts as $count) {
+			if ($count > 0) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private static function purge_old_unlinked_cancelled_blocks($unit_id, array $sources) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+
+		$unit_id = (int) $unit_id;
+		$sources = array_values(array_unique(array_filter(array_map(static function($source) {
+			$source = sanitize_text_field((string) $source);
+			return $source !== '' ? $source : null;
+		}, $sources))));
+		if ($unit_id <= 0 || empty($sources)) {
+			return 0;
+		}
+
+		$cutoff = date('Y-m-d H:i:s', current_time('timestamp') - (self::CANCELLED_PURGE_DAYS * DAY_IN_SECONDS));
+		$source_placeholders = implode(', ', array_fill(0, count($sources), '%s'));
+		$params = array_merge([$unit_id], $sources, [self::CANCELLED_META_KEY, $cutoff]);
+
+		$rows = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT b.id
+				 FROM {$t['bookings']} b
+				 INNER JOIN {$t['booking_meta']} m ON m.booking_id = b.id
+				 WHERE b.unit_id=%d
+				   AND b.source IN ({$source_placeholders})
+				   AND b.status='cancelled'
+				   AND m.meta_key=%s
+				   AND m.meta_value <= %s",
+				...$params
+			)
+		); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+		if (!is_array($rows) || empty($rows)) {
+			return 0;
+		}
+
+		$ids_to_delete = [];
+		foreach ($rows as $row) {
+			$booking_id = (int) ($row->id ?? 0);
+			if ($booking_id > 0 && !self::has_external_links($booking_id)) {
+				$ids_to_delete[] = $booking_id;
+			}
+		}
+
+		return self::delete_blocks_by_ids($unit_id, $ids_to_delete);
 	}
 
 	private static function cleanup_future_blocks_for_sources($unit_id, array $sources, $keep_booking_ids = [], $send_cancellation_notifications = false) {
@@ -319,33 +504,67 @@ class VSTRB_iCal {
 		}
 
 		$cache_key = 'vstrb_cleanup_rows_' . md5(wp_json_encode(array($unit_id, $sources, $today, $keep_ids)));
-		$rows_to_delete = wp_cache_get($cache_key, 'vstrb_ical');
-		if (false === $rows_to_delete) {
-			$rows_to_delete = $wpdb->get_results($wpdb->prepare($sql, ...$params)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
-			if (!is_array($rows_to_delete)) {
-				$rows_to_delete = array();
+		$rows_to_cancel = wp_cache_get($cache_key, 'vstrb_ical');
+		if (false === $rows_to_cancel) {
+			$rows_to_cancel = $wpdb->get_results($wpdb->prepare($sql, ...$params)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+			if (!is_array($rows_to_cancel)) {
+				$rows_to_cancel = array();
 			}
-			wp_cache_set($cache_key, $rows_to_delete, 'vstrb_ical', 300);
+			wp_cache_set($cache_key, $rows_to_cancel, 'vstrb_ical', 300);
 		}
-		$ids_to_delete = array_values(array_unique(array_filter(array_map(static function($row) {
+		$ids_to_cancel = array_values(array_unique(array_filter(array_map(static function($row) {
 			return (int) ($row->id ?? 0);
-		}, $rows_to_delete), static function($id) {
+		}, $rows_to_cancel), static function($id) {
 			return $id > 0;
 		})));
-		if (empty($ids_to_delete)) {
-			return 0;
-		}
 
-		$deleted = self::delete_blocks_by_ids($unit_id, $ids_to_delete);
-		if ($deleted > 0) {
+		$cancelled = 0;
+		if (!empty($ids_to_cancel)) {
+			$id_placeholders = implode(', ', array_fill(0, count($ids_to_cancel), '%d'));
+			$wpdb->query('START TRANSACTION'); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table transaction.
+			$deleted_days = $wpdb->query(
+				$wpdb->prepare(
+					"DELETE FROM {$t['booking_days']} WHERE booking_id IN ({$id_placeholders})", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+					...$ids_to_cancel
+				)
+			); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+			if ($deleted_days === false) {
+				$wpdb->query('ROLLBACK'); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table transaction.
+				return 0;
+			}
+
+			$cancelled_result = $wpdb->query(
+				$wpdb->prepare(
+					"UPDATE {$t['bookings']} SET status='cancelled' WHERE unit_id=%d AND id IN ({$id_placeholders}) AND status='blocked'", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+					...array_merge([$unit_id], $ids_to_cancel)
+				)
+			); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+			if ($cancelled_result === false) {
+				$wpdb->query('ROLLBACK'); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table transaction.
+				return 0;
+			}
+			$cancelled = (int) $cancelled_result;
+
+			$wpdb->query('COMMIT'); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table transaction.
+
+			$cancelled_at = current_time('mysql');
+			foreach ($ids_to_cancel as $booking_id) {
+				self::upsert_booking_meta($booking_id, self::CANCELLED_META_KEY, $cancelled_at);
+			}
 			wp_cache_delete($cache_key, 'vstrb_ical');
 			if ($send_cancellation_notifications && class_exists('VSTRB_Emails')) {
-				foreach ($rows_to_delete as $booking) {
+				foreach ($rows_to_cancel as $booking) {
 					VSTRB_Emails::notify_ical_booking_cancelled($booking);
 				}
 			}
 		}
-		return $deleted;
+
+		$purged = self::purge_old_unlinked_cancelled_blocks($unit_id, $sources);
+		if ($cancelled > 0 || $purged > 0) {
+			self::invalidate_calendar_cache($unit_id);
+		}
+
+		return $cancelled + $purged;
 	}
 
 	public static function cleanup_future_blocks_for_provider($unit_id, $provider, $keep_booking_ids = [], $send_cancellation_notifications = false) {
@@ -379,6 +598,11 @@ class VSTRB_iCal {
 	}
 
 	public static function parse_ics_events($ics) {
+		$ics = (string) $ics;
+		if (stripos($ics, 'BEGIN:VCALENDAR') === false || stripos($ics, 'END:VCALENDAR') === false) {
+			throw new Exception('Invalid iCal response received; cleanup skipped.');
+		}
+
 		// Enhanced iCal parser: reads DTSTART/DTEND/UID/SUMMARY/DESCRIPTION per VEVENT
 		$ics = str_replace("\r\n", "\n", $ics);
 		$lines = explode("\n", $ics);
@@ -548,6 +772,10 @@ class VSTRB_iCal {
 		// - Create "blocked" bookings for each event if not exists with same date_from/date_to/source
 		// - Keep historical iCal blocks, but remove stale future ones that disappeared from feed
 		// - Store iCal metadata (UID, summary, description, external booking ID)
+		if (empty($events)) {
+			return 0;
+		}
+
 		global $wpdb;
 		$t = VSTRB_DB::tables();
 		$count = 0;
@@ -571,9 +799,9 @@ class VSTRB_iCal {
 			$source_placeholders = implode(', ', array_fill(0, count($source_aliases), '%s'));
 			$existing_uid_rows = $wpdb->get_results(
 				$wpdb->prepare(
-					"SELECT id, ical_uid, date_from, date_to
+					"SELECT id, ical_uid, date_from, date_to, status
 					 FROM {$t['bookings']}
-					 WHERE unit_id=%d AND source IN ({$source_placeholders}) AND status='blocked' AND ical_uid IN ({$uid_placeholders})", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+					 WHERE unit_id=%d AND source IN ({$source_placeholders}) AND status IN ('blocked','cancelled') AND ical_uid IN ({$uid_placeholders})", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 					...array_merge(array((int) $unit_id), $source_aliases, $all_uids)
 				),
 				ARRAY_A
@@ -584,15 +812,16 @@ class VSTRB_iCal {
 				$existing_block_by_id[$eid] = [
 					'date_from' => (string) $eur['date_from'],
 					'date_to' => (string) $eur['date_to'],
+					'status' => (string) $eur['status'],
 				];
 			}
 		}
 
 		$existing_block_rows = $wpdb->get_results(
 			$wpdb->prepare(
-				 "SELECT id, date_from, date_to
+				 "SELECT id, date_from, date_to, status
 				 FROM {$t['bookings']}
-				 WHERE unit_id=%d AND source IN (" . implode(', ', array_fill(0, count($source_aliases), '%s')) . ") AND status='blocked'", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+				 WHERE unit_id=%d AND source IN (" . implode(', ', array_fill(0, count($source_aliases), '%s')) . ") AND status IN ('blocked','cancelled')", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
 				...array_merge([(int) $unit_id], $source_aliases)
 			),
 			ARRAY_A
@@ -604,6 +833,7 @@ class VSTRB_iCal {
 				$existing_block_by_id[$eid] = [
 					'date_from' => (string) $ebr['date_from'],
 					'date_to' => (string) $ebr['date_to'],
+					'status' => (string) $ebr['status'],
 				];
 			}
 		}
@@ -638,19 +868,34 @@ class VSTRB_iCal {
 					&& $current['date_to'] === $dt;
 
 				if ($is_range_same) {
-					$wpdb->update($t['bookings'], [
+					$was_cancelled = isset($current['status']) && $current['status'] === 'cancelled';
+					$wpdb->query('START TRANSACTION'); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table transaction.
+					$updated = $wpdb->update($t['bookings'], [
+						'status' => 'blocked',
 						'source' => $source,
 						'ical_uid' => $ical_uid,
 						'ical_summary' => $ical_summary,
 						'ical_description' => $ical_description,
 						'external_booking_id' => $external_booking_id,
 					], ['id' => $exists]); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+					if ($updated === false) {
+						$wpdb->query('ROLLBACK'); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table transaction.
+						continue;
+					}
+					if ($was_cancelled && !self::lock_booking_days($unit_id, $exists, $df, $dt)) {
+						$wpdb->query('ROLLBACK'); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table transaction.
+						continue;
+					}
+					$wpdb->query('COMMIT'); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table transaction.
+					self::delete_booking_meta($exists, self::CANCELLED_META_KEY);
+					$existing_block_by_id[$exists]['status'] = 'blocked';
 					$seen_booking_ids[$exists] = true;
 					continue;
 				}
 
 				$wpdb->query('START TRANSACTION'); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table transaction.
 				$updated = $wpdb->update($t['bookings'], [
+					'status' => 'blocked',
 					'date_from' => $df,
 					'date_to' => $dt,
 					'source' => $source,
@@ -688,6 +933,7 @@ class VSTRB_iCal {
 				}
 
 				$wpdb->query('COMMIT'); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table transaction.
+				self::delete_booking_meta($exists, self::CANCELLED_META_KEY);
 				if ($current) {
 					unset($existing_by_range[$current['date_from'] . '|' . $current['date_to']]);
 				}
@@ -695,6 +941,7 @@ class VSTRB_iCal {
 				$existing_block_by_id[$exists] = [
 					'date_from' => $df,
 					'date_to' => $dt,
+					'status' => 'blocked',
 				];
 				$seen_booking_ids[$exists] = true;
 				$count++;

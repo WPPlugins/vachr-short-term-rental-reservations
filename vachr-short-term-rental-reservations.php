@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Vachr Short-Term Rental Reservations
  * Description: A professional short-term rental booking engine for WordPress. Includes advanced seasonal pricing (Summer, Winter, Holidays), dynamic discounts, and multi-currency support. Sync effortlessly with Airbnb, Booking.com, and more via two-way iCal integration. Features a responsive frontend calendar, customizable contact fields, additional services (cleaning, parking, etc.), and automated email notifications. Lightweight, collision-protected, and fully translatable.
- * Version: 2.0.16
+ * Version: 2.0.17
  * Author: Radomir Vachr
  * Author URI: https://vachr.cz
  * License: GPLv2 or later
@@ -23,7 +23,7 @@
 
 if (!defined('ABSPATH')) exit;
 
-define('VSTRB_VERSION', '2.0.16');
+define('VSTRB_VERSION', '2.0.17');
 define('VSTRB_PLUGIN_FILE', __FILE__);
 define('VSTRB_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('VSTRB_PLUGIN_URL', plugin_dir_url(__FILE__));
