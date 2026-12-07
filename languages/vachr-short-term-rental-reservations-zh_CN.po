@@ -13,8 +13,221 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: POEdit\n"
 
+msgid "Email Payments"
+msgstr "电子邮件付款"
+
+msgid "Bank Payment Email Import"
+msgstr "导入银行付款邮件"
+
+msgid "Enable importer"
+msgstr "启用导入器"
+
+msgid "IMAP server"
+msgstr "IMAP 服务器"
+
+msgid "Allowed senders"
+msgstr "允许的发件人"
+
+msgid "Reference templates"
+msgstr "参考号模板"
+
+msgid "Custom regular expressions"
+msgstr "自定义正则表达式"
+
+msgid "Test parser"
+msgstr "测试解析器"
+
+msgid "Run scheduled import now"
+msgstr "立即运行计划导入"
+
+msgid "Complete the IMAP host, username, and password before importing email payments."
+msgstr "导入邮件付款前，请填写 IMAP 主机、用户名和密码。"
+
+msgid "National payment reference (Czechia/Slovakia VS, Norway KID, Sweden OCR, Finland viite, Netherlands betalingskenmerk, Poland tytuł przelewu, Germany Verwendungszweck, France référence, Spain concepto, Italy causale, Portugal referência, Hungary közlemény, Croatia/Serbia poziv na broj)"
+msgstr "各国付款参考号（捷克/斯洛伐克 VS、挪威 KID、瑞典 OCR、芬兰 viite、荷兰 betalingskenmerk、波兰 tytuł przelewu、德国 Verwendungszweck、法国 référence、西班牙 concepto、意大利 causale、葡萄牙 referência、匈牙利 közlemény、克罗地亚/塞尔维亚 poziv na broj）"
+
+msgid "National payment reference (VS and similar)"
+msgstr "各国付款参考号（VS 等）"
+
+msgid "Czech variable symbol (VS)"
+msgstr "捷克可变符号 (VS)"
+
+msgid "Email import failed: %s"
+msgstr "邮件导入失败：%s"
+
+msgid "Email import finished: %1$d scanned, %2$d matched, %3$d unmatched, %4$d ignored."
+msgstr "邮件导入完成：已检查 %1$d 封，已匹配 %2$d 封，未匹配 %3$d 封，已忽略 %4$d 封。"
+
+msgid "Email payment import is disabled."
+msgstr "邮件付款导入已禁用。"
+
+msgid "Every 15 minutes"
+msgstr "每 15 分钟"
+
+msgid "Fetch unread messages now"
+msgstr "立即获取未读邮件"
+
+msgid "Folder"
+msgstr "文件夹"
+
+msgid "Generic payment reference"
+msgstr "通用付款参考号"
+
+msgid "Import automatically every 15 minutes via WordPress cron."
+msgstr "通过 WordPress Cron 每 15 分钟自动导入。"
+
+msgid "Import behavior"
+msgstr "导入行为"
+
+msgid "International bank-reference labels"
+msgstr "国际银行参考号标签"
+
+msgid "Mailbox"
+msgstr "邮箱"
+
+msgid "Mailbox connection failed: %s"
+msgstr "邮箱连接失败：%s"
+
+msgid "Mark successfully evaluated messages as read."
+msgstr "将已检查的邮件标记为已读。"
+
+msgid "Match"
+msgstr "匹配"
+
+msgid "Maximum unread emails per run"
+msgstr "每次运行最多处理的未读邮件数"
+
+msgid "Most providers use imap.example.com, port 993 and SSL. Use an app password where your email provider requires it."
+msgstr "大多数服务商使用 imap.example.com、993 端口和 SSL。服务商要求时请使用应用专用密码。"
+
+msgid "No email has been evaluated yet."
+msgstr "尚未检查任何邮件。"
+
+msgid "No payment reference was found in the sample. Adjust the templates or regular expressions."
+msgstr "示例中未找到付款参考号。请调整模板或正则表达式。"
+
+msgid "No reference found."
+msgstr "未找到参考号。"
+
+msgid "No unpaid reservation matches this reference."
+msgstr "没有未付款的预订与此参考号匹配。"
+
+msgid "None"
+msgstr "无"
+
+msgid "Not run yet."
+msgstr "尚未运行。"
+
+msgid "One complete PCRE per line, including delimiters. Use a named capture (?<reference>...) for the reference; otherwise the first capture group is used. Invalid expressions are not saved."
+msgstr "每行填写一个完整的 PCRE，包含分隔符。使用命名捕获组 (?<reference>...) 提取参考号；否则使用第一个捕获组。无效表达式不会保存。"
+
+msgid "Optional, but recommended. One email address or domain per line. Blank accepts messages from any sender."
+msgstr "可选但建议填写。每行输入一个邮箱地址或域名。留空则接受所有发件人的邮件。"
+
+msgid "Password / app password"
+msgstr "密码 / 应用专用密码"
+
+msgid "Processed"
+msgstr "已处理"
+
+msgid "Reads unread IMAP messages, extracts a payment reference or variable symbol, and marks exactly one matching unpaid reservation as paid. Raw email bodies are never saved."
+msgstr "读取未读 IMAP 邮件并查找付款参考号或可变符号；只有唯一匹配的预订才标记为已付款。不会保存邮件正文。"
+
+msgid "Recent import audit"
+msgstr "最近的导入记录"
+
+msgid "Sender"
+msgstr "发件人"
+
+msgid "Email subject"
+msgstr "邮件主题"
+
+msgid "Matched"
+msgstr "已匹配"
+
+msgid "Unmatched"
+msgstr "未匹配"
+
+msgid "Ignored"
+msgstr "已忽略"
+
+msgid "Payment matched to reservation #%d."
+msgstr "付款已匹配到预订 #%d。"
+
+msgid "Reference"
+msgstr "参考号"
+
+msgid "Reference found: %s"
+msgstr "找到参考号：%s"
+
+msgid "Reservation"
+msgstr "预订"
+
+msgid "Reservation is already paid."
+msgstr "该预订已付款。"
+
+msgid "Result"
+msgstr "结果"
+
+msgid "Save/replace a password first if needed. The scheduled-import button runs the same task that WordPress cron runs every 15 minutes."
+msgstr "如需更改密码，请先保存新密码。此按钮会运行 WordPress Cron 每 15 分钟执行的相同任务。"
+
+msgid "Sender is not allowed."
+msgstr "发件人不在允许列表中。"
+
+msgid "Stored — enter only to replace"
+msgstr "已保存 — 仅在更换时填写"
+
+msgid "Test reference extraction"
+msgstr "测试参考号提取"
+
+msgid "Generate regex with AI"
+msgstr "使用 AI 生成正则表达式"
+
+msgid "The email sample is sent to your connected AI provider only when you click this button."
+msgstr "仅在点击此按钮时，邮件示例才会发送给已连接的 AI 提供商。"
+
+msgid "Connect an AI provider in Settings > Connectors to enable AI regex generation."
+msgstr "请在“设置 > 连接器”中连接 AI 提供商，以启用 AI 正则表达式生成。"
+
+msgid "The WordPress AI Client is not available. Connect an AI provider first."
+msgstr "WordPress AI Client 不可用。请先连接 AI 提供商。"
+
+msgid "Paste an example email before generating a regex."
+msgstr "生成正则表达式前，请粘贴一封示例邮件。"
+
+msgid "AI regex generation failed: %s"
+msgstr "AI 生成正则表达式失败：%s"
+
+msgid "AI did not return a valid regex with a named reference capture. Try a clearer email sample."
+msgstr "AI 未返回包含命名参考号捕获组的有效正则表达式。请尝试更清晰的邮件示例。"
+
+msgid "The generated regex did not extract a reference from this sample. Try including the full email subject and body."
+msgstr "生成的正则表达式未能从示例中提取参考号。请包含完整邮件主题和正文。"
+
+msgid "AI generated a regex and it matched the sample. Review it in the regex field, test it, then save settings to keep it."
+msgstr "AI 已生成与示例匹配的正则表达式。请在正则表达式字段中检查并测试，然后保存设置以保留。"
+
+msgid "The server does not have the PHP IMAP extension enabled. Install/enable it before connecting a mailbox."
+msgstr "服务器未启用 PHP IMAP 扩展。连接邮箱前请先启用该扩展。"
+
+msgid "Unknown IMAP connection error."
+msgstr "未知的 IMAP 连接错误。"
+
+msgid "Username"
+msgstr "用户名"
+
+msgid "How to build a bank email parser"
+msgstr "如何创建银行邮件解析器"
+
+msgid "Paste a real bank notification into Test parser, find the fixed label before its payment reference, and create one regex per bank template. Put the changing value inside (?<reference>...), for example: ~Variable symbol:\\s*(?<reference>\\d{1,10})~iu. Test it first, then restrict Allowed senders to the bank domain before enabling automatic imports."
+msgstr "将真实的银行通知粘贴到解析器测试中，找到付款参考号前的固定标签，并为每个银行模板创建一个正则表达式。将变化的值放入 (?<reference>...) 中，例如：~变量符号:\\s*(?<reference>\\d{1,10})~iu。请先测试，再在启用自动导入前将允许的发件人限制为银行域名。"
+
 msgid "Bookings"
 msgstr "预订"
+
+msgid "Postal code"
+msgstr "邮政编码"
 
 msgid "Calendar"
 msgstr "日历"
@@ -29,7 +242,7 @@ msgid "Styling"
 msgstr "样式"
 
 msgid "iCal Imports"
-msgstr "iCal 导入"
+msgstr "Import iCal"
 
 msgid "Booking confirmed."
 msgstr "预订已确认。"
@@ -378,6 +591,54 @@ msgstr "预订对话框/表单的背景"
 msgid "Calendar Background"
 msgstr "日历背景"
 
+msgid "Discount code"
+msgstr "优惠码"
+
+msgid "Discount code (%s)"
+msgstr "优惠码 (%s)"
+
+msgid "The discount code is invalid."
+msgstr "优惠码无效。"
+
+msgid "The discount code is not currently valid."
+msgstr "优惠码当前不可用。"
+
+msgid "Discount code applied."
+msgstr "优惠码已应用。"
+
+msgid "Every discount-code row must contain a code and a percentage greater than zero."
+msgstr "每一行优惠码都必须包含代码和大于零的百分比。"
+
+msgid "The discount code validity dates are invalid or reversed."
+msgstr "优惠码的有效日期无效或顺序颠倒。"
+
+msgid "Discount codes must be unique within an apartment."
+msgstr "同一公寓中的优惠码必须唯一。"
+
+msgid "Discount code settings saved."
+msgstr "优惠码设置已保存。"
+
+msgid "Reusable discount codes"
+msgstr "可重复使用的优惠码"
+
+msgid "Configure multiple reusable percentage discount codes for an apartment. The validity dates are checked when a reservation is created."
+msgstr "为公寓配置多个可重复使用的百分比优惠码。创建预订时会检查有效日期。"
+
+msgid "Add discount code"
+msgstr "添加优惠码"
+
+msgid "The GET parameter discount_code can apply any matching code even when this field is hidden. Codes are case-insensitive."
+msgstr "GET 参数 discount_code 即使字段隐藏，也可以应用匹配的优惠码。代码不区分大小写。"
+
+msgid "Save discount codes"
+msgstr "保存优惠码"
+
+msgid "Calendar Available Color"
+msgstr "日历可用日期颜色"
+
+msgid "Background of selectable, available dates"
+msgstr "可选择日期的背景色"
+
 msgid "Calendar Text Color"
 msgstr "日历文本颜色"
 
@@ -462,6 +723,12 @@ msgstr "女"
 msgid "Other"
 msgstr "其他"
 
+msgid "Other (custom)"
+msgstr "其他（自定义）"
+
+msgid "Custom country calling code"
+msgstr "自定义国家/地区电话区号"
+
 msgid "Email"
 msgstr "电子邮件"
 
@@ -475,8 +742,8 @@ msgstr "备注"
 msgid "Security check: %1$d %2$s %3$d = ?"
 msgstr "安全验证：%1$d %2$s %3$d = ?"
 
-msgid "Send Booking"
-msgstr "发送预订"
+msgid "Complete Booking"
+msgstr "完成预订"
 
 msgid "Vachr Short-Term Rental Reservations"
 msgstr "Vachr Short-Term Rental Reservations"
@@ -525,9 +792,6 @@ msgstr "请正确回答安全问题。"
 
 msgid "Robots are not allowed!"
 msgstr "禁止机器人！"
-
-msgid "Apartments"
-msgstr "公寓"
 
 msgid "Apartment"
 msgstr "公寓"
@@ -1034,10 +1298,6 @@ msgstr "日历网格中日期的样式。"
 msgid "Calendar Labels Font"
 msgstr "日历标签字体"
 
-msgid ""
-"Styling for the 'Available', 'Occupied', etc. labels below the calendar."
-msgstr "日历下方“可用”、“占用”等标签的样式。"
-
 msgid "Section Headings"
 msgstr "章节标题"
 
@@ -1085,6 +1345,9 @@ msgstr "边框半径"
 
 msgid "Booking Received: %s"
 msgstr "已收到预订：%s"
+
+msgid "We received your booking request. We will contact you after it has been processed."
+msgstr "我们已收到您的预订申请。处理后我们会与您联系。"
 
 msgid "iCal Export Link"
 msgstr "iCal 导出链接"
@@ -1453,8 +1716,8 @@ msgid "Hidden"
 msgstr "隐"
 
 #: includes/admin.php:3154
-msgid "Pair"
-msgstr "一对"
+msgid "Pair with booking"
+msgstr "与预订关联"
 
 #: includes/admin.php:3134
 msgid "- Unpair / no booking -"
@@ -1793,6 +2056,12 @@ msgstr "付款后自动确认预订"
 msgid "Automatically set booking status to confirmed when payment is matched."
 msgstr "付款匹配后自动将预订状态设为已确认。"
 
+msgid "Auto-confirm Booking Without Payment"
+msgstr "无付款时自动确认预订"
+
+msgid "Automatically confirm bookings when no payment method is enabled in the booking form."
+msgstr "当预订表单未启用任何付款方式时，自动确认预订。"
+
 msgid "Bank Notify URL"
 msgstr "银行通知网址"
 
@@ -1816,9 +2085,6 @@ msgstr "预订"
 
 msgid "Booking Behavior"
 msgstr "预订行为"
-
-msgid "Booking Form Payment Shortcode"
-msgstr "预订表格付款简码"
 
 msgid "Booking ID"
 msgstr "预订ID"
@@ -1895,6 +2161,18 @@ msgstr "支付卡（条纹）"
 msgid "Payment has been successfully completed. Thank you!"
 msgstr "付款已成功完成。谢谢你！"
 
+msgid "Mark payment as paid"
+msgstr "将付款标记为已付款"
+
+msgid "Payment is paid."
+msgstr "付款已完成。"
+
+msgid "Reservation:"
+msgstr "预订："
+
+msgid "Payment:"
+msgstr "付款："
+
 msgid "Payment marked as paid and invoice matched."
 msgstr "付款标记为已付款且发票匹配。"
 
@@ -1927,9 +2205,6 @@ msgstr "设置"
 
 msgid "Shared secret token for bank callback endpoint."
 msgstr "银行回调端点的共享秘密令牌。"
-
-msgid "Signing secret from Stripe webhook endpoint (whsec_...)."
-msgstr "从 Stripe webhook 端点签署密钥 (whsec_...)。"
 
 msgid "Stripe Cancel URL"
 msgstr "条纹取消 URL"
@@ -2073,16 +2348,16 @@ msgid "Surcharge (% per Stay)"
 msgstr "附加费（每次住宿百分比）"
 
 msgid "Discount $ (per stay)"
-msgstr "?? $??????"
+msgstr "折扣 $（每次入住）"
 
 msgid "Surcharge $ (per stay)"
-msgstr "??? $??????"
+msgstr "附加费 $（每次入住）"
 
 msgid "Discount % (per stay)"
-msgstr "?? %??????"
+msgstr "折扣 %（每次入住）"
 
 msgid "Surcharge % (per stay)"
-msgstr "??? %??????"
+msgstr "附加费 %（每次入住）"
 
 msgid "Show this rate name in calculator breakdown"
 msgstr "在计算器明细中显示此价格名称"
@@ -2101,20 +2376,8 @@ msgid "Include Refundable Deposit in Online Payment"
 msgstr "在在线支付中包含可退还押金"
 
 #: includes/admin.php
-msgid ""
-"When enabled, card and bank transfer payments are charged including "
-"refundable deposit."
-msgstr "启用后，银行卡和银行转账支付将按包含可退还押金的金额收取。"
-
-#: includes/admin.php
 msgid "All apartments (global)"
 msgstr "所有公寓（全局）"
-
-#: includes/admin.php
-msgid ""
-"Choose All apartments to create a global rate. Apartment-specific matching "
-"rates override global rates."
-msgstr "选择“所有公寓”以创建全局价格规则。匹配的公寓专属规则优先于全局规则。"
 
 #: includes/admin.php
 msgid "All apartments"
@@ -2169,9 +2432,7 @@ msgid "Closed / Not Available Periods"
 msgstr "关闭 / 不可用期间"
 
 #: includes/cpt.php includes/shortcodes.php
-msgid ""
-"Use these rules for seasons when the apartment cannot be rented, for example"
-" winter closure."
+msgid "Use these rules for seasons when the apartment cannot be rented, for example winter closure."
 msgstr "在公寓无法出租的季节使用这些规则，例如冬季关闭。"
 
 #: includes/cpt.php includes/shortcodes.php
@@ -2185,12 +2446,6 @@ msgstr "每年关闭的月份"
 #: includes/cpt.php includes/shortcodes.php
 msgid "Recurring day ranges every year"
 msgstr "每年重复的日期范围"
-
-#: includes/cpt.php includes/shortcodes.php
-msgid ""
-"Enter month and day as MM-DD, for example 12-20 to 03-15. Ranges may cross "
-"New Year."
-msgstr "以 MM-DD 格式输入月和日，例如 12-20 到 03-15。范围可以跨越新年。"
 
 #: includes/cpt.php includes/shortcodes.php
 msgid "Closed"
@@ -2253,12 +2508,6 @@ msgid "1.5., 8.5., 24.12.-26.12."
 msgstr "1.5., 8.5., 24.12.-26.12."
 
 #: includes/admin.php
-msgid ""
-"Use day.month dates without a year. Separate multiple dates or ranges with "
-"commas or new lines."
-msgstr "使用不含年份的日.月日期。多个日期或范围请用逗号或换行分隔。"
-
-#: includes/admin.php
 msgid "Weekdays:"
 msgstr "星期几："
 
@@ -2275,33 +2524,19 @@ msgstr "公寓内容模板"
 msgid "How to use apartment content templates"
 msgstr "如何使用公寓内容模板"
 
-msgid ""
-"Create one or more reusable templates below for descriptions, amenities, and"
-" arrival instructions."
+msgid "Create one or more reusable templates below for descriptions, amenities, and arrival instructions."
 msgstr "在下面创建一个或多个可重复使用的模板，用于描述、便利设施和抵达说明。"
 
-msgid ""
-"Use placeholders such as {{apartment_name}}, {{checkin_time}}, {{door_pin}},"
-" or {{wifi_password}} inside template text."
-msgstr ""
-"在模板文本中使用占位符，例如 {{apartment_name}}、{{checkin_time}}、{{door_pin}} 或 "
-"{{wifi_password}}。"
+msgid "Use placeholders such as {{apartment_name}}, {{checkin_time}}, {{door_pin}}, or {{wifi_password}} inside template text."
+msgstr "在模板文本中使用占位符，例如 {{apartment_name}}、{{checkin_time}}、{{door_pin}} 或 {{wifi_password}}。"
 
-msgid "Open Apartments"
-msgstr "开放式公寓"
-
-msgid ""
-"Templates are shared; apartment placeholders and overrides are edited on "
-"each apartment."
-msgstr "模板共享；公寓占位符和覆盖在每间公寓上进行编辑。"
+msgid "Open Accommodation"
+msgstr "打开住宿"
 
 msgid "Guest-facing Apartment Content"
 msgstr "面向客人的公寓内容"
 
-msgid ""
-"Choose a shared template for reusable descriptions, amenities, and arrival "
-"instructions. Then fill only the apartment-specific overrides or private "
-"placeholders here."
+msgid "Choose a shared template for reusable descriptions, amenities, and arrival instructions. Then fill only the apartment-specific overrides or private placeholders here."
 msgstr "选择可重复使用的描述、便利设施和抵达说明的共享模板。然后在此处仅填充特定于公寓的覆盖或私人占位符。"
 
 msgid "Create or edit shared templates in Bookings -> Apartment Content."
@@ -2310,46 +2545,14 @@ msgstr "在预订 -> 公寓内容中创建或编辑共享模板。"
 msgid "Assign a template below for this apartment."
 msgstr "为该公寓指定以下模板。"
 
-msgid ""
-"Open an apartment and assign the template in the Guest-facing Apartment "
-"Content section."
-msgstr "打开公寓并在面向客人的公寓内容部分分配模板。"
-
-msgid ""
-"Add custom placeholders such as door_pin or wifi_password for values unique "
-"to this apartment."
-msgstr "添加自定义占位符，例如 Door_pin 或 wifi_password 作为该公寓特有的值。"
-
-msgid ""
-"Fill language override text only when this apartment should differ from the "
-"shared template."
-msgstr "仅当该公寓与共享模板不同时才填写语言覆盖文本。"
-
-msgid ""
-"If one apartment needs different wording, fill an apartment-specific "
-"language override there. Overrides have priority over the template."
-msgstr "如果一间公寓需要不同的措辞，请在那里填写公寓特定的语言覆盖。覆盖优先于模板。"
-
-msgid ""
-"For private values such as door PINs or Wi-Fi passwords, define custom "
-"placeholders in the apartment editor, not in the shared template."
-msgstr "对于门 PIN 码或 Wi-Fi 密码等私有值，请在公寓编辑器中定义自定义占位符，而不是在共享模板中。"
-
 msgid "Manage Apartment Content Templates"
 msgstr "管理公寓内容模板"
 
 msgid "Template Placeholders"
 msgstr "模板占位符"
 
-msgid ""
-"Use placeholders in templates and apartment texts as {{placeholder_key}}. "
-"Built-in keys include {{apartment_name}}, {{checkin_time}}, "
-"{{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, "
-"{{guest_name}}, {{date_from}}, and {{date_to}}."
-msgstr ""
-"在模板和单元文本中使用占位符作为 {{placeholder_key}}。内置键包括 "
-"{{apartment_name}}、{{checkin_time}}、{{checkout_time}}、{{capacity}}、{{site_name}}、{{booking_id}}、{{guest_name}}、{{date_from}}"
-" 和 {{date_to}}。"
+msgid "Use placeholders in templates and apartment texts as {{placeholder_key}}. Built-in keys include {{apartment_name}}, {{checkin_time}}, {{checkout_time}}, {{capacity}}, {{site_name}}, {{booking_id}}, {{guest_name}}, {{date_from}}, and {{date_to}}."
+msgstr "在模板和单元文本中使用占位符作为 {{placeholder_key}}。内置键包括 {{apartment_name}}、{{checkin_time}}、{{checkout_time}}、{{capacity}}、{{site_name}}、{{booking_id}}、{{guest_name}}、{{date_from}} 和 {{date_to}}。"
 
 msgid "Template ID"
 msgstr "模板ID"
@@ -2393,14 +2596,7 @@ msgstr "抵达前几天发送"
 msgid "Legacy / default text"
 msgstr "旧版/默认文本"
 
-msgid ""
-"Templates can be assigned to multiple apartments. Apartment-specific "
-"multilingual text overrides the selected template."
-msgstr "模板可以分配给多个公寓。公寓特定的多语言文本会覆盖所选模板。"
-
-msgid ""
-"Choose an optional global template and override any language directly for "
-"this apartment."
+msgid "Choose an optional global template and override any language directly for this apartment."
 msgstr "选择一个可选的全局模板并直接覆盖该公寓的任何语言。"
 
 msgid "Arrival Instructions: %s"
@@ -2408,10 +2604,6 @@ msgstr "到达指示：%s"
 
 msgid "Here are the arrival instructions for your stay."
 msgstr "以下是您入住时的抵达说明。"
-
-msgid ""
-"Format: EUR=1,USD=1.08,CZK=24.50. Values are relative to base currency."
-msgstr "格式：欧元=1，美元=1.08，捷克克朗=24.50。价值是相对于基础货币的。"
 
 msgid "Invoice Prefix"
 msgstr "发票前缀"
@@ -2422,23 +2614,6 @@ msgstr "用作发票编号格式中的{前缀}。示例：INV- 或 2026-。"
 msgid "Invoice Number Format"
 msgstr "发票号码格式"
 
-msgid ""
-"Supported placeholders: {prefix}, {id}, {group_id}, {yyyy}, {yy}, {mm}, "
-"{dd}, {date}, {date_dash}."
-msgstr ""
-"支持的占位符：{prefix}、{id}、{group_id}、{yyyy}、{yy}、{mm}、{dd}、{date}、{date_dash}。"
-
-msgid ""
-"Open Stripe Dashboard -> Developers -> API keys and copy Publishable key "
-"(pk_...) and Secret key (sk_...)."
-msgstr ""
-"打开 Stripe Dashboard -> Developers -> API 密钥并复制可发布密钥 (pk_...) 和秘密密钥 (sk_...)。"
-
-msgid ""
-"Copy Signing secret (whsec_...) from Stripe webhook details and paste it "
-"below."
-msgstr "从 Stripe webhook 详细信息中复制签名密钥 (whsec_...) 并将其粘贴到下面。"
-
 msgid "Mollie Gateway"
 msgstr "莫莉盖特威"
 
@@ -2448,36 +2623,16 @@ msgstr "莫莉 API 密钥"
 msgid "API key from Mollie Dashboard (test_... or live_...)."
 msgstr "来自 Mollie Dashboard 的 API 密钥（test_... 或 live_...）。"
 
-msgid ""
-"Shown after bank transfer booking submission (IBAN, variable symbol, due "
-"date, etc.)."
+msgid "Shown after bank transfer booking submission (IBAN, variable symbol, due date, etc.)."
 msgstr "提交银行转账预订后显示（IBAN、变量符号、截止日期等）。"
 
 #: includes/cpt.php
-msgid ""
-"vstrb_unit_description / vstrb_unit_amenities / "
-"vstrb_unit_arrival_instructions"
-msgstr ""
-"vstrb_unit_description / vstrb_unit_amenities / "
-"vstrb_unit_arrival_instructions"
+msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions"
+msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions"
 
 #: includes/cpt.php
-msgid ""
-"Language code for apartment content (e.g. cs, de, en or cs_CZ). If omitted, "
-"the site language is used."
-msgstr "公寓内容的语言代码（例如 cs、de、en 或 cs_CZ）。如果省略，将使用站点语言。"
-
-#: includes/cpt.php
-msgid ""
-"These shortcodes display the saved apartment description, amenities, or "
-"arrival instructions from the assigned content template and apartment-"
-"specific overrides."
+msgid "These shortcodes display the saved apartment description, amenities, or arrival instructions from the assigned content template and apartment-specific overrides."
 msgstr "这些短代码会显示来自已分配内容模板和公寓专属覆盖内容的已保存公寓描述、设施或到达说明。"
-
-#: includes/cpt.php
-msgid ""
-"Apartment-specific text has priority over the selected shared template."
-msgstr "公寓专属文本优先于所选的共享模板。"
 
 #: includes/cpt.php
 msgid "Shows the apartment description in Czech when available."
@@ -2495,38 +2650,8 @@ msgstr "如果可用，显示英语公寓到达说明。"
 msgid "Frontend shortcodes for this apartment"
 msgstr "此公寓的前端短代码"
 
-#: includes/cpt.php
-msgid ""
-"Use these examples on pages where you want to show the saved apartment "
-"content. Add language=\"CODE\" to force a specific language."
-msgstr "在需要显示已保存公寓内容的页面上使用这些示例。添加 language=\"CODE\" 可强制使用特定语言。"
-
-msgid ""
-"Create one or more reusable templates below for descriptions, amenities, "
-"arrival instructions, and bank transfer instructions."
-msgstr "在下方创建一个或多个可重复使用的模板，用于描述、设施、到达说明和银行转账说明。"
-
-msgid ""
-"Use placeholders such as {{apartment_name}}, {{invoice_number}}, "
-"{{payment_amount}}, {{payment_currency}}, {{door_pin}}, or {{wifi_password}}"
-" inside template text."
-msgstr ""
-"在模板文本中使用 "
-"{{apartment_name}}、{{invoice_number}}、{{payment_amount}}、{{payment_currency}}、{{door_pin}}"
-" 或 {{wifi_password}} 等占位符。"
-
-msgid ""
-"Choose a shared template for reusable descriptions, amenities, arrival "
-"instructions, and bank transfer instructions. Then fill only the apartment-"
-"specific overrides or private placeholders here."
-msgstr "为可重复使用的描述、设施、到达说明和银行转账说明选择一个共享模板。然后只在这里填写该公寓专用的覆盖内容或私有占位符。"
-
-msgid ""
-"Shown to guests after choosing bank transfer. Supports placeholders such as "
-"{{invoice_number}}, {{payment_amount}}, and {{payment_currency}}."
-msgstr ""
-"在客人选择银行转账后显示。支持 {{invoice_number}}、{{payment_amount}} 和 {{payment_currency}}"
-" 等占位符。"
+msgid "Use placeholders such as {{apartment_name}}, {{invoice_number}}, {{payment_amount}}, {{payment_currency}}, {{door_pin}}, or {{wifi_password}} inside template text."
+msgstr "在模板文本中使用 {{apartment_name}}、{{invoice_number}}、{{payment_amount}}、{{payment_currency}}、{{door_pin}} 或 {{wifi_password}} 等占位符。"
 
 msgid "Clone Apartment"
 msgstr "克隆公寓"
@@ -2549,22 +2674,15 @@ msgid "No staff access rule found for this email."
 msgstr "未找到此电子邮件的员工访问规则。"
 
 #: includes/admin.php includes/shortcodes.php includes/staff-access.php
-msgid ""
-"Available fields: unit, dates, guests, status, source, customer, contact, "
-"price, note, booking_reference, guest_names. Use \"all\" to allow "
-"everything."
-msgstr ""
-"可用字段：unit, dates, guests, status, source, customer, contact, price, note, "
-"booking_reference, guest_names。使用 \"all\" 可允许全部字段。"
+msgid "Available fields: unit, dates, guests, status, source, customer, contact, price, note, booking_reference, guest_names. Use \"all\" to allow everything."
+msgstr "可用字段：unit, dates, guests, status, source, customer, contact, price, note, booking_reference, guest_names。使用 \"all\" 可允许全部字段。"
 
 #: includes/admin.php includes/shortcodes.php includes/staff-access.php
 msgid "Staff Access Rules"
 msgstr "员工访问规则"
 
 #: includes/admin.php includes/shortcodes.php includes/staff-access.php
-msgid ""
-"One rule per line: email|fields. These fields control both email "
-"notifications and the staff shortcode."
+msgid "One rule per line: email|fields. These fields control both email notifications and the staff shortcode."
 msgstr "每行一条规则：email|fields。这些字段同时控制电子邮件通知和员工短代码。"
 
 #: includes/admin.php includes/shortcodes.php includes/staff-access.php
@@ -2588,12 +2706,8 @@ msgid "Guests are checking out tomorrow for %s."
 msgstr "%s 的客人将于明天退房。"
 
 #: includes/admin.php includes/emails.php
-msgid ""
-"Available events: new_booking, registration, arrival, departure, "
-"ical_cancelled. Use \"all\" to receive every staff email."
-msgstr ""
-"可用事件：new_booking, registration, arrival, departure, ical_cancelled。使用 "
-"\"all\" 接收所有员工邮件。"
+msgid "Available events: new_booking, registration, arrival, departure, ical_cancelled. Use \"all\" to receive every staff email."
+msgstr "可用事件：new_booking, registration, arrival, departure, ical_cancelled。使用 \"all\" 接收所有员工邮件。"
 
 #: includes/emails.php
 msgid "iCal Reservation Cancelled: %s"
@@ -2620,99 +2734,70 @@ msgid "cleaner@example.com|unit,dates,guests|departure"
 msgstr "cleaner@example.com|unit,dates,guests|departure"
 
 #: includes/admin.php includes/emails.php
-msgid ""
-"One rule per line: email|fields|events. Fields control visible information; "
-"events control which emails are sent. The staff shortcode uses the fields "
-"part."
-msgstr ""
-"每行一条规则：email|fields|events。fields 控制可见信息；events 控制发送哪些邮件。员工短代码使用 fields 部分。"
+msgid "One rule per line: email|fields|events. Fields control visible information; events control which emails are sent. The staff shortcode uses the fields part."
+msgstr "每行一条规则：email|fields|events。fields 控制可见信息；events 控制发送哪些邮件。员工短代码使用 fields 部分。"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php
-#: includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
 msgid "Mollie Webhook URL"
 msgstr "Mollie Webhook URL"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php
-#: includes/rest.php
-msgid ""
-"Seasonal prices (Christmas, New Year, weekend...) can be set in the "
-"\"Apartments -> Rates\" menu."
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
+msgid "Seasonal prices (Christmas, New Year, weekend...) can be set in the \"Apartments -> Rates\" menu."
 msgstr "季节价格（圣诞节、新年、周末等）可在 \"Apartments -> Rates\" 菜单中设置。"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php
-#: includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
 msgid "You do not have sufficient permissions to access this page."
 msgstr "您没有足够的权限访问此页面。"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php
-#: includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
 msgid "Stay To"
 msgstr "入住结束"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php
-#: includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
 msgid "Reference:"
 msgstr "参考："
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php
-#: includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
 msgid "Default template"
 msgstr "默认模板"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php
-#: includes/rest.php
-msgid ""
-"Shows the booking form in USD with Stripe, Mollie, bank transfer, and cash "
-"payments enabled, displayed as a one-column grid for 3 months."
-msgstr "显示美元预订表单，启用 Stripe、Mollie、银行转账和现金付款，并以单列网格显示 3 个月。"
-
-#: includes/admin.php includes/cpt.php includes/shortcodes.php
-#: includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
 msgid "Mollie Success URL"
 msgstr "Mollie 成功 URL"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php
-#: includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
 msgid "Stay From"
 msgstr "入住开始"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php
-#: includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
 msgid "Template"
 msgstr "模板"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php
-#: includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
 msgid "Showing guest registrations for booking #%d"
 msgstr "正在显示预订 #%d 的客人登记"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php
-#: includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
 msgid "State"
 msgstr "州/省"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php
-#: includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
 msgid "Gateway:"
 msgstr "支付网关："
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php
-#: includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
 msgid "Templates saved."
 msgstr "模板已保存。"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php
-#: includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
 msgid "Payment card (Mollie)"
 msgstr "支付卡 (Mollie)"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php
-#: includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
 msgid "Enable credit card payments via Mollie."
 msgstr "启用通过 Mollie 的信用卡付款。"
 
-#: includes/admin.php includes/cpt.php includes/shortcodes.php
-#: includes/rest.php
+#: includes/admin.php includes/cpt.php includes/shortcodes.php includes/rest.php
 msgid "Export to CSV"
 msgstr "导出为 CSV"
 
@@ -2723,33 +2808,19 @@ msgstr "客人"
 msgid "cleaner@example.com|unit,dates,guests|departure|cs_CZ"
 msgstr "cleaner@example.com|unit,dates,guests|departure|cs_CZ"
 
-msgid ""
-"One rule per line: email|fields|events|language. Fields control visible "
-"information; events control which emails are sent. The optional language "
-"controls staff email language."
-msgstr ""
-"每行一条规则：email|fields|events|language。fields 控制可见信息；events 控制发送哪些邮件。可选的 "
-"language 控制员工邮件语言。"
+msgid "One rule per line: email|fields|events|language. Fields control visible information; events control which emails are sent. The optional language controls staff email language."
+msgstr "每行一条规则：email|fields|events|language。fields 控制可见信息；events 控制发送哪些邮件。可选的 language 控制员工邮件语言。"
 
-msgid ""
-"Language is optional; use locale codes such as cs_CZ, de_DE, or en_US. If "
-"omitted, the site language is used."
+msgid "Language is optional; use locale codes such as cs_CZ, de_DE, or en_US. If omitted, the site language is used."
 msgstr "language 为可选项；请使用 cs_CZ、de_DE 或 en_US 等 locale 代码。如未填写，将使用站点语言。"
 
 msgid "cleaner@example.com|unit,dates,guests|departure|cs_CZ|1"
 msgstr "cleaner@example.com|unit,dates,guests|departure|cs_CZ|1"
 
-msgid ""
-"One rule per line: email|fields|events|language|days_before. Fields control "
-"visible information; events control which emails are sent. The optional "
-"language controls staff email language."
-msgstr ""
-"每行一条规则：email|fields|events|language|days_before。fields 控制可见信息；events "
-"控制发送哪些邮件。可选的 language 控制员工邮件语言。"
+msgid "One rule per line: email|fields|events|language|days_before. Fields control visible information; events control which emails are sent. The optional language controls staff email language."
+msgstr "每行一条规则：email|fields|events|language|days_before。fields 控制可见信息；events 控制发送哪些邮件。可选的 language 控制员工邮件语言。"
 
-msgid ""
-"Days before is optional and applies to arrival/departure reminders; use 0 "
-"for the same day, 1 for one day before, 3 for three days before, etc."
+msgid "Days before is optional and applies to arrival/departure reminders; use 0 for the same day, 1 for one day before, 3 for three days before, etc."
 msgstr "days_before 为可选项，适用于到达/离开提醒；0 表示当天，1 表示提前一天，3 表示提前三天，依此类推。"
 
 msgid "Departure Reminder: %s"
@@ -2765,34 +2836,19 @@ msgid "Guests are arriving on %1$s for %2$s."
 msgstr "客人将于 %1$s 到达 %2$s。"
 
 #: includes/cpt.php
-msgid ""
-"Shows arrival instructions by matching an accommodation name from a URL "
-"parameter to the apartment title."
+msgid "Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title."
 msgstr "通过将 URL 参数中的住宿名称与公寓标题匹配来显示到达说明。"
 
 #: includes/cpt.php
-msgid ""
-"Use [vstrb_unit_arrival_instructions_by_name] on a public page when an "
-"external channel can only send the accommodation name in the URL."
-msgstr ""
-"当外部渠道只能在 URL 中发送住宿名称时，请在公开页面使用 [vstrb_unit_arrival_instructions_by_name]。"
+msgid "Use [vstrb_unit_arrival_instructions_by_name] on a public page when an external channel can only send the accommodation name in the URL."
+msgstr "当外部渠道只能在 URL 中发送住宿名称时，请在公开页面使用 [vstrb_unit_arrival_instructions_by_name]。"
 
 #: includes/cpt.php
-msgid ""
-"Shows arrival instructions by matching the accommodation URL parameter to an"
-" apartment title."
+msgid "Shows arrival instructions by matching the accommodation URL parameter to an apartment title."
 msgstr "通过将 URL 中的住宿参数与公寓标题匹配来显示到达说明。"
 
 #: includes/cpt.php
-msgid ""
-"Shows the apartment bank transfer instructions in Czech when available."
-msgstr "可用时以捷克语显示公寓银行转账说明。"
-
-#: includes/cpt.php
-msgid ""
-"These shortcodes display the saved apartment description, amenities, arrival"
-" instructions, or bank transfer instructions from the assigned content "
-"template and apartment-specific overrides."
+msgid "These shortcodes display the saved apartment description, amenities, arrival instructions, or bank transfer instructions from the assigned content template and apartment-specific overrides."
 msgstr "这些短代码会显示来自指定内容模板和公寓专属覆盖内容的已保存公寓描述、设施、到达说明或银行转账说明。"
 
 #: includes/cpt.php
@@ -2800,23 +2856,12 @@ msgid "Text shown when no unique apartment title is matched."
 msgstr "未匹配到唯一公寓标题时显示的文本。"
 
 #: includes/cpt.php
-msgid ""
-"Allow one unique partial match when the external channel sends a longer or "
-"shorter name."
-msgstr "当外部渠道发送更长或更短的名称时，允许一个唯一的部分匹配。"
-
-#: includes/cpt.php
-msgid ""
-"GET parameter that contains the accommodation name. Default is unit_name."
+msgid "GET parameter that contains the accommodation name. Default is unit_name."
 msgstr "包含住宿名称的 GET 参数。默认值为 unit_name。"
 
 #: includes/cpt.php
-msgid ""
-"vstrb_unit_description / vstrb_unit_amenities / "
-"vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
-msgstr ""
-"vstrb_unit_description / vstrb_unit_amenities / "
-"vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgid "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgstr "vstrb_unit_description / vstrb_unit_amenities / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
 
 #: includes/emails.php
 msgid "Payment Instructions"
@@ -2825,12 +2870,6 @@ msgstr "付款说明"
 #: includes/shortcodes.php
 msgid "Payment instructions"
 msgstr "付款说明"
-
-#: includes/shortcodes.php
-msgid ""
-"Booking was created, but bank transfer instructions are not configured. "
-"Please contact us."
-msgstr "预订已创建，但尚未配置银行转账说明。请联系我们。"
 
 #: includes/emails.php
 msgid "Amount to pay:"
@@ -2844,91 +2883,25 @@ msgstr "用银行卡支付:"
 msgid "If the card payment was not completed, use this link:"
 msgstr "如果银行卡付款未完成，请使用此链接:"
 
-#: includes/shortcodes.php
-msgid ""
-"Booking was created, but the card payment link could not be created. Please "
-"contact us."
-msgstr "预订已创建，但无法创建银行卡付款链接。请联系我们。"
-
-#: includes/cpt.php
-msgid ""
-"Resolve the apartment from a URL parameter, useful for Booking.com links "
-"with [PROPERTY_NAME]."
-msgstr "从 URL 参数解析公寓，适用于带有 [PROPERTY_NAME] 的 Booking.com 链接。"
-
-#: includes/cpt.php
-msgid ""
-"Guest registration form resolved from a Booking.com [PROPERTY_NAME] URL "
-"parameter."
-msgstr "根据 Booking.com [PROPERTY_NAME] URL 参数解析出的住客登记表。"
-
 #: includes/cpt.php
 msgid "Text shown when no unique apartment is matched."
 msgstr "未匹配到唯一公寓时显示的文本。"
-
-#: includes/cpt.php
-msgid ""
-"Use [vstrb_unit_arrival_instructions_by_code] when you can put a stable "
-"apartment code into an external channel URL."
-msgstr ""
-"当可以在外部渠道 URL 中放入稳定的公寓代码时，请使用 [vstrb_unit_arrival_instructions_by_code]。"
-
-#: includes/cpt.php
-msgid ""
-"Use [vstrb_unit_arrival_instructions_by_name] only when the external channel"
-" can send only an accommodation name; add that exact external name to the "
-"apartment aliases."
-msgstr ""
-"仅当外部渠道只能发送住宿名称时才使用 "
-"[vstrb_unit_arrival_instructions_by_name]；请将该准确的外部名称添加到公寓别名中。"
 
 #: includes/cpt.php
 msgid "GET parameter that contains the public code or accommodation name."
 msgstr "包含公共代码或住宿名称的 GET 参数。"
 
 #: includes/cpt.php
-msgid ""
-"Shows arrival instructions by matching a public apartment code from a URL "
-"parameter."
-msgstr "通过匹配 URL 参数中的公共公寓代码显示到达说明。"
-
-#: includes/cpt.php
-msgid ""
-"Shows arrival instructions by matching an accommodation name from a URL "
-"parameter to the apartment title or aliases."
-msgstr "通过将 URL 参数中的住宿名称与公寓标题或别名匹配来显示到达说明。"
-
-#: includes/cpt.php
-msgid ""
-"Shows arrival instructions by matching the unit_code URL parameter to a "
-"public apartment code."
-msgstr "通过将 unit_code URL 参数与公共公寓代码匹配来显示到达说明。"
-
-#: includes/cpt.php
-msgid ""
-"Shows arrival instructions by matching the accommodation URL parameter to an"
-" apartment title or alias."
-msgstr "通过将 accommodation URL 参数与公寓标题或别名匹配来显示到达说明。"
-
-#: includes/cpt.php
 msgid "Public apartment code"
 msgstr "公共公寓代码"
 
 #: includes/cpt.php
-msgid ""
-"Use this stable code in external arrival-instruction links, for example "
-"?unit_code=blue-house."
+msgid "Use this stable code in external arrival-instruction links, for example ?unit_code=blue-house."
 msgstr "在外部到达说明链接中使用此稳定代码，例如 ?unit_code=blue-house。"
 
 #: includes/cpt.php
 msgid "External accommodation names / aliases"
 msgstr "外部住宿名称 / 别名"
-
-#: includes/cpt.php
-msgid ""
-"One name per line. Used when an external channel sends its own accommodation"
-" name instead of your WordPress apartment title."
-msgstr "每行一个名称。当外部渠道发送自己的住宿名称而不是 WordPress 公寓标题时使用。"
 
 #: includes/admin.php includes/emails.php
 msgid "Unable to generate the price offer."
@@ -2937,12 +2910,6 @@ msgstr "无法生成价格报价。"
 #: includes/admin.php includes/emails.php
 msgid "Price offer saved and sent to the guest."
 msgstr "价格报价已保存并发送给客人。"
-
-#: includes/admin.php includes/emails.php
-msgid ""
-"Price offer was saved, but the email could not be sent. Check the guest "
-"email address."
-msgstr "价格报价已保存，但无法发送电子邮件。请检查客人的电子邮件地址。"
 
 #: includes/admin.php includes/emails.php
 msgid "Price offer saved."
@@ -2955,12 +2922,6 @@ msgstr "手动折扣"
 #: includes/admin.php includes/emails.php
 msgid "Price offer"
 msgstr "价格报价"
-
-#: includes/admin.php includes/emails.php
-msgid ""
-"Generate a price from the current reservation dates, apply an optional one-"
-"time manual discount, and send the offer to the guest by email."
-msgstr "根据当前预订日期生成价格，可选择应用一次性手动折扣，并通过电子邮件将报价发送给客人。"
 
 #: includes/admin.php includes/emails.php
 msgid "No discount"
@@ -3003,8 +2964,8 @@ msgid "Generate and send by email"
 msgstr "生成并通过电子邮件发送"
 
 #: includes/admin.php includes/emails.php
-msgid "Offer"
-msgstr "提供"
+msgid "Create offer"
+msgstr "创建报价"
 
 #: includes/admin.php includes/emails.php
 msgid "Price Offer: %s"
@@ -3046,18 +3007,6 @@ msgstr "未找到价格报价。"
 msgid "Price offer link:"
 msgstr "价格报价链接："
 
-msgid ""
-"vstrb_unit_description / vstrb_unit_amenity_list / "
-"vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
-msgstr ""
-"vstrb_unit_description / vstrb_unit_amenity_list / "
-"vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
-
-msgid ""
-"Select amenities available in this apartment. Labels can be translated "
-"globally in Bookings -> Amenities."
-msgstr "选择此公寓可用的设施。标签可在“预订 -> 设施”中进行全局翻译。"
-
 msgid "Connectivity"
 msgstr "连接"
 
@@ -3073,9 +3022,7 @@ msgstr "类别"
 msgid "Safety"
 msgstr "安全"
 
-msgid ""
-"Removed the legacy `[vstrb_unit_amenities]` shortcode from the public "
-"shortcode list."
+msgid "Removed the legacy `[vstrb_unit_amenities]` shortcode from the public shortcode list."
 msgstr "已从公共 shortcode 列表中移除旧版 `[vstrb_unit_amenities]` shortcode。"
 
 msgid "Entertainment"
@@ -3093,47 +3040,27 @@ msgstr "户外"
 msgid "Rules"
 msgstr "规则"
 
-msgid ""
-"These shortcodes display the saved apartment description, translated amenity"
-" list, arrival instructions, or bank transfer instructions."
-msgstr "这些 shortcode 显示已保存的公寓描述、已翻译的设施列表、到达说明或银行转账说明。"
-
-msgid ""
-"Added a translatable apartment amenities catalog with per-apartment amenity "
-"selection."
+msgid "Added a translatable apartment amenities catalog with per-apartment amenity selection."
 msgstr "新增可翻译的公寓设施目录，并支持按公寓选择设施。"
 
 msgid "Bedroom"
 msgstr "卧室"
 
-msgid ""
-"Expanded the default amenities catalog with TV, streaming platforms, game "
-"consoles, balcony, terrace, pool, sauna, parking, accessibility, family, "
-"kitchen, bathroom, safety, and outdoor equipment."
+msgid "Expanded the default amenities catalog with TV, streaming platforms, game consoles, balcony, terrace, pool, sauna, parking, accessibility, family, kitchen, bathroom, safety, and outdoor equipment."
 msgstr "扩展了默认设施目录，加入电视、流媒体平台、游戏主机、阳台、露台、泳池、桑拿、停车、无障碍、家庭、厨房、浴室、安全和户外设备。"
 
 msgid "Laundry"
 msgstr "洗衣"
 
-msgid ""
-"Manage a reusable amenities catalog (Wi-Fi, Netflix, parking, wellness, "
-"kitchen equipment, safety items, and more) and assign amenities per "
-"apartment."
+msgid "Manage a reusable amenities catalog (Wi-Fi, Netflix, parking, wellness, kitchen equipment, safety items, and more) and assign amenities per apartment."
 msgstr "管理可重复使用的设施目录（Wi‑Fi、Netflix、停车、康养、厨房设备、安全用品等），并为每个公寓分配设施。"
 
 #: includes/db.php amenity seed
 msgid "Kitchen"
 msgstr "厨房"
 
-msgid ""
-"Added `[vstrb_unit_amenity_list]` for displaying translated apartment "
-"amenities."
+msgid "Added `[vstrb_unit_amenity_list]` for displaying translated apartment amenities."
 msgstr "新增 `[vstrb_unit_amenity_list]` 用于显示已翻译的公寓设施。"
-
-msgid ""
-"Use the Amenities section in Basic Apartment Settings for the translated "
-"amenity list."
-msgstr "请使用公寓基本设置中的“设施”部分来管理翻译后的设施列表。"
 
 msgid "Edit Amenity"
 msgstr "编辑设施"
@@ -3858,18 +3785,6 @@ msgstr "Xbox"
 msgid "YouTube Premium"
 msgstr "YouTube Premium"
 
-#: includes/shortcodes.php
-msgid ""
-"Arrival instructions are not available yet. They will be shown closer to "
-"your arrival date."
-msgstr "抵达说明尚不可用。将在接近您的抵达日期时显示。"
-
-#: includes/cpt.php
-msgid ""
-"How many days before arrival the reservation matching shortcode may show "
-"arrival instructions. Use 0 for arrival day only."
-msgstr "预约匹配 shortcode 可在抵达前多少天显示抵达说明。使用 0 表示仅在抵达当天显示。"
-
 #: includes/cpt.php
 msgid "Text shown when arrival instructions are requested too early."
 msgstr "当过早请求抵达说明时显示的文本。"
@@ -3877,12 +3792,6 @@ msgstr "当过早请求抵达说明时显示的文本。"
 #: includes/admin.php includes/emails.php
 msgid "Include payment details and generate invoice number"
 msgstr "包含付款信息并生成发票编号"
-
-#: includes/admin.php includes/emails.php
-msgid ""
-"Enable when you want to send bank/card payment details with this price "
-"offer. Leave disabled for a price-only offer."
-msgstr "如果要在此报价中发送银行卡或银行转账付款信息，请启用。若仅发送价格报价，请保持禁用。"
 
 #: includes/admin.php includes/emails.php
 msgid "required"
@@ -3901,27 +3810,12 @@ msgid "The rule does not contain a supported booking notification event."
 msgstr "该规则不包含受支持的预订通知事件。"
 
 #: includes/admin.php
-msgid ""
-"Paste one staff rule to send a test email. Leave Booking ID empty to use the"
-" nearest matching upcoming booking. Test emails do not mark reminders as "
-"sent."
+msgid "Paste one staff rule to send a test email. Leave Booking ID empty to use the nearest matching upcoming booking. Test emails do not mark reminders as sent."
 msgstr "粘贴一条员工规则以发送测试邮件。留空预订 ID 时，将使用最近匹配的未来预订。测试邮件不会将提醒标记为已发送。"
 
 #: includes/emails.php
 msgid "Test %1$s notification sent to %2$s for booking #%3$d."
 msgstr "预订 #%3$d 的测试 %1$s 通知已发送到 %2$s。"
-
-#: includes/emails.php
-msgid ""
-"Test notification could not be sent to %1$s for booking #%2$d. Check "
-"WordPress mail delivery/SMTP."
-msgstr "无法将预订 #%2$d 的测试通知发送到 %1$s。请检查 WordPress 邮件发送/SMTP。"
-
-#: includes/emails.php
-msgid ""
-"No matching booking was found for this test. Enter a booking ID or choose a "
-"rule whose reminder date matches an upcoming booking."
-msgstr "未找到与此测试匹配的预订。请输入预订 ID，或选择提醒日期与未来预订匹配的规则。"
 
 #: includes/emails.php
 msgid "The selected booking is cancelled, so no staff notification was sent."
@@ -3930,12 +3824,6 @@ msgstr "所选预订已取消，因此未发送员工通知。"
 #: includes/admin.php
 msgid "Send test notification"
 msgstr "发送测试通知"
-
-#: includes/emails.php
-msgid ""
-"No valid staff access rule found. Use "
-"email|fields|events|language|days_before."
-msgstr "未找到有效的员工访问规则。请使用 email|fields|events|language|days_before。"
 
 #: includes/admin.php
 msgid "Tax Number"
@@ -3952,14 +3840,6 @@ msgstr "捷克共和国"
 #: includes/admin.php
 msgid "IBAN"
 msgstr "IBAN"
-
-#: includes/admin.php
-msgid ""
-"Enter the bank account in IBAN format. For a Czech IBAN beginning with CZ, "
-"a QR payment code is shown automatically for CZK payments."
-msgstr ""
-"请以 IBAN 格式输入银行账户。对于以 CZ 开头的捷克 IBAN，"
-"使用 CZK 付款时将自动显示二维码付款代码。"
 
 #: includes/admin.php
 msgid "Supplier Country"
@@ -4018,18 +3898,12 @@ msgid "United States, Germany, Czech Republic..."
 msgstr "美国、德国、捷克共和国..."
 
 #: includes/admin.php
-msgid ""
-"Use any country or region. The optional country code is shown only in "
-"settings and helps keep records consistent."
-msgstr "可使用任何国家或地区。可选的国家/地区代码仅在设置中显示，有助于保持记录一致。"
+msgid "Tax ID Label"
+msgstr "税号标签"
 
 #: includes/admin.php
-msgid "Primary Tax ID Label"
-msgstr "主要税务 ID 标签"
-
-#: includes/admin.php
-msgid "Primary Tax ID"
-msgstr "主要税务 ID"
+msgid "Tax ID"
+msgstr "税号"
 
 #: includes/admin.php
 msgid "Company ID, EIN, Tax Number..."
@@ -4087,7 +3961,7 @@ msgstr[0] "已发布 %d 篇新文章。"
 
 #: includes/content-generator.php
 msgid "AI Post Generator"
-msgstr "AI 后置发生器"
+msgstr "AI 文章生成器"
 
 #: includes/content-generator.php
 msgid "AI content profile \"%s\" finished"
@@ -4182,21 +4056,15 @@ msgid "Enable automatic generation"
 msgstr "启用自动生成"
 
 #: includes/content-generator.php
-msgid ""
-"Enter one URL per line. In event mode, only concrete events are turned into "
-"posts; the source website itself is not summarized."
+msgid "Enter one URL per line. In event mode, only concrete events are turned into posts; the source website itself is not summarized."
 msgstr "每行输入一个 URL。在事件模式下，只有具体的事件才会变成帖子；源网站本身没有总结。"
 
 #: includes/content-generator.php
-msgid ""
-"Example: Write in a friendly local tone, mention nearby attractions when "
-"supported by the source, and end with a short practical tip."
+msgid "Example: Write in a friendly local tone, mention nearby attractions when supported by the source, and end with a short practical tip."
 msgstr "例如：用友好的当地语气写作，在消息来源支持的情况下提及附近的景点，并以简短的实用提示结束。"
 
 #: includes/content-generator.php
-msgid ""
-"Extract only concrete events, trips, concerts, festivals, workshops, dates, "
-"or offers from the source. Do not create a general website summary."
+msgid "Extract only concrete events, trips, concerts, festivals, workshops, dates, or offers from the source. Do not create a general website summary."
 msgstr "仅从源中提取具体的活动、旅行、音乐会、节日、研讨会、日期或优惠。不要创建一般性网站摘要。"
 
 #: includes/content-generator.php
@@ -4216,9 +4084,7 @@ msgid "Generate posts"
 msgstr "生成帖子"
 
 #: includes/content-generator.php
-msgid ""
-"Generated posts will be assigned to this category. Leave default to use the "
-"normal WordPress post category behavior."
+msgid "Generated posts will be assigned to this category. Leave default to use the normal WordPress post category behavior."
 msgstr "生成的帖子将分配到此类别。保留默认值以使用正常的 WordPress 帖子类别行为。"
 
 #: includes/content-generator.php
@@ -4230,9 +4096,7 @@ msgid "Languages"
 msgstr "语言"
 
 #: includes/content-generator.php
-msgid ""
-"Limits how many feed entries or linked articles can be generated from one "
-"source page in one run."
+msgid "Limits how many feed entries or linked articles can be generated from one source page in one run."
 msgstr "限制一次运行中可以从一个源页面生成的提要条目或链接文章的数量。"
 
 #: includes/content-generator.php
@@ -4260,9 +4124,7 @@ msgid "Next run: %s"
 msgstr "下一次运行：%s"
 
 #: includes/content-generator.php
-msgid ""
-"No AI connectors were found. Configure AI providers in Settings -> "
-"Connectors."
+msgid "No AI connectors were found. Configure AI providers in Settings -> Connectors."
 msgstr "未找到 AI 连接器。在“设置”->“连接器”中配置 AI 提供程序。"
 
 #: includes/content-generator.php
@@ -4294,14 +4156,11 @@ msgid "Once weekly"
 msgstr "每周一次"
 
 #: includes/content-generator.php
-msgid ""
-"Optional editorial instructions added to the selected content purpose. "
-"Source facts and structured JSON output rules still apply."
+msgid "Optional editorial instructions added to the selected content purpose. Source facts and structured JSON output rules still apply."
 msgstr "添加到所选内容目的的可选编辑说明。源事实和结构化 JSON 输出规则仍然适用。"
 
 #: includes/content-generator.php
-msgid ""
-"Optional style, audience, structure, or SEO instructions for this profile."
+msgid "Optional style, audience, structure, or SEO instructions for this profile."
 msgstr "此配置文件的可选样式、受众、结构或 SEO 说明。"
 
 #: includes/content-generator.php
@@ -4345,8 +4204,7 @@ msgid "Profile: %s"
 msgstr "简介：%s"
 
 #: includes/content-generator.php
-msgid ""
-"Provider pricing changes over time. Verify final costs with the provider."
+msgid "Provider pricing changes over time. Verify final costs with the provider."
 msgstr "提供商的定价会随着时间的推移而变化。与提供商核实最终成本。"
 
 #: includes/content-generator.php
@@ -4414,10 +4272,7 @@ msgid "The AI event extraction response was not valid JSON."
 msgstr "AI 事件提取响应无效 JSON。"
 
 #: includes/content-generator.php
-msgid ""
-"The AI provider timed out. The OpenAI request timeout was increased for this"
-" feature, but the provider still did not answer in time. Try a shorter "
-"source text or generate fewer languages at once."
+msgid "The AI provider timed out. The OpenAI request timeout was increased for this feature, but the provider still did not answer in time. Try a shorter source text or generate fewer languages at once."
 msgstr "AI 提供程序超时。该功能增加了OpenAI请求超时，但提供商仍然没有及时回复。尝试较短的源文本或一次生成更少的语言。"
 
 #: includes/content-generator.php
@@ -4429,16 +4284,11 @@ msgid "The AI response was not valid structured JSON."
 msgstr "AI 响应不是有效的结构化 JSON。"
 
 #: includes/content-generator.php
-msgid ""
-"These are preferences passed to the WordPress AI Client. If a preferred "
-"model is not available, WordPress may use another compatible configured "
-"model."
+msgid "These are preferences passed to the WordPress AI Client. If a preferred model is not available, WordPress may use another compatible configured model."
 msgstr "这些是传递给 WordPress AI Client 的首选项。如果首选型号不可用，WordPress 可以使用其他兼容配置的型号。"
 
 #: includes/content-generator.php
-msgid ""
-"These instructions are added to this profile only. The generator still "
-"avoids unsupported facts and keeps the required WordPress post JSON format."
+msgid "These instructions are added to this profile only. The generator still avoids unsupported facts and keeps the required WordPress post JSON format."
 msgstr "这些说明仅添加到此配置文件中。生成器仍然避免不受支持的事实，并保留所需的 WordPress 后 JSON 格式。"
 
 #: includes/content-generator.php
@@ -4466,9 +4316,7 @@ msgid "Weekly"
 msgstr "每周"
 
 #: includes/content-generator.php
-msgid ""
-"WordPress AI Client is not available. This feature requires WordPress 7.0+ "
-"with a configured AI provider."
+msgid "WordPress AI Client is not available. This feature requires WordPress 7.0+ with a configured AI provider."
 msgstr "WordPress AI Client 不可用。此功能需要 WordPress 7.0+ 以及已配置的 AI 提供程序。"
 
 #: includes/content-generator.php
@@ -4578,3 +4426,4432 @@ msgstr "员工通知电子邮件"
 #: includes/admin.php
 msgid "cleaner@example.com"
 msgstr "清洁员@example.com"
+
+msgid "Base pricing"
+msgstr "基本定价"
+
+msgid "Set the normal price. Seasonal prices can still be added later under Rates."
+msgstr "设定正常价格。稍后仍可以在费率下添加季节性价格。"
+
+msgid "Services and amenities"
+msgstr "服务和设施"
+
+msgid "Select what guests can order and which amenities the apartment offers."
+msgstr "选择客人可以订购的商品以及公寓提供的设施。"
+
+msgid "Advanced (optional)"
+msgstr "高级（可选）"
+
+msgid "Configure guest content, arrival instructions, contact fields, and calendar synchronization only if you need them."
+msgstr "仅在需要时配置访客内容、抵达说明、联系人字段和日历同步。"
+
+msgid "When can guests book?"
+msgstr "客人什么时候可以预订？"
+
+msgid "Keep the apartment active for normal operation. Add closure rules only for periods that repeat or are already known."
+msgstr "保持公寓正常运行。仅针对重复或已知的时间段添加关闭规则。"
+
+msgid "The essentials for every stay"
+msgstr "每次住宿的必需品"
+
+msgid "These values control what guests can select in the booking form. Start with the capacity and common arrival times."
+msgstr "这些值控制客人可以在预订表格中选择的内容。从容量和常见到达时间开始。"
+
+msgid "Set the standard price"
+msgstr "设定标准价格"
+
+msgid "Choose one pricing method and fill its amount for each active currency. Other amount fields may stay empty."
+msgstr "选择一种定价方法并填写每种活跃货币的金额。其他金额字段可能保留为空。"
+
+msgid "Optional extras for guests"
+msgstr "客人可选的额外服务"
+
+msgid "Services may affect the booking price. Amenities describe what is already included in the apartment."
+msgstr "服务可能会影响预订价格。便利设施描述了公寓内已包含的设施。"
+
+msgid "Previous step"
+msgstr "上一步"
+
+msgid "Next step"
+msgstr "下一步"
+
+msgid "Save apartment"
+msgstr "保存公寓"
+
+msgid "Add with setup wizard"
+msgstr "使用设置向导添加"
+
+msgid "Basic information"
+msgstr "基本信息"
+
+msgid "Name the apartment and set the guest capacity, arrival and departure times, and usual stay length."
+msgstr "为公寓命名并设置客人容量、抵达和离开时间以及通常入住时间。"
+
+msgid "Apartment name"
+msgstr "公寓名称"
+
+msgid "e.g. Blue House"
+msgstr "例如蓝屋"
+
+msgid "Advanced availability options"
+msgstr "高级可用性选项"
+
+msgid "Pause bookings or close specific dates"
+msgstr "暂停预订或关闭特定日期"
+
+msgid "Select the months when guests can book. More precise availability rules are optional."
+msgstr "选择客人可以预订的月份。更精确的可用性规则是可选的。"
+
+msgid "Months available for booking"
+msgstr "可供预订的月份"
+
+msgid "Select the months when guests can book the apartment. Keep all months selected for year-round bookings."
+msgstr "选择客人可以预订公寓的月份。全年预订时请选择所有月份。"
+
+msgid "Add another currency"
+msgstr "添加另一种货币"
+
+msgid "Enter a three-letter currency code, for example USD or GBP."
+msgstr "输入三个字母的货币代码，例如 USD 或 GBP。"
+
+msgid "Add currency"
+msgstr "添加货币"
+
+msgid "Enter a new three-letter currency code."
+msgstr "输入新的三字母货币代码。"
+
+msgid "Add a new service"
+msgstr "添加新服务"
+
+msgid "The service will be added to the shared catalog and selected for this apartment after saving."
+msgstr "保存后，该服务将添加到共享目录并为此公寓选择。"
+
+msgid "Service name"
+msgstr "服务名称"
+
+msgid "e.g. Breakfast"
+msgstr "例如早餐"
+
+msgid "No active services defined yet."
+msgstr "尚未定义活动服务。"
+
+msgid "Add new equipment or amenity"
+msgstr "添加新设备或便利设施"
+
+msgid "The item will be added to the shared catalog and selected for this apartment after saving."
+msgstr "保存后，该项目将添加到共享目录并为此公寓选择。"
+
+msgid "e.g. Coffee machine"
+msgstr "例如咖啡机"
+
+msgid "No active amenities defined yet."
+msgstr "尚未定义活动设施。"
+
+msgid "Enter a name before adding the item."
+msgstr "添加项目之前输入名称。"
+
+msgid "Please complete the apartment setup"
+msgstr "请完成公寓设置"
+
+msgid "The apartment setup is complete and ready to save."
+msgstr "公寓设置已完成并准备保存。"
+
+msgid "Enter the apartment name."
+msgstr "输入公寓名称。"
+
+msgid "Capacity must be at least 1 guest."
+msgstr "容量必须至少为 1 位客人。"
+
+msgid "Enter check-in and check-out times in HH:MM format."
+msgstr "以 HH:MM 格式输入入住和退房时间。"
+
+msgid "Maximum stay cannot be shorter than minimum stay."
+msgstr "最长停留时间不能短于最短停留时间。"
+
+msgid "Select at least one month available for booking."
+msgstr "选择至少一个月可供预订。"
+
+msgid "Enter a price greater than zero for the selected pricing method in every currency."
+msgstr "以每种货币为所选定价方法输入大于零的价格。"
+
+msgid "Prices and deposits cannot be negative."
+msgstr "价格和存款不能为负。"
+
+msgid "Add a contact field"
+msgstr "添加联系字段"
+
+msgid "The field will be added to the shared catalog and selected for this apartment after saving."
+msgstr "保存后，该字段将添加到共享目录并为此公寓选择。"
+
+msgid "Field label"
+msgstr "字段标签"
+
+msgid "e.g. Arrival note"
+msgstr "例如到货须知"
+
+msgid "No active contact fields defined yet."
+msgstr "尚未定义活动联系人字段。"
+
+msgid "Use the plus button to add the item you entered, or clear the unfinished field."
+msgstr "使用加号按钮添加您输入的项目，或清除未完成的字段。"
+
+msgid "Refundable deposit (optional)"
+msgstr "可退还押金（可选）"
+
+msgid "Choose services that guests can order with their booking."
+msgstr "选择客人可以在预订时订购的服务。"
+
+msgid "Select the equipment and amenities already included in the apartment."
+msgstr "选择公寓中已包含的设备和便利设施。"
+
+msgid "Choose optional or mandatory services offered to guests. Services may affect the booking price."
+msgstr "选择为客人提供的可选或强制性服务。服务可能会影响预订价格。"
+
+msgid "Select equipment and amenities that are already included and available in the apartment."
+msgstr "选择公寓内已包含且可用的设备和便利设施。"
+
+msgid "Long-stay discount"
+msgstr "长期住宿折扣"
+
+msgid "Basic long-stay discount"
+msgstr "基本长期住宿折扣"
+
+msgid "Optionally offer one percentage discount when a reservation reaches a minimum number of nights."
+msgstr "当预订达到最低晚数时，可以选择提供百分之一的折扣。"
+
+msgid "Apply from (nights)"
+msgstr "申请从（晚）开始"
+
+msgid "Need advanced pricing policies?"
+msgstr "需要先进的定价政策？"
+
+msgid "Configure seasons, weekends, holidays, date ranges, surcharges, and additional discounts in the full pricing section."
+msgstr "在完整定价部分配置季节、周末、节假日、日期范围、附加费和额外折扣。"
+
+msgid "Open advanced pricing"
+msgstr "打开高级定价"
+
+msgid "For a basic discount, enter at least 2 nights and a percentage greater than 0 and no more than 100, or leave both fields empty."
+msgstr "对于基本折扣，请输入至少 2 晚以及大于 0 且不超过 100 的百分比，或者将两个字段留空。"
+
+msgid "Basic accommodation details"
+msgstr "基本住宿详情"
+
+msgid "Start with the name, guest capacity, and usual arrival and departure times."
+msgstr "首先列出姓名、宾客人数以及通常抵达和离开时间。"
+
+msgid "External identification (optional)"
+msgstr "外部标识（可选）"
+
+msgid "The code is generated automatically from the accommodation name. Change it only when an external link requires a specific value."
+msgstr "该代码是根据住宿名称自动生成的。仅当外部链接需要特定值时才更改它。"
+
+msgid "Create apartment page"
+msgstr "创建公寓页面"
+
+msgid "Add Accommodation"
+msgstr "添加住宿"
+
+msgid "Create document collection page"
+msgstr "创建证件收集页面"
+
+msgid "Guest document collection – %s"
+msgstr "收集客人证件 – %s"
+
+msgid "You are not allowed to create pages."
+msgstr "您无权创建页面。"
+
+msgid "Create an editable WordPress page from a prepared apartment layout. You can finish the text and images in Gutenberg afterwards."
+msgstr "从准备好的公寓布局创建可编辑的 WordPress 页面。之后您可以在古腾堡中完成文字和图像。"
+
+msgid "Create an apartment before creating its page."
+msgstr "在创建公寓页面之前先创建公寓。"
+
+msgid "Page creation progress"
+msgstr "页面创建进度"
+
+msgid "Language and currency"
+msgstr "语言和货币"
+
+msgid "Page layout"
+msgstr "页面布局"
+
+msgid "Choose an apartment"
+msgstr "选择公寓"
+
+msgid "Select an apartment"
+msgstr "选择公寓"
+
+msgid "Page title"
+msgstr "页面标题"
+
+msgid "Choose language and currency"
+msgstr "选择语言和货币"
+
+msgid "The selected values will be inserted into the booking, calendar, description, and amenities shortcodes."
+msgstr "选定的值将插入到预订、日历、描述和便利设施短代码中。"
+
+msgid "Choose a starting layout"
+msgstr "选择起始布局"
+
+msgid "Calendar first"
+msgstr "日历优先"
+
+msgid "Photos, availability calendar, description, amenities, and booking form."
+msgstr "照片、空房日历、描述、设施和预订表格。"
+
+msgid "Description first"
+msgstr "先描述"
+
+msgid "Photos and description lead into amenities, availability, and booking."
+msgstr "照片和描述涉及设施、可用性和预订。"
+
+msgid "Two-column presentation"
+msgstr "两栏展示"
+
+msgid "Description and amenities side by side, followed by calendar and booking."
+msgstr "并排描述和便利设施，然后是日历和预订。"
+
+msgid "Publish the page immediately"
+msgstr "立即发布页面"
+
+msgid "If left unchecked, the page will be created as a draft."
+msgstr "如果未选中，页面将被创建为草稿。"
+
+msgid "Create and edit page"
+msgstr "创建和编辑页面"
+
+msgid "Select a valid apartment."
+msgstr "选择有效的公寓。"
+
+msgid "Booking first"
+msgstr "先预订"
+
+msgid "Lead visitors directly from photos to the booking form."
+msgstr "将访客直接从照片引导至预订表格。"
+
+msgid "Photos with booking panel"
+msgstr "预订面板的照片"
+
+msgid "Place the photo area and booking form next to each other."
+msgstr "将拍照区和预订表格放在一起。"
+
+msgid "Compact grid"
+msgstr "紧凑型网格"
+
+msgid "A balanced two-column layout for shorter apartment pages."
+msgstr "平衡的两栏布局，适用于较短的公寓页面。"
+
+msgid "Photos"
+msgstr "照片"
+
+msgid "Document photo"
+msgstr "证件照片"
+
+msgid "JPG, PNG or WebP, maximum 1 MB per file."
+msgstr "JPG、PNG 或 WebP，每个文件最大 1 MB。"
+
+msgid "Proforma Invoice"
+msgstr "形式发票"
+
+msgid "This is a proforma invoice and is not a tax document."
+msgstr "这是形式发票，不是税务文件。"
+
+msgid "Invoice deleted."
+msgstr "发票已删除。"
+
+msgid "Unable to delete invoice."
+msgstr "无法删除发票。"
+
+msgid "Delete this invoice?"
+msgstr "确定要删除此发票吗？"
+
+msgid "Invoice and email language"
+msgstr "发票和电子邮件语言"
+
+msgid "Automatic from reservation language"
+msgstr "根据预订语言自动选择"
+
+msgid "AI content (optional)"
+msgstr "AI 内容（可选）"
+
+msgid "Describe the page content"
+msgstr "描述页面内容"
+
+msgid "Tell AI what the page should say, which guests it is for, what makes the apartment special, and which local information or call to action to include. AI will keep the apartment shortcodes in the page."
+msgstr "请告诉 AI 页面应包含什么内容、面向哪些住客、公寓的特色，以及需要加入哪些本地信息或行动号召。AI 会保留页面中的公寓短代码。"
+
+msgid "AI prompt"
+msgstr "AI 提示词"
+
+msgid "Example: Write a warm page for couples looking for a quiet weekend. Mention the balcony, self check-in and nearby walks. Use a clear structure and invite guests to check availability."
+msgstr "示例：为寻找安静周末的情侣撰写一个温馨的页面。提及阳台、自助入住和附近的散步路线。使用清晰的结构，并邀请住客进行预订。"
+
+msgid "Leave empty to create the prepared editable layout without AI text."
+msgstr "留空即可创建不含 AI 文本的预设可编辑布局。"
+
+msgid "Want AI to write the page text and keep the apartment shortcodes in place? Install Vachr AI Pages from"
+msgstr "想让 AI 撰写页面文本并保留公寓短代码吗？请从以下位置安装 Vachr AI Pages："
+
+msgid "Booking form layout"
+msgstr "预订表单布局"
+
+msgid "Booking calendar months"
+msgstr "预订日历月份数"
+
+msgid "How many calendar months the booking form displays. Default: 2."
+msgstr "预订表单显示的日历月份数。默认值：2。"
+
+msgid "Booking calendar columns"
+msgstr "预订日历列数"
+
+msgid "How many calendar months appear in one row. The layout adapts on smaller screens. Default: 1."
+msgstr "一行显示的日历月份数。布局会适应较小的屏幕。默认值：1。"
+
+msgid "Stacked"
+msgstr "纵向排列"
+
+msgid "Two columns"
+msgstr "两列"
+
+msgid "Compact"
+msgstr "紧凑"
+
+msgid "Booking form section order"
+msgstr "预订表单分区顺序"
+
+msgid "Booking form"
+msgstr "预订表单"
+
+msgid "Child age"
+msgstr "儿童年龄"
+
+msgid "Enter the age of every child (0–17)."
+msgstr "请输入每个孩子的年龄（0–17岁）。"
+
+msgid "Children ages:"
+msgstr "儿童年龄："
+
+msgid "years"
+msgstr "岁"
+
+msgid "Field type"
+msgstr "字段类型"
+
+msgid "Text"
+msgstr "文本"
+
+msgid "Checkbox / consent"
+msgstr "复选框 / 同意"
+
+msgid "For a consent link use: I agree with [link url=\"https://example.com/terms\"]the terms[/link]."
+msgstr "同意链接请使用：我同意 [link url=\"https://example.com/terms\"]条款[/link]。"
+
+msgid "Please accept all required consents."
+msgstr "请接受所有必需的同意事项。"
+
+msgid "To add a terms or consent checkbox, first open Bookings → Settings → Contact Fields, create a field of type Checkbox / consent, add its translated labels, and then select it here."
+msgstr "要添加条款或同意复选框，请先打开“预订 → 设置 → 联系字段”，创建“复选框 / 同意”类型的字段，添加其翻译标签，然后在此处选择它。"
+
+msgid "Terms and conditions"
+msgstr "条款和条件"
+
+msgid "Add a required consent checkbox to the booking form without opening the Contact Fields settings."
+msgstr "无需打开联系字段设置，即可在预订表单中添加必选同意复选框。"
+
+msgid "Terms and conditions consent"
+msgstr "同意条款和条件"
+
+msgid "Add a required checkbox to the booking form. The value is saved with the reservation."
+msgstr "在预订表单中添加必选复选框。该值会随预订一起保存。"
+
+msgid "Checkbox label"
+msgstr "复选框标签"
+
+msgid "Add terms checkbox"
+msgstr "添加条款复选框"
+
+msgid "Terms checkbox will be added when you save the apartment."
+msgstr "保存公寓时将添加条款复选框。"
+
+msgid "The link syntax is [link url=\"/terms\"]Terms and Conditions[/link]. Replace the URL with your WordPress page link."
+msgstr "链接语法为 [link url=\"/terms\"]条款和条件[/link]。请将 URL 替换为 WordPress 页面链接。"
+
+msgid "Staff booking page"
+msgstr "员工预订页面"
+
+msgid "Do not add a link to emails"
+msgstr "不要在电子邮件中添加链接"
+
+msgid "Reservation email sender"
+msgstr "预订电子邮件发件人"
+
+msgid "Daily staff notification time"
+msgstr "每日工作人员通知发送时间"
+
+msgid "Daily arrival and departure staff notifications are sent at this time in the site timezone (%s)."
+msgstr "每日的到达和离开工作人员通知会根据网站时区（%s）在此时间发送。"
+
+msgid "Reservation photo uploads"
+msgstr "预订照片上传"
+
+msgid "Reservation photo folder"
+msgstr "预订照片文件夹"
+
+msgid "Lazy-load Booking Form"
+msgstr "延迟加载预订表单"
+
+msgid "Payments"
+msgstr "付款"
+
+msgid "Booking Form Payment Shortcode"
+msgstr "预订表单付款短代码"
+
+msgid "Reservation status"
+msgstr "预订状态"
+
+msgid "Save status"
+msgstr "保存状态"
+
+msgid "The page is created immediately with the staff booking shortcode for this recipient. Then save settings to attach it to email notifications."
+msgstr "系统会立即为此收件人创建包含员工预订短代码的页面。然后保存设置，将其关联到电子邮件通知。"
+
+msgid "Address used in the From header of reservation system emails. Leave empty to use the WordPress default."
+msgstr "预订系统邮件“发件人”标头使用的地址。留空以使用 WordPress 默认值。"
+
+msgid "Controls the reservation photo upload panel on the reservation edit screen. Existing photos are kept when uploads are disabled."
+msgstr "控制预订编辑页面上的照片上传面板。禁用上传后，现有照片仍会保留。"
+
+msgid "Absolute server path. Leave empty to use wp-content/uploads/vstrb-booking-photos. Each reservation gets its own reservation-ID folder. The folder must be writable by PHP."
+msgstr "服务器绝对路径。留空以使用 wp-content/uploads/vstrb-booking-photos。每个预订都有自己的 ID 文件夹，PHP 必须拥有写入权限。"
+
+msgid "Load the booking form only when a visitor reaches it or selects Load booking form."
+msgstr "仅当访客到达表单或选择“加载预订表单”时才加载表单。"
+
+msgid "Enabled by default. This keeps the form out of cached page HTML and requests a fresh form separately. Disable it if a cache or optimisation plugin causes a compatibility issue. Add defer=\"0\" to an individual booking-form shortcode to disable it only there."
+msgstr "默认启用。表单不会放入页面缓存 HTML，而是单独请求。若插件造成问题请禁用；defer=\"0\"可仅对单个短代码禁用。"
+
+msgid "Signing secret from Stripe webhook endpoint (whsec_...)."
+msgstr "Stripe webhook 端点的签名密钥（whsec_...）。"
+
+msgid "Create page now"
+msgstr "立即创建页面"
+
+msgid "Edit page"
+msgstr "编辑页面"
+
+msgid "Page password"
+msgstr "页面密码"
+
+msgid "New page title"
+msgstr "新页面标题"
+
+msgid "Staff booking page shortcode:"
+msgstr "员工预订页面短代码："
+
+msgid "Reservation status updated."
+msgstr "预订状态已更新。"
+
+msgid "Showing reservation #%d."
+msgstr "正在显示预订 #%d。"
+
+msgid "Show all current and upcoming reservations"
+msgstr "显示所有当前和即将到来的预订"
+
+msgid "Mark this payment as paid?"
+msgstr "将此付款标记为已支付？"
+
+msgid "Payment methods"
+msgstr "付款方式"
+
+msgid "Choose which payment methods are available. Leave all unchecked to omit payment choices. Stripe and Mollie also need to be configured in Payments settings."
+msgstr "选择可用的付款方式。如果不勾选任何选项，则不会显示付款选项。Stripe 和 Mollie 还需要在付款设置中完成配置。"
+
+msgid "Open payment settings"
+msgstr "打开付款设置"
+
+msgid "Apartment page created."
+msgstr "公寓页面已创建。"
+
+msgid "View page"
+msgstr "查看页面"
+
+msgid "Configure booking form"
+msgstr "配置预订表单"
+
+msgid "Everything one below another"
+msgstr "全部纵向排列"
+
+msgid "A simple single-column page. The selected sections appear in the order below."
+msgstr "简洁的单栏页面。所选版块将按下方顺序显示。"
+
+msgid "Sections to include"
+msgstr "要包含的版块"
+
+msgid "Choose exactly what belongs on the page. For example, you can use only the booking form and omit the availability calendar."
+msgstr "准确选择页面要包含的内容。例如，可以只使用预订表单，而省略空房日历。"
+
+msgid "Availability calendar"
+msgstr "空房日历"
+
+msgid "Comma-separated sections. Omitted sections are appended automatically."
+msgstr "用逗号分隔版块。省略的版块会自动追加到末尾。"
+
+msgid "These settings are inserted into the generated booking form shortcode and can be changed later in the page content."
+msgstr "这些设置会写入生成的预订表单短代码，之后可在页面内容中修改。"
+
+msgid "These settings are saved in the booking form block and can be changed later in the page content."
+msgstr "这些设置会保存在预订表单区块中，之后可在页面内容中修改。"
+
+msgid "Unpaid reservation"
+msgstr "未付款预订"
+
+msgid "Unpaid reservation alerts for staff"
+msgstr "未付款预订的员工提醒"
+
+msgid "Send staff alerts after these many days from reservation creation. Enter comma-separated days, for example 7,30. Select the Unpaid reservation trigger in a staff notification type to choose recipients. Leave empty to disable."
+msgstr "预订创建指定天数后向员工发送提醒。请输入以逗号分隔的天数，例如 7,30。在员工通知类型中选择“未付款预订”触发条件以指定收件人。留空则禁用。"
+
+msgid "Unpaid reservation reminders for guests"
+msgstr "发给客人的未付款预订提醒"
+
+msgid "Email guests after these many days from reservation creation. Enter comma-separated days, for example 7,30. Reminders are sent only for unpaid card and bank transfer reservations. Leave empty to disable."
+msgstr "预订创建指定天数后向客人发送邮件。请输入以逗号分隔的天数，例如 7,30。提醒仅适用于未付款的银行卡或银行转账预订。留空则禁用。"
+
+msgid "Daily staff notifications and unpaid-payment reminders are sent at this time in the site timezone (%s)."
+msgstr "每日员工通知和未付款提醒将在网站时区（%s）的此时间发送。"
+
+msgid "Unpaid Reservation Payment: %s"
+msgstr "预订尚未付款：%s"
+
+msgid "Reservation #%1$d is still unpaid %2$d days after it was created."
+msgstr "预订 #%1$d 创建 %2$d 天后仍未付款。"
+
+msgid "Reservation #%d still has an unpaid payment."
+msgstr "预订 #%d 仍有未付款项。"
+
+msgid "Payment card"
+msgstr "银行卡付款"
+
+msgid "Manual payment"
+msgstr "手动付款"
+
+msgid "Payment method:"
+msgstr "付款方式："
+
+msgid "We have not yet received payment for reservation #%1$d, created %2$d days ago."
+msgstr "我们尚未收到预订 #%1$d 的付款，该预订创建于 %2$d 天前。"
+
+msgid "Please contact us if you need payment instructions or a new card payment link."
+msgstr "如需付款说明或新的银行卡付款链接，请联系我们。"
+
+msgid "If the payment link has expired, contact us for a new one."
+msgstr "如果付款链接已过期，请联系我们获取新链接。"
+
+msgid "If you have already paid, please disregard this reminder."
+msgstr "如果您已经付款，请忽略此提醒。"
+
+msgid "Unpaid Reservation Payment Reminder: %s"
+msgstr "未付款预订提醒：%s"
+
+msgid "Payment reference:"
+msgstr "付款参考号："
+
+msgid "Unpaid Reservation Reminders"
+msgstr "未付款预订提醒"
+
+msgid "Set the reminder timing separately for each recipient using First email (days before). For the Unpaid reservation trigger, this value means days after reservation creation."
+msgstr "可在“首次邮件（提前天数）”中为每位收件人单独设置提醒时间。对于“未付款预订”触发条件，此值表示预订创建后的天数。"
+
+msgid "First email (days before)"
+msgstr "首次邮件（提前天数）"
+
+msgid "Set the reminder timing separately for each recipient using First email (days before). For the Unpaid reservation trigger, this value means days before arrival."
+msgstr "使用“首封邮件（提前天数）”为每位收件人单独设置提醒时间。对于“未付款预订”触发器，此值表示入住前的天数。"
+
+msgid "Email guests this many days before arrival for unpaid direct reservations created through the system. Enter comma-separated days, for example 7,2. Reminders are sent regardless of the configured payment method. Leave empty to disable."
+msgstr "对于通过系统创建的未付款直接预订，请设置提前多少天向客人发送邮件。请输入以逗号分隔的天数，例如 7,2。无论配置了哪种付款方式，都会发送提醒。留空则停用。"
+
+msgid "Reservation #%1$d still has an unpaid payment. Arrival date: %2$s."
+msgstr "预订 #%1$d 仍未付款。入住日期：%2$s。"
+
+msgid "We have not yet received payment for reservation #%1$d. Your stay begins on %2$s."
+msgstr "我们尚未收到预订 #%1$d 的付款。您的入住日期为 %2$s。"
+
+msgid "Please contact us for payment instructions or to arrange payment."
+msgstr "如需付款说明或安排付款，请联系我们。"
+
+msgid "Set the reminder timing separately for each recipient using First email (days before). For the Unpaid reservation trigger, this value means days before arrival. Select eligible payment methods under Payments."
+msgstr "使用“首封邮件（提前天数）”为每位收件人单独设置提醒时间。对于“未付款预订”触发器，此值表示入住前的天数。请在“付款”中选择适用的付款方式。"
+
+msgid "Email guests this many days before arrival for unpaid direct reservations created through the system. Enter comma-separated days, for example 7,2. Eligible payment methods are selected below. Leave empty to disable."
+msgstr "对于通过系统创建的未付款直接预订，请设置提前多少天向客人发送邮件。请输入以逗号分隔的天数，例如 7,2。请在下方选择适用的付款方式。留空则停用。"
+
+msgid "Payment methods for unpaid reservation reminders"
+msgstr "未付款预订提醒的付款方式"
+
+msgid "Select the payment methods for which staff and guest reminders should be sent. Direct reservations made without a configured payment method are treated as Manual payment."
+msgstr "请选择需要向员工和客人发送提醒的付款方式。未配置付款方式创建的直接预订按手动付款处理。"
+
+#: includes/email-payment-import.php
+msgid "Generic"
+msgstr "通用"
+
+#: includes/email-payment-import.php
+msgid "International"
+msgstr "国际"
+
+#: includes/email-payment-import.php
+msgid "Bank parser profiles"
+msgstr "银行邮件解析配置"
+
+#: includes/email-payment-import.php
+msgid "Create one profile per bank. The sender selects the matching profile, which supplies its own reference, amount, and currency patterns."
+msgstr "为每家银行创建一个配置。系统根据发件人选择匹配的配置，并使用其中的参考号、金额和币种规则。"
+
+#: includes/email-payment-import.php
+msgid "Remove profile"
+msgstr "删除配置"
+
+#: includes/email-payment-import.php
+msgid "Allowed sender email or domain (one per line)"
+msgstr "允许的发件人邮箱或域名（每行一个）"
+
+#: includes/email-payment-import.php
+msgid "Give each bank a distinct sender email or domain. An empty list accepts every sender and can overlap other profiles."
+msgstr "为每家银行指定不同的发件人邮箱或域名。留空将接受所有发件人，并可能与其他配置重叠。"
+
+#: includes/email-payment-import.php
+msgid "National references / VS"
+msgstr "国家付款参考号 / VS"
+
+#: includes/email-payment-import.php
+msgid "Reference regular expressions"
+msgstr "参考号正则表达式"
+
+#: includes/email-payment-import.php
+msgid "Amount regular expressions"
+msgstr "金额正则表达式"
+
+#: includes/email-payment-import.php
+msgid "Currency regular expressions"
+msgstr "币种正则表达式"
+
+#: includes/email-payment-import.php
+msgid "One PCRE per line. Capture the value as (?<reference>...), (?<amount>...), or (?<currency>...), or use the first capture group. Amount accepts formats such as 1 234,50 and 1,234.50; currency must be a three-letter code."
+msgstr "每行填写一个 PCRE。使用 (?<reference>...)、(?<amount>...) 或 (?<currency>...) 捕获值，也可以使用第一个捕获组。金额支持 1 234,50 和 1,234.50 等格式；币种必须是三位代码。"
+
+#: includes/email-payment-import.php
+msgid "Add bank profile"
+msgstr "添加银行配置"
+
+#: includes/email-payment-import.php
+msgid "Test selected profile"
+msgstr "测试所选配置"
+
+#: includes/email-payment-import.php
+msgid "Default bank parser"
+msgstr "默认银行解析器"
+
+#: includes/email-payment-import.php
+msgid "Add a bank profile before testing the parser."
+msgstr "请先添加银行配置，再测试解析器。"
+
+#: includes/email-payment-import.php
+msgid "Bank profile %d"
+msgstr "银行配置 %d"
+
+#: includes/email-payment-import.php
+msgid "Sender matches more than one bank profile."
+msgstr "该发件人匹配多个银行配置。"
+
+#: includes/email-payment-import.php
+msgid "No bank profile matches this sender."
+msgstr "没有与该发件人匹配的银行配置。"
+
+#: includes/email-payment-import.php
+msgid "Reference found: %1$s. Amount: %2$s. Currency: %3$s."
+msgstr "已找到参考号：%1$s。金额：%2$s。币种：%3$s。"
+
+#: includes/email-payment-import.php
+msgid "AI generated a regex that matched the sample and added it to the selected profile’s reference field. Review it and save settings to keep it."
+msgstr "AI 已生成与示例匹配的正则表达式，并将其添加到所选配置的参考号字段。请检查并保存设置。"
+
+#: includes/email-payment-import.php
+msgid "Paste a real bank notification into Test parser, select that bank profile, and create regexes for the fixed labels before its reference, amount, and currency. Put each changing value inside its named capture, such as (?<reference>...), (?<amount>...), or (?<currency>...). Add that bank’s sender email or domain to the profile so the importer selects it automatically."
+msgstr "将真实银行通知粘贴到解析器测试中，选择该银行的配置，并为参考号、金额和币种前的固定标签编写正则表达式。将变化的值放入命名捕获组，例如 (?<reference>...)、(?<amount>...) 或 (?<currency>...)。将银行发件人邮箱或域名添加到配置中，以便导入器自动选择。"
+
+msgid "Advance Payment Schedule"
+msgstr "预付款计划"
+
+msgid "For example, set 365 days to 10%, 21 days to 50%, and 7 days to 80%. The closest matching threshold applies; bookings closer than the smallest threshold require full payment. Remove all rules to require full payment. Individual apartments can inherit, override, or disable this schedule."
+msgstr "例如，设置为入住前至少365天支付10%、至少21天支付50%、至少7天支付80%。系统采用最接近且符合条件的门槛。少于最短门槛的预订需全额付款。删除所有规则即可始终要求全额付款。每个公寓都可以继承、覆盖或停用此计划。"
+
+msgid "Advance payment rules"
+msgstr "预付款规则"
+
+msgid "Schedule for this apartment"
+msgstr "此公寓的计划"
+
+msgid "Use global payment schedule"
+msgstr "使用全局付款计划"
+
+msgid "Use custom rules"
+msgstr "使用自定义规则"
+
+msgid "Disable advance payments (full amount)"
+msgstr "停用预付款（支付全额）"
+
+msgid "Custom rules apply to card, bank transfer, cash, and manual payments. The global schedule is configured under Bookings → Settings → Payments."
+msgstr "自定义规则适用于银行卡、银行转账、现金和手动付款。请在“预订 → 设置 → 付款”中配置全局计划。"
+
+msgid "Partially paid"
+msgstr "部分已付款"
+
+msgid "Paid:"
+msgstr "已付："
+
+msgid "Remaining:"
+msgstr "待付："
+
+msgid "Payment recorded."
+msgstr "付款已记录。"
+
+msgid "Enter a valid payment amount."
+msgstr "请输入有效的付款金额。"
+
+msgid "Enter the payment amount:"
+msgstr "请输入付款金额："
+
+msgid "Record partial payment"
+msgstr "记录部分付款"
+
+msgid "Days before arrival"
+msgstr "入住前天数"
+
+msgid "Deposit (%)"
+msgstr "预付款（%）"
+
+msgid "Add rule"
+msgstr "添加规则"
+
+msgid "At least %1$s days before arrival: %2$s%%"
+msgstr "入住前至少%1$s天：%2$s%%"
+
+msgid "Payment rule"
+msgstr "付款规则"
+
+msgid "Save rule"
+msgstr "保存规则"
+
+msgid "Balance Payment"
+msgstr "尾款支付"
+
+msgid "Request remaining balance"
+msgstr "催付剩余款项"
+
+msgid "The guest will receive a payment request for the unpaid balance on this day before arrival. Bank transfer requests include your payment instructions."
+msgstr "客人将在入住前的这一天收到未付余额的付款请求。银行转账请求将附上您的收款信息。"
+
+msgid "Automatically charge a card saved with the guest’s explicit consent. If automatic charging is unavailable, send a payment link instead."
+msgstr "在客人明确同意后，自动从已保存的银行卡扣款。如果无法自动扣款，则发送付款链接。"
+
+msgid "Guests must opt in when booking. Card details are stored by Stripe or Mollie, never by this plugin."
+msgstr "客人必须在预订时选择同意。银行卡信息由Stripe或Mollie保存，本插件不会保存。"
+
+msgid "I authorize charging the remaining reservation balance to my card on the configured date before arrival. If the charge needs additional authentication or fails, I will receive a payment link."
+msgstr "我同意在入住前设定的日期从我的银行卡扣除预订余款。如需额外验证或扣款失败，我将收到付款链接。"
+
+msgid "Remaining balance for reservation #%d"
+msgstr "预订 #%d 的剩余款项"
+
+msgid "The remaining balance for your reservation #%d is due before arrival."
+msgstr "您的预订 #%d 的剩余款项需在入住前支付。"
+
+msgid "Pay securely online using this link:"
+msgstr "请通过此链接安全地在线付款："
+
+msgid "Bank transfer details:"
+msgstr "银行转账信息："
+
+msgid "Please use the payment reference above for your transfer."
+msgstr "转账时请使用上述付款参考号。"
+
+msgid "Account number"
+msgstr "账号"
+
+msgid "Enable checkout.session.completed. Also enable payment_intent.succeeded for automatic balance charges."
+msgstr "启用 checkout.session.completed。要自动扣除尾款，还需启用 payment_intent.succeeded。"
+
+msgid "Payment requests and reminders for guests"
+msgstr "向客人发送付款请求和提醒"
+
+msgid "Send one payment request or reminder on each listed day before arrival for direct reservations. The email always asks for the amount currently outstanding, whether none or part has been paid. Enter comma-separated days, for example 365,21,7. Leave empty to disable guest requests and reminders."
+msgstr "对于直接预订，会在到店前指定的每一天发送一封付款请求或提醒邮件。无论客人尚未付款还是只支付了部分款项，邮件都会要求支付当前未付金额。请输入以逗号分隔的天数，例如 365,21,7。留空可关闭向客人发送付款请求和提醒。"
+
+msgid "Automatically charge a card saved with the guest’s explicit consent on the final scheduled day. If automatic charging is unavailable, send a payment link instead."
+msgstr "在最后一个设定日期，自动扣取客人明确同意后保存的银行卡。如果无法自动扣款，则改为发送付款链接。"
+
+msgid "An amount remains unpaid for reservation #%1$d. Your stay begins on %2$s."
+msgstr "预订 #%1$d 仍有未付款项。您的入住日期为 %2$s。"
+
+msgid "Free booking system by Vachr is loading"
+msgstr "正在加载 Vachr 免费预订系统"
+
+msgid "Adds a machine-readable availability link to the HTML head without displaying availability dates."
+msgstr "在 HTML 的 head 中添加机器可读的空房信息链接，但不显示可订日期。"
+
+msgid "The public availability JSON endpoint is available at /wp-json/vstrb/v1/availability?unit_id=123&days=180. Booking form and availability calendar pages advertise it in the HTML head; use [vstrb_ai_availability] to advertise it on another page without visible output. Use POST /wp-json/vstrb/v1/quote with the requested dates to check a stay and its price."
+msgstr "公开的 JSON 空房信息接口地址为 /wp-json/vstrb/v1/availability?unit_id=123&days=180。带有预订表单或空房日历的页面会在 HTML 的 head 中提供该接口链接；如需在其他页面添加链接且不显示内容，请使用 [vstrb_ai_availability]。使用 POST /wp-json/vstrb/v1/quote 并提交所需日期，可检查入住是否可订及价格。"
+
+#: ../includes/shortcodes.php:2420
+msgid "Leave this empty"
+msgstr "请将此项留空"
+
+msgid "Design"
+msgstr "设计"
+
+msgid "Use global setting"
+msgstr "使用全局设置"
+
+msgid "Classic"
+msgstr "经典的"
+
+msgid "Modern"
+msgstr "现代的"
+
+msgid "Dark mode"
+msgstr "深色模式"
+
+msgid "Old fashioned"
+msgstr "老式的"
+
+msgid "Forest"
+msgstr "森林"
+
+msgid "Coastal"
+msgstr "沿海"
+
+msgid "Rose"
+msgstr "玫瑰"
+
+msgid "Lavender"
+msgstr "薰衣草"
+
+msgid "Sunset"
+msgstr "日落"
+
+msgid "Monochrome"
+msgstr "单色"
+
+msgid "High contrast"
+msgstr "高对比度"
+
+msgid "Alpine"
+msgstr "阿尔卑斯山"
+
+msgid "Terracotta"
+msgstr "红陶"
+
+msgid "Leave blank to use the global section order."
+msgstr "留空以使用全局部分顺序。"
+
+msgid "Leave blank to use the global contact field order."
+msgstr "留空以使用全局联系人字段顺序。"
+
+msgid "Contact field order"
+msgstr "联系现场订单"
+
+msgid "Default booking form settings"
+msgstr "默认预订表单设置"
+
+msgid "Default design"
+msgstr "默认设计"
+
+msgid "Default booking form layout"
+msgstr "默认预订表单布局"
+
+msgid "Default booking form section order"
+msgstr "默认预订表格部分顺序"
+
+msgid "Default contact field order"
+msgstr "默认联系人字段顺序"
+
+msgid "Booking form layout override"
+msgstr "预订表单布局覆盖"
+
+msgid "Booking form section order override"
+msgstr "预订表格部分订单覆盖"
+
+msgid "Design override"
+msgstr "设计覆盖"
+
+msgid "Contact field order override"
+msgstr "联系人字段顺序覆盖"
+
+msgid "Other booking form defaults"
+msgstr "其他预订表格默认"
+
+msgid "Default booking calendar months"
+msgstr "默认预订日历月份"
+
+msgid "Default booking calendar columns"
+msgstr "默认预订日历列"
+
+msgid "Default booking form currency"
+msgstr "默认预订表格货币"
+
+msgid "Default booking form language"
+msgstr "默认预订表格语言"
+
+msgid "Site language"
+msgstr "网站语言"
+
+msgid "Leave blank to use the current site language."
+msgstr "留空以使用当前站点语言。"
+
+msgid "Default selected country"
+msgstr "默认选择的国家/地区"
+
+msgid "Default payment methods"
+msgstr "默认付款方式"
+
+msgid "Individual booking forms can use a different set of payment methods."
+msgstr "个人预订表格可以使用不同的付款方式。"
+
+msgid "Default visible fields"
+msgstr "默认可见字段"
+
+msgid "Children ages"
+msgstr "儿童年龄"
+
+msgid "Children ages are shown only when the children field is enabled."
+msgstr "仅当启用儿童字段时，才会显示儿童年龄。"
+
+msgid "Booking calendar months override"
+msgstr "预订日历月份覆盖"
+
+msgid "Booking calendar columns override"
+msgstr "预订日历列覆盖"
+
+msgid "Use global setting (%d)"
+msgstr "使用全局设置（%d）"
+
+msgid "Payment methods override"
+msgstr "付款方式覆盖"
+
+msgid "Override global payment methods"
+msgstr "覆盖全球支付方式"
+
+msgid "Currency override"
+msgstr "货币覆盖"
+
+msgid "Initial accommodation results (0 to disable)"
+msgstr "初始住宿数量（0 表示关闭）"
+
+msgid "Language override"
+msgstr "语言覆盖"
+
+msgid "Leave blank to use the global setting."
+msgstr "留空以使用全局设置。"
+
+msgid "Selected country override"
+msgstr "所选国家/地区覆盖"
+
+msgid "On"
+msgstr "已启用"
+
+msgid "Off"
+msgstr "已停用"
+
+msgid "Hide preview"
+msgstr "隐藏预览"
+
+msgid "Show preview"
+msgstr "显示预览"
+
+msgid "Use global settings"
+msgstr "使用全局设置"
+
+msgid "Add next escalation recipient"
+msgstr "添加下一个升级收件人"
+
+msgid "Add notification type"
+msgstr "添加通知类型"
+
+msgid "All registrations"
+msgstr "所有注册"
+
+msgid "All reservations, including imported iCal blocks"
+msgstr "所有预订，包括导入的 iCal 模块"
+
+msgid "All sources"
+msgstr "所有来源"
+
+msgid "Apartment setup"
+msgstr "公寓设置"
+
+msgid "Apartment setup wizard"
+msgstr "公寓设置向导"
+
+msgid "Appearance"
+msgstr "外观"
+
+msgid "Arrival / handover"
+msgstr "到达/交接"
+
+msgid "Availability"
+msgstr "可用性"
+
+msgid "Bank transfer templates support {{iban}}, {{bank_account}}, {{account_number}}, {{reservation_id}}, {{invoice_number}}, {{payment_reference}}, {{payment_amount}}, {{payment_amount_due}}, and {{payment_currency}}. Short aliases {{amount}} and {{currency}} are also available."
+msgstr "银行转帐模板支持{{iban}}、{{bank_account}}、{{account_number}}、{{reservation_id}}、{{invoice_number}}、{{payment_reference}}、{{payment_amount}}、{{payment_amount_due}}和{{payment_currency}}。短别名 {{amount}} 和 {{currency}} 也可用。"
+
+msgid "Choose when this apartment can be booked. Seasonal closures are optional."
+msgstr "选择何时可以预订该公寓。季节性关闭是可选的。"
+
+msgid "Confirm / take over"
+msgstr "确认/接管"
+
+msgid "Confirm / take over:"
+msgstr "确认/接管："
+
+msgid "Custom rules (minimum days before arrival : deposit percent)"
+msgstr "自定义规则（抵达前最短天数：押金百分比）"
+
+msgid "Departure / cleaning"
+msgstr "出发/清洁"
+
+msgid "Desktop"
+msgstr "桌面"
+
+msgid "Direct booking-system reservations only"
+msgstr "仅限直接预订系统预订"
+
+msgid "Enter one minimum number of days before arrival and deposit percentage per line, for example 365:10%, 21:50%, 7:80%. The first matching rule applies; bookings inside the last threshold require full payment. Leave empty to require full payment. Individual apartments can inherit, override, or disable this schedule."
+msgstr "输入到达前的最低天数和每行存款百分比，例如 365:10%、21:50%、7:80%。第一个匹配规则适用；在最后阈值内的预订需要全额付款。留空则要求全额付款。各个公寓可以继承、覆盖或禁用此时间表。"
+
+msgid "Escalate after (hours)"
+msgstr "（小时）后升级"
+
+msgid "Escalation order"
+msgstr "升级顺序"
+
+msgid "Exit wizard"
+msgstr "退出向导"
+
+msgid "GET parameter names used by the reservation matching shortcode."
+msgstr "预订匹配简码使用的 GET 参数名称。"
+
+msgid "Guest / Email / Reference"
+msgstr "访客/电子邮件/参考"
+
+msgid "Guest registration"
+msgstr "宾客登记"
+
+msgid "Invalid or expired confirmation link."
+msgstr "确认链接无效或过期。"
+
+msgid "Linked to booking"
+msgstr "链接到预订"
+
+msgid "Live Preview"
+msgstr "实时预览"
+
+msgid "Live styling preview"
+msgstr "实时造型预览"
+
+msgid "Mobile"
+msgstr "移动的"
+
+msgid "Move down"
+msgstr "下移"
+
+msgid "Move up"
+msgstr "向上移动"
+
+msgid "Name / role"
+msgstr "姓名/角色"
+
+msgid "Notification Automation"
+msgstr "通知自动化"
+
+msgid "Notification automation saved."
+msgstr "已保存通知自动化。"
+
+msgid "Optional. One email per line or separated by commas. These recipients receive only apartment, stay dates, and guest count for new bookings and guest registrations. Prices and guest contact details are not included."
+msgstr "选修的。每行一封电子邮件或以逗号分隔。这些接收者仅收到公寓、入住日期以及新预订和客人登记的客人数量。不包括价格和客人联系方式。"
+
+msgid "Pairing"
+msgstr "配对"
+
+msgid "Please take responsibility for \"%1$s\" at %2$s."
+msgstr "请对%2$s处的“%1$s”负责。"
+
+msgid "Preview width"
+msgstr "预览宽度"
+
+msgid "Recipients are contacted from top to bottom. Each row controls how long that person has to confirm before the next email is sent."
+msgstr "从上到下联系收件人。每行控制该人在发送下一封电子邮件之前必须确认的时间。"
+
+msgid "Remove type"
+msgstr "删除类型"
+
+msgid "Require confirmation and escalate"
+msgstr "需要确认并升级"
+
+msgid "Save Notification Automation"
+msgstr "保存通知自动化"
+
+msgid "Selected"
+msgstr "已选择"
+
+msgid "Settings sections"
+msgstr "设置部分"
+
+msgid "Setup progress"
+msgstr "设置进度"
+
+msgid "Shown to guests after choosing bank transfer. Use {{iban}}, {{bank_account}}, or {{account_number}} for the supplier account; {{payment_amount}} and {{payment_currency}} for the payment; and {{reservation_id}} for the reservation ID, {{payment_reference}} for the full payment reference, and {{invoice_number}} when an invoice is issued."
+msgstr "选择银行转账后向客人展示。使用 {{iban}}、{{bank_account}} 或 {{account_number}} 作为供应商账户； {{payment_amount}}和{{payment_currency}}用于付款； {{reservation_id}} 表示预订 ID，{{payment_reference}} 表示全额付款参考，{{invoice_number}} 表示开具发票。"
+
+msgid "Staff notification automation"
+msgstr "员工通知自动化"
+
+msgid "Staff task calendar shortcode:"
+msgstr "员工任务日历简码："
+
+msgid "Start setup wizard"
+msgstr "启动设置向导"
+
+msgid "Task confirmed"
+msgstr "任务已确认"
+
+msgid "Task taken over: %s"
+msgstr "接管的任务：%s"
+
+msgid "The task for %1$s on %2$s was taken over by %3$s."
+msgstr "%2$s 上的 %1$s 的任务由 %3$s 接管。"
+
+msgid "The task no longer exists."
+msgstr "该任务不再存在。"
+
+msgid "This task has already been taken over by %s."
+msgstr "该任务已被 %s 接管。"
+
+msgid "Trigger"
+msgstr "扳机"
+
+msgid "Type name"
+msgstr "类型名称"
+
+msgid "Use placeholders as {{placeholder_key}}. Payment keys include {{iban}}, {{bank_account}}, {{account_number}}, {{invoice_number}}, {{reservation_id}}, {{payment_reference}}, {{payment_amount}}, {{payment_amount_due}}, and {{payment_currency}}."
+msgstr "使用占位符作为 {{placeholder_key}}。支付密钥包括 {{iban}}、{{bank_account}}、{{account_number}}、{{invoice_number}}、{{reservation_id}}、{{payment_reference}}、{{payment_amount}}、{{payment_amount_due}} 和 {{payment_currency}}。"
+
+msgid "Visible data"
+msgstr "可见数据"
+
+msgid "You are not assigned to this task."
+msgstr "您没有被分配到此任务。"
+
+msgid "You have taken responsibility for \"%s\"."
+msgstr "您已对“%s”承担责任。"
+
+msgid "another staff member"
+msgstr "另一名工作人员"
+
+msgid "iCal cancellation"
+msgstr "iCal 取消"
+
+msgid "iCal feed deleted. Cancelled or removed future imported blocks: %d"
+msgstr "iCal 源已删除。取消或删除未来导入的块：%d"
+
+msgid "Child by age"
+msgstr "按年龄划分的儿童"
+
+msgid "Disabled guest"
+msgstr "残障客人"
+
+msgid "Age from – to"
+msgstr "年龄从 – 到"
+
+msgid "Applies to services"
+msgstr "适用于服务"
+
+msgid "Discounts for children and disabled guests"
+msgstr "儿童和残障客人折扣"
+
+msgid "Reduce the price of per-person services (for example the tourist tax) for children of a given age or for disabled guests. 100 % means the guest does not pay. Leave the service selection empty to apply the rule to every per-person service. When several rules match, the highest discount is used."
+msgstr "为特定年龄的儿童或残障客人降低按人收费的服务（例如旅游税）的价格。100 % 表示客人无需付费。服务选择留空时，规则将适用于所有按人收费的服务。如有多条规则匹配，则使用最高折扣。"
+
+msgid "Add discount rule"
+msgstr "添加折扣规则"
+
+msgid "Guests with a disability card"
+msgstr "持有残疾证的客人"
+
+msgid "The card must be presented at check-in."
+msgstr "办理入住时须出示证件。"
+
+msgid "Children %1$d–%2$d years"
+msgstr "儿童 %1$d–%2$d 岁"
+
+msgid "Discount by number of guests"
+msgstr "按客人数量折扣"
+
+msgid "Set the discount for each number of guests below the apartment capacity. The value is the total discount for that guest count (fixed amount per night, or percent of the accommodation price), so it does not have to be linear. Leave empty for no discount. Not applied to per-person price modes. After changing the capacity, save the apartment to update the rows."
+msgstr "为低于住宿容量的每个客人数量设置折扣。该值是该客人数量对应的总折扣（每晚固定金额，或住宿价格的百分比），因此无需成线性关系。留空表示无折扣。不适用于按人计价模式。更改容量后，请保存住宿以更新各行。"
+
+msgid "Discount type"
+msgstr "折扣类型"
+
+msgid "Fixed amount per night"
+msgstr "每晚固定金额"
+
+msgid "Percent (%)"
+msgstr "百分比（%）"
+
+msgid "night"
+msgstr "晚"
+
+msgid "Discount for %d unoccupied place"
+msgid_plural "Discount for %d unoccupied places"
+msgstr[0] "%d 个空位的折扣"
+
+msgid "Total for the stay"
+msgstr "住宿总价"
+
+msgid "Select"
+msgstr "选择"
+
+msgid "No accommodation is available for the selected dates and number of guests."
+msgstr "所选日期和人数没有可用的住宿。"
+
+msgid "The search failed. Please try again."
+msgstr "搜索失败，请重试。"
+
+msgid "Searching…"
+msgstr "正在搜索…"
+
+msgid "Select dates."
+msgstr "请选择日期。"
+
+msgid "Back to search results"
+msgstr "返回搜索结果"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "Accommodation search"
+msgstr "住宿搜索"
+
+msgid "Configure search form"
+msgstr "配置搜索表单"
+
+msgid "Searched accommodation"
+msgstr "搜索的住宿"
+
+msgid "All accommodation"
+msgstr "所有住宿"
+
+msgid "Leave all unchecked to search all accommodation."
+msgstr "如果不勾选任何项，将搜索所有住宿。"
+
+msgid "Check-in"
+msgstr "入住"
+
+msgid "Apartment Gallery"
+msgstr "公寓图库"
+
+msgid "Add images"
+msgstr "添加图片"
+
+msgid "Select gallery images"
+msgstr "选择图库图片"
+
+msgid "Drag to reorder. The featured image is shown first in search results."
+msgstr "拖动以重新排序。特色图片会在搜索结果中最先显示。"
+
+msgid "Accommodation Search"
+msgstr "住宿搜索"
+
+msgid "Styles the result cards of the accommodation search. The form background above, the font and the booking button settings apply to the search as well."
+msgstr "设置住宿搜索结果卡片的样式。上方的表单背景、字体和预订按钮设置同样适用于搜索。"
+
+msgid "Result Card"
+msgstr "结果卡片"
+
+msgid "Border Color"
+msgstr "边框颜色"
+
+msgid "Accommodation Name"
+msgstr "住宿名称"
+
+msgid "Total Price"
+msgstr "总价"
+
+msgid "Gallery Arrows"
+msgstr "图库箭头"
+
+msgid "Extended CSS"
+msgstr "扩展 CSS"
+
+msgid "Your own CSS rules, applied after the Visual Settings below. Use it to fine-tune details the settings do not cover. Works in any styling mode."
+msgstr "您自己的 CSS 规则，在下方“视觉设置”之后应用。用于微调设置未涵盖的细节。适用于任何样式模式。"
+
+msgid "Apartment page URL"
+msgstr "公寓页面网址"
+
+msgid "Optional. When set, the accommodation search shows a link to this page with the apartment details."
+msgstr "可选。设置后，住宿搜索会显示指向此页面的链接，其中包含公寓详情。"
+
+msgid "Photo on the left, text on the right"
+msgstr "照片在左，文字在右"
+
+msgid "Text on the left, photo on the right"
+msgstr "文字在左，照片在右"
+
+msgid "Photo on top, text below"
+msgstr "照片在上，文字在下"
+
+msgid "Grid of cards (photo on top)"
+msgstr "卡片网格（照片在上）"
+
+msgid "Compact list with a small photo"
+msgstr "带小照片的紧凑列表"
+
+msgid "View apartment details"
+msgstr "查看公寓详情"
+
+msgid "more"
+msgstr "更多"
+
+msgid "Result layout"
+msgstr "结果布局"
+
+msgid "Can be overridden per search with the result_layout shortcode attribute (side, side-right, stacked, grid, compact)."
+msgstr "可通过短代码属性 result_layout（side、side-right、stacked、grid、compact）为每次搜索单独覆盖。"
+
+msgid "Apartment description"
+msgstr "公寓描述"
+
+msgid "Hide"
+msgstr "隐藏"
+
+msgid "Short excerpt"
+msgstr "简短摘要"
+
+msgid "Full text"
+msgstr "全文"
+
+msgid "Show the list of amenities"
+msgstr "显示设施列表"
+
+msgid "Maximum shown (0 = all):"
+msgstr "最多显示数量（0 = 全部）："
+
+msgid "Apartment page link"
+msgstr "公寓页面链接"
+
+msgid "Show a link to the apartment page when one is set on the accommodation"
+msgstr "当住宿设置了公寓页面时，显示指向该页面的链接"
+
+msgid "Result layout override"
+msgstr "覆盖结果布局"
+
+msgid "Amenities list"
+msgstr "设施列表"
+
+msgid "Bright apartment in the city centre with a balcony and a view of the old town."
+msgstr "位于市中心的明亮公寓，带阳台，可欣赏老城景色。"
+
+msgid "Book this apartment"
+msgstr "预订此公寓"
+
+msgid "After clicking Select"
+msgstr "点击“选择”后"
+
+msgid "Show all apartment details, then the booking form"
+msgstr "显示公寓的全部信息，然后显示预订表单"
+
+msgid "Open the apartment page (falls back to details when no page is set)"
+msgstr "打开公寓页面（未设置页面时显示详情）"
+
+msgid "Open the booking form directly"
+msgstr "直接打开预订表单"
+
+msgid "The booking form could not be loaded. Please try again."
+msgstr "无法加载预订表单。请重试。"
+
+msgid "Invalid currency pair."
+msgstr "无效的货币对。"
+
+msgid "The current exchange rate could not be loaded. Enter it manually."
+msgstr "无法加载当前汇率。请手动输入。"
+
+msgid "The exchange rate response was invalid."
+msgstr "汇率响应无效。"
+
+msgid "No files were selected."
+msgstr "未选择任何文件。"
+
+msgid "Invalid photo folder."
+msgstr "无效的照片文件夹。"
+
+msgid "The photo folder could not be created."
+msgstr "无法创建照片文件夹。"
+
+msgid "Photo not found."
+msgstr "未找到照片。"
+
+msgid "The photo folder could not be created. Check its permissions."
+msgstr "无法创建照片文件夹。请检查其权限。"
+
+msgid "Upload failed for %s."
+msgstr "上传 %s 失败。"
+
+msgid "%s is larger than 1 MB."
+msgstr "%s 超过 1 MB。"
+
+msgid "Photos uploaded."
+msgstr "照片已上传。"
+
+msgid "Photo deleted."
+msgstr "照片已删除。"
+
+msgid "Reservation photos"
+msgstr "预订照片"
+
+msgid "Stored in: %s"
+msgstr "存储位置：%s"
+
+msgid "Upload photos"
+msgstr "上传照片"
+
+msgid "At least one photo is required. JPG, PNG or WebP, maximum 1 MB per file."
+msgstr "至少需要一张照片。支持 JPG、PNG 或 WebP，每个文件最大 1 MB。"
+
+msgid "Photos are optional. JPG, PNG or WebP, maximum 1 MB per file."
+msgstr "照片为可选项。支持 JPG、PNG 或 WebP，每个文件最大 1 MB。"
+
+msgid "Delete this photo?"
+msgstr "删除这张照片？"
+
+msgid "Price offer was saved, but the email could not be sent. Check the guest email address."
+msgstr "报价已保存，但邮件发送失败。请检查客人的电子邮箱地址。"
+
+msgid "Unable to save changes. The selected dates may conflict with another booking."
+msgstr "无法保存更改。所选日期可能与其他预订冲突。"
+
+msgid "Generate a price from the current reservation dates, apply an optional one-time manual discount, and send the offer to the guest by email."
+msgstr "根据当前预订日期生成价格，可选择应用一次性手动折扣，并通过电子邮件将报价发送给客人。"
+
+msgid "Enable when you want to send bank/card payment details with this price offer. Leave disabled for a price-only offer."
+msgstr "如需随此报价一并发送银行/银行卡付款信息，请启用。仅报价格时请保持关闭。"
+
+msgid "Open booking actions"
+msgstr "打开预订操作"
+
+msgid "Edit reservation"
+msgstr "编辑预订"
+
+msgid "Format: EUR=1,USD=1.08,CZK=24.50. Values are relative to base currency."
+msgstr "格式：EUR=1,USD=1.08,CZK=24.50。数值相对于基础货币。"
+
+msgid "Use a two-letter country code, such as CZ. Leave blank for no preselected country."
+msgstr "请使用两位字母的国家代码，例如 CZ。留空则不预选国家。"
+
+msgid "Show, optional"
+msgstr "显示，可选"
+
+msgid "Show, required"
+msgstr "显示，必填"
+
+msgid "Do not show"
+msgstr "不显示"
+
+msgid "Supported placeholders: {prefix}, {id}, {group_id}, {yyyy}, {yy}, {mm}, {dd}, {date}, {date_dash}."
+msgstr "支持的占位符：{prefix}、{id}、{group_id}、{yyyy}、{yy}、{mm}、{dd}、{date}、{date_dash}。"
+
+msgid "Use any country or region. The optional country code is shown only in settings and helps keep records consistent."
+msgstr "可使用任何国家或地区。可选的国家代码仅在设置中显示，有助于保持记录一致。"
+
+msgid "Enter the bank account in IBAN format. A QR payment code is shown automatically for CZK payments with a Czech IBAN (CZ), for EUR payments with a Slovak IBAN (SK, PAY by square), for CHF or EUR payments with a Swiss or Liechtenstein IBAN (QR-bill) and for EUR payments with other SEPA IBANs (EPC QR)."
+msgstr "请以 IBAN 格式输入银行账户。使用捷克 IBAN（CZ）进行 CZK 付款、使用斯洛伐克 IBAN（SK，PAY by square）进行 EUR 付款、使用瑞士或列支敦士登 IBAN（QR-bill）进行 CHF 或 EUR 付款，以及使用其他 SEPA IBAN（EPC QR）进行 EUR 付款时，会自动显示付款二维码。"
+
+msgid "When enabled, card and bank transfer payments are charged including refundable deposit."
+msgstr "启用后，银行卡和银行转账付款将包含可退还押金。"
+
+msgid "Open Stripe Dashboard -> Developers -> API keys and copy Publishable key (pk_...) and Secret key (sk_...)."
+msgstr "打开 Stripe Dashboard -> Developers -> API keys，复制 Publishable key (pk_...) 和 Secret key (sk_...)。"
+
+msgid "Copy Signing secret (whsec_...) from Stripe webhook details and paste it below."
+msgstr "从 Stripe webhook 详情中复制 Signing secret (whsec_...)，并粘贴到下方。"
+
+msgid "Shown after bank transfer booking submission. You can include {{payment_amount}} and {{payment_currency}} for the amount and currency, {{reservation_id}} for the reservation ID, and {{payment_reference}} for the full payment reference."
+msgstr "在提交银行转账预订后显示。可使用 {{payment_amount}} 和 {{payment_currency}} 表示金额和货币，{{reservation_id}} 表示预订 ID，{{payment_reference}} 表示完整的付款参考号。"
+
+msgid "Use shortcode attributes to enable/disable payment methods per form. You can also use layout=\"stacked|two-column|compact\" and order=\"calendar,guests,services,pricing,contact,payment,security,submit\" to control the form layout and section order."
+msgstr "使用短代码属性可按表单启用/禁用付款方式。也可使用 layout=\"stacked|two-column|compact\" 和 order=\"calendar,guests,services,pricing,contact,payment,security,submit\" 控制表单布局和各部分顺序。"
+
+msgid "Controls what is shown in each calendar day cell. Per-apartment override is available in the apartment editor."
+msgstr "控制日历每个日期格中显示的内容。可在公寓编辑器中为单个公寓单独覆盖。"
+
+msgid "Create one or more reusable templates below for descriptions, amenities, arrival instructions, and bank transfer instructions."
+msgstr "请在下方创建一个或多个可重复使用的模板，用于描述、设施、入住说明和银行转账说明。"
+
+msgid "Use {{iban}} for the international account format, {{account_number}} or {{bank_account}} for the domestic account number, and {{account_country}} for the two-letter country code."
+msgstr "{{iban}} 用于国际账户格式，{{account_number}} 或 {{bank_account}} 用于国内账号，{{account_country}} 用于两位字母的国家代码。"
+
+msgid "Payment templates also support {{reservation_id}}, {{invoice_number}}, {{payment_reference}}, {{payment_amount}}, {{payment_amount_due}}, and {{payment_currency}}. The invoice number is available when an invoice has been issued. Short aliases {{amount}} and {{currency}} are available."
+msgstr "付款模板还支持 {{reservation_id}}、{{invoice_number}}、{{payment_reference}}、{{payment_amount}}、{{payment_amount_due}} 和 {{payment_currency}}。发票开具后即可使用发票号。也可使用简短别名 {{amount}} 和 {{currency}}。"
+
+msgid "Open an apartment and assign the template in the Guest-facing Apartment Content section."
+msgstr "打开公寓，并在“面向客人的公寓内容”部分分配模板。"
+
+msgid "If one apartment needs different wording, fill an apartment-specific language override there. Overrides have priority over the template."
+msgstr "如果某个公寓需要不同的措辞，请在那里填写该公寓专属的语言覆盖内容。覆盖内容优先于模板。"
+
+msgid "For private values such as door PINs or Wi-Fi passwords, define custom placeholders in the apartment editor, not in the shared template."
+msgstr "对于门禁密码或 Wi-Fi 密码等私密信息，请在公寓编辑器中定义自定义占位符，而不要放在共享模板中。"
+
+msgid "Templates are shared; apartment placeholders and overrides are edited on each apartment."
+msgstr "模板是共享的；公寓的占位符和覆盖内容需在每个公寓中分别编辑。"
+
+msgid "Templates can be assigned to multiple apartments. Apartment-specific multilingual text overrides the selected template."
+msgstr "模板可分配给多个公寓。公寓专属的多语言文本优先于所选模板。"
+
+msgid "Rate loaded. Click Update to apply it."
+msgstr "已加载汇率。点击“更新”以应用。"
+
+msgid "Unable to load rate."
+msgstr "无法加载汇率。"
+
+msgid "Load current rate"
+msgstr "加载当前汇率"
+
+msgid "Exchange rate"
+msgstr "汇率"
+
+msgid "Saved %s"
+msgstr "已保存 %s"
+
+msgid "Create proforma invoice"
+msgstr "创建形式发票"
+
+msgid "Open proforma invoice"
+msgstr "打开形式发票"
+
+msgid "Use contact from history"
+msgstr "使用历史联系人"
+
+msgid "— Select a previous contact —"
+msgstr "— 选择以前的联系人 —"
+
+msgid "The contact is copied into this invoice; changing it will not alter the historical invoice."
+msgstr "联系人会复制到此发票中；修改它不会改变历史发票。"
+
+msgid "Edit invoice"
+msgstr "编辑发票"
+
+msgid "Proforma invoice"
+msgstr "形式发票"
+
+msgid "Set base price once and optionally auto-calculate currency prices using rates from General settings."
+msgstr "只需设置一次基础价格，并可选择使用常规设置中的汇率自动计算其他货币的价格。"
+
+msgid "Global Name and Description are above. Fill locale-specific translations below if needed."
+msgstr "全局名称和描述见上方。如有需要，请在下方填写各语言的翻译。"
+
+msgid "Select a valid apartment for the discount codes."
+msgstr "请为折扣码选择有效的公寓。"
+
+msgid "Valid from"
+msgstr "有效期自"
+
+msgid "Valid to"
+msgstr "有效期至"
+
+msgid "Show the discount code field in the booking form"
+msgstr "在预订表单中显示折扣码字段"
+
+msgid "Unable to delete the rate group. Please try again."
+msgstr "无法删除价格组。请重试。"
+
+msgid "Rate group not found. Refresh the page and try again."
+msgstr "未找到价格组。请刷新页面后重试。"
+
+msgid "Choose All apartments to create a global rate. Apartment-specific matching rates override global rates."
+msgstr "选择“所有公寓”可创建全局价格。匹配的公寓专属价格优先于全局价格。"
+
+msgid "Used only when 'Show this rate name in calculator breakdown' is enabled. Empty value = fallback to Name."
+msgstr "仅在启用“在计算器明细中显示此价格名称”时使用。留空 = 使用名称。"
+
+msgid "Use day.month dates without a year. Separate multiple dates or ranges with commas or new lines."
+msgstr "请使用不带年份的“日.月”格式日期。多个日期或范围请用逗号或换行分隔。"
+
+msgid "These defaults apply to every booking form. A booking form block or shortcode can override them when needed."
+msgstr "这些默认值适用于所有预订表单。预订表单区块或短代码可在需要时覆盖它们。"
+
+msgid "Comma-separated sections: calendar, guests, services, pricing, contact, consents, payment, security, submit."
+msgstr "以逗号分隔的部分：calendar、guests、services、pricing、contact、consents、payment、security、submit。"
+
+msgid "Comma-separated fields: first_name, last_name, gender, country, email, phone, custom_fields, note."
+msgstr "以逗号分隔的字段：first_name、last_name、gender、country、email、phone、custom_fields、note。"
+
+msgid "These values are used by every booking form unless the block or shortcode overrides them."
+msgstr "除非区块或短代码覆盖，否则每个预订表单都使用这些值。"
+
+msgid "Changes are shown immediately and are not published until you save them."
+msgstr "更改会立即显示，保存后才会发布。"
+
+msgid "Preview"
+msgstr "预览"
+
+msgid "Styling for the 'Available', 'Occupied', etc. labels below the calendar."
+msgstr "日历下方“可订”“已占用”等标签的样式。"
+
+msgid "Use this link to sync THIS apartment to other channels (Airbnb, Booking.com, etc):"
+msgstr "使用此链接将此公寓同步到其他渠道（Airbnb、Booking.com 等）："
+
+msgid "Required"
+msgstr "必填"
+
+msgid "Add company billing registration"
+msgstr "添加公司开票信息"
+
+msgid "This saves billing details to an existing reservation. It does not create a guest identity record."
+msgstr "将开票信息保存到现有预订中。不会创建客人身份记录。"
+
+msgid "Select reservation"
+msgstr "选择预订"
+
+msgid "Company / Billing Name"
+msgstr "公司 / 开票名称"
+
+msgid "Save billing registration"
+msgstr "保存开票信息"
+
+msgid "Select a reservation and fill in the company name or ID and complete address."
+msgstr "请选择预订，并填写公司名称或编号以及完整地址。"
+
+msgid "Company billing registration saved."
+msgstr "公司开票信息已保存。"
+
+msgid "Document photos"
+msgstr "证件照片"
+
+msgid "View photo"
+msgstr "查看照片"
+
+msgid "Open guest actions"
+msgstr "打开客人操作"
+
+msgid "If you like this plugin and find it useful, please consider a small donation to support further development and maintenance. Help me keep it free!"
+msgstr "如果您喜欢并觉得这个插件有用，请考虑小额捐赠，以支持后续开发和维护。请帮助我保持它免费！"
+
+msgid "Need help with setup? I offer one-time WordPress setup for short-term rentals, including connection to Booking.com, Airbnb, and more for 100 EUR, plus optional yearly light support for 20 EUR."
+msgstr "需要安装设置方面的帮助吗？我提供一次性的短租 WordPress 设置服务，包括连接 Booking.com、Airbnb 等，费用 100 欧元，另可选年度轻量支持 20 欧元。"
+
+msgid "Video tutorials"
+msgstr "视频教程"
+
+msgid "Read reservations"
+msgstr "查看预订"
+
+msgid "Create reservations"
+msgstr "创建预订"
+
+msgid "Edit reservations"
+msgstr "编辑预订"
+
+msgid "Confirm reservations"
+msgstr "确认预订"
+
+msgid "Cancel reservations"
+msgstr "取消预订"
+
+msgid "Override minimum stay"
+msgstr "覆盖最短入住天数"
+
+msgid "Override reservation total"
+msgstr "覆盖预订总额"
+
+msgid "Prepare price offers"
+msgstr "准备报价"
+
+msgid "Send price offers"
+msgstr "发送报价"
+
+msgid "Read payments"
+msgstr "查看付款"
+
+msgid "Record payments"
+msgstr "记录付款"
+
+msgid "Create payment links"
+msgstr "创建付款链接"
+
+msgid "Read invoices"
+msgstr "查看发票"
+
+msgid "Issue invoices"
+msgstr "开具发票"
+
+msgid "Edit invoices"
+msgstr "编辑发票"
+
+msgid "Override invoice amount"
+msgstr "覆盖发票金额"
+
+msgid "Reservation API access"
+msgstr "预订 API 访问"
+
+msgid "Applies to REST API requests authenticated with this user's Application Password and to MCP clients approved by this user. Without any permission selected the user cannot use either API."
+msgstr "适用于使用此用户的应用程序密码验证的 REST API 请求，以及此用户批准的 MCP 客户端。未选择任何权限时，该用户无法使用这两种 API。"
+
+msgid "Permissions"
+msgstr "权限"
+
+msgid "Apartments"
+msgstr "公寓"
+
+msgid "A design changes appearance only. Layout and order stay in their own settings."
+msgstr "设计只改变外观。布局和顺序有各自的设置。"
+
+msgid "Use comma-separated keys: first_name, last_name, gender, country, email, phone, custom_fields, note. Fields not listed are added at the end."
+msgstr "请使用以逗号分隔的键：first_name、last_name、gender、country、email、phone、custom_fields、note。未列出的字段将添加到末尾。"
+
+msgid "Leave blank to use the global order. Otherwise use comma-separated sections; omitted sections are appended automatically."
+msgstr "留空则使用全局顺序。否则请使用以逗号分隔的部分；省略的部分会自动追加。"
+
+msgid "By default, the booking form uses payment methods from global settings. Enable this option to choose methods just for this page; selecting none disables payment choices."
+msgstr "默认情况下，预订表单使用全局设置中的付款方式。启用此选项可仅为此页面选择付款方式；如果一个都不选，则会禁用付款选项。"
+
+msgid "Leave the layout and section order blank to use the global settings. You can add page-specific overrides later in the booking form block settings."
+msgstr "将布局和各部分顺序留空即可使用全局设置。以后可在预订表单区块设置中添加页面专属的覆盖项。"
+
+msgid "How many months to show per row (grid layout). Useful for multi-month views."
+msgstr "每行显示的月数（网格布局）。适用于多月视图。"
+
+msgid "Currency to use for prices (e.g. EUR, USD, CZK). Must be one of the defined active currencies."
+msgstr "价格使用的货币（例如 EUR、USD、CZK）。必须是已定义的有效货币之一。"
+
+msgid "Choose the booking form layout. Stacked is the default; two-column is responsive on larger screens."
+msgstr "选择预订表单的布局。默认为 Stacked；two-column 在较大屏幕上具有响应式效果。"
+
+msgid "Set the order of booking form sections. Any omitted sections are appended in the default order."
+msgstr "设置预订表单各部分的顺序。省略的部分会按默认顺序追加。"
+
+msgid "Custom heading shown above the form. If omitted, the apartment name is used."
+msgstr "显示在表单上方的自定义标题。如果省略，则使用公寓名称。"
+
+msgid "Locale code for the form language (e.g. cs_CZ, de_DE, en_US). If omitted, the site language is used."
+msgstr "表单语言的区域代码（例如 cs_CZ、de_DE、en_US）。如果省略，则使用网站语言。"
+
+msgid "Resolve the apartment from a URL parameter, useful for Booking.com links with [PROPERTY_NAME]."
+msgstr "通过 URL 参数确定公寓，适用于带有 [PROPERTY_NAME] 的 Booking.com 链接。"
+
+msgid "Allow one unique partial match when the external channel sends a longer or shorter name."
+msgstr "当外部渠道发送更长或更短的名称时，允许唯一的一次部分匹配。"
+
+msgid "vstrb_unit_description / vstrb_unit_amenity_list / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgstr "vstrb_unit_description / vstrb_unit_amenity_list / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+
+msgid "Language code for apartment content (e.g. cs, de, en or cs_CZ). If omitted, the site language is used."
+msgstr "公寓内容的语言代码（例如 cs、de、en 或 cs_CZ）。如果省略，则使用网站语言。"
+
+msgid "These shortcodes display the saved apartment description, translated amenity list, arrival instructions, or bank transfer instructions."
+msgstr "这些短代码显示已保存的公寓描述、已翻译的设施列表、入住说明或银行转账说明。"
+
+msgid "Apartment-specific text has priority over the selected shared template."
+msgstr "公寓专属文本优先于所选的共享模板。"
+
+msgid "Use [vstrb_unit_arrival_instructions_by_code] when you can put a stable apartment code into an external channel URL."
+msgstr "当您能在外部渠道的 URL 中放入稳定的公寓代码时，请使用 [vstrb_unit_arrival_instructions_by_code]。"
+
+msgid "Use [vstrb_unit_arrival_instructions_by_name] only when the external channel can send only an accommodation name; add that exact external name to the apartment aliases."
+msgstr "仅当外部渠道只能发送住宿名称时才使用 [vstrb_unit_arrival_instructions_by_name]；请将该确切的外部名称添加到公寓别名中。"
+
+msgid "Use [vstrb_unit_arrival_instructions_by_reservation] when an external channel can pass stay dates and guest name instead of a stable apartment code."
+msgstr "当外部渠道可以传递住宿日期和客人姓名而不是稳定的公寓代码时，请使用 [vstrb_unit_arrival_instructions_by_reservation]。"
+
+msgid "How many days before arrival the reservation matching shortcode may show arrival instructions. Use 0 for arrival day only."
+msgstr "预订匹配短代码可在入住前多少天显示入住说明。使用 0 表示仅在入住当天显示。"
+
+msgid "Shows arrival instructions by matching a public apartment code from a URL parameter."
+msgstr "通过匹配 URL 参数中的公开公寓代码来显示入住说明。"
+
+msgid "Shows arrival instructions by matching an accommodation name from a URL parameter to the apartment title or aliases."
+msgstr "通过将 URL 参数中的住宿名称与公寓标题或别名匹配来显示入住说明。"
+
+msgid "Shows arrival instructions by matching stay dates and guest name against bookings and linked guest registrations."
+msgstr "通过将住宿日期和客人姓名与预订及关联的客人登记匹配来显示入住说明。"
+
+msgid "Shows the booking form in USD with Stripe, Mollie, bank transfer, and cash payments enabled, displayed as a one-column grid for 3 months."
+msgstr "以美元显示预订表单，启用 Stripe、Mollie、银行转账和现金付款，并以单列网格显示 3 个月。"
+
+msgid "Shows the booking form in two columns and places the contact section before services and pricing."
+msgstr "以两列显示预订表单，并将联系方式部分放在服务和价格之前。"
+
+msgid "Guest registration form resolved from a Booking.com [PROPERTY_NAME] URL parameter."
+msgstr "根据 Booking.com URL 参数 [PROPERTY_NAME] 确定的客人登记表单。"
+
+msgid "Shows the apartment bank transfer instructions in Czech when available."
+msgstr "如有可用，以捷克语显示公寓的银行转账说明。"
+
+msgid "Shows arrival instructions by matching the unit_code URL parameter to a public apartment code."
+msgstr "通过将 URL 参数 unit_code 与公开公寓代码匹配来显示入住说明。"
+
+msgid "Shows arrival instructions by matching the accommodation URL parameter to an apartment title or alias."
+msgstr "通过将 URL 参数 accommodation 与公寓标题或别名匹配来显示入住说明。"
+
+msgid "Use {{iban}} for IBAN, {{account_number}} or {{bank_account}} for the domestic account number, and {{account_country}} for the country code. Other payment keys include {{reservation_id}}, {{invoice_number}}, {{payment_reference}}, {{payment_amount}}, and {{payment_currency}}."
+msgstr "{{iban}} 用于 IBAN，{{account_number}} 或 {{bank_account}} 用于国内账号，{{account_country}} 用于国家代码。其他付款键包括 {{reservation_id}}、{{invoice_number}}、{{payment_reference}}、{{payment_amount}} 和 {{payment_currency}}。"
+
+msgid "Set up the apartment in a few explained steps. You can leave optional advanced settings for later."
+msgstr "通过几个带说明的步骤设置公寓。可选的高级设置可以稍后再配置。"
+
+msgid "For a basic discount, enter at least 2 nights and a percentage greater than 0 and no more than 100, or leave both fields empty or set both to zero."
+msgstr "基础折扣需填写至少 2 晚和大于 0 且不超过 100 的百分比，或者将两个字段都留空或都设为零。"
+
+msgid "Enter month and day as MM-DD, for example 12-20 to 03-15. Ranges may cross New Year."
+msgstr "请以 MM-DD 格式输入月份和日期，例如 12-20 至 03-15。范围可以跨越新年。"
+
+msgid "Choose a shared template for reusable descriptions, amenities, arrival instructions, and bank transfer instructions. Then fill only the apartment-specific overrides or private placeholders here."
+msgstr "选择一个共享模板，用于可重复使用的描述、设施、入住说明和银行转账说明。然后在此处仅填写公寓专属的覆盖内容或私密占位符。"
+
+msgid "Add custom placeholders such as door_pin or wifi_password for values unique to this apartment."
+msgstr "为此公寓特有的值添加自定义占位符，例如 door_pin 或 wifi_password。"
+
+msgid "Fill language override text only when this apartment should differ from the shared template."
+msgstr "仅当此公寓需要与共享模板不同时，才填写语言覆盖文本。"
+
+msgid "Use these examples on pages where you want to show the saved apartment content. Add language=\"CODE\" to force a specific language."
+msgstr "在需要显示已保存公寓内容的页面上使用这些示例。添加 language=\"CODE\" 可强制使用特定语言。"
+
+msgid "One name per line. Used when an external channel sends its own accommodation name instead of your WordPress apartment title."
+msgstr "每行一个名称。当外部渠道发送其自己的住宿名称而非您的 WordPress 公寓标题时使用。"
+
+msgid "Shown to guests after choosing bank transfer. Use {{payment_amount}} and {{payment_currency}} for the amount and currency, {{reservation_id}} for the reservation ID, {{payment_reference}} for the full payment reference, and {{invoice_number}} when an invoice has been issued. Account placeholders include {{iban}}, {{account_number}}, {{bank_account}}, and {{account_country}}."
+msgstr "客人选择银行转账后向其显示。{{payment_amount}} 和 {{payment_currency}} 表示金额和货币，{{reservation_id}} 表示预订 ID，{{payment_reference}} 表示完整的付款参考号，开具发票后可使用 {{invoice_number}}。账户占位符包括 {{iban}}、{{account_number}}、{{bank_account}} 和 {{account_country}}。"
+
+msgid "Use the Amenities section in Basic Apartment Settings for the translated amenity list."
+msgstr "请使用公寓基本设置中的“设施”部分来管理已翻译的设施列表。"
+
+msgid "Optionally offer one percentage discount when a reservation reaches a minimum number of nights. Leave both fields empty or set both to zero for no discount."
+msgstr "可选：当预订达到最少晚数时提供一个百分比折扣。将两个字段都留空或都设为零表示不提供折扣。"
+
+msgid "Select services available for this unit. You can override price or make them mandatory."
+msgstr "选择此单元可用的服务。您可以覆盖价格或将其设为必选。"
+
+msgid "Choose a service template"
+msgstr "选择服务模板"
+
+msgid "System name"
+msgstr "系统名称"
+
+msgid "Optional description"
+msgstr "可选描述"
+
+msgid "No active services defined yet. Add one above to include it in this apartment."
+msgstr "尚未定义有效的服务。请在上方添加一个，以将其纳入此公寓。"
+
+msgid "Select amenities available in this apartment. Labels can be translated globally in Bookings -> Amenities."
+msgstr "选择此公寓提供的设施。标签可在“预订 -> 设施”中全局翻译。"
+
+msgid "Choose an amenity template"
+msgstr "选择设施模板"
+
+msgid "No active amenities defined yet. Add one above to include it in this apartment."
+msgstr "尚未定义有效的设施。请在上方添加一个，以将其纳入此公寓。"
+
+msgid "Select custom contact fields to be displayed in the booking form for this apartment."
+msgstr "选择要在此公寓预订表单中显示的自定义联系字段。"
+
+msgid "Add field"
+msgstr "添加字段"
+
+msgid "not found"
+msgstr "未找到"
+
+msgid "One PCRE per line. Capture the value as (?<reference>...), (?<amount>...), or (?<currency>...), or use the first capture group. Amount accepts formats such as 1 234,50 and 1,234.50; common adjacent symbols such as €89.00 are detected automatically. A custom currency capture must be a three-letter code."
+msgstr "每行一个 PCRE。将值捕获为 (?<reference>...)、(?<amount>...) 或 (?<currency>...)，或使用第一个捕获组。金额接受 1 234,50 和 1,234.50 等格式；常见的相邻符号（如 €89.00）会被自动识别。自定义货币捕获必须是三个字母的代码。"
+
+msgid "Last import"
+msgstr "上次导入"
+
+msgid "Amount"
+msgstr "金额"
+
+msgid "Open reservation:"
+msgstr "打开预订："
+
+msgid "No valid staff access rule found. Use email|fields|events|language|days_before."
+msgstr "未找到有效的员工访问规则。请使用 email|fields|events|language|days_before。"
+
+msgid "No matching booking was found for this test. Enter a booking ID or choose a rule whose reminder date matches an upcoming booking."
+msgstr "未找到与此测试匹配的预订。请输入预订 ID，或选择提醒日期与即将到来的预订相符的规则。"
+
+msgid "Test notification could not be sent to %1$s for booking #%2$d. Check WordPress mail delivery/SMTP."
+msgstr "无法针对预订 #%2$d 向 %1$s 发送测试通知。请检查 WordPress 邮件发送/SMTP。"
+
+msgid "Reservation not found."
+msgstr "未找到预订。"
+
+msgid "This billing form link is invalid or expired."
+msgstr "此开票表单链接无效或已过期。"
+
+msgid "Billing details saved."
+msgstr "开票信息已保存。"
+
+msgid "Please fill in the company or billing name and the complete address."
+msgstr "请填写公司或开票名称以及完整地址。"
+
+msgid "Save billing details"
+msgstr "保存开票信息"
+
+msgid "The reservation status could not be changed."
+msgstr "无法更改预订状态。"
+
+msgid "Arrival instructions are not available yet. They will be shown closer to your arrival date."
+msgstr "入住说明暂未提供。将在临近入住日期时显示。"
+
+msgid "Previous month"
+msgstr "上个月"
+
+msgid "Next month"
+msgstr "下个月"
+
+msgid "Load booking form"
+msgstr "加载预订表单"
+
+msgid "Country calling code"
+msgstr "国家/地区电话区号"
+
+msgid "The calendar could not be loaded. Please try again."
+msgstr "无法加载日历。请重试。"
+
+msgid "Booking was created, but bank transfer instructions are not configured. Please contact us."
+msgstr "预订已创建，但尚未配置银行转账说明。请联系我们。"
+
+msgid "Booking was created, but the card payment link could not be created. Please contact us."
+msgstr "预订已创建，但无法创建银行卡付款链接。请联系我们。"
+
+msgid "There was a problem with payment confirmation. Please try again or contact us."
+msgstr "付款确认出现问题。请重试或联系我们。"
+
+msgid "Please upload at least one photo."
+msgstr "请至少上传一张照片。"
+
+msgid "Some documents could not be uploaded, please send them to us separately:"
+msgstr "部分文件无法上传，请单独发送给我们："
+
+msgid "the file is too large and could not be shrunk enough"
+msgstr "文件过大，无法缩小到足够小"
+
+msgid "unsupported file type"
+msgstr "不支持的文件类型"
+
+msgid "the upload failed"
+msgstr "上传失败"
+
+msgid "Uploading documents, please keep this page open... (%1$d/%2$d)"
+msgstr "正在上传文件，请保持此页面打开……（%1$d/%2$d）"
+
+msgid "Your registration has been submitted successfully. We look forward to your stay!"
+msgstr "您的登记已成功提交。期待您的入住！"
+
+msgid "Confirm this reservation in UbyPort"
+msgstr "在 UbyPort 中确认此预订"
+
+msgid "New booking"
+msgstr "新预订"
+
+msgid "Enter the recipient email, page title, and page password first."
+msgstr "请先输入收件人邮箱、页面标题和页面密码。"
+
+msgid "The page was created, but its password could not be saved."
+msgstr "页面已创建，但无法保存其密码。"
+
+msgid "Page created. Save settings to use it for this recipient."
+msgstr "页面已创建。请保存设置以用于此收件人。"
+
+msgid "%1$s: %2$s on %3$s"
+msgstr "%1$s：%3$s 的 %2$s"
+
+msgid "Escalation: "
+msgstr "升级："
+
+msgid "Cleaner"
+msgstr "清洁员"
+
+msgid "Staff bookings"
+msgstr "员工预订"
+
+msgid "Waiting"
+msgstr "等待中"
+
+# Time slots
+msgid "Reservation #%1$d – %2$s"
+msgstr "预订编号 %1$d – %2$s"
+
+msgid "Reservation number: %d"
+msgstr "预订编号：%d"
+
+msgid "Event: %s"
+msgstr "活动：%s"
+
+msgid "When: %s"
+msgstr "时间：%s"
+
+msgid "Adults: %1$d, children: %2$d, disabled: %3$d"
+msgstr "成人：%1$d，儿童：%2$d，残障人士 (ZTP)：%3$d"
+
+msgid "Children ages: %s"
+msgstr "儿童年龄：%s"
+
+msgid "Total: %s"
+msgstr "总计：%s"
+
+msgid "Payment received. Thank you!"
+msgstr "已收到付款。谢谢！"
+
+msgid "Please pay by bank transfer:"
+msgstr "请通过银行转账付款："
+
+msgid "Payment reference: %s"
+msgstr "付款参考号：%s"
+
+msgid "Payment in cash on the spot."
+msgstr "现场现金付款。"
+
+msgid "Reservation confirmed: %s"
+msgstr "预订已确认：%s"
+
+msgid "Thank you for your reservation."
+msgstr "感谢您的预订。"
+
+msgid "New slot reservation: %s"
+msgstr "新的时段预订：%s"
+
+msgid "Time-slot event not found or inactive."
+msgstr "未找到时段活动或该活动已停用。"
+
+msgid "1. Choose a day"
+msgstr "1. 选择日期"
+
+msgid "2. Choose a time"
+msgstr "2. 选择时间"
+
+msgid "3. Your details"
+msgstr "3. 您的信息"
+
+msgid "No time slots are available on this day."
+msgstr "当天没有可用的时段。"
+
+msgid "full"
+msgstr "已满"
+
+msgid "Disabled guests"
+msgstr "残障人士 (ZTP)"
+
+msgid "First name"
+msgstr "名"
+
+msgid "Last name"
+msgstr "姓"
+
+msgid "Reserve"
+msgstr "预订"
+
+msgid "Age of child %d"
+msgstr "儿童%d的年龄"
+
+msgid "Payment method"
+msgstr "付款方式"
+
+msgid "Pay online by card"
+msgstr "使用银行卡在线支付"
+
+msgid "Cash on the spot"
+msgstr "现场现金支付"
+
+msgid "Select…"
+msgstr "请选择…"
+
+msgid "Redirecting to the payment gateway…"
+msgstr "正在跳转到支付网关…"
+
+msgid "Payment reference"
+msgstr "付款参考号"
+
+msgid "Bank transfer (QR)"
+msgstr "银行转账 (QR)"
+
+msgid "Thank you! Your payment is being processed and your reservation will be confirmed by email shortly."
+msgstr "谢谢！您的付款正在处理中，预订将很快通过电子邮件确认。"
+
+msgid "The payment was cancelled. Your places are held for a short time; you can choose a time and try again."
+msgstr "付款已取消。您的名额会短暂保留；您可以重新选择时间再试一次。"
+
+msgid "Thank you! Your reservation is confirmed. A confirmation was sent to your email."
+msgstr "谢谢！您的预订已确认，确认邮件已发送。"
+
+msgid "The security answer is wrong."
+msgstr "安全验证答案错误。"
+
+msgid "This time slot no longer has enough free places. Please choose another."
+msgstr "该时段的空位不足，请选择其他时段。"
+
+msgid "Please enter a valid number of persons."
+msgstr "请输入有效的人数。"
+
+msgid "Please fill in your name and a valid email."
+msgstr "请填写您的姓名和有效的电子邮件地址。"
+
+msgid "Please enter the age of every child (0–17)."
+msgstr "请填写每位儿童的年龄（0–17）。"
+
+msgid "Please accept the required consents."
+msgstr "请接受必需的同意条款。"
+
+msgid "Please choose a payment method."
+msgstr "请选择付款方式。"
+
+msgid "The payment gateway could not be reached. Please try again or choose another payment method."
+msgstr "无法连接支付网关。请重试或选择其他付款方式。"
+
+msgid "The reservation could not be saved. Please try again."
+msgstr "无法保存预订，请重试。"
+
+msgid "Time Slots"
+msgstr "时段"
+
+msgid "Permission denied."
+msgstr "权限不足。"
+
+msgid "Untitled event"
+msgstr "未命名活动"
+
+msgid "Done."
+msgstr "完成。"
+
+msgid "Events"
+msgstr "活动"
+
+msgid "Reservations"
+msgstr "预订"
+
+msgid "Add event"
+msgstr "添加活动"
+
+msgid "No events yet."
+msgstr "暂无活动。"
+
+msgid "Slots"
+msgstr "时段"
+
+msgid "Capacity"
+msgstr "容量"
+
+msgid "Shortcode"
+msgstr "短代码"
+
+msgid "Inactive"
+msgstr "未启用"
+
+msgid "Delete this event and all its reservations?"
+msgstr "删除此活动及其所有预订？"
+
+msgid "Slot length (minutes)"
+msgstr "时段时长（分钟）"
+
+msgid "Gap between slots (minutes)"
+msgstr "时段间隔（分钟）"
+
+msgid "Day from / to"
+msgstr "每日起止时间"
+
+msgid "Slots are generated from the first time until the last slot ends before the second time."
+msgstr "时段从第一个时间开始生成，直到最后一个时段在第二个时间之前结束。"
+
+msgid "Capacity per slot (persons)"
+msgstr "每时段容量（人数）"
+
+msgid "Price per adult"
+msgstr "成人单价"
+
+msgid "Price per child"
+msgstr "儿童单价"
+
+msgid "Price per disabled guest (ZTP)"
+msgstr "残障人士单价 (ZTP)"
+
+msgid "Allowed days of week"
+msgstr "允许的星期"
+
+msgid "Allowed months"
+msgstr "允许的月份"
+
+msgid "Valid from / to (optional)"
+msgstr "有效期自 / 至（可选）"
+
+msgid "Minimum notice (hours)"
+msgstr "最短提前时间（小时）"
+
+msgid "Slots starting sooner than this cannot be booked."
+msgstr "开始时间早于此的时段无法预订。"
+
+msgid "Closed dates"
+msgstr "休息日"
+
+msgid "One date (YYYY-MM-DD) or range (YYYY-MM-DD..YYYY-MM-DD) per line. Reservations are not possible on these days."
+msgstr "每行一个日期（YYYY-MM-DD）或日期范围（YYYY-MM-DD..YYYY-MM-DD）。这些日期不可预订。"
+
+msgid "Online (card via Stripe/Mollie)"
+msgstr "在线（通过 Stripe/Mollie 刷卡）"
+
+msgid "Bank transfer (with QR code)"
+msgstr "银行转账（含二维码）"
+
+msgid "Online and bank transfer are offered only when configured under Bookings -> Settings -> Payments."
+msgstr "仅当在“预订 -> 设置 -> 付款”中配置后，才提供在线支付和银行转账。"
+
+msgid "Ask for children ages"
+msgstr "询问儿童年龄"
+
+msgid "Require the age of each child"
+msgstr "要求填写每位儿童的年龄"
+
+msgid "Custom fields"
+msgstr "自定义字段"
+
+msgid "One field per line: Label|type|* where type is text, textarea, number or select:A;B;C and * marks it as required."
+msgstr "每行一个字段：标签|类型|* 其中类型为 text、textarea、number 或 select:A;B;C，* 表示必填。"
+
+msgid "Consents"
+msgstr "同意条款"
+
+msgid "One consent per line. Start the line with * to make it required."
+msgstr "每行一条同意条款。以 * 开头表示必填。"
+
+msgid "Save event"
+msgstr "保存活动"
+
+msgid "Shortcode:"
+msgstr "短代码："
+
+msgid "All events"
+msgstr "所有活动"
+
+msgid "No reservations yet."
+msgstr "暂无预订。"
+
+msgid "Event"
+msgstr "活动"
+
+msgid "Time"
+msgstr "时间"
+
+msgid "Persons"
+msgstr "人数"
+
+msgid "Mark paid"
+msgstr "标记为已付款"
+
+# Time slots
+msgid "Overbooked slot: reservation #%d"
+msgstr "时段超额：预订编号 %d"
+
+msgid "Reservation %d was paid after its hold expired and the slot is now over capacity. Please contact the customer."
+msgstr "预订 %d 在名额保留到期后才付款，该时段现已超额。请联系客户。"
+
+msgid "Receipt and payment details: %s"
+msgstr "收据及付款详情：%s"
+
+msgid "Receipt"
+msgstr "收据"
+
+msgid "Adult"
+msgstr "成人"
+
+msgid "Child"
+msgstr "儿童"
+
+msgid "Item"
+msgstr "项目"
+
+msgid "Unit price"
+msgstr "单价"
+
+msgid "Unpaid"
+msgstr "未付款"
+
+msgid "Print"
+msgstr "打印"
+
+msgid "Overbooked – refund or reschedule"
+msgstr "超额 – 退款或改期"
+
+#. Machine translation; review by a native speaker.
+msgid "Arrival information"
+msgstr "入住信息"
+
+#. Machine translation; review by a native speaker.
+msgid "Arrival information will be available from %s."
+msgstr "入住信息将于%s起提供。"
+
+#. Machine translation; review by a native speaker.
+msgid "This reservation page link is incomplete or invalid."
+msgstr "此预订页面链接不完整或无效。"
+
+#. Machine translation; review by a native speaker.
+msgid "This reservation page link is invalid or has expired."
+msgstr "此预订页面链接无效或已过期。"
+
+#. Machine translation; review by a native speaker.
+msgid "Unavailable"
+msgstr "不可用"
+
+#. Machine translation; review by a native speaker.
+msgid "Payment failed"
+msgstr "支付失败"
+
+#. Machine translation; review by a native speaker.
+msgid "Your reservation"
+msgstr "您的预订"
+
+#. Machine translation; review by a native speaker.
+msgid "Reservation number"
+msgstr "预订编号"
+
+#. Machine translation; review by a native speaker.
+msgid "Payment status"
+msgstr "支付状态"
+
+#. Machine translation; review by a native speaker.
+msgid "Remaining"
+msgstr "待付余额"
+
+#. Machine translation; review by a native speaker.
+msgid "Pay remaining balance"
+msgstr "支付剩余金额"
+
+#. Machine translation; review by a native speaker.
+msgid "View your reservation and payment details:"
+msgstr "查看您的预订和付款详情："
+
+#. Machine translation; review by a native speaker.
+msgid "Guest portal"
+msgstr "住客门户"
+
+#. Machine translation; review by a native speaker.
+msgid "Guest Reservation Portal"
+msgstr "住客预订门户"
+
+#. Machine translation; review by a native speaker.
+msgid "You are not allowed to create this page."
+msgstr "您没有权限创建此页面。"
+
+#. Machine translation; review by a native speaker.
+msgid "Guest reservation page is ready."
+msgstr "住客预订页面已就绪。"
+
+#. Machine translation; review by a native speaker.
+msgid "The guest reservation page could not be created."
+msgstr "无法创建住客预订页面。"
+
+#. Machine translation; review by a native speaker.
+msgid "Guest reservation page"
+msgstr "住客预订页面"
+
+#. Machine translation; review by a native speaker.
+msgid "The page is published and ready to use in reservation emails. Use Guest portal in a booking action menu to preview a specific reservation."
+msgstr "页面已发布，可用于预订邮件。要预览具体预订，请在预订操作菜单中选择“住客门户”。"
+
+#. Machine translation; review by a native speaker.
+msgid "Create a published page with the guest reservation shortcode. Reservation emails will link to it automatically."
+msgstr "创建一个包含住客预订短代码的已发布页面。预订邮件将自动链接到此页面。"
+
+#. Machine translation; review by a native speaker.
+msgid "Create guest reservation page"
+msgstr "创建住客预订页面"
+
+#. Machine translation; review by a native speaker.
+msgid "Due now"
+msgstr "当前应付金额"
+
+#. Machine translation; review by a native speaker.
+msgid "Pay deposit"
+msgstr "支付预付款"
+
+#. Machine translation; review by a native speaker.
+msgid "Guest registration and documents"
+msgstr "宾客登记和身份证件"
+
+#. Machine translation; review by a native speaker.
+msgid "Enter guest and identity document details for everyone staying in the apartment."
+msgstr "请填写所有入住宾客及其身份证件的信息。"
+
+#. Machine translation; review by a native speaker.
+msgid "Guest registration is complete: %1$d of %2$d guests registered."
+msgstr "宾客登记已完成：已登记%2$d位宾客中的%1$d位。"
+
+#. Machine translation; review by a native speaker.
+msgid "Guest registration is incomplete: %1$d of %2$d guests registered."
+msgstr "宾客登记未完成：已登记%2$d位宾客中的%1$d位。"
+
+#. Machine translation; review by a native speaker.
+msgid "Fill in guest details for everyone staying in the apartment, including their identity documents."
+msgstr "请填写所有入住宾客及其身份证件的信息。"
+
+#. Machine translation; review by a native speaker.
+msgid "Complete guest registration"
+msgstr "完成宾客登记"
+
+#. Machine translation; review by a native speaker.
+msgid "Choose a payment method"
+msgstr "选择付款方式"
+
+#. Machine translation; review by a native speaker.
+msgid "Continue to payment"
+msgstr "继续付款"
+
+#. Machine translation; review by a native speaker.
+msgid "Bank transfer details are not available yet. Please contact the accommodation."
+msgstr "银行转账信息暂不可用。请联系住宿方。"
+
+#. Machine translation; review by a native speaker.
+msgid "We could not start this payment. Please try again or contact the accommodation."
+msgstr "无法发起付款。请重试或联系住宿方。"
+
+#. Machine translation; review by a native speaker.
+msgid "Payment method updated. Follow the instructions above to complete your payment."
+msgstr "付款方式已更新。请按照上方说明完成付款。"
+
+#. Machine translation; review by a native speaker.
+msgid "Cash payment is due at the accommodation."
+msgstr "请在住宿处以现金付款。"
+
+#. Machine translation; review by a native speaker.
+msgid "No payment methods are available for this reservation. Please contact the accommodation."
+msgstr "此预订没有可用的付款方式。请联系住宿方。"
+
+msgid "Add a platform profile before testing the parser."
+msgstr "测试解析器之前，请先添加平台配置。"
+
+msgid "Add another platform"
+msgstr "添加其他平台"
+
+msgid "Airbnb style (HM… code)"
+msgstr "Airbnb 样式（HM… 代码）"
+
+msgid "Any iCal source"
+msgstr "任意 iCal 来源"
+
+msgid "Arrival Instructions Visibility"
+msgstr "到达须知的显示条件"
+
+msgid "Booking.com and Airbnb usually provide a relay address that forwards to the guest."
+msgstr "Booking.com 和 Airbnb 通常会提供一个转发地址，将邮件转发给住客。"
+
+msgid "Booking.com style (10-digit number)"
+msgstr "Booking.com 样式（10 位数字）"
+
+msgid "Complete the IMAP host, username, and password before importing reservation emails."
+msgstr "导入预订邮件之前，请先填写 IMAP 主机、用户名和密码。"
+
+msgid "Condition for showing arrival instructions on the guest reservation page. The time rule (days before arrival set on the apartment) always applies. Individual apartments can override this setting."
+msgstr "在住客预订页面上显示到达须知的条件。时间规则（在住宿处设置的到达前天数）始终适用。各个住宿可覆盖此设置。"
+
+msgid "Custom guest email patterns (optional)"
+msgstr "自定义住客邮箱匹配规则（可选）"
+
+msgid "Custom reservation number patterns (optional)"
+msgstr "自定义预订号匹配规则（可选）"
+
+msgid "Email Reservations"
+msgstr "邮件预订"
+
+msgid "Email reservation import is disabled."
+msgstr "邮件预订导入已停用。"
+
+msgid "Email the guest the reservation page link (once per reservation)."
+msgstr "通过邮件向住客发送预订页面链接（每个预订仅发送一次）。"
+
+msgid "Enable import"
+msgstr "启用导入"
+
+msgid "Every 5 minutes"
+msgstr "每 5 分钟"
+
+msgid "Guest email saved."
+msgstr "住客邮箱已保存。"
+
+msgid "Guest link"
+msgstr "住客链接"
+
+msgid "Import automatically every 5 minutes via WordPress cron."
+msgstr "通过 WordPress 定时任务每 5 分钟自动导入。"
+
+msgid "Match iCal reservations from"
+msgstr "匹配 iCal 预订的依据"
+
+msgid "Matched by stay dates."
+msgstr "已按入住日期匹配。"
+
+msgid "No guest email found in the message."
+msgstr "邮件中未找到住客邮箱。"
+
+msgid "No reservation email has been processed yet."
+msgstr "尚未处理任何预订邮件。"
+
+msgid "No reservation number or dates were found in the sample. Add a custom pattern to the profile."
+msgstr "在示例中未找到预订号或日期。请为该配置添加自定义匹配规则。"
+
+msgid "No reservation number or stay dates found in the email."
+msgstr "在邮件中未找到预订号或入住日期。"
+
+msgid "No single imported reservation matches the number or the stay dates."
+msgstr "没有任何已导入的预订能唯一匹配该预订号或入住日期。"
+
+msgid "One per line; sub-domains of a domain are included. Messages from these senders are handled by this profile."
+msgstr "每行一个；包含该域名的子域名。来自这些发件人的邮件将由此配置处理。"
+
+msgid "One profile per platform. The sender selects the profile. Built-in multilingual patterns always run; custom patterns are tried first. A pattern needs a named capture such as (?<reference>…) or (?<email>…)."
+msgstr "每个平台一个配置。由发件人决定使用哪个配置。内置的多语言规则始终会运行；自定义规则优先尝试。规则需要包含命名捕获组，例如 (?<reference>…) 或 (?<email>…)。"
+
+msgid "Other platform (labels and custom patterns)"
+msgstr "其他平台（标签和自定义规则）"
+
+msgid "Platform %d"
+msgstr "平台 %d"
+
+msgid "Platform name"
+msgstr "平台名称"
+
+msgid "Platform profiles"
+msgstr "平台配置"
+
+msgid "Please complete the guest registration and find your arrival information on your reservation page:"
+msgstr "请完成住客登记，并在您的预订页面查看到达信息："
+
+msgid "Reads confirmation emails from Booking.com, Airbnb and other platforms in any language, finds the reservation number (or, when the iCal feed has none, the stay dates) and the guest email, links them to the reservation imported via iCal and sends the guest the reservation page link. Each platform has its own profile. Raw email bodies are never saved."
+msgstr "读取 Booking.com、Airbnb 及其他平台任意语言的确认邮件，找出预订号（如果 iCal 源中没有，则为入住日期）和住客邮箱，将其与通过 iCal 导入的预订关联，并向住客发送预订页面链接。每个平台都有各自的配置。邮件原始内容绝不会被保存。"
+
+msgid "Reservation email import finished: %1$d scanned, %2$d linked, %3$d unmatched, %4$d ignored."
+msgstr "预订邮件导入完成：已扫描 %1$d 封，已关联 %2$d 封，未匹配 %3$d 封，已忽略 %4$d 封。"
+
+msgid "Reservation number candidates: %1$s. Dates found: %2$s. Guest email: %3$s."
+msgstr "候选预订号：%1$s。找到的日期：%2$s。住客邮箱：%3$s。"
+
+msgid "Reservation number style"
+msgstr "预订号样式"
+
+msgid "Reservation page link sent to the guest."
+msgstr "预订页面链接已发送给住客。"
+
+msgid "Save and fetch unread messages now"
+msgstr "保存并立即获取未读邮件"
+
+msgid "Save and test selected profile"
+msgstr "保存并测试所选配置"
+
+msgid "Save/replace a password first if needed. The scheduled-import button runs the same task that WordPress cron runs every 5 minutes."
+msgstr "如有需要，请先保存或替换密码。计划导入按钮执行的任务与 WordPress 定时任务每 5 分钟执行的任务相同。"
+
+msgid "Sender domains / addresses"
+msgstr "发件人域名/地址"
+
+msgid "Show instructions on the guest reservation page"
+msgstr "在住客预订页面上显示须知"
+
+msgid "Thank you for booking %1$s (%2$s to %3$s)."
+msgstr "感谢您预订 %1$s（%2$s 至 %3$s）。"
+
+msgid "Treat reservations imported from Booking.com, Airbnb and other channels as paid."
+msgstr "将从 Booking.com、Airbnb 及其他渠道导入的预订视为已付款。"
+
+msgid "Untick to use a separate IMAP account for reservation emails. Only messages from the platform senders below are processed; everything else stays unread."
+msgstr "取消勾选后，将为预订邮件使用单独的 IMAP 账户。仅处理下方所列平台发件人的邮件，其余邮件保持未读。"
+
+msgid "Use the mailbox configured in Email Payments."
+msgstr "使用“电子邮件付款”中配置的邮箱。"
+
+msgid "View your reservation and arrival information:"
+msgstr "查看您的预订和到达信息："
+
+msgid "Your reservation: %s"
+msgstr "您的预订：%s"
+
+msgid "none"
+msgstr "无"
+
+msgid "per person/night, % of price with cap"
+msgstr "每人每晚，按价格百分比并设上限"
+
+msgid "Tourist Tax (France, unclassified)"
+msgstr "旅游税（法国，未分级住宿）"
+
+msgid "Percentage tax formula"
+msgstr "百分比税费公式"
+
+msgid "% of nightly price"
+msgstr "每晚价格的百分比"
+
+#, php-format
+msgid "Cap per person/night (%s)"
+msgstr "每人每晚上限（%s）"
+
+msgid "Cap per person/night"
+msgstr "每人每晚上限"
+
+msgid "Surcharge after cap (%)"
+msgstr "达到上限后的附加费（%）"
+
+msgid "Adults only (under 18 exempt)"
+msgstr "仅限成人（18岁以下免征）"
+
+msgid "Tax per person and night = % of (nightly price / number of guests), limited by the cap, then increased by the surcharge. Empty fields use 4.5 %, cap 1.80, +10 % (French tourist tax for unclassified rentals)."
+msgstr "每人每晚税额 =（每晚价格 ÷ 入住人数）× 百分比，受上限约束，然后加上附加费。留空时使用 4.5 %、上限 1.80、+10 %（法国未分级住宿的旅游税）。"
+
+msgid "Plugin admin language"
+msgstr "插件管理界面语言"
+
+msgid "Use WordPress language"
+msgstr "使用 WordPress 语言"
+
+msgid "Choose the language for Vachr screens in the admin area. This preference applies only to your user account."
+msgstr "选择 Vachr 管理界面的语言。此偏好仅适用于您的用户账户。"
+
+msgid "Property details"
+msgstr "房源信息"
+
+msgid "Add the layout, size, and address of the accommodation. These details can be displayed on the apartment page."
+msgstr "添加住宿的户型、面积和地址。这些信息可以显示在公寓页面上。"
+
+msgid "Optional. Fill in the layout, size, and address. Empty fields are not displayed on the apartment page."
+msgstr "可选。填写户型、面积和地址。空白字段不会显示在公寓页面上。"
+
+msgid "Rooms"
+msgstr "房间数"
+
+msgid "Bedrooms"
+msgstr "卧室"
+
+msgid "Bathrooms"
+msgstr "浴室"
+
+msgid "Beds"
+msgstr "床位"
+
+msgid "Floor area"
+msgstr "面积"
+
+msgid "Area unit"
+msgstr "面积单位"
+
+msgid "Square meters (m²)"
+msgstr "平方米 (m²)"
+
+msgid "Square feet (ft²)"
+msgstr "平方英尺 (ft²)"
+
+msgid "Floor"
+msgstr "楼层"
+
+msgid "e.g. 2nd floor"
+msgstr "例如:3楼"
+
+msgid "Address"
+msgstr "地址"
+
+msgid "Street and number"
+msgstr "街道和门牌号"
+
+msgid "Display on a page with the shortcode"
+msgstr "使用短代码在页面上显示"
+
+msgid "Property details (layout, size, address)"
+msgstr "房源信息(户型、面积、地址)"
+
+msgid "Shows the layout (rooms, bedrooms, bathrooms, beds), floor area, floor, and address of the apartment. Omit show to display everything that is filled in."
+msgstr "显示公寓的户型(房间、卧室、浴室、床位)、面积、楼层和地址。省略 show 时显示所有已填写的内容。"
+
+msgid "vstrb_unit_description / vstrb_unit_details / vstrb_unit_amenity_list / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+msgstr "vstrb_unit_description / vstrb_unit_details / vstrb_unit_amenity_list / vstrb_unit_arrival_instructions / vstrb_unit_bank_transfer_instructions"
+
+msgid "Aspect ratio"
+msgstr "纵横比"
+
+msgid "Original"
+msgstr "原始比例"
+
+msgid "Square (1:1)"
+msgstr "正方形 (1:1)"
+
+msgid "Landscape (3:2)"
+msgstr "横向 (3:2)"
+
+msgid "Landscape (4:3)"
+msgstr "横向 (4:3)"
+
+msgid "Widescreen (16:9)"
+msgstr "宽屏 (16:9)"
+
+msgid "Image crop"
+msgstr "图片裁剪"
+
+msgid "Crop to fill"
+msgstr "裁剪填充"
+
+msgid "Fit without cropping"
+msgstr "完整显示图片（不裁剪）"
+
+msgid "Photos to show"
+msgstr "要显示的照片"
+
+msgid "Show all photos"
+msgstr "显示所有照片"
+
+msgid "Photo caption"
+msgstr "照片说明"
+
+msgid "Caption language"
+msgstr "图片说明语言"
+
+msgid "Use page language"
+msgstr "使用页面语言"
+
+msgid "Default caption"
+msgstr "默认图片说明"
+
+msgid "Caption styling"
+msgstr "图片说明样式"
+
+msgid "Caption placement"
+msgstr "图片说明位置"
+
+msgid "Below image"
+msgstr "图片下方"
+
+msgid "Inside image"
+msgstr "图片内"
+
+msgid "Position inside image"
+msgstr "图片内位置"
+
+msgid "Top"
+msgstr "顶部"
+
+msgid "Bottom"
+msgstr "底部"
+
+msgid "Caption alignment"
+msgstr "图片说明对齐"
+
+msgid "Caption text color"
+msgstr "图片说明文字颜色"
+
+msgid "Caption background color"
+msgstr "图片说明背景颜色"
+
+msgid "Caption font"
+msgstr "图片说明字体"
+
+msgid "Theme font"
+msgstr "主题字体"
+
+msgid "Sans serif"
+msgstr "无衬线"
+
+msgid "Serif"
+msgstr "衬线"
+
+msgid "Monospace"
+msgstr "等宽"
+
+msgid "Caption font size"
+msgstr "图片说明字体大小"
+
+msgid "Offset from top edge (px)"
+msgstr "距顶部边缘的偏移（像素）"
+
+msgid "Offset from right edge (px)"
+msgstr "距右侧边缘的偏移（像素）"
+
+msgid "Offset from bottom edge (px)"
+msgstr "距底部边缘的偏移（像素）"
+
+msgid "Offset from left edge (px)"
+msgstr "距左侧边缘的偏移（像素）"
+
+#. Machine translation; native review recommended.
+msgid "Maximum children"
+msgstr "儿童人数上限"
+
+#. Machine translation; native review recommended.
+msgid "Optional. Leave blank if you do not set a separate child limit."
+msgstr "可选。如果不单独限制儿童人数，请留空。"
+
+#. Machine translation; native review recommended.
+msgid "The apartment details shortcode shows guest capacity and the optional child limit. It defaults to a compact icon view; use display=\"text\" for labels and values. Layout options are \"compact\" (default), \"grid\", and \"table\"."
+msgstr "住宿详情短代码会显示住客容量和可选的儿童人数上限。默认使用紧凑图标视图；设置 display=\"text\" 可显示标签和值。可选布局为 \"compact\"（默认）、\"grid\" 和 \"table\"。"
+
+#. Machine translation; native review recommended.
+msgid "Shows guest capacity, the optional maximum number of children, and apartment details in a text table."
+msgstr "以文本表格显示住客容量、可选的儿童人数上限和住宿详情。"
+
+#. Machine translation; native review recommended.
+msgid "Apartment details"
+msgstr "住宿详情"
+
+#. Machine translation; native review recommended.
+msgid "Configure apartment details"
+msgstr "配置住宿详情"
+
+#. Machine translation; native review recommended.
+msgid "Details layout"
+msgstr "详情布局"
+
+#. Machine translation; native review recommended.
+msgid "Fields to show"
+msgstr "显示字段"
+
+#. Machine translation; native review recommended.
+msgid "Grid"
+msgstr "网格"
+
+#. Machine translation; native review recommended.
+msgid "Table"
+msgstr "表格"
+
+#. Machine translation; native review recommended.
+msgid "Configure shortcode"
+msgstr "配置短代码"
+
+#. Machine translation; native review recommended.
+msgid "Shortcode settings"
+msgstr "短代码设置"
+
+#. Machine translation; native review recommended.
+msgid "Shortcode attributes"
+msgstr "短代码属性"
+
+#. Machine translation; native review recommended.
+msgid "Leave a field blank to use its shortcode default."
+msgstr "留空字段以使用短代码的默认值。"
+
+#. Machine translation; native review recommended.
+msgid "This shortcode has no configurable attributes."
+msgstr "此短代码没有可配置的属性。"
+
+msgid "Children not charged for accommodation"
+msgstr "年龄不超过所选年龄（含该年龄）的儿童不计入住宿费用。"
+
+msgid "Children up to and including the selected age are excluded from accommodation guest pricing. They still count toward capacity and services. Enter 18 to disable this rule; enter 0 to exclude infants only."
+msgstr "年龄不超过所选年龄（含该年龄）的儿童不计入住宿费用，但仍计入接待容量和服务人数。输入 18 可停用此规则；输入 0 时仅婴儿符合条件。"
+
+msgid "Free accommodation age limit"
+msgstr "免费住宿年龄上限"
+
+#. Machine translation; native review recommended.
+msgid "Details display"
+msgstr "详情显示方式"
+
+#. Machine translation; native review recommended.
+msgid "Icons"
+msgstr "图标"
+
+msgid "Page editor"
+msgstr "页面编辑器"
+
+msgid "Choose which editor to use for the new page. Elementor pages use dedicated Vachr widgets with their own settings."
+msgstr "选择新页面使用的编辑器。Elementor 页面使用 Vachr 专属小工具及其设置。"
+
+msgid "Group by category"
+msgstr "按类别分组"
+
+msgid "Show descriptions"
+msgstr "显示说明"
+
+msgid "Any"
+msgstr "不限"
+
+msgid "Rooms filter"
+msgstr "房间数筛选"
+
+msgid "Field labels"
+msgstr "字段标签"
+
+msgid "Search amenities…"
+msgstr "搜索设施…"
+
+msgid "Search amenities"
+msgstr "搜索设施"
+
+msgid "Show selected only"
+msgstr "仅显示已选择"
+
+msgid "No amenities match your search."
+msgstr "没有符合搜索条件的设施。"
+
+msgid "Whole-week bookings"
+msgstr "按完整周预订"
+
+msgid "Optional change-over day and week limits"
+msgstr "可选的换房日和周数限制"
+
+msgid "When enabled, guests can arrive and leave only on this weekday and book whole weeks. Weekly prices use the existing nightly rates for the seven nights."
+msgstr "启用后，客人只能在此星期几入住和离开，并且只能预订完整周。周价使用现有的七晚房价计算。"
+
+msgid "Change-over day"
+msgstr "换房日"
+
+msgid "Minimum stay (weeks)"
+msgstr "最短住宿时间（周）"
+
+msgid "Maximum stay (weeks)"
+msgstr "最长住宿时间（周）"
+
+msgid "Use 0 for no maximum."
+msgstr "输入 0 表示不限制。"
+
+msgid "week"
+msgstr "周"
+
+msgid "Please select the configured change-over day for arrival."
+msgstr "请选择设置的入住换房日。"
+
+msgid "Select a whole-week stay within the configured week limits."
+msgstr "请选择设置范围内的完整周住宿。"
+
+#: includes/docs-page.php
+msgid "Documentation"
+msgstr "文档"
+
+#: includes/docs-page.php
+msgid "Open help: %s"
+msgstr "打开帮助：%s"
+
+msgid "Extra guest (%d)"
+msgid_plural "Extra guests (%d)"
+msgstr[0] "额外住客（%d人）"
+
+msgid "Extra guest fee"
+msgstr "额外住客费用"
+
+msgid "Optionally include a number of guests in the base price and charge a fee per night for each additional guest. Children covered by the free accommodation age limit above are not charged. The maximum number of guests is set by the apartment capacity. Leave the included guests empty or zero for no fee."
+msgstr "您可以将指定人数计入基础价格，并按每晚为每位额外住客收费。符合上方免费住宿年龄限制的儿童不收费。住客人数上限由公寓容量决定。若不收费，请将包含住客人数留空或设为零。"
+
+msgid "Guests included in the price"
+msgstr "价格包含的住客人数"
+
+msgid "Fee per extra guest / night (%s)"
+msgstr "每位额外住客每晚费用（%s）"
+
+msgid "A template sets the form look and the default result layout, description, amenities and link. Individual options below still override it."
+msgstr "模板决定表单的外观，以及默认的结果布局、描述、设施和链接。下方的单项选项仍会覆盖模板设置。"
+
+msgid "Address / city"
+msgstr "地址 / 城市"
+
+msgid "Address filter"
+msgstr "地址筛选"
+
+msgid "Amenities filter"
+msgstr "设施筛选"
+
+msgid "Apartment gallery"
+msgstr "公寓图库"
+
+msgid "Area filter"
+msgstr "面积筛选"
+
+msgid "Availability days"
+msgstr "可订天数"
+
+msgid "Button Color"
+msgstr "按钮颜色"
+
+msgid "Caption position"
+msgstr "说明文字位置"
+
+msgid "Classic (global settings)"
+msgstr "经典（全局设置）"
+
+msgid "Columns"
+msgstr "列数"
+
+msgid "Compact – inline form, small list"
+msgstr "紧凑 – 单行表单，小型列表"
+
+msgid "Default country (ISO code)"
+msgstr "默认国家/地区（ISO 代码）"
+
+msgid "Default phone prefix"
+msgstr "默认电话区号"
+
+msgid "Descriptions"
+msgstr "描述"
+
+msgid "Do nothing"
+msgstr "不执行任何操作"
+
+msgid "Enter a calling code such as +420. Leave blank to use the selected country or browser locale."
+msgstr "请输入区号，例如 +420。留空则使用所选国家/地区或浏览器语言。"
+
+msgid "Every 10 minutes"
+msgstr "每 10 分钟"
+
+msgid "Every 30 minutes"
+msgstr "每 30 分钟"
+
+msgid "Experimental. Use only when the platform email has just the reservation number and status. Ambiguous cases are never linked, but an unrelated new block could be matched by mistake; check the audit below."
+msgstr "实验性功能。仅在平台邮件中只有预订编号和状态时使用。存在歧义的情况不会被关联，但不相关的新订单可能被误匹配；请检查下方的审核记录。"
+
+msgid "Extra consent key"
+msgstr "额外同意的键名"
+
+msgid "Extra consent label"
+msgstr "额外同意的标签"
+
+msgid "Extra consent required"
+msgstr "必须提供额外同意"
+
+msgid "Full size"
+msgstr "原始大小"
+
+msgid "Full – all details and amenities"
+msgstr "完整 – 所有详情和设施"
+
+msgid "Gallery settings"
+msgstr "图库设置"
+
+msgid "Icons next to the fields (with tooltips)"
+msgstr "字段旁显示图标（带提示）"
+
+msgid "Image size"
+msgstr "图片大小"
+
+msgid "Import automatically every 30 minutes via WordPress cron."
+msgstr "通过 WordPress cron 每 30 分钟自动导入。"
+
+msgid "Label"
+msgstr "标签"
+
+msgid "Large"
+msgstr "大"
+
+msgid "Leave blank to use the global order. Available fields: first_name, last_name, gender, country, email, phone, custom_fields, note."
+msgstr "留空则使用全局顺序。可用字段：first_name、last_name、gender、country、email、phone、custom_fields、note。"
+
+msgid "Leave blank to use the selected country or browser locale."
+msgstr "留空则使用所选国家/地区或浏览器语言。"
+
+msgid "Leave empty to search all accommodation."
+msgstr "留空则搜索所有住宿。"
+
+msgid "Link emails without dates to the single new iCal reservation without a number imported within 2 hours of the email."
+msgstr "将没有日期的邮件关联到邮件发出后 2 小时内导入的、唯一一个没有编号的新 iCal 预订。"
+
+msgid "Load form on demand (lazy)"
+msgstr "按需加载表单（延迟加载）"
+
+msgid "Match by time"
+msgstr "按时间匹配"
+
+msgid "Matched by arrival date."
+msgstr "已按入住日期匹配。"
+
+msgid "Matched by time of the email and the iCal import."
+msgstr "已按邮件时间与 iCal 导入时间匹配。"
+
+msgid "Maximum amenities shown (0 = all)"
+msgstr "最多显示的设施数量（0 = 全部）"
+
+msgid "Medium"
+msgstr "中"
+
+msgid "Medium large"
+msgstr "中大"
+
+msgid "Min. area (m²)"
+msgstr "最小面积（m²）"
+
+msgid "Minimal – clean list without extras"
+msgstr "极简 – 无多余内容的简洁列表"
+
+msgid "Modern – floating search bar, card grid"
+msgstr "现代 – 悬浮搜索栏，卡片网格"
+
+msgid "More filters"
+msgstr "更多筛选"
+
+msgid "Offset"
+msgstr "偏移量"
+
+msgid "Open image in a new tab"
+msgstr "在新标签页中打开图片"
+
+msgid "Open in a lightbox"
+msgstr "在灯箱中打开"
+
+msgid "Open the apartment page"
+msgstr "打开公寓页面"
+
+msgid "Over image"
+msgstr "图片上方"
+
+msgid "Photos assigned to an apartment."
+msgstr "分配给公寓的照片。"
+
+msgid "Reservation number %s saved."
+msgstr "预订编号 %s 已保存。"
+
+msgid "Result price"
+msgstr "结果价格"
+
+msgid "Result title"
+msgstr "结果标题"
+
+msgid "Results"
+msgstr "结果"
+
+msgid "Search form"
+msgstr "搜索表单"
+
+msgid "Show captions"
+msgstr "显示说明文字"
+
+msgid "Show children"
+msgstr "显示儿童"
+
+msgid "Show children ages"
+msgstr "显示儿童年龄"
+
+msgid "Show country"
+msgstr "显示国家/地区"
+
+msgid "Show country field"
+msgstr "显示国家/地区字段"
+
+msgid "Show gender"
+msgstr "显示性别"
+
+msgid "Showcase – large photos, full text"
+msgstr "展示 – 大图，完整文字"
+
+msgid "Text labels above the fields"
+msgstr "字段上方的文字标签"
+
+msgid "Thumbnail"
+msgstr "缩略图"
+
+msgid "Value"
+msgstr "值"
+
+msgid "When a photo is clicked"
+msgstr "点击照片时"
+
+msgid "After guest registration is complete"
+msgstr "客人登记完成后"
+
+msgid "After payment and guest registration are complete"
+msgstr "付款和客人登记完成后"
+
+msgid "After payment is complete"
+msgstr "付款完成后"
+
+msgid "Arrival"
+msgstr "入住"
+
+msgid "Arrival information will be shown once the following is done:"
+msgstr "完成以下步骤后将显示入住信息："
+
+msgid "Complete the guest registration."
+msgstr "请完成客人登记。"
+
+msgid "Complete the payment."
+msgstr "请完成付款。"
+
+msgid "Departure"
+msgstr "退房"
+
+msgid "Only by time (no conditions)"
+msgstr "仅按时间（无条件）"
+
+#: includes/admin.php:5844
+msgid "Error Message Background"
+msgstr "错误消息背景色"
+
+#: includes/admin.php:5848
+msgid "Error Message Text Color"
+msgstr "错误消息文字颜色"
+
+#: includes/admin.php:5852
+msgid "Error Message Border Color"
+msgstr "错误消息边框颜色"
+
+#: includes/admin.php:5856
+msgid "Error Message Corner Radius (px)"
+msgstr "错误消息圆角半径（px）"
+
+#: includes/admin.php
+msgid "Guest registration document photos"
+msgstr "住客登记证件照片"
+
+#: includes/admin.php
+msgid "Same as reservation photo uploads"
+msgstr "与预订照片上传相同"
+
+#: includes/admin.php
+msgid "Controls whether the public guest registration form collects document photos."
+msgstr "控制公开的住客登记表单是否收集证件照片。"
+
+#: includes/admin.php:5868
+msgid "Validation Notice Background"
+msgstr "验证提示背景色"
+
+#: includes/admin.php:5872
+msgid "Validation Notice Text Color"
+msgstr "验证提示文字颜色"
+
+#: includes/admin.php:5876
+msgid "Validation Notice Border Color"
+msgstr "验证提示边框颜色"
+
+#: includes/admin.php:5880
+msgid "Validation Notice Corner Radius (px)"
+msgstr "验证提示圆角半径（px）"
+
+#: includes/admin.php:6381
+msgid "Import Airbnb \"Not available\" events as blocked dates"
+msgstr "将 Airbnb 的“Not available”事件导入为已屏蔽日期"
+
+#: includes/admin.php:6381
+msgid "Applies to all Airbnb iCal feeds and all apartments. Airbnb uses \"Not available\" for your own blocks but also for its own availability rules, and these events can appear and disappear from the feed. Enable only if you block dates directly in Airbnb and want them blocked here too. Real reservations are always imported."
+msgstr "适用于所有 Airbnb iCal 订阅源和所有房源。Airbnb 将“Not available”用于您自己的屏蔽，也用于其自身的可订规则，这些事件可能在订阅源中出现又消失。仅当您直接在 Airbnb 中屏蔽日期并希望在此处同样屏蔽时才启用。真实预订始终会被导入。"
+
+#: includes/admin.php:2908
+msgid "Airbnb \"Not available\" events"
+msgstr "Airbnb 的“Not available”事件"
+
+#: includes/admin.php
+msgid "Closed periods in iCal export"
+msgstr "iCal 导出中的关闭时段"
+
+#: includes/admin.php
+msgid "Export closed months and dates as blocked in the iCal feed"
+msgstr "在 iCal 订阅源中将关闭的月份和日期导出为已屏蔽"
+
+#: includes/admin.php
+msgid "Closed periods set in an apartment (months, date ranges, days of the year) are added to the iCal export as \"Blocked\" for the next 2 years, so Booking.com, Airbnb and other portals block them too. Included in both the full and the direct-only export."
+msgstr "为房源设置的关闭时段（月份、日期范围、每年的日期）会作为“Blocked”添加到未来 2 年的 iCal 导出中，因此 Booking.com、Airbnb 和其他平台也会屏蔽这些日期。完整导出和直接导出均包含。"
+
+msgid "Property Manager"
+msgstr "物业经理"
+
+msgid "You are not allowed to retry this refund."
+msgstr "您无权重试此退款。"
+
+msgid "Your reservation has been cancelled. Refunds totalling %s have been issued or are on their way."
+msgstr "预订已取消。总额为 %s 的退款已发出或正在处理中。"
+
+msgid "Some refunds could not be completed. Please contact the accommodation."
+msgstr "部分退款未能完成。请联系住宿方。"
+
+msgid "Any remaining refund is still being processed."
+msgstr "剩余退款仍在处理中。"
+
+msgid "Your reservation has been cancelled. Your refund is being processed."
+msgstr "预订已取消。退款正在处理中。"
+
+msgid "Your reservation has been cancelled, but the refund could not be completed. Please contact the accommodation."
+msgstr "预订已取消，但退款未能完成。请联系住宿方。"
+
+msgid "Your reservation has been cancelled. No automatic refund was due for this cancellation."
+msgstr "预订已取消。此次取消不符合自动退款条件。"
+
+msgid "This reservation cannot be cancelled from the guest portal. Please contact the accommodation."
+msgstr "无法在客人门户中取消此预订。请联系住宿方。"
+
+msgid "We could not cancel this reservation. Please contact the accommodation."
+msgstr "无法取消此预订。请联系住宿方。"
+
+msgid "Cancellation policy"
+msgstr "取消政策"
+
+msgid "Refunds are calculated from the amounts successfully paid through Stripe or Mollie. The applicable percentage depends on how many days before check-in you cancel."
+msgstr "退款按通过 Stripe / Mollie 成功支付的金额计算。适用比例取决于取消时距离入住的天数。"
+
+msgid "At least %1$d days before check-in: %2$s%% refund"
+msgstr "至少提前 %1$d 天：退款 %2$s%%"
+
+msgid "Cancellations that do not meet any listed threshold are not refundable."
+msgstr "不符合任何所列期限的取消不予退款。"
+
+msgid "I understand that cancelling this reservation will release my booked dates."
+msgstr "我理解取消预订会释放已预订的日期。"
+
+msgid "Cancel reservation"
+msgstr "取消预订"
+
+msgid "Booking cancelled. Refunded %1$s %2$s."
+msgstr "预订已取消。 已退款 %1$s %2$s。"
+
+msgid "Booking cancelled. Refunds were issued in multiple currencies."
+msgstr "预订已取消。 已使用多种货币退款。"
+
+msgid "Booking cancelled and dates released, but the payment refund needs attention. See the refund record below."
+msgstr "预订已取消且日期已释放，但 退款需要处理。请查看下方记录。"
+
+msgid "Payment refund retry completed."
+msgstr " 退款重试已完成。"
+
+msgid "The refund is still pending or failed again. Review the refund history and payment provider dashboard."
+msgstr "退款仍在处理中或再次失败。请查看退款记录和支付服务商控制面板。"
+
+msgid "Payment refund history"
+msgstr " 退款记录"
+
+msgid "Payment refund ID"
+msgstr "退款 ID"
+
+msgid "Details"
+msgstr "详情"
+
+msgid "%1$s%%, %2$s days before check-in"
+msgstr "提前 %2$s 天，退款 %1$s%%"
+
+msgid "Retry failed payment refund"
+msgstr "重试失败的 退款"
+
+msgid "Cancellation refunds through Stripe and Mollie"
+msgstr "通过 Stripe / Mollie 处理取消退款"
+
+msgid "Allow guest cancellations and automatically refund eligible direct bookings through Stripe or Mollie."
+msgstr "允许客人取消，并通过 Stripe / Mollie 自动退还符合条件的直接预订。"
+
+msgid "Refund percentages apply to the amounts successfully paid through Stripe or Mollie. Imported Airbnb and Booking.com reservations and payments through other methods are not refunded automatically. Guests can cancel from their reservation portal until check-in. The relevant payment provider API key is required; failed refunds are recorded and can be retried from the booking."
+msgstr "退款比例适用于通过 Stripe / Mollie 成功支付的金额。Airbnb、Booking.com 导入的预订以及其他支付方式不会自动退款。客人可在入住前通过门户取消。需要 Stripe / Mollie 密钥；失败退款会记录在预订中，管理员可以重试。"
+
+msgid "At least days before check-in"
+msgstr "入住前至少天数"
+
+msgid "Refund percent"
+msgstr "退款比例"
+
+msgid "Remove rule"
+msgstr "删除规则"
+
+msgid "Add refund rule"
+msgstr "添加退款规则"
+
+msgid "The rule with the highest day threshold that has been reached applies. For example, add 10 days / 100% for a full refund at least 10 days before check-in. Add a 0 days / 0% rule to make cancellations closer than the other thresholds non-refundable."
+msgstr "应用已达到的最高天数门槛。例如，10 天 / 100% 表示至少提前 10 天取消可全额退款。添加 0 天 / 0% 可排除较晚取消的退款。"
+
+msgid "Enable checkout.session.completed. Also enable payment_intent.succeeded for automatic balance charges and refund.updated to reconcile Stripe refunds."
+msgstr "启用 checkout.session.completed。自动收取余额还需启用 payment_intent.succeeded；同步 Stripe 退款请启用 refund.updated。"
+
+#: includes/admin.php:3262
+msgid "Configure this URL for Mollie refund webhooks in the Mollie Dashboard. Refund updates are verified through the Mollie API."
+msgstr "在 Mollie 控制面板中将此 URL 配置为退款 webhook。退款状态更新会通过 Mollie API 验证。"
+
+msgid "Desktop display"
+msgstr "桌面显示"
+
+msgid "Mobile display"
+msgstr "移动设备显示"
+
+msgid "Classic gallery"
+msgstr "经典图库"
+
+msgid "Carousel"
+msgstr "轮播"
+
+msgid "Previous photos"
+msgstr "上一组照片"
+
+msgid "Next photos"
+msgstr "下一组照片"
+
+msgid "Please enter each child's age to calculate your total."
+msgstr "请输入每位儿童的年龄，以计算总价。"
+
+#: includes/admin.php:4890
+msgid "Select a valid apartment for the minimum-stay rules."
+msgstr "请选择有效的住宿单元以设置最短入住规则。"
+
+#: includes/admin.php:4890
+msgid "Each minimum-stay rule needs a valid inclusive arrival-date range and a minimum from 1 to 365 nights."
+msgstr "每条规则都必须包含有效的入住日期范围（含起止日期）以及1至365晚的最少晚数。"
+
+#: includes/admin.php:4890
+msgid "A date-specific minimum cannot exceed the apartment maximum stay."
+msgstr "指定日期的最短入住晚数不能超过住宿单元的最长入住晚数。"
+
+#: includes/admin.php:4890
+msgid "Minimum-stay date ranges cannot overlap."
+msgstr "最短入住晚数的日期范围不能重叠。"
+
+#: includes/admin.php:4890
+msgid "Date-specific minimum-stay rules saved."
+msgstr "已保存指定日期的最短入住规则。"
+
+#: includes/admin.php:4890
+msgid "Enter eligible check-in dates as YYYY-MM-DD, one date per line or separated by commas."
+msgstr "请按 YYYY-MM-DD 格式输入允许的入住日期，每行一个日期或用逗号分隔。"
+
+#: includes/admin.php:4890
+msgid "Eligible stay length must be from 1 to 365 nights, or blank for any length."
+msgstr "允许的入住晚数必须为1至365晚；留空表示不限晚数。"
+
+#: includes/admin.php:4890
+msgid "Configure reusable percentage discount codes. Valid from/to limits when the reservation is created. Eligible check-in dates and stay length can restrict a code to selected stays."
+msgstr "设置可重复使用的百分比优惠码。“有效期起止”限制预订创建日期。指定入住日期和晚数可将优惠码限制为特定住宿。"
+
+#: includes/admin.php:4890
+msgid "Eligible check-in dates (YYYY-MM-DD, one per line)"
+msgstr "允许的入住日期（YYYY-MM-DD，每行一个）"
+
+#: includes/admin.php:4890
+msgid "Eligible stay length (nights)"
+msgstr "允许的入住晚数"
+
+#: includes/admin.php:4890
+msgid "Remove discount code"
+msgstr "移除优惠码"
+
+#: includes/admin.php:4890
+msgid "Date-specific minimum stays"
+msgstr "指定日期的最短入住晚数"
+
+#: includes/admin.php:4890
+msgid "These rules override the apartment minimum for arrivals in the inclusive date range. Leave the regular minimum unchanged for all other arrival dates."
+msgstr "这些规则会覆盖指定日期范围（含起止日期）内入住的常规最短晚数。其他入住日期仍使用常规最短晚数。"
+
+#: includes/admin.php:4890
+msgid "Arrival from"
+msgstr "入住日期起"
+
+#: includes/admin.php:4890
+msgid "Arrival to (inclusive)"
+msgstr "入住日期至（含）"
+
+#: includes/admin.php:4890
+msgid "Add date rule"
+msgstr "添加日期规则"
+
+#: includes/admin.php:4890
+msgid "Save minimum-stay rules"
+msgstr "保存最短入住规则"
+
+#: includes/shortcodes.php:3265
+msgid "This discount code does not apply to the selected stay dates or length."
+msgstr "此优惠码不适用于所选入住日期或住宿晚数。"
+
+#: includes/email-payment-import.php
+msgid "AI did not return usable regexes. Try a clearer email sample."
+msgstr "AI 未返回可用的正则表达式。请尝试提供更清晰的邮件示例。"
+
+#: includes/email-payment-import.php
+msgid "AI generated regexes that matched the sample (%s) and added them to the selected profile. Review them and save settings to keep them."
+msgstr "AI 已生成与示例匹配的正则表达式（%s），并将其添加到所选配置文件。请检查并保存设置以保留它们。"
+
+#: includes/email-payment-import.php
+msgid "Need an AI provider? Try the free %s plugin."
+msgstr "需要 AI 提供商？试试免费插件 %s。"
+
+#: includes/email-layout.php
+msgid "Email Layout"
+msgstr "邮件版式"
+
+#: includes/email-layout.php
+msgid "This feature is activated by installing and activating the Pro module."
+msgstr "安装并激活 Pro 模块后即可启用此功能。"
+
+#: includes/email-layout.php
+msgid "With Pro you can design guest emails: reorder content blocks, insert your own text with placeholders, add a multilingual signature and a branded HTML look for each email type (booking received, booking confirmed, payment received, price offer and arrival instructions)."
+msgstr "使用 Pro,您可以设计发给住客的邮件:调整内容区块顺序、用占位符插入自定义文字、添加多语言签名,并为每种邮件类型(已收到预订、预订已确认、已收到付款、报价和入住指引)设置带品牌风格的 HTML 外观。"
+
+#: includes/email-layout.php
+msgid "Until then, guest emails are sent in the default plain-text layout."
+msgstr "在此之前,发给住客的邮件将使用默认的纯文本版式发送。"
+
+#: includes/email-layout.php
+msgid "Booking received"
+msgstr "已收到预订"
+
+#: includes/email-layout.php
+msgid "Booking confirmed"
+msgstr "预订已确认"
+
+#: includes/email-layout.php
+msgid "Payment received"
+msgstr "已收到付款"
+
+#: includes/email-layout.php
+msgid "Arrival instructions"
+msgstr "入住指引"
+
+#: includes/email-layout.php
+msgid "Greeting"
+msgstr "问候语"
+
+#: includes/email-layout.php
+msgid "Introduction"
+msgstr "引言"
+
+#: includes/email-layout.php
+msgid "Reservation details"
+msgstr "预订详情"
+
+#: includes/email-layout.php
+msgid "Price summary"
+msgstr "价格汇总"
+
+#: includes/email-layout.php
+msgid "Guest portal link"
+msgstr "住客门户链接"
+
+#: includes/email-layout.php
+msgid "Closing"
+msgstr "结束语"
+
+#: includes/email-layout.php
+msgid "Payment details"
+msgstr "付款详情"
+
+#: includes/email-layout.php
+msgid "Offer details"
+msgstr "报价详情"
+
+#: includes/email-layout.php
+msgid "Price offer link"
+msgstr "报价链接"
+
+#: includes/email-layout.php
+msgid "Guest name"
+msgstr "住客姓名"
+
+#: includes/email-layout.php
+msgid "Arrival date"
+msgstr "入住日期"
+
+#: includes/email-layout.php
+msgid "Departure date"
+msgstr "退房日期"
+
+#: includes/email-layout.php
+msgid "Total price"
+msgstr "总价"
+
+#: includes/email-layout.php
+msgid "Guest portal URL"
+msgstr "住客门户网址"
+
+#: includes/email-layout.php
+msgid "Site name"
+msgstr "网站名称"
+
+#: includes/email-layout.php
+msgid "Paid amount (payment received email)"
+msgstr "已付金额(已收到付款邮件)"
+
+#: includes/email-layout.php
+msgid "Price offer URL (price offer email)"
+msgstr "报价网址(报价邮件)"
+
+#: includes/emails.php
+msgid "Departure Instructions"
+msgstr "退房指引"
+
+#: includes/emails.php
+msgid "Departure instructions"
+msgstr "退房指引"
+
+#: includes/emails.php
+msgid "Departure Instructions: %s"
+msgstr "退房指引:%s"
+
+#: includes/emails.php
+msgid "Here are the departure instructions for your stay."
+msgstr "以下是您本次入住的退房指引。"
+
+#: includes/emails.php
+msgid "Email departure instructions automatically on the day of departure"
+msgstr "在退房当天自动通过邮件发送退房指引"
+
+#: includes/emails.php
+msgid "By default the email is sent in the morning of the departure day (08:00 site time). The Pro module lets you change the day and time."
+msgstr "默认在退房当天早晨(网站时间 08:00)发送。Pro 模块可更改发送日期和时间。"
+
+msgid "Booking cancelled"
+msgstr "预订已取消"
+
+msgid "Booking Cancelled: %s"
+msgstr "预订已取消：%s"
+
+msgid "Your booking has been cancelled."
+msgstr "您的预订已被取消。"
+
+msgid "Also send a cancellation email to the guest? (OK = send the email, Cancel = delete without email)"
+msgstr "是否同时向客人发送取消通知邮件？（确定 = 发送邮件，取消 = 不发送邮件直接删除）"
+
+msgid "Cancel booking"
+msgstr "取消预订"
+
+msgid "Do you really want to cancel this booking?"
+msgstr "您确定要取消此预订吗？"
+
+msgid "Also send a cancellation email to the guest? (OK = send the email, Cancel = do not send)"
+msgstr "是否同时向客人发送取消通知邮件？（确定 = 发送邮件，取消 = 不发送）"
+
+msgid "Also delete this booking? (OK = delete it, Cancel = keep it as cancelled)"
+msgstr "是否同时删除此预订？（确定 = 删除，取消 = 保留为已取消）"
+
+#: includes/emails.php
+msgid "Amount to pay (unpaid reservation email)"
+msgstr "待付款金额（未付款预订邮件）"
+
+
+#: includes/emails.php
+msgid "Payment reference (unpaid reservation email)"
+msgstr "付款参考号（未付款预订邮件）"
+
+
+#: includes/emails.php
+msgid "Card payment URL (unpaid reservation email)"
+msgstr "银行卡付款网址（未付款预订邮件）"
+
+#: plugins/vachr-reservations-pro/includes/email-layout.php
+msgid ""
+"In HTML mode, the body supports inline formatting tags such as b, strong, i,"
+" em, u, s, br, span and links. Unsafe tags and attributes are removed."
+msgstr "在 HTML 模式下，正文支持 b、strong、i、em、u、s、br、span 等格式标签和链接。不安全的标签和属性会被移除。"
+
+#: plugins/vachr-reservations-pro/includes/email-layout.php
+msgid "Google Fonts stylesheet URL"
+msgstr "Google Fonts 样式表网址"
+
+#: plugins/vachr-reservations-pro/includes/email-layout.php
+msgid ""
+"Paste a stylesheet URL from fonts.googleapis.com. The first font family is "
+"applied to the email, with standard font fallbacks."
+msgstr "粘贴来自 fonts.googleapis.com 的 CSS 网址。邮件将使用第一个字体系列，并提供标准字体作为后备。"
+
+#: plugins/vachr-reservations-pro/includes/email-layout.php
+msgid ""
+"Images and inline styles are supported in HTML email bodies. Some email apps"
+" may block remote images or fonts, so use descriptive image text and keep "
+"fallback fonts."
+msgstr "HTML 邮件正文支持图片和内联样式。部分邮件应用可能会屏蔽远程图片或字体，因此请为图片添加说明文字并保留备用字体。"
+
+msgid "% of accommodation price (per stay)"
+msgstr "住宿价格百分比（每次入住）"
+
+msgid "Percentage of accommodation price"
+msgstr "住宿价格百分比"
+
+msgid "Charged once per stay as a fixed % of the accommodation price, regardless of the number of guests or nights (e.g. US occupancy/sales tax)."
+msgstr "每次入住按住宿价格的固定百分比收取一次，与住客人数或晚数无关（例如美国的 occupancy/sales tax）。"
+
+msgid "% of accommodation price"
+msgstr "住宿价格百分比"
+
+msgid "Billing form fields"
+msgstr "账单表单字段"
+
+msgid "Hide Company ID and VAT ID in the billing details of the booking form"
+msgstr "在预订表单的账单信息中隐藏公司 ID 和增值税号"
+
+msgid "Useful where these identifiers are not used, for example in the USA."
+msgstr "适用于不使用这些标识的地区，例如美国。"
+
+#: includes/admin.php includes/cpt.php
+msgid "PayPal Gateway"
+msgstr "PayPal 网关"
+
+#: includes/admin.php includes/cpt.php
+msgid "PayPal Client ID"
+msgstr "PayPal Client ID"
+
+#: includes/admin.php includes/cpt.php
+msgid "PayPal Secret"
+msgstr "PayPal Secret"
+
+#: includes/admin.php includes/cpt.php
+msgid "PayPal Sandbox"
+msgstr "PayPal Sandbox"
+
+#: includes/admin.php includes/cpt.php
+msgid "Use the PayPal sandbox (testing) instead of live payments."
+msgstr "使用 PayPal 沙盒（测试）而非真实付款。"
+
+#: includes/admin.php includes/cpt.php
+msgid "REST API app credentials from developer.paypal.com (Apps &amp; Credentials)."
+msgstr "来自 developer.paypal.com（Apps &amp; Credentials）的 REST API 应用凭据。"
+
+#: includes/admin.php includes/cpt.php
+msgid "PayPal Success URL"
+msgstr "PayPal 成功 URL"
+
+#: includes/admin.php includes/cpt.php
+msgid "PayPal Cancel URL"
+msgstr "PayPal 取消 URL"
+
+#: includes/admin.php includes/cpt.php
+msgid "PayPal Webhook URL"
+msgstr "PayPal Webhook URL"
+
+#: includes/admin.php includes/cpt.php
+msgid "Optional but recommended: add this URL as a webhook in your PayPal app for the events Checkout order approved, Payment capture completed/pending/denied and Payment capture refunded. Events are verified by reading the order back from PayPal."
+msgstr "可选但建议：在您的 PayPal 应用中将此 URL 添加为 Webhook，用于 Checkout order approved、Payment capture completed/pending/denied 和 Payment capture refunded 事件。系统会通过从 PayPal 重新读取订单来验证事件。"
+
+#: includes/admin.php includes/cpt.php
+msgid "Enable payments via PayPal."
+msgstr "启用 PayPal 付款。"
+
+msgid "The AI response was not valid JSON."
+msgstr "AI 的响应不是有效的 JSON。"
+
+msgid "You"
+msgstr "您"
+
+msgid "Assistant"
+msgstr "助手"
+
+msgid "Thinking…"
+msgstr "思考中…"
+
+msgid "The assistant is not available right now. Please try again later."
+msgstr "助手暂时不可用，请稍后再试。"
+
+msgid "I do not have reliable information about that."
+msgstr "关于这一点我没有可靠的信息。"
+
+msgid "Please contact the host directly."
+msgstr "请直接联系房东。"
+
+msgid "Please contact the host: %s"
+msgstr "请联系房东：%s"
+
+msgid "Questions about this apartment?"
+msgstr "对这间公寓有疑问？"
+
+msgid "Ask our AI assistant"
+msgstr "向我们的 AI 助手提问"
+
+msgid "AI assistant: answers may be inaccurate. It cannot check availability or make reservations – please use the booking form on this page. Do not enter personal data; your questions are processed by an AI service."
+msgstr "AI 助手：回答可能不准确。它无法查询空房或进行预订，请使用本页面的预订表单。请勿输入个人数据；您的问题由 AI 服务处理。"
+
+msgid "Your question"
+msgstr "您的问题"
+
+msgid "e.g. How does self check-in work?"
+msgstr "例如：自助入住如何操作？"
+
+msgid "Ask"
+msgstr "提问"
+
+msgid "The assistant is not available."
+msgstr "助手不可用。"
+
+msgid "Unknown apartment."
+msgstr "未知的公寓。"
+
+msgid "Please type a question."
+msgstr "请输入问题。"
+
+msgid "Too many questions. Please try again later."
+msgstr "问题过多，请稍后再试。"
+
+msgid "AI Assistant"
+msgstr "AI 助手"
+
+msgid "A public AI assistant on the apartment page answers visitors’ general questions (arrival, rooms, amenities, house rules). It has no access to reservations, availability or prices of stays, and it does not store conversations."
+msgstr "公寓页面上的公开 AI 助手会回答访客的一般性问题（到达、房间、设施、住宿须知）。它无法访问预订、空房情况或住宿价格，也不会保存对话。"
+
+msgid "No AI connector is available. Configure an AI provider in WordPress (Settings → Connectors) to use this."
+msgstr "没有可用的 AI 连接器。要使用此功能，请在 WordPress 中配置 AI 提供商（设置 → 连接器）。"
+
+msgid "When enabled, visitors’ questions and the published apartment information are sent to the AI provider you connected in WordPress. Mention this in your privacy policy."
+msgstr "启用后，访客的问题和已发布的公寓信息会发送给您在 WordPress 中连接的 AI 提供商。请在隐私政策中说明这一点。"
+
+msgid "Enable the public assistant"
+msgstr "启用公开助手"
+
+msgid "Show it automatically at the end of apartment pages created by the page wizard"
+msgstr "自动显示在由页面向导创建的公寓页面末尾"
+
+msgid "Or place it anywhere with the shortcode [vstrb_ai_chat unit=\"ID\"]. Without the unit attribute it uses the apartment of the current page."
+msgstr "或使用短代码 [vstrb_ai_chat unit=\"ID\"] 将其放在任意位置。不带 unit 属性时，将使用当前页面的公寓。"
+
+msgid "Contact shown when it cannot answer"
+msgstr "无法回答时显示的联系方式"
+
+msgid "Shown to visitors when the assistant has no reliable answer. Leave empty to show a generic request to contact the host."
+msgstr "助手没有可靠答案时显示给访客。留空则显示请联系房东的通用提示。"
+
+msgid "Daily limit of questions"
+msgstr "每日问题上限"
+
+msgid "Total questions per day for the whole site (each visitor is also limited to 12 questions per 10 minutes). This protects you from unexpected AI costs."
+msgstr "整个网站每天的问题总数（每位访客另外限制为每 10 分钟 12 个问题）。可避免意外的 AI 费用。"
+
+msgid "Public knowledge for all apartments"
+msgstr "适用于所有公寓的公开知识"
+
+msgid "Facts that anyone may know (how check-in works in general, parking, pets, house rules, local tips). Everything here can be shown to visitors, so never enter codes or passwords."
+msgstr "任何人都可以知道的信息（入住流程概述、停车、宠物、住宿须知、本地小贴士）。此处的所有内容都可能显示给访客，因此切勿填写密码或门锁密码。"
+
+msgid "The assistant also uses the published apartment data: description, amenities, services and prices of extras, check-in and check-out times, layout, city, and stay rules. The street address, access codes and arrival instructions are not shared."
+msgstr "助手还会使用已发布的公寓数据：描述、设施、服务及附加项价格、入住和退房时间、户型、城市以及入住规则。街道地址、门禁密码和到达指引不会被共享。"
+
+msgid "Public assistant knowledge (apartment page)"
+msgstr "公开助手知识（公寓页面）"
+
+msgid "Facts about this apartment that the public assistant may tell any website visitor. Never enter codes or passwords."
+msgstr "公开助手可以告知任何网站访客的此公寓信息。切勿填写密码或门锁密码。"
+
+msgid "Question box where visitors ask an AI assistant about the apartment."
+msgstr "访客可在其中向 AI 助手询问公寓问题的提问框。"
+
+msgid "Apartment of this page"
+msgstr "本页面的公寓"
+
+msgid "Heading (optional)"
+msgstr "标题（可选）"
+
+msgid "Visitors will see the AI assistant question box here."
+msgstr "访客将在此处看到 AI 助手的提问框。"
+
+msgid "The assistant is switched off or no AI provider is connected, so visitors will not see it. Enable it in Settings > AI Assistant."
+msgstr "助手已关闭或未连接 AI 提供商，因此访客看不到它。请在设置 > AI 助手中启用。"
+
+msgid "AI status"
+msgstr "AI 状态"
+
+msgid "No AI call has been made yet."
+msgstr "尚未调用过 AI。"
+
+msgid "Answered"
+msgstr "已回答"
+
+msgid "Did not answer (not sure or outside the apartment information)"
+msgstr "未回答（不确定或超出公寓信息范围）"
+
+msgid "Test AI connection"
+msgstr "测试 AI 连接"
+
+msgid "Saves the settings, sends a short test request to the AI provider and shows the result here."
+msgstr "保存设置，向 AI 提供商发送一个简短的测试请求，并在此显示结果。"
+
+msgid "Test succeeded: the AI provider responded."
+msgstr "测试成功：AI 提供商已响应。"
+
+msgid "Today: %1$d of %2$d questions used, %3$d left."
+msgstr "今天：已使用 %1$d / %2$d 个问题，剩余 %3$d 个。"
+
+msgid "Open the question box by default"
+msgstr "默认展开提问框"
+
+msgid "Question box on page load"
+msgstr "页面加载时的提问框"
+
+msgid "Open"
+msgstr "展开"
+
+msgid "Let the assistant tell visitors the full address and map location"
+msgstr "允许助手向访客告知完整地址和地图位置"
+
+msgid "The assistant also uses the published apartment data: description, amenities, services and prices of extras, check-in and check-out times, layout, location, and stay rules. Access codes and arrival instructions are never shared."
+msgstr "助手还会使用已发布的公寓数据：描述、设施、服务及附加项价格、入住和退房时间、户型、位置以及入住规则。门禁密码和到达指引绝不会被共享。"
+
+msgid "Allow the assistant to search the web for events and tips near the apartment"
+msgstr "允许助手在网上搜索公寓附近的活动和推荐"
+
+msgid "Needs an AI connector that supports web search (for example DeepSeek). The assistant then uses the apartment location and today’s date to answer questions about events, restaurants and sights. Answers take longer, web results can be inaccurate, and visitors are told to verify dates."
+msgstr "需要支持网页搜索的 AI 连接器（例如 DeepSeek）。启用后，助手会根据公寓位置和今天的日期回答有关活动、餐厅和景点的问题。回答耗时更长，网页结果可能不准确，并会提醒访客核实日期。"
+
+#: includes/admin.php
+msgid "Second IBAN (optional)"
+msgstr "第二个 IBAN（可选）"
+
+#: includes/admin.php
+msgid "Currency of the second IBAN"
+msgstr "第二个 IBAN 的货币"
+
+#: includes/admin.php
+msgid "Payments in the currency of the second IBAN use the second IBAN, all other payments use the first one."
+msgstr "以第二个 IBAN 的货币支付时使用第二个 IBAN，其他付款使用第一个 IBAN。"
+
+#: includes/admin.php
+msgid "Currency of the IBAN"
+msgstr "IBAN 的货币"
+
+#: includes/admin.php
+msgid "Guest countries of the IBAN"
+msgstr "IBAN 对应的客人国家"
+
+#: includes/admin.php
+msgid "Guest countries of the second IBAN"
+msgstr "第二个 IBAN 对应的客人国家"
+
+#: includes/admin.php
+msgid "Each IBAN has a currency and the guest countries (comma-separated ISO codes such as SK, CZ) it is used for. A QR payment code is shown only when the payment currency and the guest's country match an IBAN; otherwise no QR code is shown and the bank details use the first IBAN. This allows, for example, two EUR accounts: a Slovak one for guests from Slovakia and another one for other countries. The second IBAN is used only when both its currency and its guest countries are filled in."
+msgstr "每个 IBAN 都有货币和适用的客人国家（以逗号分隔的 ISO 代码，例如 SK, CZ）。仅当付款货币和客人所在国家与某个 IBAN 匹配时才显示付款二维码；否则不显示二维码，银行信息使用第一个 IBAN。例如可以设置两个 EUR 账户：斯洛伐克账户用于来自斯洛伐克的客人，另一个用于其他国家。仅当第二个 IBAN 的货币和客人国家都已填写时才会使用它。"
+
+#: includes/admin.php
+msgid "Bank account 1"
+msgstr "银行账户 1"
+
+#: includes/admin.php
+msgid "Bank account 2 (optional)"
+msgstr "银行账户 2（可选）"
+
+#: includes/admin.php
+msgid "Advance payment schedule"
+msgstr "预付款计划"
+
+#: includes/admin.php
+msgid "Advanced: all reservations, including imported iCal blocks"
+msgstr "高级：所有预订，包括导入的 iCal 屏蔽日期"
+
+#: includes/admin.php
+msgid "Arrival instructions visibility"
+msgstr "入住说明的可见性"
+
+#: includes/admin.php
+msgid "Auto-confirm booking after payment"
+msgstr "付款后自动确认预订"
+
+#: includes/admin.php
+msgid "Auto-confirm booking without payment"
+msgstr "无需付款自动确认预订"
+
+#: includes/admin.php
+msgid "Bank transfer instructions"
+msgstr "银行转账说明"
+
+#: includes/admin.php
+msgid "Bank transfer payment settings"
+msgstr "银行转账付款设置"
+
+#: includes/admin.php
+msgid "Bank webhook token"
+msgstr "银行 Webhook 令牌"
+
+#: includes/admin.php
+msgid "Block dates"
+msgstr "屏蔽日期"
+
+#: includes/admin.php
+msgid "Block dates for personal use or maintenance. Blocks are included in the existing iCal exports for Airbnb and Booking.com."
+msgstr "屏蔽日期用于自用或维护。屏蔽日期会包含在现有的 Airbnb 和 Booking.com iCal 导出中。"
+
+#: includes/admin.php
+msgid "Block or reopen dates"
+msgstr "屏蔽或重新开放日期"
+
+#: includes/admin.php
+msgid "Booking behavior"
+msgstr "预订行为"
+
+#: includes/admin.php
+msgid "Booking cancelled."
+msgstr "预订已取消。"
+
+#: includes/admin.php
+msgid "Booking form payment shortcode"
+msgstr "预订表单付款短代码"
+
+#: includes/admin.php
+msgid "Current date blocks"
+msgstr "当前日期屏蔽"
+
+#: includes/admin.php
+msgid "Dates have been blocked."
+msgstr "日期已屏蔽。"
+
+#: includes/admin.php
+msgid "Dates have been reopened."
+msgstr "日期已重新开放。"
+
+#: includes/admin.php
+msgid "Escalating staff notifications"
+msgstr "员工升级通知"
+
+#: includes/admin.php
+msgid "Invoice language"
+msgstr "发票语言"
+
+#: includes/admin.php
+msgid "Invoice number format"
+msgstr "发票编号格式"
+
+#: includes/admin.php
+msgid "Invoice prefix"
+msgstr "发票前缀"
+
+#: includes/admin.php
+msgid "Invoice settings"
+msgstr "发票设置"
+
+#: includes/admin.php
+msgid "Minimum nights"
+msgstr "最少入住晚数"
+
+#: includes/admin.php
+msgid "PayPal"
+msgstr "PayPal"
+
+#: includes/admin.php
+msgid "Payment requests and reminders"
+msgstr "付款请求和提醒"
+
+#: includes/admin.php
+msgid "Payment settings"
+msgstr "付款设置"
+
+#: includes/admin.php
+msgid "Personal use or maintenance"
+msgstr "自用或维护"
+
+#: includes/admin.php
+msgid "Please choose a valid date range."
+msgstr "请选择有效的日期范围。"
+
+#: includes/admin.php
+msgid "Reason (optional)"
+msgstr "原因（可选）"
+
+#: includes/admin.php
+msgid "Refund ID"
+msgstr "退款 ID"
+
+#: includes/admin.php
+msgid "Refundable deposit in online payment"
+msgstr "在线支付中的可退还押金"
+
+#: includes/admin.php
+msgid "Stripe setup guide"
+msgstr "Stripe 设置指南"
+
+#: includes/admin.php
+msgid "Supplier billing details"
+msgstr "供应商开票信息"
+
+#: includes/admin.php
+msgid "Supplier country"
+msgstr "供应商所在国家"
+
+#: includes/admin.php
+msgid "The date change could not be saved. Please try again."
+msgstr "无法保存日期更改，请重试。"
+
+#: includes/admin.php
+msgid "There are no active manual date blocks for this apartment."
+msgstr "此房源没有生效的手动日期屏蔽。"
+
+#: includes/admin.php
+msgid "These dates overlap an existing booking or block."
+msgstr "这些日期与现有预订或屏蔽日期重叠。"
+
+#: includes/admin.php
+msgid "To (checkout date)"
+msgstr "至（退房日期）"
+
+#: includes/admin.php
+msgid "Unblock dates"
+msgstr "取消屏蔽日期"
+
+#: includes/admin.php
+msgid "Unpaid reservation reminders"
+msgstr "未付款预订提醒"
+
+#: includes/admin.php
+msgid "Use only if you know you need it. If a channel imports a link that contains its own blocks, blocks can circulate endlessly and dates stay blocked even after a booking is cancelled."
+msgstr "仅在确有需要时使用。如果某个渠道导入的链接本身包含屏蔽日期，屏蔽可能无限循环，即使预订被取消，日期也会保持屏蔽状态。"
+
+#: includes/admin.php
+msgid "You are not allowed to manage calendar dates."
+msgstr "您无权管理日历日期。"
+
+#: includes/admin.php
+msgid "You are not allowed to manage rates."
+msgstr "您无权管理价格。"
+
+#: includes/admin.php
+msgid "iCal sync"
+msgstr "iCal 同步"
+
+#: includes/admin.php
+msgid "recommended"
+msgstr "推荐"
+
+msgid "asked %d time"
+msgid_plural "asked %d times"
+msgstr[0] "已被询问 %d 次"
+
+msgid "%d visitor left an e-mail address and will receive your answer."
+msgid_plural "%d visitors left an e-mail address and will receive your answer."
+msgstr[0] "%d 位访客留下了电子邮件地址，将收到您的回答。"
+
+msgid "Please enter a valid e-mail address."
+msgstr "请输入有效的电子邮件地址。"
+
+msgid "Answer to your question – %s"
+msgstr "您的问题的回答 – %s"
+
+msgid "You asked about \"%s\":"
+msgstr "您询问了“%s”："
+
+msgid "You asked:"
+msgstr "您的提问："
+
+msgid "Answer:"
+msgstr "回答："
+
+msgid "A visitor asked the AI assistant about \"%s\":"
+msgstr "一位访客就“%s”向 AI 助手提问："
+
+msgid "A visitor asked the AI assistant:"
+msgstr "一位访客向 AI 助手提问："
+
+msgid "The assistant could not answer this. Write the answer in the administration; the assistant will use it for the next visitors who ask the same thing."
+msgstr "助手无法回答此问题。请在管理后台写下回答；助手会在之后有访客询问相同问题时使用它。"
+
+msgid "The assistant answered:"
+msgstr "助手回答："
+
+msgid "Answer in the administration:"
+msgstr "在管理后台回答："
+
+msgid "A visitor question needs your answer"
+msgstr "有访客的问题等待您的回答"
+
+msgid "New question to the AI assistant"
+msgstr "向 AI 助手提出的新问题"
+
+msgid "AI Questions"
+msgstr "AI 问题"
+
+msgid "Waiting for your answer"
+msgstr "等待您回答"
+
+msgid "Answered by you"
+msgstr "由您回答"
+
+msgid "Answered by the assistant"
+msgstr "由助手回答"
+
+msgid "Dismissed"
+msgstr "已忽略"
+
+msgid "AI Assistant Questions"
+msgstr "向 AI 助手提出的问题"
+
+msgid "Answer saved. The assistant will use it for the next visitors."
+msgstr "回答已保存。助手将用于之后的访客。"
+
+msgid "Remembering questions is switched off, so no new questions are collected. Enable it in Settings > AI Assistant."
+msgstr "“记住问题”已关闭，因此不会收集新问题。请在“设置 > AI 助手”中启用。"
+
+msgid "Questions visitors asked the public assistant. When you answer one, the assistant uses your answer for the next visitors, in their language, so it can answer the same question itself."
+msgstr "访客向公开助手提出的问题。当您回答其中一个时，助手会用您的回答（使用访客的语言）回复之后的访客，并能自行回答同样的问题。"
+
+msgid "No questions here."
+msgstr "这里没有问题。"
+
+msgid "Assistant answered:"
+msgstr "助手回答："
+
+msgid "Your answer (plain text, in any language)"
+msgstr "您的回答（纯文本，可使用任何语言）"
+
+msgid "Valid for all apartments"
+msgstr "适用于所有房源"
+
+msgid "Save answer for the assistant"
+msgstr "为助手保存回答"
+
+msgid "Dismiss"
+msgstr "忽略"
+
+msgid "Delete this question?"
+msgstr "删除此问题？"
+
+msgid "You are not allowed to do this."
+msgstr "您无权执行此操作。"
+
+msgid "When \"Remember questions\" is enabled for the AI assistant, questions that visitors type into the assistant are saved in the site database (without name or IP address) so the site owner can answer them and improve the assistant. If a visitor leaves an e-mail address to receive the answer, it is used only to send that answer and is deleted afterwards. Questions the assistant answered itself and questions the owner dismissed are deleted after 90 days; answers written by the owner are kept until the owner deletes them."
+msgstr "为 AI 助手启用“记住问题”后，访客在助手中输入的问题会保存在网站数据库中（不含姓名或 IP 地址），以便所有者回答并改进助手。如果访客留下电子邮件地址以接收回答，该地址仅用于发送该回答，之后即被删除。助手自行回答的问题和所有者忽略的问题将在 90 天后删除；所有者撰写的回答会一直保留，直到所有者将其删除。"
+
+msgid "%d question is waiting for your answer."
+msgid_plural "%d questions are waiting for your answer."
+msgstr[0] "%d 个问题等待您的回答。"
+
+msgid "I have passed your question on to the host, who will add the answer."
+msgstr "我已将您的问题转交给房东，房东会补充回答。"
+
+msgid "Want the answer by e-mail? Leave your address:"
+msgstr "想通过电子邮件接收回答吗？请留下您的地址："
+
+msgid "your@email.com"
+msgstr "your@email.com"
+
+msgid "Notify me"
+msgstr "通知我"
+
+msgid "Thank you. You will receive the answer by e-mail."
+msgstr "谢谢。您将通过电子邮件收到回答。"
+
+msgid "AI assistant: answers may be inaccurate. It cannot check availability or make reservations – please use the booking form on this page. Do not enter personal data in your questions; they are processed by an AI service."
+msgstr "AI 助手：回答可能不准确。它无法查询空房情况或办理预订——请使用本页的预订表单。请勿在问题中输入个人信息；问题由 AI 服务处理。"
+
+msgid "A public AI assistant on the apartment page answers visitors’ general questions (arrival, rooms, amenities, house rules). It has no access to reservations, availability or prices of stays, and it stores no conversations (only the questions you choose to remember below)."
+msgstr "房源页面上的公开 AI 助手会回答访客的一般性问题（到达、房间、设施、住宿规则）。它无法访问预订、空房情况或住宿价格，也不会保存对话（仅保存您在下方选择记住的问题）。"
+
+msgid "Remember questions"
+msgstr "记住问题"
+
+msgid "Remember relevant visitor questions the assistant could not answer"
+msgstr "记住助手无法回答的相关访客问题"
+
+msgid "Remember the questions it answered too"
+msgstr "也记住助手已回答的问题"
+
+msgid "You find them under Bookings > AI Questions. When you write an answer there, the assistant uses it for the next visitors who ask the same thing, so it can answer on its own. Only the question text is saved (no name or IP address; a visitor may optionally leave an e-mail address to get your answer, which is deleted once sent); spam and off-topic messages are skipped. Mention this in your privacy policy."
+msgstr "您可以在“预订 > AI 问题”中找到它们。当您在那里写下回答后，助手会将其用于之后询问相同问题的访客，从而能够自行回答。仅保存问题文本（不含姓名或 IP 地址；访客可选择留下电子邮件地址以接收您的回答，发送后即被删除）；垃圾信息和无关消息会被跳过。请在您的隐私政策中提及这一点。"
+
+msgid "E-mail me"
+msgstr "给我发送电子邮件"
+
+msgid "when the assistant could not answer a question"
+msgstr "当助手无法回答问题时"
+
+msgid "for every remembered question, with the assistant’s answer"
+msgstr "每个被记住的问题，并附上助手的回答"
+
+msgid "never (I will check the list myself)"
+msgstr "从不（我自己查看列表）"
+
+msgid "Notification e-mail"
+msgstr "通知电子邮件地址"
+
+msgid "Please confirm your e-mail address – %s"
+msgstr "请确认您的电子邮件地址 – %s"
+
+msgid "To let the host answer you by e-mail, please confirm your address with this link:"
+msgstr "为了让房东能通过电子邮件回复您，请通过此链接确认您的地址："
+
+msgid "If you did not ask this question, ignore this e-mail. Your address will not be used and will be deleted."
+msgstr "如果您没有提出过这个问题，请忽略此邮件。您的地址不会被使用并将被删除。"
+
+msgid "This confirmation link is no longer valid."
+msgstr "此确认链接已失效。"
+
+msgid "Thank you, your address is confirmed. You will receive the answer by e-mail."
+msgstr "谢谢，您的地址已确认。您将通过电子邮件收到回答。"
+
+msgid "Please confirm that the host may contact you at this e-mail address about your question."
+msgstr "请确认房东可以就您的问题通过此电子邮件地址联系您。"
+
+msgid "A visitor confirmed their e-mail address"
+msgstr "一位访客已确认其电子邮件地址"
+
+msgid "The visitor %s confirmed their e-mail address and wants your answer by e-mail. The question:"
+msgstr "访客 %s 已确认其电子邮件地址，并希望通过电子邮件收到您的回答。问题："
+
+msgid "Reply to this e-mail or answer in the administration:"
+msgstr "请回复此邮件或在管理后台回答："
+
+msgid "Confirmed visitor e-mail (receives your answer):"
+msgstr "访客已确认的电子邮件（将收到您的回答）："
+
+msgid "When \"Remember questions\" is enabled for the AI assistant, questions that visitors type into the assistant are saved in the site database (without name or IP address) so the site owner can answer them and improve the assistant. If a visitor leaves an e-mail address to receive the answer, it is stored for the owner only after the visitor confirmed it with a link sent to that address (unconfirmed addresses are deleted after a week); it is used only to send that answer and to let the owner reply, and is deleted afterwards. Questions the assistant answered itself and questions the owner dismissed are deleted after 90 days; answers written by the owner are kept until the owner deletes them."
+msgstr "为 AI 助手启用“记住问题”后，访客在助手中输入的问题会保存在网站数据库中（不含姓名或 IP 地址），以便所有者回答并改进助手。如果访客留下电子邮件地址以接收回答，只有在访客通过发送到该地址的链接确认后，该地址才会为所有者保存（未确认的地址将在一周后删除）；该地址仅用于发送该回答并便于所有者回复，之后即被删除。助手自行回答的问题和所有者忽略的问题将在 90 天后删除；所有者撰写的回答会一直保留，直到所有者将其删除。"
+
+msgid "Want the host to answer you by e-mail? Leave your address. We will send you a link to confirm it."
+msgstr "想让房东通过电子邮件回复您吗？请留下您的地址。我们会向您发送确认链接。"
+
+msgid "Thank you. Please check your inbox and click the confirmation link; only then does the host get your address."
+msgstr "谢谢。请查看您的收件箱并点击确认链接；之后房东才会收到您的地址。"
+
+msgid "You find them under Bookings > AI Questions. When you write an answer there, the assistant uses it for the next visitors who ask the same thing, so it can answer on its own. Only the question text is saved (no name or IP address; a visitor may optionally leave an e-mail address, which you see only after the visitor confirmed it by e-mail and which is deleted once your answer was sent); spam and off-topic messages are skipped. Mention this in your privacy policy."
+msgstr "您可以在“预订 > AI 问题”中找到它们。当您在那里写下回答后，助手会将其用于之后询问相同问题的访客，从而能够自行回答。仅保存问题文本（不含姓名或 IP 地址；访客可选择留下电子邮件地址，只有在访客通过电子邮件确认后您才能看到该地址，并且在您的回答发送后即被删除）；垃圾信息和无关消息会被跳过。请在您的隐私政策中提及这一点。"
+
+msgid "Recommended AI provider: the best, cheapest and most reliable choice is a Vachr connector, either %1$s or %2$s."
+msgstr "推荐的 AI 提供商：最好、最便宜且最可靠的选择是 Vachr 连接器，即 %1$s 或 %2$s。"
+
+msgid "Calendar controls"
+msgstr "日历控件"
+
+
+msgid "Show a clear dates button"
+msgstr "显示清除日期按钮"
+
+
+msgid "Show the minimum stay for the selected arrival date"
+msgstr "显示所选入住日期的最短住宿天数"
+
+
+msgid "Show the legend on standalone calendars"
+msgstr "在独立日历中显示图例"
+
+
+msgid "Clear dates"
+msgstr "清除日期"
+
+msgid "Staff list"
+msgstr "员工列表"
+
+msgid "Staff email (access rule)"
+msgstr "员工邮箱（访问规则）"
+
+msgid "Must be an email set up as a staff recipient in the plugin settings."
+msgstr "必须是在插件设置中已设为员工收件人的邮箱。"
+
+msgid "Days ahead (0 = all)"
+msgstr "提前天数（0 = 全部）"
+
+msgid "Maximum bookings"
+msgstr "最大预订数"
+
+msgid "Leave empty to use the visible data of the staff rule. A selection can only narrow the rule."
+msgstr "留空则使用员工规则的可见数据。所选内容只能缩小规则范围。"
+
+msgid "Active only"
+msgstr "仅有效"
+
+msgid "All (incl. cancelled)"
+msgstr "全部（含已取消）"
+
+msgid "Include imported bookings (Airbnb, Booking.com…)"
+msgstr "包含导入的预订（Airbnb、Booking.com…）"
+
+msgid "Shows reservations imported through iCal."
+msgstr "显示通过 iCal 导入的预订。"
+
+msgid "Show guest registrations"
+msgstr "显示客人登记"
+
+msgid "Staff permissions"
+msgstr "员工权限"
+
+msgid "Staff can change reservation status"
+msgstr "员工可以更改预订状态"
+
+msgid "Staff can mark payment as paid"
+msgstr "员工可以将付款标记为已付"
+
+msgid "Cancel missing iCal events after"
+msgstr "缺失的 iCal 事件在以下次数后取消"
+
+msgid "consecutive imports"
+msgstr "次连续导入"
+
+msgid "A reservation imported from an iCal feed is cancelled when it disappears from the feed. Some portals (e.g. Booking.com when exporting both reserved and closed dates) may drop events temporarily. Set a higher number to cancel only after the event is missing in that many imports in a row. 1 = cancel immediately. A real cancellation then appears with a delay of (number of imports x import interval)."
+msgstr "从 iCal 订阅导入的预订在订阅中消失时会被取消。某些平台(例如 Booking.com 同时导出已预订和已关闭日期时)可能会暂时遗漏事件。设置更大的数字,可使预订仅在连续这么多次导入中都缺失时才被取消。1 = 立即取消。真实取消将因此延迟显示(导入次数 × 导入间隔)。"

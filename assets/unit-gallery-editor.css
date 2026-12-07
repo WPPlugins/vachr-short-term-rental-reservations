@@ -1,0 +1,157 @@
+/* Keep the server-rendered apartment gallery arranged inside the Gutenberg canvas. */
+.vstrb-unit-gallery {
+	display: grid !important;
+	grid-template-columns: repeat(var(--vstrb-gallery-columns, 3), minmax(0, 1fr)) !important;
+	gap: 10px;
+	margin: 0 0 1.5em;
+}
+.vstrb-unit-gallery__track { display: contents; }
+
+.vstrb-unit-gallery__item {
+	min-width: 0;
+	margin: 0;
+	position: relative;
+}
+
+.vstrb-unit-gallery__item a {
+	display: block;
+}
+
+.vstrb-unit-gallery__item img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: var(--vstrb-gallery-ratio, 4 / 3);
+	object-fit: var(--vstrb-gallery-fit, cover);
+}
+
+.vstrb-unit-gallery__caption {
+	margin: 6px 0 0;
+	font-family: var(--vstrb-gallery-caption-font, inherit);
+	font-size: var(--vstrb-gallery-caption-size, 14px);
+	line-height: 1.4;
+	text-align: var(--vstrb-gallery-caption-align, center);
+	color: var(--vstrb-gallery-caption-color, inherit);
+	box-sizing: border-box;
+}
+
+.vstrb-unit-gallery--desktop-carousel {
+	display: block !important;
+	position: relative;
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	grid-template-columns: none !important;
+	gap: 0 !important;
+	margin-bottom: 1.5em;
+}
+.vstrb-unit-gallery--desktop-carousel .vstrb-unit-gallery__track {
+	display: flex !important;
+	width: 100%;
+	max-width: 100%;
+	min-width: 0;
+	gap: 10px;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+}
+.vstrb-unit-gallery--desktop-carousel .vstrb-unit-gallery__track .vstrb-unit-gallery__item {
+	flex: 0 0 calc((100% - (var(--vstrb-gallery-columns, 3) - 1) * 10px) / var(--vstrb-gallery-columns, 3));
+	scroll-snap-align: start;
+}
+.vstrb-unit-gallery__arrow { display: none !important; }
+.vstrb-unit-gallery--desktop-carousel .vstrb-unit-gallery__arrow { display: flex !important; }
+@media (max-width: 782px) {
+	.vstrb-unit-gallery--desktop-carousel {
+		display: grid !important;
+		grid-template-columns: repeat(var(--vstrb-gallery-columns, 3), minmax(0, 1fr)) !important;
+		gap: 10px !important;
+	}
+	.vstrb-unit-gallery--desktop-carousel .vstrb-unit-gallery__track { display: contents !important; }
+	.vstrb-unit-gallery--desktop-carousel .vstrb-unit-gallery__arrow { display: none !important; }
+	.vstrb-unit-gallery--mobile-carousel {
+		display: block !important;
+		position: relative;
+		width: 100%;
+		max-width: 100%;
+		grid-template-columns: none !important;
+		gap: 0 !important;
+	}
+	.vstrb-unit-gallery--mobile-carousel .vstrb-unit-gallery__track {
+		display: flex !important;
+		width: 100%;
+		max-width: 100%;
+		min-width: 0;
+		gap: 10px;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+	}
+	.vstrb-unit-gallery--mobile-carousel .vstrb-unit-gallery__track .vstrb-unit-gallery__item {
+		flex: 0 0 100%;
+		width: 100%;
+		max-width: 100%;
+		box-sizing: border-box;
+		scroll-snap-align: start;
+	}
+	.vstrb-unit-gallery--mobile-carousel .vstrb-unit-gallery__arrow { display: flex !important; }
+}
+
+.vstrb-unit-gallery--caption-overlay .vstrb-unit-gallery__caption {
+	position: absolute;
+	left: 8px;
+	right: 8px;
+	bottom: 8px;
+	z-index: 1;
+	margin: 0;
+	padding: 7px 10px;
+	border-radius: 3px;
+	color: var(--vstrb-gallery-caption-color, #fff);
+	background: var(--vstrb-gallery-caption-background, rgba(0, 0, 0, .58));
+	transform: translate(
+		calc(var(--vstrb-gallery-caption-offset-left, 0px) - var(--vstrb-gallery-caption-offset-right, 0px)),
+		calc(var(--vstrb-gallery-caption-offset-top, 0px) - var(--vstrb-gallery-caption-offset-bottom, 0px))
+	);
+}
+
+.vstrb-unit-gallery--caption-overlay.vstrb-unit-gallery--caption-top .vstrb-unit-gallery__caption {
+	top: 8px;
+	bottom: auto;
+}
+
+.vstrb-unit-gallery-color-control {
+	margin: 0 0 16px;
+}
+
+.vstrb-unit-gallery-color-control .components-color-picker {
+	max-width: 100%;
+}
+
+.vstrb-unit-gallery-image-control {
+	margin: 0 0 16px;
+}
+
+.vstrb-unit-gallery-image-list {
+	max-height: 240px;
+	overflow-y: auto;
+	margin: 6px 0 10px;
+	padding: 6px;
+	border: 1px solid #dcdcde;
+	border-radius: 2px;
+}
+
+.vstrb-unit-gallery-image-list .components-checkbox-control__label {
+	width: 100%;
+}
+
+.vstrb-unit-gallery-image-choice {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.vstrb-unit-gallery-image-choice img {
+	width: 42px;
+	height: 36px;
+	flex: 0 0 42px;
+	object-fit: cover;
+	border-radius: 2px;
+}

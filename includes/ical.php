@@ -11,6 +11,7 @@ class VSTRB_iCal {
 	// iCal sync relies on custom table queries and transactions by design.
 	// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 	const CANCELLED_META_KEY = '_vstrb_ical_cancelled_at';
+	const MISSING_META_KEY = '_vstrb_ical_missing_runs';
 	const CANCELLED_PURGE_DAYS = 14;
 
 	public static function detect_provider($url) {
@@ -94,14 +95,13 @@ class VSTRB_iCal {
 		$saved = get_post_meta($unit_id, '_vstrb_ical_token', true);
 		if (!$saved || !hash_equals($saved, $token)) return new WP_REST_Response('forbidden', 403);
 
-		$where = "unit_id=%d AND status IN ('pending','confirmed','blocked')";
+		$sql = "SELECT id, date_from, date_to, status, source FROM {$t['bookings']} WHERE unit_id=%d AND status IN ('pending','confirmed','blocked')";
 		if ($direct_only) {
-			$where .= " AND (source IS NULL OR LEFT(source, 5) <> 'ical_')";
+			$sql .= " AND (source IS NULL OR LEFT(source, 5) <> 'ical_')";
 		}
 
 		$rows = $wpdb->get_results($wpdb->prepare(
-			"SELECT id, date_from, date_to, status, source FROM {$t['bookings']}
-			 WHERE {$where}",
+			$sql,
 			$unit_id
 		), ARRAY_A); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Custom table query.
 
@@ -126,6 +126,19 @@ class VSTRB_iCal {
 			$lines[] = "END:VEVENT";
 		}
 
+		if (get_option('vstrb_export_closed_periods', 0)) {
+			$host = wp_parse_url(home_url(), PHP_URL_HOST);
+			foreach (self::closed_period_ranges($unit_id) as $range) {
+				$lines[] = "BEGIN:VEVENT";
+				$lines[] = "UID:vstrb-closed-" . $unit_id . '-' . $range[0] . '@' . $host;
+				$lines[] = "DTSTAMP:" . gmdate('Ymd\THis\Z');
+				$lines[] = "DTSTART;VALUE=DATE:" . str_replace('-', '', $range[0]);
+				$lines[] = "DTEND;VALUE=DATE:" . str_replace('-', '', $range[1]);
+				$lines[] = "SUMMARY:Blocked";
+				$lines[] = "END:VEVENT";
+			}
+		}
+
 			$lines[] = "END:VCALENDAR";
 			$ical = implode("\r\n", $lines) . "\r\n";
 
@@ -133,6 +146,38 @@ class VSTRB_iCal {
 				'Content-Type' => 'text/calendar; charset=UTF-8',
 				'Content-Disposition' => 'inline; filename="unit-' . $unit_id . '.ics"',
 			]);
+	}
+
+	const CLOSED_EXPORT_HORIZON_DAYS = 730;
+
+	/**
+	 * Closed periods of a unit (months, date ranges, days of year) as merged
+	 * [start, end-exclusive] date ranges from today up to the export horizon.
+	 */
+	private static function closed_period_ranges($unit_id) {
+		$from = current_time('Y-m-d');
+		$to = gmdate('Y-m-d', strtotime($from . ' +' . self::CLOSED_EXPORT_HORIZON_DAYS . ' days'));
+		$days = VSTRB_Booking_Service::get_closed_days((int) $unit_id, $from, $to);
+		sort($days);
+
+		$ranges = [];
+		$start = null;
+		$prev = null;
+		foreach ($days as $day) {
+			if ($start !== null && $day === gmdate('Y-m-d', strtotime($prev . ' +1 day'))) {
+				$prev = $day;
+				continue;
+			}
+			if ($start !== null) {
+				$ranges[] = [$start, gmdate('Y-m-d', strtotime($prev . ' +1 day'))];
+			}
+			$start = $prev = $day;
+		}
+		if ($start !== null) {
+			$ranges[] = [$start, gmdate('Y-m-d', strtotime($prev . ' +1 day'))];
+		}
+
+		return $ranges;
 	}
 
 	private static function is_direct_only_export($req) {
@@ -320,6 +365,7 @@ class VSTRB_iCal {
 		if ($existing_id > 0) {
 			return false !== $wpdb->update(
 				$t['booking_meta'],
+				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- The custom booking metadata table stores arbitrary integration values.
 				['meta_value' => (string) $meta_value],
 				['id' => $existing_id]
 			); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
@@ -329,7 +375,9 @@ class VSTRB_iCal {
 			$t['booking_meta'],
 			[
 				'booking_id' => $booking_id,
+				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- The custom booking metadata table uses this field as its metadata key.
 				'meta_key' => $meta_key,
+				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- The custom booking metadata table stores arbitrary integration values.
 				'meta_value' => (string) $meta_value,
 			]
 		); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
@@ -349,6 +397,7 @@ class VSTRB_iCal {
 			$t['booking_meta'],
 			[
 				'booking_id' => $booking_id,
+				// phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- The custom booking metadata table uses this field as its metadata key.
 				'meta_key' => $meta_key,
 			]
 		); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
@@ -389,7 +438,8 @@ class VSTRB_iCal {
 		$external_booking_id = trim((string) $external_booking_id);
 
 		if (
-			$provider === 'airbnb'
+			!get_option('vstrb_import_airbnb_unavailable', 0)
+			&& $provider === 'airbnb'
 			&& $external_booking_id === ''
 			&& strpos($summary, 'not available') !== false
 		) {
@@ -437,11 +487,12 @@ class VSTRB_iCal {
 			return 0;
 		}
 
-		$cutoff = date('Y-m-d H:i:s', current_time('timestamp') - (self::CANCELLED_PURGE_DAYS * DAY_IN_SECONDS));
+		$cutoff = gmdate('Y-m-d H:i:s', current_time('timestamp') - (self::CANCELLED_PURGE_DAYS * DAY_IN_SECONDS));
 		$source_placeholders = implode(', ', array_fill(0, count($sources), '%s'));
 		$params = array_merge([$unit_id], $sources, [self::CANCELLED_META_KEY, $cutoff]);
 
 		$rows = $wpdb->get_results(
+			// phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- The source placeholder list and replacement arguments are built dynamically from the validated source list.
 			$wpdb->prepare(
 				"SELECT b.id
 				 FROM {$t['bookings']} b
@@ -469,7 +520,63 @@ class VSTRB_iCal {
 		return self::delete_blocks_by_ids($unit_id, $ids_to_delete);
 	}
 
-	private static function cleanup_future_blocks_for_sources($unit_id, array $sources, $keep_booking_ids = [], $send_cancellation_notifications = false) {
+	/**
+	 * Number of consecutive imports an event may be missing from the feed
+	 * before the block is cancelled. 1 = cancel immediately (legacy behavior).
+	 */
+	public static function get_missing_grace_runs() {
+		return max(1, min(20, (int) get_option('vstrb_ical_missing_grace_runs', 1)));
+	}
+
+	private static function reset_missing_counters(array $booking_ids) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+
+		$ids = array_values(array_unique(array_filter(array_map('intval', $booking_ids), static function($id) {
+			return $id > 0;
+		})));
+		if (empty($ids)) {
+			return;
+		}
+
+		$placeholders = implode(', ', array_fill(0, count($ids), '%d'));
+		$wpdb->query($wpdb->prepare(
+			"DELETE FROM {$t['booking_meta']} WHERE meta_key=%s AND booking_id IN ({$placeholders})", // phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+			...array_merge([self::MISSING_META_KEY], $ids)
+		)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+	}
+
+	/**
+	 * Increments the "missing from feed" counter of each block and returns only
+	 * the blocks that reached the grace limit and should be cancelled now.
+	 */
+	private static function filter_rows_by_grace(array $rows, $grace) {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+
+		$due = [];
+		foreach ($rows as $row) {
+			$booking_id = (int) ($row->id ?? 0);
+			if ($booking_id <= 0) {
+				continue;
+			}
+			$current = (int) $wpdb->get_var($wpdb->prepare(
+				"SELECT meta_value FROM {$t['booking_meta']} WHERE booking_id=%d AND meta_key=%s ORDER BY id DESC LIMIT 1",
+				$booking_id,
+				self::MISSING_META_KEY
+			)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
+			$current++;
+			if ($current >= $grace) {
+				$due[] = $row;
+			} else {
+				self::upsert_booking_meta($booking_id, self::MISSING_META_KEY, $current);
+			}
+		}
+
+		return $due;
+	}
+
+	private static function cleanup_future_blocks_for_sources($unit_id, array $sources, $keep_booking_ids = [], $send_cancellation_notifications = false, $grace_runs = 1) {
 		global $wpdb;
 		$t = VSTRB_DB::tables();
 
@@ -503,14 +610,20 @@ class VSTRB_iCal {
 			$params = array_merge($params, $keep_ids);
 		}
 
+		$grace_runs = max(1, (int) $grace_runs);
 		$cache_key = 'vstrb_cleanup_rows_' . md5(wp_json_encode(array($unit_id, $sources, $today, $keep_ids)));
-		$rows_to_cancel = wp_cache_get($cache_key, 'vstrb_ical');
+		// Counting missed imports needs fresh rows on every run, so skip the cache then.
+		$rows_to_cancel = $grace_runs > 1 ? false : wp_cache_get($cache_key, 'vstrb_ical');
 		if (false === $rows_to_cancel) {
 			$rows_to_cancel = $wpdb->get_results($wpdb->prepare($sql, ...$params)); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- Custom table query.
 			if (!is_array($rows_to_cancel)) {
 				$rows_to_cancel = array();
 			}
-			wp_cache_set($cache_key, $rows_to_cancel, 'vstrb_ical', 300);
+			if ($grace_runs > 1) {
+				$rows_to_cancel = self::filter_rows_by_grace($rows_to_cancel, $grace_runs);
+			} else {
+				wp_cache_set($cache_key, $rows_to_cancel, 'vstrb_ical', 300);
+			}
 		}
 		$ids_to_cancel = array_values(array_unique(array_filter(array_map(static function($row) {
 			return (int) ($row->id ?? 0);
@@ -1011,7 +1124,10 @@ class VSTRB_iCal {
 			}
 		}
 
-		self::cleanup_future_blocks_for_sources($unit_id, $cleanup_sources, array_keys($seen_booking_ids), true);
+		// Events present in the feed are no longer "missing".
+		self::reset_missing_counters(array_keys($seen_booking_ids));
+
+		self::cleanup_future_blocks_for_sources($unit_id, $cleanup_sources, array_keys($seen_booking_ids), true, self::get_missing_grace_runs());
 
 		return $count;
 	}

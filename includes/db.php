@@ -8,6 +8,9 @@
 if (!defined('ABSPATH')) exit;
 
 class VSTRB_DB {
+	const STAFF_NOTIFICATION_TIME_OPTION = 'vstrb_staff_notification_send_time';
+	const STAFF_NOTIFICATION_TIME_DEFAULT = '06:00';
+
 	// DB bootstrap/migrations intentionally use direct SQL (custom tables, schema updates).
 	// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value, PluginCheck.Security.DirectDB.UnescapedDBParameter
 	public static function tables() {
@@ -25,13 +28,21 @@ class VSTRB_DB {
 			'amenities' => $p . 'vstrb_amenities',
 			'amenity_meta' => $p . 'vstrb_amenity_meta',
 			'unit_amenities' => $p . 'vstrb_unit_amenities',
+			'unit_details' => $p . 'vstrb_unit_details',
 			'contact_fields' => $p . 'vstrb_contact_fields',
 			'contact_field_meta' => $p . 'vstrb_contact_field_meta',
 			'unit_contact_fields' => $p . 'vstrb_unit_contact_fields',
 			'booking_meta' => $p . 'vstrb_booking_meta',
+			'booking_child_ages' => $p . 'vstrb_booking_child_ages',
 			'guest_registrations' => $p . 'vstrb_guest_registrations',
+			'guest_registration_integrations' => $p . 'vstrb_guest_registration_integrations',
 			'invoices' => $p . 'vstrb_invoices',
 			'payments' => $p . 'vstrb_payments',
+			'refunds' => $p . 'vstrb_refunds',
+			'payment_events' => $p . 'vstrb_payment_events',
+			'api_requests' => $p . 'vstrb_api_requests',
+			'api_audit' => $p . 'vstrb_api_audit',
+			'email_payment_messages' => $p . 'vstrb_email_payment_messages',
 			'ai_processed_sources' => $p . 'vstrb_ai_processed_sources',
 		];
 	}
@@ -39,35 +50,122 @@ class VSTRB_DB {
 	public static function activate() {
 		self::perform_migration();
 		self::migrate();
+		global $wpdb;
+		$t = self::tables();
+		if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $t['payment_events'])) === $t['payment_events']) update_option('vstrb_payment_events_schema', '1');
+		if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $t['refunds'])) === $t['refunds']) {
+			update_option('vstrb_refunds_schema', '1');
+			update_option('vstrb_provider_refunds_schema', '1');
+		}
+		if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $t['api_requests'])) === $t['api_requests'] && $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $t['api_audit'])) === $t['api_audit']) update_option('vstrb_api_schema', '1');
 		self::schedule_cron();
 	}
 
 	public static function deactivate() {
 		wp_clear_scheduled_hook('vstrb_ical_import_cron');
 		wp_clear_scheduled_hook('vstrb_arrival_instructions_cron');
+		wp_clear_scheduled_hook('vstrb_departure_instructions_cron');
 		wp_clear_scheduled_hook('vstrb_staff_departure_notifications_cron');
+		wp_clear_scheduled_hook('vstrb_staff_task_notifications_cron');
+		wp_clear_scheduled_hook('vstrb_email_payment_import_cron');
+		wp_clear_scheduled_hook('vstrb_payment_balance_cron');
+		wp_clear_scheduled_hook('vstrb_ai_memory_prune');
 		if (class_exists('VSTRB_Content_Generator')) {
 			VSTRB_Content_Generator::clear_scheduled_profiles();
 		}
 	}
 
 	public static function schedule_cron() {
-		if (!wp_next_scheduled('vstrb_ical_import_cron')) {
-			wp_schedule_event(time() + 300, 'hourly', 'vstrb_ical_import_cron');
+		// iCal feeds are polled every 10 minutes; an event still on the former hourly schedule is replaced.
+		$ical_event = wp_get_scheduled_event('vstrb_ical_import_cron');
+		if ($ical_event && $ical_event->schedule !== 'vstrb_ten_minutes') {
+			wp_clear_scheduled_hook('vstrb_ical_import_cron');
+			$ical_event = false;
+		}
+		if (!$ical_event) {
+			wp_schedule_event(time() + 300, 'vstrb_ten_minutes', 'vstrb_ical_import_cron');
 		}
 		if (!wp_next_scheduled('vstrb_arrival_instructions_cron')) {
 			wp_schedule_event(time() + 600, 'daily', 'vstrb_arrival_instructions_cron');
 		}
-		if (!wp_next_scheduled('vstrb_staff_departure_notifications_cron')) {
-			wp_schedule_event(time() + 900, 'daily', 'vstrb_staff_departure_notifications_cron');
+		if (!wp_next_scheduled('vstrb_departure_instructions_cron')) {
+			wp_schedule_event(time() + 660, 'hourly', 'vstrb_departure_instructions_cron');
+		}
+		self::schedule_staff_notification_cron();
+		if (!wp_next_scheduled('vstrb_staff_task_notifications_cron')) {
+			wp_schedule_event(time() + 960, 'hourly', 'vstrb_staff_task_notifications_cron');
+		}
+		if (class_exists('VSTRB_Email_Payment_Import')) {
+			VSTRB_Email_Payment_Import::schedule();
+			if (class_exists('VSTRB_Email_Channel_Import')) VSTRB_Email_Channel_Import::schedule();
 		}
 		if (class_exists('VSTRB_Content_Generator')) {
 			VSTRB_Content_Generator::reschedule_all_profiles();
 		}
 	}
 
+	/**
+	 * Return the configured local time for the daily staff notification run.
+	 *
+	 * @return string Time in H:i format.
+	 */
+	public static function staff_notification_send_time() {
+		$time = (string) get_option(self::STAFF_NOTIFICATION_TIME_OPTION, self::STAFF_NOTIFICATION_TIME_DEFAULT);
+		return preg_match('/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/', $time) ? $time : self::STAFF_NOTIFICATION_TIME_DEFAULT;
+	}
+
+	/**
+	 * Return the WordPress site timezone, including a fallback for older WordPress versions.
+	 *
+	 * @return DateTimeZone
+	 */
+	public static function site_timezone() {
+		if (function_exists('wp_timezone')) {
+			return wp_timezone();
+		}
+		$timezone_string = (string) get_option('timezone_string', '');
+		if ($timezone_string !== '') {
+			try {
+				return new DateTimeZone($timezone_string);
+			} catch (Exception $exception) {
+				// Fall back to the configured numeric offset below.
+			}
+		}
+		$offset = (float) get_option('gmt_offset', 0);
+		$sign = $offset < 0 ? '-' : '+';
+		$absolute = abs($offset);
+		$hours = (int) floor($absolute);
+		$minutes = (int) round(($absolute - $hours) * 60);
+		return new DateTimeZone(sprintf('%s%02d:%02d', $sign, $hours, $minutes));
+	}
+
+	/**
+	 * Schedule the daily staff notification event at the configured time in the site timezone.
+	 * A single event is rescheduled after every run so daylight-saving changes do not move the
+	 * notification time by an hour.
+	 */
+	public static function schedule_staff_notification_cron() {
+		$hook = 'vstrb_staff_departure_notifications_cron';
+		wp_clear_scheduled_hook($hook);
+
+		[$hour, $minute] = array_map('intval', explode(':', self::staff_notification_send_time()));
+		$now = new DateTimeImmutable('now', self::site_timezone());
+		$next = $now->setTime($hour, $minute, 0);
+		if ($next <= $now) {
+			$next = $next->modify('+1 day')->setTime($hour, $minute, 0);
+		}
+
+		wp_schedule_single_event($next->getTimestamp(), $hook);
+	}
+
 	public static function perform_migration() {
-		// No legacy table/name transformations are needed anymore.
+		if (class_exists('VSTRB_Staff_Tasks') && get_option(VSTRB_Staff_Tasks::OPTION, null) === null) {
+			$legacy_rules = trim((string) get_option('vstrb_staff_notification_rules', ''));
+			$legacy_emails = trim((string) get_option('vstrb_staff_notification_emails', ''));
+			if ($legacy_rules !== '' || $legacy_emails !== '') {
+				VSTRB_Staff_Tasks::save_config(VSTRB_Staff_Tasks::from_legacy_rules());
+			}
+		}
 	}
 
 	public static function migrate() {
@@ -83,7 +181,7 @@ class VSTRB_DB {
 			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
 			name VARCHAR(190) NOT NULL,
 			code VARCHAR(64) NOT NULL,
-			pricing_type ENUM('per_stay','per_night','per_person','per_person_night','free') NOT NULL DEFAULT 'per_stay',
+			pricing_type ENUM('per_stay','per_night','per_person','per_person_night','percent_person_night','percent_stay','free') NOT NULL DEFAULT 'per_stay',
 			price DECIMAL(10,2) NOT NULL DEFAULT 0,
 			description TEXT NULL,
 			is_active TINYINT(1) NOT NULL DEFAULT 1,
@@ -135,6 +233,8 @@ class VSTRB_DB {
 		$sql[] = "CREATE TABLE {$t['contact_fields']} (
 			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
 			field_key VARCHAR(64) NOT NULL,
+			field_type VARCHAR(20) NOT NULL DEFAULT 'text',
+			is_required TINYINT(1) NOT NULL DEFAULT 0,
 			is_active TINYINT(1) NOT NULL DEFAULT 1,
 			sort_order INT NOT NULL DEFAULT 0,
 			PRIMARY KEY (id),
@@ -164,6 +264,15 @@ class VSTRB_DB {
 			meta_key VARCHAR(190) NOT NULL,
 			meta_value LONGTEXT NULL,
 			PRIMARY KEY (id),
+			KEY booking_id (booking_id),
+			KEY booking_meta_key (booking_id, meta_key)
+		) $charset;";
+
+		$sql[] = "CREATE TABLE {$t['booking_child_ages']} (
+			booking_id BIGINT UNSIGNED NOT NULL,
+			child_index INT UNSIGNED NOT NULL,
+			age TINYINT UNSIGNED NOT NULL,
+			PRIMARY KEY (booking_id, child_index),
 			KEY booking_id (booking_id)
 		) $charset;";
 
@@ -173,7 +282,7 @@ class VSTRB_DB {
 			currency CHAR(3) NOT NULL DEFAULT 'EUR',
 			is_optional TINYINT(1) NOT NULL DEFAULT 1,
 			price_override DECIMAL(10,2) NULL,
-			pricing_type ENUM('per_stay','per_night','per_person','per_person_night','free') NULL,
+			pricing_type ENUM('per_stay','per_night','per_person','per_person_night','percent_person_night','percent_stay','free') NULL,
 			PRIMARY KEY (unit_id, service_id, currency),
 			KEY service_id (service_id)
 		) $charset;";
@@ -183,6 +292,30 @@ class VSTRB_DB {
 			amenity_id BIGINT UNSIGNED NOT NULL,
 			PRIMARY KEY (unit_id, amenity_id),
 			KEY amenity_id (amenity_id)
+		) $charset;";
+
+		$sql[] = "CREATE TABLE {$t['unit_details']} (
+			unit_id BIGINT UNSIGNED NOT NULL,
+			rooms SMALLINT UNSIGNED NULL,
+			bedrooms SMALLINT UNSIGNED NULL,
+			bathrooms SMALLINT UNSIGNED NULL,
+			beds SMALLINT UNSIGNED NULL,
+			area DECIMAL(8,1) NULL,
+			area_unit VARCHAR(3) NOT NULL DEFAULT 'm2',
+			area_m2 DECIMAL(8,1) NULL,
+			floor VARCHAR(60) NOT NULL DEFAULT '',
+			address_street VARCHAR(190) NOT NULL DEFAULT '',
+			address_city VARCHAR(120) NOT NULL DEFAULT '',
+			address_zip VARCHAR(20) NOT NULL DEFAULT '',
+			address_country CHAR(2) NOT NULL DEFAULT '',
+			PRIMARY KEY (unit_id),
+			KEY rooms (rooms),
+			KEY bedrooms (bedrooms),
+			KEY bathrooms (bathrooms),
+			KEY beds (beds),
+			KEY area_m2 (area_m2),
+			KEY address_city (address_city),
+			KEY address_country (address_country)
 		) $charset;";
 
 		$sql[] = "CREATE TABLE {$t['rates']} (
@@ -210,7 +343,8 @@ class VSTRB_DB {
 			PRIMARY KEY  (id),
 			KEY unit_id (unit_id),
 			KEY date_range (date_from, date_to),
-			KEY priority (priority)
+			KEY priority (priority),
+			KEY unit_currency_active_range (unit_id, currency, is_active, date_from, date_to)
 		) $charset;";
 
 		$sql[] = "CREATE TABLE {$t['bookings']} (
@@ -223,6 +357,7 @@ class VSTRB_DB {
 			guests INT NOT NULL DEFAULT 1,
 			adults INT NOT NULL DEFAULT 1,
 			children INT NOT NULL DEFAULT 0,
+			disabled_guests INT NOT NULL DEFAULT 0,
 			customer_name VARCHAR(190) NULL,
 			customer_lastname VARCHAR(190) NULL,
 			customer_gender VARCHAR(20) NULL,
@@ -244,6 +379,10 @@ class VSTRB_DB {
 			KEY unit_id (unit_id),
 			KEY status (status),
 			KEY date_range (date_from, date_to),
+			KEY date_to (date_to),
+			KEY unit_date_range (unit_id, date_from, date_to),
+			KEY status_date_to (status, date_to),
+			KEY source_date_to (source, date_to),
 			KEY external_booking_id (external_booking_id),
 			KEY ical_uid (ical_uid)
 		) $charset;";
@@ -292,6 +431,7 @@ class VSTRB_DB {
 			street VARCHAR(190) NOT NULL DEFAULT '',
 			city VARCHAR(100) NOT NULL DEFAULT '',
 			state VARCHAR(100) NOT NULL DEFAULT '',
+			postal_code VARCHAR(32) NOT NULL DEFAULT '',
 			document_type VARCHAR(64) NOT NULL,
 			document_number VARCHAR(64) NOT NULL,
 			nationality VARCHAR(100) NOT NULL,
@@ -308,11 +448,30 @@ class VSTRB_DB {
 			billing_city VARCHAR(100) NOT NULL DEFAULT '',
 			billing_zip VARCHAR(32) NOT NULL DEFAULT '',
 			billing_country VARCHAR(100) NOT NULL DEFAULT '',
+			photo_paths LONGTEXT NULL,
 			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 			PRIMARY KEY (id),
 			KEY unit_id (unit_id),
 			KEY booking_id (booking_id),
 			KEY date_range (date_from, date_to)
+		) $charset;";
+
+		$sql[] = "CREATE TABLE {$t['guest_registration_integrations']} (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			guest_registration_id BIGINT UNSIGNED NOT NULL,
+			platform VARCHAR(50) NOT NULL,
+			status VARCHAR(50) NOT NULL,
+			error TEXT NULL,
+			sent_at DATETIME NULL,
+			response_stamp VARCHAR(128) NOT NULL DEFAULT '',
+			external_reference VARCHAR(190) NOT NULL DEFAULT '',
+			data LONGTEXT NULL,
+			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+			updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+			PRIMARY KEY (id),
+			UNIQUE KEY guest_platform (guest_registration_id, platform),
+			KEY guest_registration_id (guest_registration_id),
+			KEY platform (platform)
 		) $charset;";
 
 		$sql[] = "CREATE TABLE {$t['invoices']} (
@@ -371,6 +530,104 @@ class VSTRB_DB {
 			KEY gateway_session_id (gateway_session_id)
 		) $charset;";
 
+		$sql[] = "CREATE TABLE {$t['payment_events']} (
+			event_key CHAR(64) NOT NULL,
+			provider VARCHAR(64) NOT NULL,
+			event_id VARCHAR(190) NOT NULL,
+			booking_id BIGINT UNSIGNED NOT NULL,
+			payment_id BIGINT UNSIGNED NULL,
+			payload_hash CHAR(64) NOT NULL,
+			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+			PRIMARY KEY (event_key),
+			KEY booking_id (booking_id)
+		) $charset;";
+
+		$sql[] = "CREATE TABLE {$t['refunds']} (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			booking_id BIGINT UNSIGNED NOT NULL,
+			payment_id BIGINT UNSIGNED NOT NULL,
+			amount DECIMAL(10,2) NOT NULL DEFAULT 0,
+			currency CHAR(3) NOT NULL DEFAULT 'EUR',
+			status ENUM('pending','succeeded','failed') NOT NULL DEFAULT 'pending',
+			stripe_refund_id VARCHAR(190) NOT NULL DEFAULT '',
+			provider_refund_id VARCHAR(190) NOT NULL DEFAULT '',
+			idempotency_key CHAR(64) NOT NULL,
+			cancellation_id VARCHAR(64) NOT NULL DEFAULT '',
+			days_before_checkin INT NOT NULL DEFAULT 0,
+			refund_percent DECIMAL(5,2) NOT NULL DEFAULT 0,
+			error_code VARCHAR(100) NOT NULL DEFAULT '',
+			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+			updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+			PRIMARY KEY (id),
+			UNIQUE KEY idempotency_key (idempotency_key),
+			KEY booking_id (booking_id),
+			KEY payment_id (payment_id),
+			KEY stripe_refund_id (stripe_refund_id),
+			KEY provider_refund_id (provider_refund_id),
+			KEY status (status)
+		) $charset;";
+
+		// Replay ledger for authenticated API calls: one row per client and Idempotency-Key.
+		$sql[] = "CREATE TABLE {$t['api_requests']} (
+			client_id VARCHAR(100) NOT NULL,
+			idempotency_key VARCHAR(128) NOT NULL,
+			request_hash CHAR(64) NOT NULL,
+			operation VARCHAR(64) NOT NULL DEFAULT '',
+			state VARCHAR(12) NOT NULL DEFAULT 'started',
+			response_status SMALLINT UNSIGNED NULL,
+			response_body LONGTEXT NULL,
+			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+			completed_at DATETIME NULL,
+			PRIMARY KEY (client_id, idempotency_key),
+			KEY created_at (created_at)
+		) $charset;";
+
+		// Who changed what through the API. Request bodies are deliberately not stored.
+		$sql[] = "CREATE TABLE {$t['api_audit']} (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			request_id CHAR(32) NOT NULL,
+			actor_id VARCHAR(100) NOT NULL DEFAULT '',
+			operation VARCHAR(64) NOT NULL,
+			resource_type VARCHAR(32) NOT NULL DEFAULT '',
+			resource_id BIGINT UNSIGNED NULL,
+			idempotency_key VARCHAR(128) NOT NULL DEFAULT '',
+			http_status SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+			error_code VARCHAR(64) NOT NULL DEFAULT '',
+			replayed TINYINT(1) NOT NULL DEFAULT 0,
+			ip VARCHAR(45) NOT NULL DEFAULT '',
+			created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+			PRIMARY KEY (id),
+			KEY actor_id (actor_id),
+			KEY resource (resource_type, resource_id),
+			KEY request_id (request_id),
+			KEY created_at (created_at)
+		) $charset;";
+
+		// A compact audit trail prevents a mailbox message being applied twice. Raw
+		// email bodies are intentionally not stored because they often contain
+		// personal and banking data.
+		$sql[] = "CREATE TABLE {$t['email_payment_messages']} (
+			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+			message_key CHAR(64) NOT NULL,
+			mailbox_uid BIGINT UNSIGNED NULL,
+			message_date DATETIME NULL,
+			sender VARCHAR(190) NOT NULL DEFAULT '',
+			subject VARCHAR(255) NOT NULL DEFAULT '',
+			parsed_reference VARCHAR(190) NOT NULL DEFAULT '',
+			parsed_amount DECIMAL(10,2) NULL,
+			parsed_currency CHAR(3) NOT NULL DEFAULT '',
+			match_type VARCHAR(32) NOT NULL DEFAULT '',
+			booking_id BIGINT UNSIGNED NULL,
+			status VARCHAR(20) NOT NULL DEFAULT 'processed',
+			details VARCHAR(255) NOT NULL DEFAULT '',
+			processed_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+			PRIMARY KEY (id),
+			UNIQUE KEY message_key (message_key),
+			KEY booking_id (booking_id),
+			KEY status (status),
+			KEY processed_at (processed_at)
+		) $charset;";
+
 		$sql[] = "CREATE TABLE {$t['ai_processed_sources']} (
 			id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
 			source_hash CHAR(64) NOT NULL,
@@ -390,10 +647,26 @@ class VSTRB_DB {
 			KEY status (status)
 		) $charset;";
 
+
 		$bookings_table_exists = $wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s', $t['bookings'])) === $t['bookings'];
 		$needs_guest_split_migration = !$bookings_table_exists || !$wpdb->get_var("SHOW COLUMNS FROM {$t['bookings']} LIKE 'adults'");
 		foreach ($sql as $q) {
 			dbDelta($q);
+		}
+		// Move child ages saved by the first implementation from generic metadata
+		// into the dedicated normalized table. This is idempotent.
+		$legacy_child_ages = $wpdb->get_results("SELECT id, booking_id, meta_value FROM {$t['booking_meta']} WHERE meta_key = 'children_ages'", ARRAY_A);
+		foreach ($legacy_child_ages as $legacy) {
+			$ages = json_decode((string) ($legacy['meta_value'] ?? ''), true);
+			if (is_array($ages)) {
+				foreach ($ages as $index => $age) {
+					$age = filter_var($age, FILTER_VALIDATE_INT, ['options' => ['min_range' => 0, 'max_range' => 17]]);
+					if ($age !== false) {
+						$wpdb->query($wpdb->prepare("INSERT IGNORE INTO {$t['booking_child_ages']} (booking_id, child_index, age) VALUES (%d, %d, %d)", (int) $legacy['booking_id'], (int) $index, (int) $age));
+					}
+				}
+			}
+			$wpdb->delete($t['booking_meta'], ['id' => (int) $legacy['id'], 'meta_key' => 'children_ages'], ['%d', '%s']);
 		}
 
 		// Split total guests into adults and children while keeping guests as the total.
@@ -407,14 +680,17 @@ class VSTRB_DB {
 			 WHERE b.customer_country = '' AND CHAR_LENGTH(m.meta_value) = 2"
 		);
 
+		$wpdb->query("ALTER TABLE {$t['bookings']} ADD COLUMN IF NOT EXISTS disabled_guests INT NOT NULL DEFAULT 0 AFTER children");
 		// Add source/booking_reference to guest_registrations if missing (migration for existing installs)
 		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS source VARCHAR(100) NOT NULL DEFAULT ''");
 		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS booking_reference VARCHAR(100) NOT NULL DEFAULT ''");
 		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS booking_id BIGINT UNSIGNED NULL");
+		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS photo_paths LONGTEXT NULL");
 		// Add street/city/state columns (migration from single address field)
 		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS street VARCHAR(190) NOT NULL DEFAULT ''");
 		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS city VARCHAR(100) NOT NULL DEFAULT ''");
 		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS state VARCHAR(100) NOT NULL DEFAULT ''");
+		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS postal_code VARCHAR(32) NOT NULL DEFAULT ''");
 		// Add billing columns (optional invoice data)
 		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS billing_enabled TINYINT(1) NOT NULL DEFAULT 0");
 		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS billing_name VARCHAR(190) NOT NULL DEFAULT ''");
@@ -424,6 +700,24 @@ class VSTRB_DB {
 		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS billing_city VARCHAR(100) NOT NULL DEFAULT ''");
 		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS billing_zip VARCHAR(32) NOT NULL DEFAULT ''");
 		$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD COLUMN IF NOT EXISTS billing_country VARCHAR(100) NOT NULL DEFAULT ''");
+
+		// Normalize unambiguous legacy country names to ISO codes once.
+		$legacy_country_codes = [
+			'ungarn' => 'HU',
+			'ungarisch' => 'HU',
+			'hungary' => 'HU',
+			'maďarsko' => 'HU',
+			'madarsko' => 'HU',
+		];
+		foreach (['nationality', 'state'] as $country_field) {
+			foreach ($legacy_country_codes as $legacy_name => $country_code) {
+				$wpdb->query($wpdb->prepare(
+					"UPDATE {$t['guest_registrations']} SET {$country_field} = %s WHERE LOWER(TRIM({$country_field})) = %s",
+					$country_code,
+					$legacy_name
+				));
+			}
+		}
 		$booking_id_idx = $wpdb->get_results("SHOW INDEX FROM {$t['guest_registrations']} WHERE Key_name = 'booking_id'");
 		if (empty($booking_id_idx)) {
 			$wpdb->query("ALTER TABLE {$t['guest_registrations']} ADD INDEX booking_id (booking_id)");
@@ -476,6 +770,8 @@ class VSTRB_DB {
 		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS gateway_created_at DATETIME NULL");
 		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS gateway_paid_at DATETIME NULL");
 		$wpdb->query("ALTER TABLE {$t['payments']} ADD COLUMN IF NOT EXISTS paid_at DATETIME NULL");
+		$wpdb->query("ALTER TABLE {$t['email_payment_messages']} ADD COLUMN IF NOT EXISTS parsed_amount DECIMAL(10,2) NULL");
+		$wpdb->query("ALTER TABLE {$t['email_payment_messages']} ADD COLUMN IF NOT EXISTS parsed_currency CHAR(3) NOT NULL DEFAULT ''");
 		$payment_booking_idx = $wpdb->get_results("SHOW INDEX FROM {$t['payments']} WHERE Key_name = 'booking_id'");
 		if (empty($payment_booking_idx)) {
 			$wpdb->query("ALTER TABLE {$t['payments']} ADD INDEX booking_id (booking_id)");
@@ -496,6 +792,9 @@ class VSTRB_DB {
 		if (empty($payment_gateway_idx)) {
 			$wpdb->query("ALTER TABLE {$t['payments']} ADD INDEX gateway_session_id (gateway_session_id)");
 		}
+
+		$wpdb->query("ALTER TABLE {$t['services']} MODIFY pricing_type ENUM('per_stay','per_night','per_person','per_person_night','percent_person_night','percent_stay','free') NOT NULL DEFAULT 'per_stay'");
+		$wpdb->query("ALTER TABLE {$t['unit_services']} MODIFY pricing_type ENUM('per_stay','per_night','per_person','per_person_night','percent_person_night','percent_stay','free') NULL");
 
 		// Ensure provider/source columns are VARCHAR(50)
 		$wpdb->query("ALTER TABLE {$t['ical_feeds']} MODIFY provider VARCHAR(50) NOT NULL DEFAULT 'other'");
@@ -759,9 +1058,66 @@ class VSTRB_DB {
 		}
 	}
 
+	/** Basic property facts of an apartment (layout, size, address), or an empty array when none are saved. */
+	public static function get_unit_details($unit_id) {
+		global $wpdb;
+		$t = self::tables();
+		$row = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$t['unit_details']} WHERE unit_id=%d", (int) $unit_id), ARRAY_A);
+		return is_array($row) ? $row : [];
+	}
+
+	/** Replaces the property facts of an apartment. Empty numeric values are stored as NULL so they can be filtered with SQL. */
+	public static function save_unit_details($unit_id, array $input) {
+		global $wpdb;
+		$t = self::tables();
+		$unit_id = (int) $unit_id;
+		$row = ['unit_id' => $unit_id];
+		foreach (['rooms', 'bedrooms', 'bathrooms', 'beds'] as $key) {
+			$raw = isset($input[$key]) && is_scalar($input[$key]) ? trim((string) $input[$key]) : '';
+			$row[$key] = $raw === '' ? null : min(65535, absint($raw));
+		}
+		$area_raw = isset($input['area']) && is_scalar($input['area']) ? trim((string) $input['area']) : '';
+		$area = $area_raw === '' ? null : min(99999.9, max(0, round((float) $area_raw, 1)));
+		$area_unit = isset($input['area_unit']) && $input['area_unit'] === 'ft2' ? 'ft2' : 'm2';
+		$row['area'] = $area;
+		$row['area_unit'] = $area_unit;
+		// Normalized to square meters so searches can compare apartments entered in different units.
+		$row['area_m2'] = $area === null ? null : ($area_unit === 'ft2' ? round($area * 0.09290304, 1) : $area);
+		$text_limits = ['floor' => 60, 'address_street' => 190, 'address_city' => 120, 'address_zip' => 20];
+		foreach ($text_limits as $key => $limit) {
+			$raw = isset($input[$key]) && is_scalar($input[$key]) ? (string) $input[$key] : '';
+			$row[$key] = mb_substr(sanitize_text_field($raw), 0, $limit);
+		}
+		$country = isset($input['address_country']) && is_scalar($input['address_country']) ? strtoupper(sanitize_text_field((string) $input['address_country'])) : '';
+		$row['address_country'] = ($country !== '' && VSTRB_Countries::is_valid($country)) ? $country : '';
+		// $wpdb->replace() writes NULL for null values.
+		return $wpdb->replace($t['unit_details'], $row);
+	}
+
+	/** IDs of the active amenities assigned to an apartment. */
+	public static function get_unit_amenity_ids($unit_id) {
+		global $wpdb;
+		$t = self::tables();
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom tables with trusted names.
+		$ids = $wpdb->get_col($wpdb->prepare("SELECT ua.amenity_id FROM {$t['unit_amenities']} ua INNER JOIN {$t['amenities']} a ON a.id=ua.amenity_id WHERE ua.unit_id=%d AND a.is_active=1", (int) $unit_id));
+		return array_map('intval', (array) $ids);
+	}
+
+	public static function delete_unit_details($unit_id) {
+		global $wpdb;
+		$t = self::tables();
+		$wpdb->delete($t['unit_details'], ['unit_id' => (int) $unit_id]);
+	}
+
 	public static function unit_exists($unit_id) {
 		$p = get_post($unit_id);
 		return $p && $p->post_type === 'vstrb_unit' && $p->post_status !== 'trash';
 	}
 	// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.SlowDBQuery.slow_db_query_meta_key, WordPress.DB.SlowDBQuery.slow_db_query_meta_value, PluginCheck.Security.DirectDB.UnescapedDBParameter
 }
+
+// The daily event is a single event and must schedule its next local-time occurrence after it runs.
+add_action('vstrb_staff_departure_notifications_cron', ['VSTRB_DB', 'schedule_staff_notification_cron'], 999);
+add_action('init', static function() {
+	wp_clear_scheduled_hook('vstrb_payment_balance_cron');
+}, 1);

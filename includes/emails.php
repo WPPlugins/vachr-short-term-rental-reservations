@@ -9,6 +9,15 @@
 if (!defined('ABSPATH')) exit;
 
 class VSTRB_Emails {
+	/**
+	 * Override the sender address for reservation emails when configured.
+	 * Returning the original value keeps WordPress' default when empty/invalid.
+	 */
+	public static function mail_from($from_email) {
+		$configured = sanitize_email((string) get_option('vstrb_mail_from_email', ''));
+		return is_email($configured) ? $configured : $from_email;
+	}
+
 	// Email notifications read plugin custom tables and keep short-lived object cache.
 	// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 	private static function safe_table_name($table_name) {
@@ -29,6 +38,381 @@ class VSTRB_Emails {
 			return '';
 		}
 		return sanitize_text_field((string) $value);
+	}
+
+	/**
+	 * Guest email types whose layout can be customised by extensions (Pro email layout).
+	 * Each type lists its content blocks in the default order.
+	 *
+	 * @return array<string,array{label:string,blocks:array<string,string>}>
+	 */
+	public static function guest_email_types() {
+		$d = 'vachr-short-term-rental-reservations';
+		return [
+			'booking_received' => [
+				'label' => __('Booking received', $d),
+				'blocks' => ['greeting' => __('Greeting', $d), 'intro' => __('Introduction', $d), 'details' => __('Reservation details', $d), 'summary' => __('Price summary', $d), 'payment' => __('Payment instructions', $d), 'portal' => __('Guest portal link', $d), 'closing' => __('Closing', $d)],
+			],
+			'booking_confirmed' => [
+				'label' => __('Booking confirmed', $d),
+				'blocks' => ['greeting' => __('Greeting', $d), 'intro' => __('Introduction', $d), 'details' => __('Reservation details', $d), 'summary' => __('Price summary', $d), 'payment' => __('Payment instructions', $d), 'portal' => __('Guest portal link', $d), 'closing' => __('Closing', $d)],
+			],
+			'payment_received' => [
+				'label' => __('Payment received', $d),
+				'blocks' => ['greeting' => __('Greeting', $d), 'intro' => __('Introduction', $d), 'details' => __('Payment details', $d), 'portal' => __('Guest portal link', $d), 'closing' => __('Closing', $d)],
+			],
+			'unpaid_payment' => [
+				'label' => __('Unpaid reservation reminders for guests', $d),
+				'blocks' => ['greeting' => __('Greeting', $d), 'intro' => __('Introduction', $d), 'details' => __('Payment details', $d), 'payment' => __('Payment instructions', $d), 'portal' => __('Guest portal link', $d), 'closing' => __('Closing', $d)],
+			],
+			'price_offer' => [
+				'label' => __('Price offer', $d),
+				'blocks' => ['greeting' => __('Greeting', $d), 'intro' => __('Introduction', $d), 'details' => __('Offer details', $d), 'offer_link' => __('Price offer link', $d), 'summary' => __('Price summary', $d), 'note' => __('Note', $d), 'closing' => __('Closing', $d)],
+			],
+			'arrival_instructions' => [
+				'label' => __('Arrival instructions', $d),
+				'blocks' => ['greeting' => __('Greeting', $d), 'intro' => __('Introduction', $d), 'details' => __('Reservation details', $d), 'instructions' => __('Arrival instructions', $d), 'closing' => __('Closing', $d)],
+			],
+			'departure_instructions' => [
+				'label' => __('Departure instructions', $d),
+				'blocks' => ['greeting' => __('Greeting', $d), 'intro' => __('Introduction', $d), 'details' => __('Reservation details', $d), 'instructions' => __('Departure instructions', $d), 'closing' => __('Closing', $d)],
+			],
+			'booking_cancelled' => [
+				'label' => __('Booking cancelled', $d),
+				'blocks' => ['greeting' => __('Greeting', $d), 'intro' => __('Introduction', $d), 'details' => __('Reservation details', $d), 'closing' => __('Closing', $d)],
+			],
+		];
+	}
+
+	/** Reservation summary shared by the received/confirmed emails. */
+	private static function build_reservation_details_block($booking, $unit_title) {
+		$text = __('Details:', 'vachr-short-term-rental-reservations') . "\n";
+		$text .= __('Unit:', 'vachr-short-term-rental-reservations') . ' ' . $unit_title . "\n";
+		/* translators: 1: arrival date, 2: departure date */
+		$text .= __('Dates:', 'vachr-short-term-rental-reservations') . ' ' . sprintf(__('%1$s to %2$s', 'vachr-short-term-rental-reservations'), $booking->date_from, $booking->date_to) . "\n";
+		$text .= self::build_guest_count_block($booking) . "\n";
+		$text .= __('Total Price:', 'vachr-short-term-rental-reservations') . ' ' . self::format_money($booking->total_price, $booking->currency) . "\n";
+		return $text;
+	}
+
+	/**
+	 * Built-in subject of a guest email in the given language, with {unit} as the apartment placeholder.
+	 * Used to pre-fill the subject fields of the Pro email layout.
+	 *
+	 * @param string $type     Key of guest_email_types().
+	 * @param string $language Language code (e.g. "cs"); empty for the current site language.
+	 * @return string
+	 */
+	public static function default_guest_subject($type, $language = '') {
+		$locale = $language !== '' ? self::resolve_wp_locale($language) : '';
+		$switched = $locale !== '' && function_exists('switch_to_locale') && switch_to_locale($locale);
+		if ($switched) {
+			self::load_textdomain_for_locale($locale);
+		}
+		$d = 'vachr-short-term-rental-reservations';
+		switch ((string) $type) {
+			case 'booking_received':
+				/* translators: %s: apartment title */
+				$subject = sprintf(__('Booking Received: %s', $d), '{unit}');
+				break;
+			case 'booking_confirmed':
+				/* translators: %s: apartment title */
+				$subject = sprintf(__('Booking Confirmed: %s', $d), '{unit}');
+				break;
+			case 'payment_received':
+				$subject = __('Payment received. Thank you!', $d);
+				break;
+			case 'unpaid_payment':
+				/* translators: %s: apartment title */
+				$subject = sprintf(__('Unpaid Reservation Payment Reminder: %s', $d), '{unit}');
+				break;
+			case 'price_offer':
+				/* translators: %s: apartment title */
+				$subject = sprintf(__('Price Offer: %s', $d), '{unit}');
+				break;
+			case 'arrival_instructions':
+				// translators: %s is the apartment/unit title.
+				$subject = sprintf(__('Arrival Instructions: %s', $d), '{unit}');
+				break;
+			case 'departure_instructions':
+				/* translators: %s: apartment title */
+				$subject = sprintf(__('Departure Instructions: %s', $d), '{unit}');
+				break;
+			case 'booking_cancelled':
+				/* translators: %s: apartment title */
+				$subject = sprintf(__('Booking Cancelled: %s', $d), '{unit}');
+				break;
+			default:
+				$subject = '';
+		}
+		self::restore_booking_locale($switched);
+		return $subject;
+	}
+
+	/**
+	 * Readable default body of a guest email in the given language: the greeting, introduction and
+	 * closing as real text, and only the reservation data as {placeholders}.
+	 * Used to pre-fill the body fields of the Pro email layout.
+	 *
+	 * @param string $type     Key of guest_email_types().
+	 * @param string $language Language code (e.g. "cs"); empty for the current site language.
+	 * @return string
+	 */
+	public static function default_guest_body($type, $language = '') {
+		$locale = $language !== '' ? self::resolve_wp_locale($language) : '';
+		$switched = $locale !== '' && function_exists('switch_to_locale') && switch_to_locale($locale);
+		if ($switched) {
+			self::load_textdomain_for_locale($locale);
+		}
+		$d = 'vachr-short-term-rental-reservations';
+		$data = [
+			'booking_received' => ['details', 'summary', 'payment', 'portal'],
+			'booking_confirmed' => ['details', 'summary', 'payment', 'portal'],
+			'payment_received' => ['details', 'portal'],
+			'unpaid_payment' => ['details', 'payment', 'portal'],
+			'price_offer' => ['details', 'offer_link', 'summary', 'note'],
+			'arrival_instructions' => ['details', 'instructions'],
+			'departure_instructions' => ['details', 'instructions'],
+			'booking_cancelled' => ['details'],
+		];
+		$intro = [
+			'booking_received' => __('We received your booking request. We will contact you after it has been processed.', $d),
+			'booking_confirmed' => __('Your booking has been confirmed.', $d),
+			'payment_received' => __('Payment received. Thank you!', $d),
+			'unpaid_payment' => str_replace(
+				['%1$d', '%2$s'],
+				['{booking_id}', '{date_from}'],
+				__('An amount remains unpaid for reservation #%1$d. Your stay begins on %2$s.', $d)
+			),
+			'price_offer' => __('we are sending you the price offer for your stay.', $d),
+			'arrival_instructions' => __('Here are the arrival instructions for your stay.', $d),
+			'departure_instructions' => __('Here are the departure instructions for your stay.', $d),
+			'booking_cancelled' => __('Your booking has been cancelled.', $d),
+		];
+		$parts = [];
+		if (isset($data[$type])) {
+			/* translators: %s: customer name */
+			$parts[] = sprintf(__('Hello %s,', $d), '{guest_name}');
+			$parts[] = $intro[$type];
+			foreach ($data[$type] as $key) {
+				$parts[] = '{' . $key . '}';
+			}
+			$parts[] = __('Thank you!', $d);
+			$parts[] = '{signature}';
+		}
+		self::restore_booking_locale($switched);
+		return implode("\n\n", $parts);
+	}
+
+	/**
+	 * Example values for every placeholder of a guest email, in the given language.
+	 * Used by the Pro email layout preview; nothing here touches a real booking.
+	 *
+	 * @param string $language Language code (e.g. "cs"); empty for the current site language.
+	 * @param array  $texts    Optional example texts: 'note', 'instructions', 'departure_instructions'.
+	 * @return array<string,string> Placeholder name => example text.
+	 */
+	public static function sample_guest_email_values($language = '', array $texts = []) {
+		$locale = $language !== '' ? self::resolve_wp_locale($language) : '';
+		$switched = $locale !== '' && function_exists('switch_to_locale') && switch_to_locale($locale);
+		if ($switched) {
+			self::load_textdomain_for_locale($locale);
+		}
+		$d = 'vachr-short-term-rental-reservations';
+		$unit = 'Sunrise Apartment';
+		$from = wp_date('Y-m-d', time() + 30 * DAY_IN_SECONDS);
+		$to = wp_date('Y-m-d', time() + 33 * DAY_IN_SECONDS);
+		$total = self::format_money(240, 'EUR');
+		$portal = home_url('/guest-portal/?booking=example');
+		/* translators: 1: arrival date, 2: departure date */
+		$dates = sprintf(__('%1$s to %2$s', $d), $from, $to);
+		$values = [
+			'guest_name' => 'Anna Novak',
+			'unit' => $unit,
+			'date_from' => $from,
+			'date_to' => $to,
+			'total_price' => $total,
+			'portal_url' => $portal,
+			'site_name' => wp_specialchars_decode((string) get_bloginfo('name'), ENT_QUOTES),
+			'booking_id' => '1234',
+			'details' => __('Details:', $d) . "\n" . __('Unit:', $d) . ' ' . $unit . "\n" . __('Dates:', $d) . ' ' . $dates . "\n"
+				. __('Guests:', $d) . " 2\n" . __('Adults', $d) . ": 2\n" . __('Children', $d) . ": 0\n" . __('Total Price:', $d) . ' ' . $total,
+			'summary' => __('Summary:', $d) . "\n" . __('Selected Services:', $d) . "\n- Cleaning: 1 x " . self::format_money(30, 'EUR') . ' = ' . self::format_money(30, 'EUR'),
+			'payment' => __('Bank Transfer Instructions', $d) . ":\nIBAN: CZ00 0000 0000 0000 0000 0000",
+			'portal' => __('View your reservation and payment details:', $d) . "\n" . $portal,
+			'offer_link' => __('Price offer link:', $d) . ' ' . home_url('/price-offer/?token=example'),
+			'note' => __('Note:', $d) . "\n" . (string) ($texts['note'] ?? '...'),
+			'instructions' => __('Arrival Instructions', $d) . ":\n" . (string) ($texts['instructions'] ?? '...'),
+			'departure_instructions' => __('Departure Instructions', $d) . ":\n" . (string) ($texts['departure_instructions'] ?? '...'),
+			'paid_amount' => self::format_money(80, 'EUR'),
+			'payment_amount_due' => self::format_money(160, 'EUR'),
+			'payment_reference' => '20260001',
+			'payment_url' => home_url('/pay/?booking=example'),
+			'offer_url' => home_url('/price-offer/?token=example'),
+		];
+		self::restore_booking_locale($switched);
+		return $values;
+	}
+
+	/** Placeholders usable in custom email text, token => label. */
+	public static function guest_email_tokens() {
+		$d = 'vachr-short-term-rental-reservations';
+		return [
+			'guest_name' => __('Guest name', $d),
+			'unit' => __('Apartment name', $d),
+			'date_from' => __('Arrival date', $d),
+			'date_to' => __('Departure date', $d),
+			'total_price' => __('Total price', $d),
+			'portal_url' => __('Guest portal URL', $d),
+			'site_name' => __('Site name', $d),
+			'booking_id' => __('Booking ID', $d),
+			'paid_amount' => __('Paid amount (payment received email)', $d),
+			'payment_amount_due' => __('Amount to pay (unpaid reservation email)', $d),
+			'payment_reference' => __('Payment reference (unpaid reservation email)', $d),
+			'payment_url' => __('Card payment URL (unpaid reservation email)', $d),
+			'offer_url' => __('Price offer URL (price offer email)', $d),
+		];
+	}
+
+	/**
+	 * Send a guest email assembled from ordered content blocks.
+	 *
+	 * Without an extension the blocks are joined in their default order as plain text,
+	 * which is the layout the plugin has always sent. The `vstrb_guest_email` filter lets
+	 * an extension rebuild subject/body (optionally HTML with a plain-text alternative).
+	 *
+	 * @param string $type      Key of guest_email_types().
+	 * @param string $recipient Validated recipient.
+	 * @param string $subject   Default subject (already translated to the booking locale).
+	 * @param array  $blocks    Block key => plain text, in default order.
+	 * @param object $booking   Booking row.
+	 * @param array  $tokens    Extra placeholder values (token => value).
+	 * @return bool Whether wp_mail accepted the message.
+	 */
+	public static function send_guest_mail($type, $recipient, $subject, array $blocks, $booking, array $tokens = []) {
+		$blocks = array_map(static function ($text) { return trim((string) $text); }, $blocks);
+		$blocks = array_filter($blocks, static function ($text) { return $text !== ''; });
+		$tokens = array_merge([
+			'guest_name' => trim((string) ($booking->customer_name ?? '')),
+			'unit' => get_the_title((int) ($booking->unit_id ?? 0)),
+			'date_from' => self::safe_text($booking->date_from ?? ''),
+			'date_to' => self::safe_text($booking->date_to ?? ''),
+			'total_price' => self::format_money($booking->total_price ?? 0, $booking->currency ?? ''),
+			'portal_url' => '',
+			'site_name' => wp_specialchars_decode((string) get_bloginfo('name'), ENT_QUOTES),
+			'booking_id' => (string) (int) ($booking->id ?? 0),
+		], $tokens);
+		$mail = apply_filters('vstrb_guest_email', [
+			'subject' => $subject,
+			'message' => implode("\n\n", $blocks),
+			'headers' => [],
+			'html' => false,
+			'alt_body' => '',
+		], (string) $type, [
+			'blocks' => $blocks,
+			'tokens' => $tokens,
+			'booking' => $booking,
+			'recipient' => $recipient,
+			'locale' => function_exists('determine_locale') ? determine_locale() : get_locale(),
+		]);
+		if (!is_array($mail) || !isset($mail['subject'], $mail['message'])) {
+			$mail = ['subject' => $subject, 'message' => implode("\n\n", $blocks), 'headers' => [], 'html' => false, 'alt_body' => ''];
+		}
+		return self::dispatch_mail($recipient, $mail);
+	}
+
+	/**
+	 * Send an assembled mail array (subject, message, headers, html, alt_body) through wp_mail().
+	 *
+	 * @return bool Whether wp_mail accepted the message.
+	 */
+	public static function dispatch_mail($recipient, array $mail) {
+		$headers = isset($mail['headers']) && is_array($mail['headers']) ? $mail['headers'] : [];
+		$alt_body = '';
+		if (!empty($mail['html'])) {
+			$headers[] = 'Content-Type: text/html; charset=UTF-8';
+			$alt_body = (string) ($mail['alt_body'] ?? '');
+		}
+		$set_alt_body = null;
+		if ($alt_body !== '') {
+			$set_alt_body = static function ($phpmailer) use ($alt_body) { $phpmailer->AltBody = $alt_body; };
+			add_action('phpmailer_init', $set_alt_body);
+		}
+		$sent = $headers ? wp_mail($recipient, (string) $mail['subject'], (string) $mail['message'], $headers) : wp_mail($recipient, (string) $mail['subject'], (string) $mail['message']);
+		if ($set_alt_body) {
+			remove_action('phpmailer_init', $set_alt_body);
+		}
+		return (bool) $sent;
+	}
+
+	/**
+	 * Normalize a comma-separated list of reminder offsets, in days.
+	 *
+	 * @param mixed $value Raw setting value.
+	 * @return string Sanitized, sorted comma-separated day offsets.
+	 */
+	public static function sanitize_reminder_days($value) {
+		if (is_array($value) || is_object($value)) {
+			return '';
+		}
+		$days = [];
+		foreach (preg_split('/[\\s,;]+/', (string) $value) as $part) {
+			$part = trim($part);
+			if ($part === '' || !preg_match('/^\\d+$/', $part)) {
+				continue;
+			}
+			$day = (int) $part;
+			if ($day >= 1 && $day <= 365) {
+				$days[$day] = $day;
+			}
+		}
+		ksort($days, SORT_NUMERIC);
+		return implode(',', array_slice(array_values($days), 0, 12));
+	}
+
+	public static function sanitize_unpaid_reminder_methods($methods) {
+		$allowed = ['card', 'bank_transfer', 'cash', 'manual'];
+		if (!is_array($methods)) {
+			return [];
+		}
+		$methods = array_map(static function($method) {
+			return sanitize_key((string) $method);
+		}, $methods);
+		return array_values(array_intersect($allowed, array_unique($methods)));
+	}
+
+	public static function unpaid_reminder_methods() {
+		$methods = get_option('vstrb_unpaid_reminder_methods', null);
+		if ($methods === null) {
+			return ['card', 'bank_transfer', 'cash', 'manual'];
+		}
+		return self::sanitize_unpaid_reminder_methods($methods);
+	}
+
+	public static function configured_guest_reminder_days() {
+		if (get_option('vstrb_payment_collection_days', null) !== null) {
+			$raw_days = get_option('vstrb_payment_collection_days', '');
+		} else {
+			// Preserve the previous balance-request day while upgrading old installations.
+			$legacy_days = self::sanitize_reminder_days(get_option('vstrb_unpaid_guest_reminder_days', ''));
+			$legacy_balance_day = min(365, max(1, absint(get_option('vstrb_payment_balance_due_days', 7))));
+			$raw_days = $legacy_days === '' ? (string) $legacy_balance_day : $legacy_days . ',' . $legacy_balance_day;
+		}
+		$normalized = self::sanitize_reminder_days($raw_days);
+		return $normalized === '' ? [] : array_map('intval', explode(',', $normalized));
+	}
+
+	private static function due_reminder_day(array $configured_days, $days_until_arrival) {
+		$due = array_values(array_filter($configured_days, static function($days) use ($days_until_arrival) {
+			return (int) $days >= (int) $days_until_arrival;
+		}));
+		return $due ? min($due) : 0;
+	}
+
+	private static function unpaid_reminder_sent_key($audience, $days, $email = '') {
+		$email = strtolower(sanitize_email((string) $email));
+		$suffix = $email !== '' ? '_' . md5($email) : '';
+		return 'unpaid_' . sanitize_key((string) $audience) . '_reminder_' . max(0, (int) $days) . 'd' . $suffix . '_sent_at';
 	}
 
 	private static function normalize_locale_code($locale) {
@@ -87,9 +471,12 @@ class VSTRB_Emails {
 		}
 	}
 
-	private static function switch_to_booking_locale($booking) {
+	public static function switch_to_booking_locale($booking) {
 		$booking_id = (int) ($booking->id ?? 0);
-		$locale = $booking_id > 0 ? self::get_booking_meta_value($booking_id, 'customer_locale') : '';
+		$locale = $booking_id > 0 ? self::get_booking_meta_value($booking_id, 'invoice_language') : '';
+		if ($locale === '' && $booking_id > 0) {
+			$locale = self::get_booking_meta_value($booking_id, 'customer_locale');
+		}
 		$locale = self::resolve_wp_locale($locale);
 		if ($locale !== '' && function_exists('switch_to_locale') && switch_to_locale($locale)) {
 			self::load_textdomain_for_locale($locale);
@@ -98,7 +485,7 @@ class VSTRB_Emails {
 		return false;
 	}
 
-	private static function restore_booking_locale($switched) {
+	public static function restore_booking_locale($switched) {
 		if ($switched && function_exists('restore_previous_locale')) {
 			restore_previous_locale();
 			self::load_textdomain_for_locale(get_locale());
@@ -114,7 +501,7 @@ class VSTRB_Emails {
 	private static function build_unit_placeholder_values($unit_id, $locale = '', $booking = null) {
 		$unit_id = (int) $unit_id;
 		$lang = self::normalize_locale_code($locale);
-		$supplier_account = VSTRB_Payment_QR::supplier_account_details();
+		$supplier_account = VSTRB_Payment_QR::supplier_account_details($booking ? (string) ($booking->currency ?? '') : '', $booking ? VSTRB_Payment_QR::booking_country($booking) : '');
 		$guest_name = '';
 		if ($booking) {
 			$guest_name = trim((string) ($booking->customer_name ?? '') . ' ' . (string) ($booking->customer_lastname ?? ''));
@@ -140,6 +527,9 @@ class VSTRB_Emails {
 			'account_number' => (string) ($supplier_account['account_number'] ?? ''),
 			'account_country' => (string) ($supplier_account['country'] ?? ''),
 		];
+		if ($booking && !empty($booking->id) && class_exists('VSTRB_Guest_Portal')) {
+			$values['guest_portal_url'] = VSTRB_Guest_Portal::url_for_booking($booking);
+		}
 		if ($booking && !empty($booking->id)) {
 			$payment_amount = self::safe_text(self::get_booking_meta_value((int) $booking->id, 'payment_amount_due'));
 			$payment_currency = self::safe_text(self::get_booking_meta_value((int) $booking->id, 'payment_currency'));
@@ -151,6 +541,7 @@ class VSTRB_Emails {
 			$values['total'] = (string) ($booking->total_price ?? '');
 			$values['total_price'] = (string) ($booking->total_price ?? '');
 		}
+		$values['reservation_id'] = (string) ($values['booking_id'] ?? '');
 		$invoice_number = (string) ($values['invoice_number'] ?? '');
 		$payment_reference = (string) ($values['payment_reference'] ?? $invoice_number);
 		$variable_symbol = preg_replace('/\D+/', '', $payment_reference);
@@ -268,18 +659,20 @@ class VSTRB_Emails {
 		if ($lang === '') {
 			$lang = self::normalize_locale_code(get_locale());
 		}
-		$field = in_array($field, ['description', 'amenities', 'instructions', 'bank_transfer_instructions'], true) ? $field : 'instructions';
+		$field = in_array($field, ['description', 'amenities', 'instructions', 'bank_transfer_instructions', 'departure_instructions'], true) ? $field : 'instructions';
 		$meta_map = [
 			'description' => '_vstrb_description_i18n',
 			'amenities' => '_vstrb_amenities_i18n',
 			'instructions' => '_vstrb_instructions_i18n',
 			'bank_transfer_instructions' => '_vstrb_bank_transfer_instructions_i18n',
+			'departure_instructions' => '_vstrb_departure_instructions_i18n',
 		];
 		$template_map = [
 			'description' => '_vstrb_description_template_id',
 			'amenities' => '_vstrb_amenities_template_id',
 			'instructions' => '_vstrb_instructions_template_id',
 			'bank_transfer_instructions' => '_vstrb_bank_transfer_instructions_template_id',
+			'departure_instructions' => '_vstrb_departure_instructions_template_id',
 		];
 
 		$values = get_post_meta($unit_id, $meta_map[$field], true);
@@ -321,6 +714,16 @@ class VSTRB_Emails {
 			return self::html_to_plain(self::apply_unit_placeholders(get_option('vstrb_payment_bank_details', ''), $unit_id, $lang, $booking));
 		}
 		return '';
+	}
+
+	/** Clear cached notification/offer data after a reservation or its details change. */
+	public static function invalidate_booking_cache($booking_id) {
+		$booking_id = (int) $booking_id;
+		if ($booking_id <= 0) {
+			return;
+		}
+		wp_cache_delete('vstrb_booking_' . $booking_id, 'vstrb_emails');
+		wp_cache_delete('vstrb_booking_details_' . $booking_id, 'vstrb_emails');
 	}
 
 	private static function get_booking_cached($booking_id) {
@@ -369,7 +772,8 @@ class VSTRB_Emails {
 		$booking_services_table = self::safe_table_name($t['booking_services'] ?? '');
 		$services_table = self::safe_table_name($t['services'] ?? '');
 		$booking_meta_table = self::safe_table_name($t['booking_meta'] ?? '');
-		if ($booking_services_table === '' || $services_table === '' || $booking_meta_table === '') {
+		$child_ages_table = self::safe_table_name($t['booking_child_ages'] ?? '');
+		if ($booking_services_table === '' || $services_table === '' || $booking_meta_table === '' || $child_ages_table === '') {
 			return ['services' => [], 'meta' => []];
 		}
 
@@ -395,10 +799,17 @@ class VSTRB_Emails {
 			),
 			ARRAY_A
 		);
+		$child_ages = $wpdb->get_col(
+			$wpdb->prepare(
+				"SELECT age FROM {$child_ages_table} WHERE booking_id = %d ORDER BY child_index ASC",
+				$booking_id
+			)
+		);
 
 		$details = [
 			'services' => is_array($services) ? $services : [],
 			'meta' => is_array($meta) ? $meta : [],
+			'child_ages' => is_array($child_ages) ? array_map('intval', $child_ages) : [],
 		];
 
 		wp_cache_set($cache_key, $details, 'vstrb_emails', 300);
@@ -417,10 +828,29 @@ class VSTRB_Emails {
 		return $out;
 	}
 
+	private static function user_contact_field_keys() {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+		$table = self::safe_table_name($t['contact_fields'] ?? '');
+		if ($table === '') {
+			return [];
+		}
+		$cache_key = 'vstrb_contact_field_keys';
+		$keys = wp_cache_get($cache_key, 'vstrb_emails');
+		if (!is_array($keys)) {
+			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$rows = $wpdb->get_col("SELECT field_key FROM {$table}");
+			$keys = array_fill_keys(array_map([__CLASS__, 'safe_text'], is_array($rows) ? $rows : []), true);
+			wp_cache_set($cache_key, $keys, 'vstrb_emails', 300);
+		}
+		return $keys;
+	}
+
 	private static function is_internal_booking_meta_key($key) {
 		$key = self::safe_text($key);
 		$internal = [
 			'arrival_instructions_sent_at',
+			'departure_instructions_sent_at',
 			'billing_enabled',
 			'billing_name',
 			'billing_company_id',
@@ -430,6 +860,10 @@ class VSTRB_Emails {
 			'billing_zip',
 			'billing_country',
 			'customer_locale',
+			'discount_code',
+			'discount_code_amount',
+			'discount_code_currency',
+			'discount_code_percent',
 			'invoice_currency',
 			'invoice_issued_at',
 			'invoice_number',
@@ -487,6 +921,7 @@ class VSTRB_Emails {
 		$base = (float) ($data['base'] ?? 0);
 		$services_total = (float) ($data['services_total'] ?? 0);
 		$discount = (float) ($data['discount_total'] ?? 0);
+		$discount_code = self::safe_text($data['discount_code'] ?? '');
 		$surcharge = (float) ($data['surcharge_total'] ?? 0);
 		$deposit = (float) ($data['refundable_deposit'] ?? 0);
 		$total = (float) ($data['total'] ?? ($booking->total_price ?? 0));
@@ -496,6 +931,9 @@ class VSTRB_Emails {
 
 		$block = '- ' . __('Nights', 'vachr-short-term-rental-reservations') . ': ' . $nights . "\n";
 		$block .= '- ' . __('Accommodation', 'vachr-short-term-rental-reservations') . ': ' . self::format_money($base, $currency) . "\n";
+		if ($discount_code !== '') {
+			$block .= '- ' . __('Discount code', 'vachr-short-term-rental-reservations') . ': ' . $discount_code . "\n";
+		}
 
 		if ($services_total > 0 || !empty($services)) {
 			$block .= '- ' . __('Services', 'vachr-short-term-rental-reservations') . ': ' . self::format_money($services_total, $currency) . "\n";
@@ -508,6 +946,14 @@ class VSTRB_Emails {
 				$unit = self::format_money($service['unit_price'] ?? 0, $currency);
 				$line_total = self::format_money($service['total'] ?? 0, $currency);
 				$block .= '  - ' . $name . ' (' . $qty . ' x ' . $unit . '): ' . $line_total . "\n";
+				foreach ((array) ($service['details'] ?? []) as $detail) {
+					if (!is_array($detail)) {
+						continue;
+					}
+					$percent = (float) ($detail['percent'] ?? 0);
+					$per_person = ((float) ($detail['qty'] ?? 0)) / max(1, (int) ($detail['persons'] ?? 1));
+					$block .= '      - ' . self::safe_text($detail['label'] ?? '') . ': ' . (int) ($detail['persons'] ?? 0) . ' x ' . self::format_qty($per_person) . ' x ' . self::format_money($detail['unit_price'] ?? 0, $currency) . ($percent > 0 ? ' -' . self::format_qty($percent) . ' %' : '') . ': ' . self::format_money($detail['total'] ?? 0, $currency) . "\n";
+				}
 			}
 		}
 
@@ -541,11 +987,15 @@ class VSTRB_Emails {
 		return rtrim($block);
 	}
 
-	private static function build_payment_instructions_block($booking, array $meta_map) {
+	private static function build_payment_instructions_block($booking, array $meta_map, $prefer_portal = false) {
 		$payment_method = self::safe_text($meta_map['payment_method'] ?? '');
 		$payment_status = self::safe_text($meta_map['payment_status'] ?? '');
 		if ($payment_method === 'card') {
 			if ($payment_status === 'paid') {
+				return '';
+			}
+			// The guest portal link in the same email already lets the guest pay by card.
+			if ($prefer_portal && VSTRB_Guest_Portal::url_for_booking($booking) !== '') {
 				return '';
 			}
 			$payment_url = esc_url_raw((string) ($meta_map['payment_gateway_url'] ?? ''));
@@ -582,11 +1032,12 @@ class VSTRB_Emails {
 		$details = self::get_booking_details_cached((int) $booking->id);
 		$services = $details['services'] ?? [];
 		$meta_rows = $details['meta'] ?? [];
+		$child_ages = $details['child_ages'] ?? [];
 		$meta_map = self::booking_meta_map($meta_rows);
 		$note = trim(self::safe_text($booking->note ?? ''));
 		$price_breakdown = self::build_price_breakdown_block($booking, $meta_map);
 
-		if ($price_breakdown === '' && empty($services) && empty($meta_rows) && $note === '') {
+		if ($price_breakdown === '' && empty($services) && empty($meta_rows) && empty($child_ages) && $note === '') {
 			return '';
 		}
 
@@ -608,12 +1059,19 @@ class VSTRB_Emails {
 			$has_summary_content = true;
 		}
 
+		if (!empty($child_ages)) {
+			$summary .= __('Children ages:', 'vachr-short-term-rental-reservations') . ' ' . implode(', ', array_map(static function ($age) {
+				return (int) $age . ' ' . __('years', 'vachr-short-term-rental-reservations');
+			}, $child_ages)) . "\n";
+			$has_summary_content = true;
+		}
+
 		if (!empty($meta_rows)) {
 			$custom_lines = [];
 			foreach ($meta_rows as $meta) {
 				$key = isset($meta['meta_key']) ? self::safe_text($meta['meta_key']) : '';
 				$val = isset($meta['meta_value']) ? self::safe_text($meta['meta_value']) : '';
-				if (($key === '' && $val === '') || self::is_internal_booking_meta_key($key)) {
+				if ($key === '' || $val === '' || self::is_internal_booking_meta_key($key) || !isset(self::user_contact_field_keys()[$key])) {
 					continue;
 				}
 				$custom_lines[] = sprintf('- %s: %s', $key, $val);
@@ -631,6 +1089,21 @@ class VSTRB_Emails {
 		}
 
 		return $has_summary_content ? rtrim($summary) : '';
+	}
+
+	private static function build_guest_count_block($booking) {
+		if (!$booking) return '';
+		$details = self::get_booking_details_cached((int) ($booking->id ?? 0));
+		$ages = $details['child_ages'] ?? [];
+		$block = __('Guests:', 'vachr-short-term-rental-reservations') . ' ' . (int) ($booking->guests ?? 1) . "\n";
+		$block .= __('Adults', 'vachr-short-term-rental-reservations') . ': ' . (int) ($booking->adults ?? $booking->guests ?? 1) . "\n";
+		$block .= __('Children', 'vachr-short-term-rental-reservations') . ': ' . (int) ($booking->children ?? 0);
+		if (!empty($ages)) {
+			$block .= "\n" . __('Children ages:', 'vachr-short-term-rental-reservations') . ' ' . implode(', ', array_map(static function ($age) {
+				return (int) $age . ' ' . __('years', 'vachr-short-term-rental-reservations');
+			}, $ages));
+		}
+		return $block;
 	}
 
 	private static function get_price_offer_token($booking_id) {
@@ -705,7 +1178,9 @@ class VSTRB_Emails {
 			? VSTRB_Payment_QR::payload(
 				$payment_amount_due,
 				$display_currency,
-				$invoice_number
+				$invoice_number,
+				'',
+				VSTRB_Payment_QR::booking_country($booking)
 			)
 			: '';
 		/* translators: %s: rental unit title. */
@@ -792,6 +1267,7 @@ class VSTRB_Emails {
 			if (!VSTRB_Staff_Access::wants_event($rule, 'new_booking')) {
 				continue;
 			}
+			if (class_exists('VSTRB_Staff_Tasks') && VSTRB_Staff_Tasks::confirmation_required_for_rule($rule)) continue;
 			$switched_locale = self::maybe_switch_staff_locale($rule);
 			$unit_title = get_the_title((int) $booking->unit_id);
 			/* translators: %s: apartment title */
@@ -801,9 +1277,23 @@ class VSTRB_Emails {
 			foreach (VSTRB_Staff_Access::booking_lines($booking, $rule) as $label => $value) {
 				$message .= $label . ': ' . $value . "\n";
 			}
+			$message = self::append_staff_booking_link($message, $rule, (int) $booking->id);
 			wp_mail($rule['email'], $subject, $message);
 			self::maybe_restore_staff_locale($switched_locale);
 		}
+	}
+
+	private static function staff_booking_page_url($rule, $booking_id) {
+		$page_id = absint($rule['booking_page_id'] ?? 0);
+		$url = ($page_id > 0 && get_post_type($page_id) === 'page') ? (string) get_permalink($page_id) : esc_url_raw((string) ($rule['booking_page_url'] ?? ''));
+		if (!$booking_id || $url === '' || !wp_http_validate_url($url)) return '';
+		return add_query_arg('vstrb_booking_id', (int) $booking_id, $url);
+	}
+
+	private static function append_staff_booking_link($message, $rule, $booking_id) {
+		$url = self::staff_booking_page_url($rule, $booking_id);
+		if ($url === '') return $message;
+		return $message . "\n" . __('Open reservation:', 'vachr-short-term-rental-reservations') . "\n" . $url . "\n";
 	}
 
 	private static function maybe_switch_staff_locale($rule) {
@@ -877,7 +1367,7 @@ class VSTRB_Emails {
 	}
 
 	private static function staff_test_event_for_rule($rule) {
-		foreach (['departure', 'arrival', 'new_booking', 'ical_cancelled'] as $event) {
+		foreach (['departure', 'arrival', 'new_booking', 'unpaid_payment', 'ical_cancelled'] as $event) {
 			if (VSTRB_Staff_Access::wants_event($rule, $event)) {
 				return $event;
 			}
@@ -900,6 +1390,23 @@ class VSTRB_Emails {
 				 WHERE {$status_where}
 				   AND b.{$date_field} BETWEEN %s AND %s
 				 ORDER BY b.{$date_field} ASC, b.id ASC
+				 LIMIT 1",
+				$today,
+				$until
+			));
+		}
+		if ($event === 'unpaid_payment') {
+			$until = gmdate('Y-m-d', strtotime($today . ' +' . VSTRB_Staff_Access::days_before($rule) . ' days'));
+			return $wpdb->get_row($wpdb->prepare(
+				"SELECT b.*
+				 FROM {$t['bookings']} b
+				 LEFT JOIN {$t['booking_meta']} status_meta
+				   ON status_meta.id = (SELECT MAX(m.id) FROM {$t['booking_meta']} m WHERE m.booking_id = b.id AND m.meta_key = 'payment_status')
+				 WHERE b.status IN ('pending', 'confirmed')
+				   AND b.source = 'direct'
+				   AND b.date_from BETWEEN %s AND %s
+				   AND COALESCE(status_meta.meta_value, '') <> 'paid'
+				 ORDER BY b.date_from ASC, b.id ASC
 				 LIMIT 1",
 				$today,
 				$until
@@ -932,6 +1439,11 @@ class VSTRB_Emails {
 			$subject = sprintf(__('iCal Reservation Cancelled: %s', 'vachr-short-term-rental-reservations'), $unit_title);
 			/* translators: %s: apartment title */
 			$message = sprintf(__('An imported iCal reservation was cancelled for %s.', 'vachr-short-term-rental-reservations'), $unit_title) . "\n\n";
+		} elseif ($event === 'unpaid_payment') {
+			/* translators: %s: apartment title */
+			$subject = sprintf(__('Unpaid Reservation Payment: %s', 'vachr-short-term-rental-reservations'), $unit_title);
+			/* translators: 1: reservation ID, 2: arrival date */
+			$message = sprintf(__('Reservation #%1$d still has an unpaid payment. Arrival date: %2$s.', 'vachr-short-term-rental-reservations'), (int) $booking->id, self::safe_text($booking->date_from ?? '')) . "\n\n";
 		} else {
 			/* translators: %s: apartment title */
 			$subject = sprintf(__('New Booking: %s', 'vachr-short-term-rental-reservations'), $unit_title);
@@ -946,6 +1458,30 @@ class VSTRB_Emails {
 		foreach (VSTRB_Staff_Access::booking_lines($booking, $rule) as $label => $value) {
 			$message .= $label . ': ' . $value . "\n";
 		}
+		if ($event === 'unpaid_payment') {
+			$details = self::get_booking_details_cached((int) $booking->id);
+			$meta_map = self::booking_meta_map($details['meta'] ?? []);
+			$payment_method = self::safe_text($meta_map['payment_method'] ?? '');
+			$payment_method_labels = [
+				'card' => __('Payment card', 'vachr-short-term-rental-reservations'),
+				'bank_transfer' => __('Bank transfer', 'vachr-short-term-rental-reservations'),
+				'cash' => __('Cash', 'vachr-short-term-rental-reservations'),
+				'manual' => __('Manual payment', 'vachr-short-term-rental-reservations'),
+			];
+			if ($payment_method !== '') {
+				$message .= __('Payment method:', 'vachr-short-term-rental-reservations') . ' ' . ($payment_method_labels[$payment_method] ?? $payment_method) . "\n";
+			}
+			$amount = self::safe_text($meta_map['payment_amount_due'] ?? '');
+			$currency = self::safe_text($meta_map['payment_currency'] ?? ($booking->currency ?? ''));
+			if ($amount !== '') {
+				$message .= __('Amount to pay:', 'vachr-short-term-rental-reservations') . ' ' . $amount . ($currency !== '' ? ' ' . $currency : '') . "\n";
+			}
+			$reference = self::safe_text($meta_map['payment_reference'] ?? '');
+			if ($reference !== '') {
+				$message .= __('Payment reference:', 'vachr-short-term-rental-reservations') . ' ' . $reference . "\n";
+			}
+		}
+		$message = self::append_staff_booking_link($message, $rule, (int) $booking->id);
 
 		return [$subject, $message];
 	}
@@ -1027,6 +1563,7 @@ class VSTRB_Emails {
 			if (!VSTRB_Staff_Access::wants_event($rule, 'departure')) {
 				continue;
 			}
+			if (class_exists('VSTRB_Staff_Tasks') && VSTRB_Staff_Tasks::confirmation_required_for_rule($rule)) continue;
 			if (!self::staff_event_is_due($booking, 'departure', $rule, $today) || self::has_staff_event_been_sent((int) $booking->id, 'departure', $rule['email'])) {
 				continue;
 			}
@@ -1057,6 +1594,7 @@ class VSTRB_Emails {
 			if (!VSTRB_Staff_Access::wants_event($rule, 'arrival')) {
 				continue;
 			}
+			if (class_exists('VSTRB_Staff_Tasks') && VSTRB_Staff_Tasks::confirmation_required_for_rule($rule)) continue;
 			if (!self::staff_event_is_due($booking, 'arrival', $rule, $today) || self::has_staff_event_been_sent((int) $booking->id, 'arrival', $rule['email'])) {
 				continue;
 			}
@@ -1095,6 +1633,7 @@ class VSTRB_Emails {
 			foreach (VSTRB_Staff_Access::booking_lines($booking, $rule) as $label => $value) {
 				$message .= $label . ': ' . $value . "\n";
 			}
+			$message = self::append_staff_booking_link($message, $rule, (int) $booking->id);
 			$sent = wp_mail($rule['email'], $subject, $message);
 			$sent_any = $sent || $sent_any;
 			self::maybe_restore_staff_locale($switched_locale);
@@ -1187,6 +1726,7 @@ class VSTRB_Emails {
 		$message .= __("Email:", 'vachr-short-term-rental-reservations') . " " . $booking->customer_email . "\n";
 		$message .= __("Phone:", 'vachr-short-term-rental-reservations') . " " . $booking->customer_phone . "\n";
 		$message .= __("Dates:", 'vachr-short-term-rental-reservations') . " " . $booking->date_from . " to " . $booking->date_to . "\n";
+		$message .= self::build_guest_count_block($booking) . "\n";
 		$message .= __("Total:", 'vachr-short-term-rental-reservations') . " " . $booking->total_price . " " . $booking->currency . "\n";
 		$summary_block = self::build_summary_block($booking);
 		if ($summary_block !== '') {
@@ -1209,28 +1749,71 @@ class VSTRB_Emails {
 		/* translators: %s: apartment title */
 		$subject = sprintf(__('Booking Confirmed: %s', 'vachr-short-term-rental-reservations'), $unit_title);
 
-		/* translators: %s: customer name */
-		$message = sprintf(__("Hello %s,", 'vachr-short-term-rental-reservations'), $booking->customer_name) . "\n\n";
-		$message .= __("Your booking has been confirmed.", 'vachr-short-term-rental-reservations') . "\n\n";
-		$message .= __("Details:", 'vachr-short-term-rental-reservations') . "\n";
-		$message .= __("Unit:", 'vachr-short-term-rental-reservations') . " " . $unit_title . "\n";
-		/* translators: 1: arrival date, 2: departure date */
-		$message .= __("Dates:", 'vachr-short-term-rental-reservations') . " " . sprintf(__('%1$s to %2$s', 'vachr-short-term-rental-reservations'), $booking->date_from, $booking->date_to) . "\n";
-		$message .= __("Total Price:", 'vachr-short-term-rental-reservations') . " " . self::format_money($booking->total_price, $booking->currency) . "\n";
-		$summary_block = self::build_summary_block($booking);
-		if ($summary_block !== '') {
-			$message .= "\n" . $summary_block . "\n";
-		}
 		$details = self::get_booking_details_cached((int) $booking->id);
 		$meta_map = self::booking_meta_map($details['meta'] ?? []);
-		$payment_block = self::build_payment_instructions_block($booking, $meta_map);
-		if ($payment_block !== '') {
-			$message .= "\n" . $payment_block . "\n";
-		}
-		$message .= "\n";
-		$message .= __("Thank you!", 'vachr-short-term-rental-reservations');
+		$guest_portal_url = VSTRB_Guest_Portal::url_for_booking($booking);
+		/* translators: %s: customer name */
+		$blocks = [
+			'greeting' => sprintf(__("Hello %s,", 'vachr-short-term-rental-reservations'), $booking->customer_name),
+			'intro' => __("Your booking has been confirmed.", 'vachr-short-term-rental-reservations'),
+			'details' => self::build_reservation_details_block($booking, $unit_title),
+			'summary' => self::build_summary_block($booking),
+			'payment' => self::build_payment_instructions_block($booking, $meta_map, true),
+			'portal' => $guest_portal_url !== '' ? __('View your reservation and payment details:', 'vachr-short-term-rental-reservations') . "\n" . $guest_portal_url : '',
+			'closing' => __("Thank you!", 'vachr-short-term-rental-reservations'),
+		];
 
-		wp_mail($customer_email, $subject, $message);
+		self::send_guest_mail('booking_confirmed', $customer_email, $subject, $blocks, $booking, ['portal_url' => $guest_portal_url]);
+		self::restore_booking_locale($switched_locale);
+	}
+
+	/** Send a receipt for one newly recorded payment. */
+	public static function notify_customer_payment_received($booking_id, $payment_id) {
+		global $wpdb;
+		$booking_id = (int) $booking_id;
+		$payment_id = (int) $payment_id;
+		$booking = self::get_booking_cached($booking_id);
+		if (!$booking || empty($booking->customer_email) || $payment_id <= 0) return;
+		$customer_email = self::safe_email_recipient($booking->customer_email);
+		if ($customer_email === '') return;
+
+		$t = VSTRB_DB::tables();
+		$payment = $wpdb->get_row($wpdb->prepare(
+			"SELECT amount, currency, provider_reference, status FROM {$t['payments']} WHERE id=%d AND booking_id=%d",
+			$payment_id,
+			$booking_id
+		), ARRAY_A);
+		if (!$payment || (string) $payment['status'] !== 'paid') return;
+
+		$switched_locale = self::switch_to_booking_locale($booking);
+		$subject = __('Payment received. Thank you!', 'vachr-short-term-rental-reservations');
+		$details_text = __('Details:', 'vachr-short-term-rental-reservations') . "\n";
+		$details_text .= __('Unit:', 'vachr-short-term-rental-reservations') . ' ' . get_the_title($booking->unit_id) . "\n";
+		/* translators: 1: arrival date, 2: departure date */
+		$details_text .= __('Dates:', 'vachr-short-term-rental-reservations') . ' ' . sprintf(__('%1$s to %2$s', 'vachr-short-term-rental-reservations'), $booking->date_from, $booking->date_to) . "\n";
+		$details_text .= __('Paid:', 'vachr-short-term-rental-reservations') . ' ' . self::format_money((float) $payment['amount'], (string) $payment['currency']) . "\n";
+		$details = self::get_booking_details_cached($booking_id);
+		$meta_map = self::booking_meta_map($details['meta'] ?? []);
+		$balance = max(0, (float) ($meta_map['payment_balance_due'] ?? 0));
+		if ($balance > 0.009) {
+			$details_text .= __('Remaining:', 'vachr-short-term-rental-reservations') . ' ' . self::format_money($balance, (string) $booking->currency) . "\n";
+		}
+		$reference = self::safe_text($payment['provider_reference'] ?? '');
+		if ($reference !== '') $details_text .= sprintf(__('Payment reference: %s', 'vachr-short-term-rental-reservations'), $reference) . "\n";
+		$guest_portal_url = VSTRB_Guest_Portal::url_for_booking($booking);
+		/* translators: %s: customer name */
+		$blocks = [
+			'greeting' => sprintf(__('Hello %s,', 'vachr-short-term-rental-reservations'), $booking->customer_name),
+			'intro' => __('Payment received. Thank you!', 'vachr-short-term-rental-reservations'),
+			'details' => $details_text,
+			'portal' => $guest_portal_url !== '' ? __('View your reservation and payment details:', 'vachr-short-term-rental-reservations') . "\n" . $guest_portal_url : '',
+			'closing' => __('Thank you!', 'vachr-short-term-rental-reservations'),
+		];
+
+		self::send_guest_mail('payment_received', $customer_email, $subject, $blocks, $booking, [
+			'portal_url' => $guest_portal_url,
+			'paid_amount' => self::format_money((float) $payment['amount'], (string) $payment['currency']),
+		]);
 		self::restore_booking_locale($switched_locale);
 	}
 
@@ -1246,32 +1829,28 @@ class VSTRB_Emails {
 		/* translators: %s: apartment title */
 		$subject = sprintf(__('Booking Received: %s', 'vachr-short-term-rental-reservations'), $unit_title);
 
-		/* translators: %s: customer name */
-		$message = sprintf(__("Hello %s,", 'vachr-short-term-rental-reservations'), $booking->customer_name) . "\n\n";
-		$message .= __('We received your booking request. We look forward to your visit and will contact you soon.', 'vachr-short-term-rental-reservations') . "\n\n";
-		$message .= __('Details:', 'vachr-short-term-rental-reservations') . "\n";
-		$message .= __('Unit:', 'vachr-short-term-rental-reservations') . " " . $unit_title . "\n";
-		/* translators: 1: arrival date, 2: departure date */
-		$message .= __('Dates:', 'vachr-short-term-rental-reservations') . " " . sprintf(__('%1$s to %2$s', 'vachr-short-term-rental-reservations'), $booking->date_from, $booking->date_to) . "\n";
-		$message .= __('Total Price:', 'vachr-short-term-rental-reservations') . " " . self::format_money($booking->total_price, $booking->currency) . "\n";
-		$summary_block = self::build_summary_block($booking);
-		if ($summary_block !== '') {
-			$message .= "\n" . $summary_block . "\n";
-		}
 		$details = self::get_booking_details_cached((int) $booking->id);
 		$meta_map = self::booking_meta_map($details['meta'] ?? []);
-		$payment_block = self::build_payment_instructions_block($booking, $meta_map);
-		if ($payment_block !== '') {
-			$message .= "\n" . $payment_block . "\n";
-		}
-		$message .= "\n";
-		$message .= __('Thank you!', 'vachr-short-term-rental-reservations');
+		$guest_portal_url = VSTRB_Guest_Portal::url_for_booking($booking);
+		/* translators: %s: customer name */
+		$blocks = [
+			'greeting' => sprintf(__("Hello %s,", 'vachr-short-term-rental-reservations'), $booking->customer_name),
+			'intro' => __('We received your booking request. We will contact you after it has been processed.', 'vachr-short-term-rental-reservations'),
+			'details' => self::build_reservation_details_block($booking, $unit_title),
+			'summary' => self::build_summary_block($booking),
+			'payment' => self::build_payment_instructions_block($booking, $meta_map, true),
+			'portal' => $guest_portal_url !== '' ? __('View your reservation and payment details:', 'vachr-short-term-rental-reservations') . "\n" . $guest_portal_url : '',
+			'closing' => __('Thank you!', 'vachr-short-term-rental-reservations'),
+		];
 
-		wp_mail($customer_email, $subject, $message);
+		self::send_guest_mail('booking_received', $customer_email, $subject, $blocks, $booking, ['portal_url' => $guest_portal_url]);
 		self::restore_booking_locale($switched_locale);
 	}
 
 	public static function notify_customer_price_offer($booking_id, $recipient = '') {
+		// An offer must use the latest saved total and breakdown, including when
+		// an integration updated the booking without going through the admin UI.
+		self::invalidate_booking_cache($booking_id);
 		$booking = self::get_booking_cached($booking_id);
 
 		if (!$booking) {
@@ -1287,32 +1866,28 @@ class VSTRB_Emails {
 		/* translators: %s: apartment title */
 		$subject = sprintf(__('Price Offer: %s', 'vachr-short-term-rental-reservations'), $unit_title);
 		$guest_name = trim((string) ($booking->customer_name ?? ''));
-		$message = ($guest_name !== '')
-			/* translators: %s: customer first name */
-			? sprintf(__('Hello %s,', 'vachr-short-term-rental-reservations'), $guest_name) . "\n\n"
-			: __('Hello,', 'vachr-short-term-rental-reservations') . "\n\n";
-		$message .= __('we are sending you the price offer for your stay.', 'vachr-short-term-rental-reservations') . "\n\n";
-		$message .= __('Details:', 'vachr-short-term-rental-reservations') . "\n";
-		$message .= __('Unit:', 'vachr-short-term-rental-reservations') . ' ' . $unit_title . "\n";
+		$details_text = __('Details:', 'vachr-short-term-rental-reservations') . "\n";
+		$details_text .= __('Unit:', 'vachr-short-term-rental-reservations') . ' ' . $unit_title . "\n";
 		/* translators: 1: arrival date, 2: departure date */
-		$message .= __('Dates:', 'vachr-short-term-rental-reservations') . ' ' . sprintf(__('%1$s to %2$s', 'vachr-short-term-rental-reservations'), self::safe_text($booking->date_from ?? ''), self::safe_text($booking->date_to ?? '')) . "\n";
-		$message .= __('Guests:', 'vachr-short-term-rental-reservations') . ' ' . (int) ($booking->guests ?? 1) . "\n";
-		$message .= __('Total Price:', 'vachr-short-term-rental-reservations') . ' ' . self::format_money($booking->total_price ?? 0, $booking->currency ?? '') . "\n";
+		$details_text .= __('Dates:', 'vachr-short-term-rental-reservations') . ' ' . sprintf(__('%1$s to %2$s', 'vachr-short-term-rental-reservations'), self::safe_text($booking->date_from ?? ''), self::safe_text($booking->date_to ?? '')) . "\n";
+		$details_text .= __('Guests:', 'vachr-short-term-rental-reservations') . ' ' . (int) ($booking->guests ?? 1) . "\n";
+		$details_text .= __('Total Price:', 'vachr-short-term-rental-reservations') . ' ' . self::format_money($booking->total_price ?? 0, $booking->currency ?? '') . "\n";
 		$offer_url = self::price_offer_url((int) $booking->id);
-		if ($offer_url !== '') {
-			$message .= __('Price offer link:', 'vachr-short-term-rental-reservations') . ' ' . $offer_url . "\n";
-		}
-		$summary_block = self::build_summary_block($booking);
-		if ($summary_block !== '') {
-			$message .= "\n" . $summary_block . "\n";
-		}
 		$note = self::get_booking_meta_value((int) $booking->id, 'price_offer_note');
-		if (trim($note) !== '') {
-			$message .= "\n" . __('Note:', 'vachr-short-term-rental-reservations') . "\n" . self::safe_text($note) . "\n";
-		}
-		$message .= "\n" . __('Thank you!', 'vachr-short-term-rental-reservations');
+		$blocks = [
+			'greeting' => ($guest_name !== '')
+				/* translators: %s: customer first name */
+				? sprintf(__('Hello %s,', 'vachr-short-term-rental-reservations'), $guest_name)
+				: __('Hello,', 'vachr-short-term-rental-reservations'),
+			'intro' => __('we are sending you the price offer for your stay.', 'vachr-short-term-rental-reservations'),
+			'details' => $details_text,
+			'offer_link' => $offer_url !== '' ? __('Price offer link:', 'vachr-short-term-rental-reservations') . ' ' . $offer_url : '',
+			'summary' => self::build_summary_block($booking),
+			'note' => trim($note) !== '' ? __('Note:', 'vachr-short-term-rental-reservations') . "\n" . self::safe_text($note) : '',
+			'closing' => __('Thank you!', 'vachr-short-term-rental-reservations'),
+		];
 
-		$sent = wp_mail($customer_email, $subject, $message);
+		$sent = self::send_guest_mail('price_offer', $customer_email, $subject, $blocks, $booking, ['offer_url' => $offer_url]);
 		if ($sent) {
 			self::add_booking_meta_value((int) $booking->id, 'price_offer_sent_at', current_time('mysql'));
 			self::upsert_booking_meta_value((int) $booking->id, 'price_offer_recipient', $customer_email);
@@ -1342,31 +1917,148 @@ class VSTRB_Emails {
 
 		$switched_locale = self::switch_to_booking_locale($booking);
 		$unit_title = get_the_title($unit_id);
-		$description = self::resolve_unit_content($unit_id, 'description', $locale, $booking);
-		$amenities = self::resolve_unit_content($unit_id, 'amenities', $locale, $booking);
 		// translators: %s is the apartment/unit title.
 		$subject = sprintf(__('Arrival Instructions: %s', 'vachr-short-term-rental-reservations'), $unit_title);
-		// translators: %s is the customer's name.
-		$message = sprintf(__("Hello %s,", 'vachr-short-term-rental-reservations'), self::safe_text($booking->customer_name ?? '')) . "\n\n";
-		$message .= __('Here are the arrival instructions for your stay.', 'vachr-short-term-rental-reservations') . "\n\n";
-		$message .= __('Unit:', 'vachr-short-term-rental-reservations') . ' ' . $unit_title . "\n";
+		$details_text = __('Unit:', 'vachr-short-term-rental-reservations') . ' ' . $unit_title . "\n";
 		/* translators: 1: arrival date, 2: departure date */
-		$message .= __('Dates:', 'vachr-short-term-rental-reservations') . ' ' . sprintf(__('%1$s to %2$s', 'vachr-short-term-rental-reservations'), self::safe_text($booking->date_from ?? ''), self::safe_text($booking->date_to ?? '')) . "\n\n";
-		if ($description !== '') {
-			$message .= __('Apartment Description', 'vachr-short-term-rental-reservations') . ":\n" . $description . "\n\n";
-		}
-		if ($amenities !== '') {
-			$message .= __('Amenities', 'vachr-short-term-rental-reservations') . ":\n" . $amenities . "\n\n";
-		}
-		$message .= __('Arrival Instructions', 'vachr-short-term-rental-reservations') . ":\n" . $instructions . "\n\n";
-		$message .= __('Thank you!', 'vachr-short-term-rental-reservations');
+		$details_text .= __('Dates:', 'vachr-short-term-rental-reservations') . ' ' . sprintf(__('%1$s to %2$s', 'vachr-short-term-rental-reservations'), self::safe_text($booking->date_from ?? ''), self::safe_text($booking->date_to ?? ''));
+		$blocks = [
+			// translators: %s is the customer's name.
+			'greeting' => sprintf(__("Hello %s,", 'vachr-short-term-rental-reservations'), self::safe_text($booking->customer_name ?? '')),
+			'intro' => __('Here are the arrival instructions for your stay.', 'vachr-short-term-rental-reservations'),
+			'details' => $details_text,
+			'instructions' => __('Arrival Instructions', 'vachr-short-term-rental-reservations') . ":\n" . $instructions,
+			'closing' => __('Thank you!', 'vachr-short-term-rental-reservations'),
+		];
 
-		$sent = wp_mail($recipient, $subject, $message);
+		$sent = self::send_guest_mail('arrival_instructions', $recipient, $subject, $blocks, $booking);
 		if ($sent) {
 			self::add_booking_meta_value((int) $booking->id, 'arrival_instructions_sent_at', current_time('mysql'));
 		}
 		self::restore_booking_locale($switched_locale);
 		return (bool) $sent;
+	}
+
+	public static function notify_customer_departure_instructions($booking_id) {
+		$booking = self::get_booking_cached($booking_id);
+		if (!$booking || empty($booking->customer_email) || (string) ($booking->status ?? '') !== 'confirmed') {
+			return false;
+		}
+		$recipient = self::safe_email_recipient($booking->customer_email);
+		if ($recipient === '') {
+			return false;
+		}
+		$unit_id = (int) ($booking->unit_id ?? 0);
+		if ((int) get_post_meta($unit_id, '_vstrb_departure_instructions_enabled', true) !== 1) {
+			return false;
+		}
+		$locale = self::get_booking_meta_value((int) $booking->id, 'customer_locale');
+		$instructions = self::resolve_unit_content($unit_id, 'departure_instructions', $locale, $booking);
+		if ($instructions === '') {
+			return false;
+		}
+
+		$switched_locale = self::switch_to_booking_locale($booking);
+		$unit_title = get_the_title($unit_id);
+		// translators: %s is the apartment/unit title.
+		$subject = sprintf(__('Departure Instructions: %s', 'vachr-short-term-rental-reservations'), $unit_title);
+		$details_text = __('Unit:', 'vachr-short-term-rental-reservations') . ' ' . $unit_title . "\n";
+		/* translators: 1: arrival date, 2: departure date */
+		$details_text .= __('Dates:', 'vachr-short-term-rental-reservations') . ' ' . sprintf(__('%1$s to %2$s', 'vachr-short-term-rental-reservations'), self::safe_text($booking->date_from ?? ''), self::safe_text($booking->date_to ?? ''));
+		$blocks = [
+			// translators: %s is the customer's name.
+			'greeting' => sprintf(__("Hello %s,", 'vachr-short-term-rental-reservations'), self::safe_text($booking->customer_name ?? '')),
+			'intro' => __('Here are the departure instructions for your stay.', 'vachr-short-term-rental-reservations'),
+			'details' => $details_text,
+			'instructions' => __('Departure Instructions', 'vachr-short-term-rental-reservations') . ":\n" . $instructions,
+			'closing' => __('Thank you!', 'vachr-short-term-rental-reservations'),
+		];
+
+		$sent = self::send_guest_mail('departure_instructions', $recipient, $subject, $blocks, $booking);
+		if ($sent) {
+			self::add_booking_meta_value((int) $booking->id, 'departure_instructions_sent_at', current_time('mysql'));
+		}
+		self::restore_booking_locale($switched_locale);
+		return (bool) $sent;
+	}
+
+	/**
+	 * Cancellation email. Takes the booking object (not just the id) so it can be sent
+	 * right before the booking is deleted; works for any booking status.
+	 */
+	public static function notify_customer_booking_cancelled($booking) {
+		if (!is_object($booking) || empty($booking->customer_email)) {
+			return false;
+		}
+		$recipient = self::safe_email_recipient($booking->customer_email);
+		if ($recipient === '') {
+			return false;
+		}
+		$switched_locale = self::switch_to_booking_locale($booking);
+		$unit_title = get_the_title((int) ($booking->unit_id ?? 0));
+		/* translators: %s: apartment title */
+		$subject = sprintf(__('Booking Cancelled: %s', 'vachr-short-term-rental-reservations'), $unit_title);
+		$blocks = [
+			/* translators: %s: customer name */
+			'greeting' => sprintf(__('Hello %s,', 'vachr-short-term-rental-reservations'), self::safe_text($booking->customer_name ?? '')),
+			'intro' => __('Your booking has been cancelled.', 'vachr-short-term-rental-reservations'),
+			'details' => self::build_reservation_details_block($booking, $unit_title),
+			'closing' => __('Thank you!', 'vachr-short-term-rental-reservations'),
+		];
+		$sent = self::send_guest_mail('booking_cancelled', $recipient, $subject, $blocks, $booking);
+		self::restore_booking_locale($switched_locale);
+		return (bool) $sent;
+	}
+
+	/**
+	 * Default timing of the departure instructions email: the morning of the departure day.
+	 * The Pro module changes the day and time through the `vstrb_departure_instructions_schedule` filter.
+	 */
+	public static function departure_instructions_schedule($unit_id = 0) {
+		$schedule = apply_filters('vstrb_departure_instructions_schedule', ['days_before' => 0, 'time' => '08:00'], (int) $unit_id);
+		$days = is_array($schedule) ? max(0, min(30, (int) ($schedule['days_before'] ?? 0))) : 0;
+		$time = is_array($schedule) ? (string) ($schedule['time'] ?? '08:00') : '08:00';
+		if (!preg_match('/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/', $time)) {
+			$time = '08:00';
+		}
+		return ['days_before' => $days, 'time' => $time];
+	}
+
+	public static function send_due_departure_instructions() {
+		global $wpdb;
+		$t = VSTRB_DB::tables();
+		$timezone = VSTRB_DB::site_timezone();
+		$now = new DateTimeImmutable('now', $timezone);
+		$rows = $wpdb->get_results($wpdb->prepare(
+			"SELECT b.*
+			 FROM {$t['bookings']} b
+			 LEFT JOIN {$t['booking_meta']} sent ON sent.booking_id = b.id AND sent.meta_key = 'departure_instructions_sent_at'
+			 WHERE b.status = 'confirmed'
+			   AND b.customer_email IS NOT NULL
+			   AND b.customer_email <> ''
+			   AND b.date_to >= %s
+			   AND b.date_from <= %s
+			   AND sent.id IS NULL
+			 ORDER BY b.date_to ASC
+			 LIMIT 200",
+			$now->format('Y-m-d'),
+			$now->format('Y-m-d')
+		));
+		foreach ((array) $rows as $booking) {
+			$unit_id = (int) ($booking->unit_id ?? 0);
+			if ((int) get_post_meta($unit_id, '_vstrb_departure_instructions_enabled', true) !== 1) {
+				continue;
+			}
+			$schedule = self::departure_instructions_schedule($unit_id);
+			$send_at = DateTimeImmutable::createFromFormat('Y-m-d H:i', (string) $booking->date_to . ' ' . $schedule['time'], $timezone);
+			if (!$send_at) {
+				continue;
+			}
+			$send_at = $send_at->modify('-' . $schedule['days_before'] . ' days');
+			if ($send_at <= $now) {
+				self::notify_customer_departure_instructions((int) $booking->id);
+			}
+		}
 	}
 
 	public static function send_due_arrival_instructions() {
@@ -1404,40 +2096,224 @@ class VSTRB_Emails {
 		global $wpdb;
 		$t = VSTRB_DB::tables();
 		$rules = VSTRB_Staff_Access::get_rules();
-		if (empty($rules)) {
-			return;
-		}
 		$today = current_time('Y-m-d');
-		$departure_until = gmdate('Y-m-d', strtotime($today . ' +' . self::staff_max_days_before($rules, 'departure') . ' days'));
-		$status_where = self::staff_booking_status_where();
-		$rows = $wpdb->get_results($wpdb->prepare(
-			"SELECT b.*
-			 FROM {$t['bookings']} b
-			 WHERE {$status_where}
-			   AND b.date_to BETWEEN %s AND %s
-			 ORDER BY b.date_to ASC, b.id ASC
-			 LIMIT 200",
-			$today,
-			$departure_until
-		));
-		foreach ((array) $rows as $booking) {
-			self::notify_staff_departure($booking, $today);
+		if (!empty($rules)) {
+			$departure_until = gmdate('Y-m-d', strtotime($today . ' +' . self::staff_max_days_before($rules, 'departure') . ' days'));
+			$status_where = self::staff_booking_status_where();
+			$rows = $wpdb->get_results($wpdb->prepare(
+				"SELECT b.*
+				 FROM {$t['bookings']} b
+				 WHERE {$status_where}
+				   AND b.date_to BETWEEN %s AND %s
+				 ORDER BY b.date_to ASC, b.id ASC
+				 LIMIT 200",
+				$today,
+				$departure_until
+			));
+			foreach ((array) $rows as $booking) {
+				self::notify_staff_departure($booking, $today);
+			}
+
+			$arrival_until = gmdate('Y-m-d', strtotime($today . ' +' . self::staff_max_days_before($rules, 'arrival') . ' days'));
+			$rows = $wpdb->get_results($wpdb->prepare(
+				"SELECT b.*
+				 FROM {$t['bookings']} b
+				 WHERE {$status_where}
+				   AND b.date_from BETWEEN %s AND %s
+				 ORDER BY b.date_from ASC, b.id ASC
+				 LIMIT 200",
+				$today,
+				$arrival_until
+			));
+			foreach ((array) $rows as $booking) {
+				self::notify_staff_arrival($booking, $today);
+			}
+		}
+		self::send_due_unpaid_payment_notifications();
+	}
+
+	private static function booking_days_until_arrival($booking, DateTimeImmutable $today) {
+		$arrival = substr((string) ($booking->date_from ?? ''), 0, 10);
+		if (!preg_match('/^\\d{4}-\\d{2}-\\d{2}$/', $arrival)) {
+			return -1;
+		}
+		$timezone = VSTRB_DB::site_timezone();
+		$arrival_date = DateTimeImmutable::createFromFormat('!Y-m-d', $arrival, $timezone);
+		if (!$arrival_date || $arrival_date < $today) {
+			return -1;
+		}
+		return (int) $today->diff($arrival_date)->days;
+	}
+
+	private static function booking_unpaid_reminder_method($booking) {
+		$details = self::get_booking_details_cached((int) ($booking->id ?? 0));
+		$meta_map = self::booking_meta_map($details['meta'] ?? []);
+		$method = sanitize_key((string) ($meta_map['payment_method'] ?? ''));
+		return $method === '' ? 'manual' : $method;
+	}
+
+	private static function notify_staff_unpaid_payment($booking, $rule, $days) {
+		$email = self::safe_email_recipient($rule['email'] ?? '');
+		if ($email === '' || self::get_booking_meta_value((int) $booking->id, 'payment_status') === 'paid') {
+			return false;
+		}
+		$meta_key = self::unpaid_reminder_sent_key('staff', $days, $email);
+		if (self::get_booking_meta_value((int) $booking->id, $meta_key) !== '') {
+			return false;
+		}
+		$switched_locale = self::maybe_switch_staff_locale($rule);
+		[$subject, $message] = self::build_staff_booking_notification($booking, $rule, 'unpaid_payment');
+		$sent = wp_mail($email, $subject, $message);
+		if ($sent) {
+			self::add_booking_meta_value((int) $booking->id, $meta_key, current_time('mysql'));
+		}
+		self::maybe_restore_staff_locale($switched_locale);
+		return (bool) $sent;
+	}
+
+	private static function notify_customer_unpaid_payment($booking, $days) {
+		$customer_email = self::safe_email_recipient($booking->customer_email ?? '');
+		if ($customer_email === '' || self::get_booking_meta_value((int) $booking->id, 'payment_status') === 'paid') {
+			return false;
+		}
+		$meta_key = self::unpaid_reminder_sent_key('guest', $days, $customer_email);
+		if (self::get_booking_meta_value((int) $booking->id, $meta_key) !== '') {
+			return false;
 		}
 
-		$arrival_until = gmdate('Y-m-d', strtotime($today . ' +' . self::staff_max_days_before($rules, 'arrival') . ' days'));
-		$rows = $wpdb->get_results($wpdb->prepare(
-			"SELECT b.*
-			 FROM {$t['bookings']} b
-			 WHERE {$status_where}
-			   AND b.date_from BETWEEN %s AND %s
-			 ORDER BY b.date_from ASC, b.id ASC
-			 LIMIT 200",
-			$today,
-			$arrival_until
-		));
-		foreach ((array) $rows as $booking) {
-			self::notify_staff_arrival($booking, $today);
+		$details = self::get_booking_details_cached((int) $booking->id);
+		$meta_map = self::booking_meta_map($details['meta'] ?? []);
+		$payment_method = self::safe_text($meta_map['payment_method'] ?? '');
+		$payment_status = self::get_booking_meta_value((int) $booking->id, 'payment_status');
+		if ($payment_method === 'card') {
+			if ($payment_status === 'partially_paid' && self::get_booking_meta_value((int) $booking->id, 'payment_balance_collection_status') === 'processing_gateway') return false;
+			$link_result = VSTRB_Payment_Service::create_payment_link((int) $booking->id, new VSTRB_Actor_Context('system:guest-payment-reminder', ['payments.link'], [(int) $booking->unit_id]));
+			$fresh_payment_url = $link_result->is_success() ? $link_result->get_data()['url'] : '';
+			if ($fresh_payment_url !== '') $meta_map['payment_gateway_url'] = $fresh_payment_url;
+			$meta_map['payment_amount_due'] = self::get_booking_meta_value((int) $booking->id, 'payment_amount_due', $meta_map['payment_amount_due'] ?? '');
 		}
+
+		$switched_locale = self::switch_to_booking_locale($booking);
+		$unit_title = get_the_title((int) $booking->unit_id);
+		/* translators: %s: apartment title */
+		$subject = sprintf(__('Unpaid Reservation Payment Reminder: %s', 'vachr-short-term-rental-reservations'), $unit_title);
+		$guest_name = trim((string) ($booking->customer_name ?? ''));
+		$greeting = $guest_name !== ''
+			/* translators: %s: customer first name */
+			? sprintf(__('Hello %s,', 'vachr-short-term-rental-reservations'), $guest_name)
+			: __('Hello,', 'vachr-short-term-rental-reservations');
+		$intro = sprintf(
+			/* translators: 1: reservation ID, 2: arrival date */
+			__('An amount remains unpaid for reservation #%1$d. Your stay begins on %2$s.', 'vachr-short-term-rental-reservations'),
+			(int) $booking->id,
+			self::safe_text($booking->date_from ?? '')
+		);
+		$detail_block = __('Details:', 'vachr-short-term-rental-reservations') . "\n";
+		$detail_block .= __('Unit:', 'vachr-short-term-rental-reservations') . ' ' . $unit_title . "\n";
+		/* translators: 1: arrival date, 2: departure date */
+		$detail_block .= __('Dates:', 'vachr-short-term-rental-reservations') . ' ' . sprintf(__('%1$s to %2$s', 'vachr-short-term-rental-reservations'), self::safe_text($booking->date_from ?? ''), self::safe_text($booking->date_to ?? '')) . "\n";
+		$amount = self::safe_text($meta_map['payment_amount_due'] ?? '');
+		$currency = self::safe_text($meta_map['payment_currency'] ?? ($booking->currency ?? ''));
+		if ($amount !== '') {
+			$detail_block .= __('Amount to pay:', 'vachr-short-term-rental-reservations') . ' ' . $amount . ($currency !== '' ? ' ' . $currency : '') . "\n";
+		}
+		$payment_reference = self::safe_text($meta_map['payment_reference'] ?? '');
+		if ($payment_reference !== '') {
+			$detail_block .= __('Payment reference:', 'vachr-short-term-rental-reservations') . ' ' . $payment_reference . "\n";
+		}
+		$payment_block = self::build_payment_instructions_block($booking, $meta_map);
+		if ($payment_block === '') $payment_block = __('Please contact us for payment instructions or to arrange payment.', 'vachr-short-term-rental-reservations');
+		if ($payment_method === 'card' && !empty($meta_map['payment_gateway_url'])) {
+			$payment_block .= "\n" . __('If the payment link has expired, contact us for a new one.', 'vachr-short-term-rental-reservations');
+		}
+		$portal_url = VSTRB_Guest_Portal::url_for_booking($booking);
+		$portal_block = $portal_url !== ''
+			? __('View your reservation and payment details:', 'vachr-short-term-rental-reservations') . "\n" . $portal_url
+			: '';
+		$sent = self::send_guest_mail('unpaid_payment', $customer_email, $subject, [
+			'greeting' => $greeting,
+			'intro' => $intro . "\n\n" . __('If you have already paid, please disregard this reminder.', 'vachr-short-term-rental-reservations'),
+			'details' => rtrim($detail_block),
+			'payment' => $payment_block,
+			'portal' => $portal_block,
+			'closing' => __('Thank you!', 'vachr-short-term-rental-reservations'),
+		], $booking, [
+			'portal_url' => $portal_url,
+			'payment_amount_due' => trim($amount . ($currency !== '' ? ' ' . $currency : '')),
+			'payment_reference' => $payment_reference,
+			'payment_url' => self::safe_text($meta_map['payment_gateway_url'] ?? ''),
+		]);
+		if ($sent) {
+			self::add_booking_meta_value((int) $booking->id, $meta_key, current_time('mysql'));
+		}
+		self::restore_booking_locale($switched_locale);
+		return (bool) $sent;
+	}
+
+	public static function send_due_unpaid_payment_notifications() {
+		global $wpdb;
+		$rules = array_values(array_filter(VSTRB_Staff_Access::get_rules(), static function($rule) {
+			return VSTRB_Staff_Access::wants_event($rule, 'unpaid_payment');
+		}));
+		$staff_days = array_map(static function($rule) {
+			return VSTRB_Staff_Access::days_before($rule);
+		}, $rules);
+		$guest_days = self::configured_guest_reminder_days();
+		$reminder_methods = self::unpaid_reminder_methods();
+		$enabled_days = array_merge($staff_days, $guest_days);
+		if (!$enabled_days || !$reminder_methods) {
+			return;
+		}
+
+		$t = VSTRB_DB::tables();
+		$bookings_table = self::safe_table_name($t['bookings'] ?? '');
+		$booking_meta_table = self::safe_table_name($t['booking_meta'] ?? '');
+		if ($bookings_table === '' || $booking_meta_table === '') {
+			return;
+		}
+		$timezone = VSTRB_DB::site_timezone();
+		$today = new DateTimeImmutable(current_time('Y-m-d'), $timezone);
+		$widest_lead_time = max($enabled_days);
+		$cutoff = $today->modify('+' . $widest_lead_time . ' days')->format('Y-m-d');
+		$offset = 0;
+		$batch_size = 200;
+		do {
+			$bookings = $wpdb->get_results($wpdb->prepare(
+				"SELECT b.*
+				 FROM {$bookings_table} b
+				 LEFT JOIN {$booking_meta_table} status_meta
+				   ON status_meta.id = (SELECT MAX(m.id) FROM {$booking_meta_table} m WHERE m.booking_id = b.id AND m.meta_key = 'payment_status')
+				 WHERE b.status IN ('pending', 'confirmed')
+				   AND b.source = 'direct'
+				   AND b.date_from BETWEEN %s AND %s
+				   AND COALESCE(status_meta.meta_value, '') <> 'paid'
+				 ORDER BY b.date_from ASC, b.id ASC
+				 LIMIT {$batch_size} OFFSET %d",
+				$today->format('Y-m-d'),
+				$cutoff,
+				$offset
+			));
+			foreach ((array) $bookings as $booking) {
+				if (!in_array(self::booking_unpaid_reminder_method($booking), $reminder_methods, true)) {
+					continue;
+				}
+				$days_until_arrival = self::booking_days_until_arrival($booking, $today);
+				if ($days_until_arrival < 0) {
+					continue;
+				}
+				foreach ($rules as $rule) {
+					$reminder_day = VSTRB_Staff_Access::days_before($rule);
+					if ($days_until_arrival <= $reminder_day) {
+						self::notify_staff_unpaid_payment($booking, $rule, $reminder_day);
+					}
+				}
+				$guest_reminder_day = $guest_days ? self::due_reminder_day($guest_days, $days_until_arrival) : 0;
+				if ($guest_reminder_day > 0) {
+					self::notify_customer_unpaid_payment($booking, $guest_reminder_day);
+				}
+			}
+			$offset += count((array) $bookings);
+		} while (count((array) $bookings) === $batch_size);
 	}
 	private static function get_registrations_by_ids(array $ids) {
 		global $wpdb;
@@ -1492,12 +2368,14 @@ class VSTRB_Emails {
 		wp_mail($admin_mail, $subject, $message);
 	}
 
-	public static function notify_guest_registration_group_received($unit_id, array $ids, $date_from, $date_to, $email) {
+	public static function notify_guest_registration_group_received($unit_id, array $ids, $date_from, $date_to, $email, $booking_id = 0) {
 		$email = self::safe_email_recipient($email);
 		if (!$email) return;
 		$regs       = self::get_registrations_by_ids($ids);
-		$unit_title = get_the_title($unit_id);
 		$count      = count($regs);
+		$booking    = (int) $booking_id > 0 ? self::get_booking_cached((int) $booking_id) : null;
+		$switched_locale = $booking ? self::switch_to_booking_locale($booking) : false;
+		$unit_title = get_the_title($unit_id);
 
 		/* translators: %s: apartment title */
 		$subject = sprintf(__('Registration Received: %s', 'vachr-short-term-rental-reservations'), $unit_title);
@@ -1513,8 +2391,14 @@ class VSTRB_Emails {
 			$message .= sprintf(__('Guest %d', 'vachr-short-term-rental-reservations'), $i + 1) . ': ' . $reg->first_name . ' ' . $reg->last_name . "\n";
 		}
 
+		$guest_portal_url = (int) $booking_id > 0 ? VSTRB_Guest_Portal::url_for_booking((int) $booking_id) : '';
+		if ($guest_portal_url !== '') {
+			$message .= "\n" . __('View your reservation and arrival information:', 'vachr-short-term-rental-reservations') . "\n" . $guest_portal_url . "\n";
+		}
+
 		$message .= "\n" . __('Thank you!', 'vachr-short-term-rental-reservations');
 		wp_mail($email, $subject, $message);
+		self::restore_booking_locale($switched_locale);
 	}
 
 	public static function notify_admin_guest_registration($reg_id) {
@@ -1571,6 +2455,8 @@ class VSTRB_Emails {
 		$recipient = self::safe_email_recipient($reg->email);
 		if ($recipient === '') return;
 
+		$booking = !empty($reg->booking_id) ? self::get_booking_cached((int) $reg->booking_id) : null;
+		$switched_locale = $booking ? self::switch_to_booking_locale($booking) : false;
 		$unit_title = get_the_title($reg->unit_id);
 		/* translators: %s: apartment title */
 		$subject = sprintf(__('Registration Received: %s', 'vachr-short-term-rental-reservations'), $unit_title);
@@ -1585,10 +2471,19 @@ class VSTRB_Emails {
 		$message .= "\n" . __("Thank you!", 'vachr-short-term-rental-reservations');
 
 		wp_mail($recipient, $subject, $message);
+		self::restore_booking_locale($switched_locale);
 	}
 	// phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
 }
 
 add_action('vstrb_arrival_instructions_cron', ['VSTRB_Emails', 'send_due_arrival_instructions']);
+add_action('vstrb_departure_instructions_cron', ['VSTRB_Emails', 'send_due_departure_instructions']);
 add_action('vstrb_staff_departure_notifications_cron', ['VSTRB_Emails', 'send_due_staff_departure_notifications']);
 add_action('template_redirect', ['VSTRB_Emails', 'maybe_render_price_offer_page']);
+add_filter('wp_mail_from', ['VSTRB_Emails', 'mail_from']);
+// Force UTF-8 and a 7-bit-safe transfer encoding so relays that strip the 8th bit cannot turn "ä" into "?".
+add_filter('wp_mail_charset', static function() { return 'UTF-8'; });
+add_action('phpmailer_init', static function($phpmailer) {
+	$phpmailer->CharSet = 'UTF-8';
+	$phpmailer->Encoding = 'quoted-printable';
+});

@@ -1,0 +1,388 @@
+openapi: 3.0.3
+info:
+  title: Vachr Reservations application API
+  version: 1.0.0
+  description: |
+    Authenticated API over the shared booking, offer, payment and invoice services.
+    Authentication: WordPress Application Passwords (HTTP Basic) over HTTPS.
+    Permissions and apartments are configured per user (Users > Profile > Reservation API access).
+    Behavior notes (retries, audit, errors): application-api.md, "Authenticated API (phase 4)".
+servers:
+  - url: https://example.com/wp-json/vstrb/v1/api
+security:
+  - applicationPassword: []
+paths:
+  /me:
+    get:
+      operationId: getIdentity
+      summary: Caller identity, granted permissions and apartments
+      responses:
+        '200': {$ref: '#/components/responses/Identity'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+  /units:
+    get:
+      operationId: listUnits
+      summary: Apartments the caller may access
+      responses:
+        '200': {$ref: '#/components/responses/Ok'}
+        '401': {$ref: '#/components/responses/Error'}
+  /bookings:
+    get:
+      operationId: listBookings
+      summary: List reservations (bookings.read)
+      parameters:
+        - {name: unit_id, in: query, schema: {type: integer}}
+        - {name: status, in: query, schema: {type: string}}
+        - {name: source, in: query, schema: {type: string}}
+        - {name: date_from, in: query, description: Departure on/after this date, schema: {type: string, format: date}}
+        - {name: date_to, in: query, description: Departure on/before this date, schema: {type: string, format: date}}
+        - {name: guest, in: query, description: Name, surname or email, schema: {type: string}}
+        - {name: booking_id, in: query, description: Internal or channel booking ID, schema: {type: string}}
+        - {name: orderby, in: query, schema: {type: string, enum: [id, status, source, unit_title, date_from, date_to, customer_name, created_at]}}
+        - {name: order, in: query, schema: {type: string, enum: [ASC, DESC]}}
+        - {name: page, in: query, schema: {type: integer, minimum: 1}}
+        - {name: per_page, in: query, schema: {type: integer, minimum: 1, maximum: 200}}
+      responses:
+        '200': {$ref: '#/components/responses/Ok'}
+        '403': {$ref: '#/components/responses/Error'}
+    post:
+      operationId: createBooking
+      summary: Create a reservation (bookings.create; confirm_now needs bookings.confirm)
+      parameters: [{$ref: '#/components/parameters/IdempotencyKeyRequired'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/BookingCreate'}
+      responses:
+        '201': {$ref: '#/components/responses/Ok'}
+        '400': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+        '422': {$ref: '#/components/responses/Error'}
+  /bookings/{id}:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    get:
+      operationId: getBooking
+      summary: Reservation detail with price breakdown, payments and invoices (bookings.read)
+      responses:
+        '200': {$ref: '#/components/responses/Ok'}
+        '403': {$ref: '#/components/responses/Error'}
+    patch:
+      operationId: updateBooking
+      summary: Partially edit a reservation (bookings.update; total_price needs bookings.price_override)
+      parameters: [{$ref: '#/components/parameters/IdempotencyKey'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/BookingUpdate'}
+      responses:
+        '200': {$ref: '#/components/responses/Ok'}
+        '400': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+  /bookings/{id}/confirm:
+    post:
+      operationId: confirmBooking
+      summary: Confirm a reservation (bookings.confirm)
+      parameters: [{$ref: '#/components/parameters/Id'}, {$ref: '#/components/parameters/IdempotencyKey'}]
+      responses:
+        '200': {$ref: '#/components/responses/Ok'}
+        '403': {$ref: '#/components/responses/Error'}
+  /bookings/{id}/cancel:
+    post:
+      operationId: cancelBooking
+      summary: Cancel a reservation, release its nights, and apply any configured direct-booking Stripe refund (bookings.cancel)
+      parameters: [{$ref: '#/components/parameters/Id'}, {$ref: '#/components/parameters/IdempotencyKey'}]
+      responses:
+        '200': {$ref: '#/components/responses/Ok'}
+        '403': {$ref: '#/components/responses/Error'}
+  /bookings/{id}/offer:
+    put:
+      operationId: updatePriceOffer
+      summary: Generate or update the saved price offer (offers.update)
+      parameters: [{$ref: '#/components/parameters/Id'}, {$ref: '#/components/parameters/IdempotencyKey'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PriceOffer'}
+      responses:
+        '200': {$ref: '#/components/responses/Ok'}
+        '400': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+  /bookings/{id}/offer/send:
+    post:
+      operationId: sendPriceOffer
+      summary: Email the saved price offer (offers.send)
+      parameters: [{$ref: '#/components/parameters/Id'}, {$ref: '#/components/parameters/IdempotencyKeyRequired'}]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                recipient: {type: string, format: email, description: Defaults to the saved offer recipient, then the guest email}
+      responses:
+        '200': {$ref: '#/components/responses/Ok'}
+        '400': {$ref: '#/components/responses/Error'}
+        '502': {$ref: '#/components/responses/Error'}
+  /bookings/{id}/payments:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    get:
+      operationId: getPaymentSummary
+      summary: Totals, received money, balance and receipts (payments.read)
+      responses:
+        '200': {$ref: '#/components/responses/Ok'}
+        '403': {$ref: '#/components/responses/Error'}
+    post:
+      operationId: recordPayment
+      summary: Record a full or partial receipt (payments.record)
+      description: The body idempotency_key defaults to a value derived from the Idempotency-Key header.
+      parameters: [{$ref: '#/components/parameters/IdempotencyKeyRequired'}]
+      requestBody:
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PaymentRecord'}
+      responses:
+        '200': {$ref: '#/components/responses/Ok'}
+        '400': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+  /bookings/{id}/payment-link:
+    post:
+      operationId: createPaymentLink
+      summary: Create or reuse a card checkout for the amount due (payments.link)
+      parameters: [{$ref: '#/components/parameters/Id'}, {$ref: '#/components/parameters/IdempotencyKeyRequired'}]
+      responses:
+        '200': {$ref: '#/components/responses/Ok'}
+        '403': {$ref: '#/components/responses/Error'}
+  /bookings/{id}/invoice:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    get:
+      operationId: getInvoice
+      summary: Latest invoice with billing data (invoices.read)
+      responses:
+        '200': {$ref: '#/components/responses/Ok'}
+        '403': {$ref: '#/components/responses/Error'}
+    post:
+      operationId: generateInvoice
+      summary: Create or refresh the invoice from the saved price (invoices.issue)
+      parameters: [{$ref: '#/components/parameters/IdempotencyKeyRequired'}]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                currency: {type: string, minLength: 3, maxLength: 3}
+                language: {type: string}
+      responses:
+        '200': {$ref: '#/components/responses/Ok'}
+        '403': {$ref: '#/components/responses/Error'}
+  /invoices/{id}:
+    patch:
+      operationId: updateInvoice
+      summary: Edit invoice and billing fields (invoices.update; amount/currency need invoices.price_override; status paid needs payments.record)
+      parameters: [{$ref: '#/components/parameters/Id'}, {$ref: '#/components/parameters/IdempotencyKey'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/InvoiceUpdate'}
+      responses:
+        '200': {$ref: '#/components/responses/Ok'}
+        '400': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+components:
+  securitySchemes:
+    applicationPassword:
+      type: http
+      scheme: basic
+      description: WordPress username and Application Password. HTTPS only.
+  parameters:
+    Id:
+      name: id
+      in: path
+      required: true
+      description: Internal numeric ID (reservation, or invoice for /invoices/{id})
+      schema: {type: integer, minimum: 1}
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: false
+      schema: {type: string, pattern: '^[A-Za-z0-9._:-]{8,128}$'}
+    IdempotencyKeyRequired:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Unique per logical operation and credential. Repeating the identical request replays the stored response (header Idempotent-Replayed) without repeating side effects.
+      schema: {type: string, pattern: '^[A-Za-z0-9._:-]{8,128}$'}
+  responses:
+    Ok:
+      description: Success
+      headers:
+        X-Request-Id: {schema: {type: string}}
+        Idempotent-Replayed: {schema: {type: string, enum: ['true']}, description: Present when the stored response was replayed}
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [data, meta]
+            properties:
+              data: {type: object, description: Service result; fields are listed in application-api.md}
+              meta: {$ref: '#/components/schemas/Meta'}
+    Identity:
+      description: Caller identity
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              data:
+                type: object
+                properties:
+                  user_id: {type: integer}
+                  actor_id: {type: string}
+                  permissions: {type: array, items: {type: string}}
+                  all_units: {type: boolean}
+                  units:
+                    type: array
+                    items: {type: object, properties: {id: {type: integer}, title: {type: string}}}
+              meta: {$ref: '#/components/schemas/Meta'}
+    Error:
+      description: Error in the common format
+      headers:
+        X-Request-Id: {schema: {type: string}}
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Error'}
+  schemas:
+    Meta:
+      type: object
+      properties:
+        request_id: {type: string, description: Matches X-Request-Id and the audit log}
+        replayed: {type: boolean}
+    Error:
+      type: object
+      required: [error, meta]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              description: Service error code or API code such as authentication_required, application_password_required, api_access_not_configured, forbidden, invalid_json, idempotency_key_required, invalid_idempotency_key, idempotency_key_reused, request_in_progress, request_outcome_unknown, date_conflict, invalid_fields, not_found, internal_error
+            message: {type: string}
+            details: {type: object, description: 'Optional, for example limit or field'}
+        meta: {$ref: '#/components/schemas/Meta'}
+    BookingCreate:
+      type: object
+      required: [unit_id, date_from, date_to, name, lastname, email, phone]
+      properties:
+        unit_id: {type: integer}
+        date_from: {type: string, format: date}
+        date_to: {type: string, format: date}
+        adults: {type: integer, minimum: 1}
+        children: {type: integer, minimum: 0}
+        child_ages: {type: array, items: {type: integer}}
+        disabled_guests: {type: integer, minimum: 0}
+        currency: {type: string, minLength: 3, maxLength: 3, example: EUR}
+        name: {type: string}
+        lastname: {type: string}
+        email: {type: string, format: email}
+        phone: {type: string}
+        country: {type: string, description: ISO 3166-1 alpha-2}
+        gender: {type: string}
+        locale: {type: string}
+        note: {type: string}
+        services: {type: array, items: {type: object}, description: Selected additional services}
+        discount_code: {type: string}
+        payment_method: {type: string, enum: [manual, cash, bank_transfer, stripe, mollie]}
+        auto_charge_balance_consent: {type: boolean}
+        confirm_now: {type: boolean, description: Needs bookings.confirm}
+        custom_fields: {type: object, description: Unit contact fields and consents, for example terms_and_conditions}
+        billing:
+          type: object
+          properties:
+            enabled: {type: boolean}
+            name: {type: string}
+            company_id: {type: string}
+            vat_id: {type: string}
+            street: {type: string}
+            city: {type: string}
+            zip: {type: string}
+            country: {type: string}
+        return_url: {type: string, format: uri, description: Payment return URL; invalid values fall back to the site home}
+      description: Prices are always recalculated on the server; submitted totals are ignored.
+    BookingUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        unit_id: {type: integer}
+        status: {type: string}
+        source: {type: string}
+        date_from: {type: string, format: date}
+        date_to: {type: string, format: date}
+        guests: {type: integer}
+        adults: {type: integer}
+        children: {type: integer}
+        child_ages: {type: array, items: {type: integer}}
+        disabled_guests: {type: integer, minimum: 0}
+        customer_name: {type: string}
+        customer_lastname: {type: string}
+        customer_gender: {type: string}
+        customer_country: {type: string}
+        customer_email: {type: string, format: email}
+        customer_phone: {type: string}
+        note: {type: string}
+        total_price: {type: number, description: Explicit override; needs bookings.price_override}
+        currency: {type: string}
+        external_booking_id: {type: string}
+        services: {type: array, items: {type: object}}
+    PriceOffer:
+      type: object
+      additionalProperties: false
+      properties:
+        currency: {type: string}
+        guests: {type: integer}
+        services: {type: array, items: {type: object}}
+        discount_type: {type: string, enum: [none, percent, amount]}
+        discount_value: {type: number}
+        note: {type: string}
+        recipient: {type: string, format: email}
+        include_payment_details: {type: boolean}
+        invoice_language: {type: string}
+        invoice_currency: {type: string}
+    PaymentRecord:
+      type: object
+      properties:
+        amount: {type: number, exclusiveMinimum: true, minimum: 0, description: Omitted settles the outstanding balance}
+        currency: {type: string}
+        provider: {type: string}
+        method: {type: string, enum: [manual, cash, bank_transfer, card]}
+        reference: {type: string}
+        idempotency_key: {type: string, description: Defaults to a value derived from the Idempotency-Key header}
+        gateway_session_id: {type: string}
+        gateway_details: {type: object}
+    InvoiceUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        invoice_number: {type: string}
+        invoice_language: {type: string}
+        status: {type: string}
+        total_amount: {type: number}
+        currency: {type: string}
+        paid_at: {type: string, description: 'Site-local YYYY-MM-DD HH:MM:SS'}
+        billing_enabled: {type: boolean}
+        billing_name: {type: string}
+        billing_company_id: {type: string}
+        billing_vat_id: {type: string}
+        billing_street: {type: string}
+        billing_city: {type: string}
+        billing_zip: {type: string}
+        billing_country: {type: string}

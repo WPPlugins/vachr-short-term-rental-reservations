@@ -1,0 +1,20 @@
+.vstrb-aichat{margin:24px 0;max-width:760px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;overflow:hidden}
+.vstrb-aichat__toggle{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;padding:14px 18px;border:0;background:#f8fafc;cursor:pointer;font:inherit;font-weight:600;text-align:left}
+.vstrb-aichat__toggle span{font-weight:400;font-size:.9em;color:#0f766e}
+.vstrb-aichat__panel{padding:14px 18px 18px}
+.vstrb-aichat__note{margin:0 0 12px;font-size:.8em;color:#64748b}
+.vstrb-aichat__log{max-height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.vstrb-aichat__msg{max-width:88%;padding:8px 12px;border-radius:10px;background:#f1f5f9;word-wrap:break-word}
+.vstrb-aichat__msg--v{align-self:flex-end;background:#dbeafe}
+.vstrb-aichat__msg--pending{opacity:.6}
+.vstrb-aichat__meta{font-size:.75em;opacity:.65;margin-bottom:2px}
+.vstrb-aichat__body{white-space:pre-wrap}
+.vstrb-aichat__form{display:flex;gap:8px}
+.vstrb-aichat__form input{flex:1;min-width:0;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+.vstrb-aichat__form button{padding:9px 18px;border:0;border-radius:8px;background:#0f766e;color:#fff;cursor:pointer;font:inherit}
+.vstrb-aichat__form button:disabled{opacity:.6;cursor:wait}
+.vstrb-aichat__label{position:absolute;left:-9999px}
+.vstrb-aichat__email{white-space:normal}
+.vstrb-aichat__email input{display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:9px 12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+.vstrb-aichat__email button{padding:9px 18px;border:0;border-radius:8px;background:#0f766e;color:#fff;cursor:pointer;font:inherit}
+.vstrb-aichat__email button:disabled{opacity:.6;cursor:wait}

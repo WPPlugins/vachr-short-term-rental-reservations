@@ -13,6 +13,481 @@
     flex-wrap: wrap;
 }
 
+/* Booking form layout is controlled by the shortcode's layout/order attributes. */
+.vstrb-booking {
+    --vstrb-form-gap: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--vstrb-form-gap);
+}
+
+.vstrb-booking > .vstrb-form-section {
+    min-width: 0;
+    order: var(--vstrb-section-order, 99);
+}
+
+.vstrb-booking .vstrb-section-calendar { --vstrb-section-order: var(--vstrb-order-calendar); }
+.vstrb-booking .vstrb-section-guests { --vstrb-section-order: var(--vstrb-order-guests); }
+.vstrb-booking .vstrb-section-services { --vstrb-section-order: var(--vstrb-order-services); }
+.vstrb-booking .vstrb-section-pricing { --vstrb-section-order: var(--vstrb-order-pricing); }
+.vstrb-booking .vstrb-section-contact { --vstrb-section-order: var(--vstrb-order-contact); }
+.vstrb-booking .vstrb-section-consents { --vstrb-section-order: var(--vstrb-order-consents); }
+.vstrb-booking .vstrb-section-payment { --vstrb-section-order: var(--vstrb-order-payment); }
+.vstrb-booking .vstrb-section-security { --vstrb-section-order: var(--vstrb-order-security); }
+.vstrb-booking .vstrb-section-submit { --vstrb-section-order: var(--vstrb-order-submit); }
+
+.vstrb-booking .vstrb-section-contact > .vstrb-row,
+.vstrb-booking .vstrb-section-payment > .vstrb-row,
+.vstrb-booking .vstrb-section-security > .vstrb-row,
+.vstrb-booking .vstrb-section-submit > .vstrb-row {
+    margin: 0 0 var(--vstrb-form-gap);
+}
+
+.vstrb-booking .vstrb-section-contact > .vstrb-row:not(.vstrb-row-half) {
+    display: grid;
+    grid-template-columns: minmax(110px, 0.3fr) minmax(0, 1fr);
+    align-items: center;
+    width: auto;
+    max-width: none;
+    flex-basis: auto;
+}
+
+.vstrb-booking .vstrb-section-contact > .vstrb-row:not(.vstrb-row-half) > label {
+    margin: 0;
+}
+
+.vstrb-booking .vstrb-section-contact > .vstrb-row:last-child,
+.vstrb-booking .vstrb-section-submit > .vstrb-row:last-child {
+    margin-bottom: 0;
+}
+
+.vstrb-booking .vstrb-section-contact {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    row-gap: var(--vstrb-form-gap);
+}
+
+.vstrb-booking .vstrb-section-contact > .vstrb-contact-field-name { display: contents; }
+.vstrb-booking .vstrb-section-contact > .vstrb-contact-field-name > .vstrb-contact-field-first-name { grid-column: 1; order: var(--vstrb-field-order-first_name, 0); }
+.vstrb-booking .vstrb-section-contact > .vstrb-contact-field-name > .vstrb-contact-field-last-name { grid-column: 2; order: var(--vstrb-field-order-last_name, 1); }
+.vstrb-booking .vstrb-section-contact > .vstrb-contact-field-gender { order: var(--vstrb-field-order-gender, 2); }
+.vstrb-booking .vstrb-section-contact > .vstrb-contact-field-country { order: var(--vstrb-field-order-country, 3); }
+.vstrb-booking .vstrb-section-contact > .vstrb-contact-field-email { order: var(--vstrb-field-order-email, 4); }
+.vstrb-booking .vstrb-section-contact > .vstrb-contact-field-phone { order: var(--vstrb-field-order-phone, 5); }
+.vstrb-booking .vstrb-section-contact > .vstrb-contact-field-custom-fields { order: var(--vstrb-field-order-custom_fields, 6); }
+.vstrb-booking .vstrb-section-contact > .vstrb-contact-field-note { order: var(--vstrb-field-order-note, 7); }
+.vstrb-booking .vstrb-section-contact > .vstrb-row:not(.vstrb-row-half),
+.vstrb-booking .vstrb-section-contact > .vstrb-custom-fields { grid-column: 1 / -1; }
+.vstrb-booking .vstrb-section-contact > .vstrb-row { margin: 0; }
+
+/* Built-in booking form designs. Each design affects only its selected form instance. */
+.vstrb-design-modern {
+    --vstrb-current-primary: #0f766e;
+    --vstrb-current-active: #0f766e;
+    --vstrb-current-border: #99f6e4;
+    --vstrb-current-radius: 10px;
+    --vstrb-current-free: #f0fdfa;
+    --vstrb-current-occupied: #fee2e2;
+}
+.vstrb.vstrb-design-modern,
+.vstrb.vstrb-design-modern .vstrb { font-family: Inter, ui-sans-serif, system-ui, sans-serif !important; }
+.vstrb-design-modern .vstrb-calendar { background: #f8fffe !important; border-color: #99f6e4 !important; }
+.vstrb-design-modern .vstrb-cal-day.free { background: #f0fdfa !important; }
+.vstrb-design-modern .vstrb-cal-day.occ { background: #fee2e2 !important; }
+.vstrb-design-modern .vstrb-btn-primary { background: #0f766e !important; border-color: #0f766e !important; }
+
+.vstrb-design-compact {
+    --vstrb-current-primary: #475569;
+    --vstrb-current-active: #475569;
+    --vstrb-current-border: #cbd5e1;
+    --vstrb-current-radius: 4px;
+    --vstrb-current-free: #ffffff;
+    --vstrb-current-occupied: #e2e8f0;
+    --vstrb-form-gap: 10px;
+}
+.vstrb.vstrb-design-compact,
+.vstrb.vstrb-design-compact .vstrb { font-family: Arial, Helvetica, sans-serif !important; }
+.vstrb-design-compact .vstrb-calendar { background: #f8fafc !important; border-color: #cbd5e1 !important; border-radius: 6px !important; padding: 12px !important; }
+.vstrb-design-compact .vstrb-cal-grid { gap: 4px; }
+.vstrb-design-compact .vstrb-cal-day { border-radius: 4px !important; padding: 5px; min-height: 42px; }
+.vstrb-design-compact .vstrb-cal-day.free { background: #ffffff !important; }
+.vstrb-design-compact .vstrb-cal-day.occ { background: #e2e8f0 !important; color: #334155 !important; }
+.vstrb-design-compact .vstrb-btn-primary { background: #475569 !important; border-color: #475569 !important; border-radius: 4px !important; }
+
+.vstrb-design-dark {
+    --vstrb-current-primary: #38bdf8;
+    --vstrb-current-active: #0284c7;
+    --vstrb-current-border: #475569;
+    --vstrb-current-radius: 8px;
+    --vstrb-current-free: #1e293b;
+    --vstrb-current-occupied: #334155;
+}
+.vstrb.vstrb-design-dark { background: #0f172a !important; color: #e2e8f0 !important; border: 1px solid #334155; border-radius: 12px; padding: 18px; }
+.vstrb.vstrb-design-dark .vstrb-calendar { background: #111c30 !important; color: #e2e8f0 !important; border-color: #334155 !important; }
+.vstrb-design-dark .vstrb-cal-title,
+.vstrb-design-dark .vstrb-cal-wd,
+.vstrb-design-dark .vstrb-cal-day { color: #e2e8f0 !important; }
+.vstrb-design-dark .vstrb-cal-day.free { background: #1e293b !important; }
+.vstrb-design-dark .vstrb-cal-day.occ { background: #334155 !important; color: #cbd5e1 !important; }
+.vstrb-design-dark input,
+.vstrb-design-dark select,
+.vstrb-design-dark textarea { background-color: #1e293b !important; color: #f8fafc !important; border-color: #475569 !important; }
+.vstrb-design-dark .vstrb-btn-primary { background: #0284c7 !important; border-color: #0284c7 !important; color: #fff !important; }
+
+.vstrb-design-old_fashion {
+    --vstrb-current-primary: #8b5e34;
+    --vstrb-current-active: #8b5e34;
+    --vstrb-current-border: #d6c5a5;
+    --vstrb-current-radius: 3px;
+    --vstrb-current-free: #fffdf5;
+    --vstrb-current-occupied: #eadfca;
+}
+.vstrb.vstrb-design-old_fashion,
+.vstrb.vstrb-design-old_fashion .vstrb { font-family: Georgia, 'Times New Roman', serif !important; }
+.vstrb.vstrb-design-old_fashion { background: #f8f1e3 !important; color: #493a2b !important; border: 1px solid #d6c5a5; padding: 16px; }
+.vstrb-design-old_fashion .vstrb-calendar { background: #fffdf5 !important; border-color: #d6c5a5 !important; box-shadow: none !important; }
+.vstrb-design-old_fashion .vstrb-cal-day.free { background: #fffdf5 !important; }
+.vstrb-design-old_fashion .vstrb-cal-day.occ { background: #eadfca !important; color: #594b39 !important; }
+.vstrb-design-old_fashion .vstrb-btn-primary { background: #8b5e34 !important; border-color: #8b5e34 !important; border-radius: 3px !important; }
+
+.vstrb-design-forest {
+    --vstrb-current-primary: #166534;
+    --vstrb-current-active: #15803d;
+    --vstrb-current-border: #bbd5bd;
+    --vstrb-current-radius: 10px;
+    --vstrb-current-free: #f0f7ef;
+    --vstrb-current-occupied: #e7ece3;
+}
+.vstrb.vstrb-design-forest .vstrb-calendar { background: #f7faf5 !important; border-color: #bbd5bd !important; }
+.vstrb-design-forest .vstrb-cal-day.free { background: #f0f7ef !important; }
+.vstrb-design-forest .vstrb-cal-day.occ { background: #e7ece3 !important; color: #3f5140 !important; }
+.vstrb-design-forest .vstrb-btn-primary { background: #166534 !important; border-color: #166534 !important; }
+
+.vstrb-design-coastal {
+    --vstrb-current-primary: #0369a1;
+    --vstrb-current-active: #0284c7;
+    --vstrb-current-border: #bae6fd;
+    --vstrb-current-radius: 14px;
+    --vstrb-current-free: #f0f9ff;
+    --vstrb-current-occupied: #fef3c7;
+}
+.vstrb.vstrb-design-coastal .vstrb-calendar { background: #f8fcff !important; border-color: #bae6fd !important; }
+.vstrb-design-coastal .vstrb-cal-day.free { background: #f0f9ff !important; }
+.vstrb-design-coastal .vstrb-cal-day.occ { background: #fef3c7 !important; color: #713f12 !important; }
+.vstrb-design-coastal .vstrb-btn-primary { background: #0369a1 !important; border-color: #0369a1 !important; }
+
+.vstrb-design-rose {
+    --vstrb-current-primary: #be185d;
+    --vstrb-current-active: #be185d;
+    --vstrb-current-border: #fbcfe8;
+    --vstrb-current-radius: 12px;
+    --vstrb-current-free: #fff7fb;
+    --vstrb-current-occupied: #fce7f3;
+}
+.vstrb.vstrb-design-rose .vstrb-calendar { background: #fffafd !important; border-color: #fbcfe8 !important; }
+.vstrb-design-rose .vstrb-cal-day.free { background: #fff7fb !important; }
+.vstrb-design-rose .vstrb-cal-day.occ { background: #fce7f3 !important; color: #831843 !important; }
+.vstrb-design-rose .vstrb-btn-primary { background: #be185d !important; border-color: #be185d !important; }
+
+.vstrb-design-lavender {
+    --vstrb-current-primary: #7c3aed;
+    --vstrb-current-active: #7c3aed;
+    --vstrb-current-border: #ddd6fe;
+    --vstrb-current-radius: 12px;
+    --vstrb-current-free: #faf8ff;
+    --vstrb-current-occupied: #ede9fe;
+}
+.vstrb.vstrb-design-lavender .vstrb-calendar { background: #fcfbff !important; border-color: #ddd6fe !important; }
+.vstrb-design-lavender .vstrb-cal-day.free { background: #faf8ff !important; }
+.vstrb-design-lavender .vstrb-cal-day.occ { background: #ede9fe !important; color: #4c1d95 !important; }
+.vstrb-design-lavender .vstrb-btn-primary { background: #7c3aed !important; border-color: #7c3aed !important; }
+
+.vstrb-design-sunset {
+    --vstrb-current-primary: #c2410c;
+    --vstrb-current-active: #ea580c;
+    --vstrb-current-border: #fed7aa;
+    --vstrb-current-radius: 8px;
+    --vstrb-current-free: #fffaf2;
+    --vstrb-current-occupied: #ffedd5;
+}
+.vstrb.vstrb-design-sunset .vstrb-calendar { background: #fffaf2 !important; border-color: #fed7aa !important; }
+.vstrb-design-sunset .vstrb-cal-day.free { background: #fffaf2 !important; }
+.vstrb-design-sunset .vstrb-cal-day.occ { background: #ffedd5 !important; color: #7c2d12 !important; }
+.vstrb-design-sunset .vstrb-btn-primary { background: #c2410c !important; border-color: #c2410c !important; }
+
+.vstrb-design-monochrome {
+    --vstrb-current-primary: #27272a;
+    --vstrb-current-active: #27272a;
+    --vstrb-current-border: #d4d4d8;
+    --vstrb-current-radius: 2px;
+    --vstrb-current-free: #ffffff;
+    --vstrb-current-occupied: #e4e4e7;
+}
+.vstrb.vstrb-design-monochrome .vstrb-calendar { background: #fafafa !important; border-color: #d4d4d8 !important; box-shadow: none !important; }
+.vstrb-design-monochrome .vstrb-cal-day.free { background: #ffffff !important; }
+.vstrb-design-monochrome .vstrb-cal-day.occ { background: #e4e4e7 !important; color: #27272a !important; }
+.vstrb-design-monochrome .vstrb-btn-primary { background: #27272a !important; border-color: #27272a !important; border-radius: 2px !important; }
+
+.vstrb-design-high_contrast {
+    --vstrb-current-primary: #000000;
+    --vstrb-current-active: #000000;
+    --vstrb-current-border: #000000;
+    --vstrb-current-radius: 0px;
+    --vstrb-current-free: #ffffff;
+    --vstrb-current-occupied: #e5e7eb;
+}
+.vstrb.vstrb-design-high_contrast .vstrb-calendar { background: #ffffff !important; color: #000000 !important; border: 2px solid #000000 !important; box-shadow: none !important; }
+.vstrb-design-high_contrast .vstrb-cal-title,
+.vstrb-design-high_contrast .vstrb-cal-wd,
+.vstrb-design-high_contrast .vstrb-cal-day { color: #000000 !important; }
+.vstrb-design-high_contrast .vstrb-cal-day.free { background: #ffffff !important; border: 2px solid #000000 !important; }
+.vstrb-design-high_contrast .vstrb-cal-day.occ { background: #e5e7eb !important; color: #000000 !important; border: 2px solid #000000 !important; }
+.vstrb-design-high_contrast .vstrb-btn-primary { background: #000000 !important; border: 2px solid #000000 !important; color: #ffffff !important; }
+
+.vstrb-design-alpine {
+    --vstrb-current-primary: #0369a1;
+    --vstrb-current-active: #0369a1;
+    --vstrb-current-border: #cbd5e1;
+    --vstrb-current-radius: 7px;
+    --vstrb-current-free: #f0f9ff;
+    --vstrb-current-occupied: #e2e8f0;
+}
+.vstrb.vstrb-design-alpine .vstrb-calendar { background: #f8fafc !important; border-color: #cbd5e1 !important; }
+.vstrb-design-alpine .vstrb-cal-day.free { background: #f0f9ff !important; }
+.vstrb-design-alpine .vstrb-cal-day.occ { background: #e2e8f0 !important; color: #334155 !important; }
+.vstrb-design-alpine .vstrb-btn-primary { background: #0369a1 !important; border-color: #0369a1 !important; }
+
+.vstrb-design-terracotta {
+    --vstrb-current-primary: #9a3412;
+    --vstrb-current-active: #c2410c;
+    --vstrb-current-border: #e7c6b5;
+    --vstrb-current-radius: 5px;
+    --vstrb-current-free: #fff8f3;
+    --vstrb-current-occupied: #f3e2d8;
+}
+.vstrb.vstrb-design-terracotta .vstrb-calendar { background: #fffaf6 !important; border-color: #e7c6b5 !important; }
+.vstrb-design-terracotta .vstrb-cal-day.free { background: #fff8f3 !important; }
+.vstrb-design-terracotta .vstrb-cal-day.occ { background: #f3e2d8 !important; color: #6b2d1a !important; }
+.vstrb-design-terracotta .vstrb-btn-primary { background: #9a3412 !important; border-color: #9a3412 !important; }
+
+.vstrb-booking-layout-compact { --vstrb-form-gap: 10px; }
+.vstrb-booking-layout-compact .vstrb-selection-row { margin: 8px 0; }
+
+.vstrb-lazy-booking {
+    box-sizing: border-box;
+    min-height: clamp(700px, 90vh, 980px);
+    max-width: 100%;
+    padding: 8px 0;
+}
+
+.vstrb-lazy-booking-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.vstrb-lazy-booking-skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.vstrb-lazy-booking-skeleton i {
+    display: block;
+    border-radius: 6px;
+    background: linear-gradient(100deg, #eceff1 20%, #f7f8f9 38%, #eceff1 56%);
+    background-size: 220% 100%;
+    animation: vstrb-lazy-shimmer 1.6s ease-in-out infinite;
+}
+
+.vstrb-lazy-booking-calendar {
+    padding: 18px;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 3px 10px rgba(31, 41, 55, .05);
+}
+
+.vstrb-lazy-booking-calendar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.vstrb-lazy-booking-calendar-head i {
+    width: 72px;
+    height: 28px;
+    border-radius: 999px !important;
+}
+
+.vstrb-lazy-booking-calendar-head i:nth-child(2) {
+    width: 34%;
+    height: 20px;
+}
+
+.vstrb-lazy-booking-month {
+    width: 34%;
+    height: 16px;
+    margin: 0 auto 18px;
+}
+
+.vstrb-lazy-booking-weekdays,
+.vstrb-lazy-booking-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.vstrb-lazy-booking-weekdays {
+    margin-bottom: 10px;
+}
+
+.vstrb-lazy-booking-weekdays i {
+    height: 8px;
+    max-width: 28px;
+    margin: auto;
+}
+
+.vstrb-lazy-booking-days i {
+    height: 28px;
+    border-radius: 7px;
+}
+
+.vstrb-lazy-booking-guests,
+.vstrb-lazy-booking-services {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.vstrb-lazy-booking-guests i {
+    height: 58px;
+}
+
+.vstrb-lazy-booking-services i {
+    height: 24px;
+}
+
+.vstrb-lazy-booking-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.vstrb-lazy-booking-fields i {
+    height: 46px;
+}
+
+.vstrb-lazy-booking-fields i:nth-child(5),
+.vstrb-lazy-booking-fields i:nth-child(6) {
+    grid-column: 1 / -1;
+}
+
+.vstrb-lazy-booking-submit {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.vstrb-lazy-booking-submit i {
+    width: 190px;
+    height: 46px;
+}
+
+.vstrb-lazy-booking-load {
+    display: none;
+}
+
+.vstrb-lazy-booking[data-error="1"] .vstrb-lazy-booking-skeleton {
+    display: none;
+}
+
+.vstrb-lazy-booking[data-error="1"] {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.vstrb-lazy-booking[data-error="1"] .vstrb-lazy-booking-status {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0 0 14px;
+    overflow: visible;
+    clip: auto;
+    color: #b91c1c;
+    font-size: 14px;
+    text-align: center;
+    white-space: normal;
+}
+
+.vstrb-lazy-booking[data-error="1"] .vstrb-lazy-booking-load {
+    display: inline-flex;
+}
+
+@keyframes vstrb-lazy-shimmer {
+    to { background-position: -220% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vstrb-lazy-booking-skeleton i { animation: none; }
+}
+
+@media (min-width: 800px) {
+    .vstrb-booking-layout-two-column {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+
+    .vstrb-booking-layout-two-column > .vstrb-section-calendar,
+    .vstrb-booking-layout-two-column > .vstrb-section-services,
+    .vstrb-booking-layout-two-column > .vstrb-section-contact,
+    .vstrb-booking-layout-two-column > .vstrb-section-submit {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 640px) {
+    .vstrb-booking .vstrb-section-contact { grid-template-columns: minmax(0, 1fr); }
+    .vstrb-booking .vstrb-row-half {
+        flex-direction: column;
+    }
+
+    .vstrb-booking .vstrb-row-half > .vstrb-field {
+        min-width: 0;
+        width: 100%;
+    }
+    .vstrb-booking .vstrb-section-contact > .vstrb-contact-field-name > .vstrb-contact-field-first-name,
+    .vstrb-booking .vstrb-section-contact > .vstrb-contact-field-name > .vstrb-contact-field-last-name { grid-column: 1 / -1; }
+
+    .vstrb-booking .vstrb-section-contact > .vstrb-row:not(.vstrb-row-half) {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    .vstrb-booking .vstrb-phone-wrapper {
+        flex-wrap: wrap;
+    }
+
+    .vstrb-booking .vstrb-phone-prefix {
+        flex-basis: 100px !important;
+    }
+
+    .vstrb-booking .vstrb-phone-wrapper .vstrb-phone-prefix-wrapper {
+        flex-basis: 220px !important;
+    }
+}
+
 /* Ensure hidden rows in price breakdown stay hidden even when display is defined elsewhere. */
 .vstrb [hidden] {
     display: none !important;
@@ -21,6 +496,19 @@
 /* Honeypot must stay hidden even if inline styles are altered by filters. */
 .vstrb .vstrb-hp {
     display: none !important;
+}
+
+/* Keep labels for auxiliary controls available to assistive technology only. */
+.vstrb .screen-reader-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 .vstrb .vstrb-row-half {
@@ -49,6 +537,10 @@
     font-size: 14px;
 }
 
+.vstrb .vstrb-msg.vstrb-notice {
+    display: block;
+}
+
 .vstrb .vstrb-notice-success {
     background: #f0fdf4;
     border: 1px solid #86efac;
@@ -61,12 +553,35 @@
     color: #991b1b;
 }
 
+.vstrb .vstrb-notice-warning {
+    background: #fffbeb;
+    border: 1px solid #fcd34d;
+    color: #92400e;
+}
+
+.vstrb .vstrb-notice-info {
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    color: #1e40af;
+}
+
 .vstrb .vstrb-country-field {
     align-items: stretch;
     flex: 0 1 calc(50% - 6px);
     flex-direction: column;
     max-width: calc(50% - 6px);
     width: calc(50% - 6px);
+}
+
+/* The guest details row has three fields. Give the date label enough room
+ * to stay on one line while keeping the country field as the widest field. */
+.vstrb .vstrb-guest-personal-row > .vstrb-date-of-birth-field {
+    flex: 1.2 1 0;
+    min-width: 220px;
+}
+
+.vstrb .vstrb-guest-personal-row > .vstrb-date-of-birth-field > label {
+    white-space: nowrap;
 }
 
 .vstrb .vstrb-country-field .ts-wrapper {
@@ -79,6 +594,20 @@
     outline: 0 !important;
     width: 100%;
 }
+
+/* Guest registration keeps country fields as native selects so the full
+   server-rendered option list remains available without TomSelect. */
+.vstrb .vstrb-country-field > select.vstrb-country {
+    background: var(--vstrb-current-bg, #fff);
+    border: 1px solid var(--vstrb-current-border, #d1d5db);
+    border-radius: var(--vstrb-current-radius, 10px);
+    box-sizing: border-box;
+    color: var(--vstrb-current-text, #1f2937);
+    min-height: 42px;
+    padding: 10px 14px;
+    width: 100%;
+}
+
 
 .vstrb .vstrb-country.ts-hidden-accessible {
     display: none !important;
@@ -147,6 +676,99 @@
 .vstrb .vstrb-country-field .ts-dropdown .active {
     background: rgba(0, 0, 0, 0.05);
     color: inherit;
+}
+
+.vstrb .vstrb-country-field .ts-dropdown-content {
+    max-height: min(50vh, 320px);
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.vstrb-country-dropdown {
+    background: var(--vstrb-current-bg, #fff);
+    border: 1px solid var(--vstrb-current-border, #d1d5db);
+    border-radius: var(--vstrb-current-radius, 10px);
+    box-sizing: border-box;
+    color: var(--vstrb-current-text, #1f2937);
+    min-width: 260px;
+    overflow: hidden;
+    z-index: 100000;
+}
+
+.vstrb-country-dropdown .option {
+    color: inherit;
+    cursor: pointer;
+    padding: 10px 14px;
+    white-space: nowrap;
+}
+
+.vstrb-country-dropdown .option.active {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.vstrb .vstrb-phone-prefix-wrapper {
+    flex: 0 0 220px;
+    min-height: 36px;
+    min-width: 220px;
+}
+
+.vstrb .vstrb-phone-prefix-wrapper .ts-control {
+    align-items: center;
+    background: var(--vstrb-phone-background, var(--vstrb-current-bg, #fff));
+    border: 1px solid var(--vstrb-phone-border-color, var(--vstrb-current-border, #d1d5db));
+    border-radius: var(--vstrb-phone-border-radius, var(--vstrb-current-radius, 10px));
+    box-sizing: border-box;
+    color: var(--vstrb-phone-color, var(--vstrb-current-text, #1f2937));
+    font-family: var(--vstrb-phone-font-family, inherit);
+    font-size: var(--vstrb-phone-font-size, inherit);
+    line-height: var(--vstrb-phone-line-height, inherit);
+    min-height: 36px;
+    padding: 7px 12px;
+    white-space: nowrap;
+    width: 100%;
+}
+
+.vstrb .vstrb-phone-prefix-wrapper .ts-control .item {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.vstrb .vstrb-phone-prefix-custom {
+    flex: 0 0 220px !important;
+}
+
+.vstrb .vstrb-phone-prefix-wrapper .ts-dropdown {
+    background: var(--vstrb-phone-background, var(--vstrb-current-bg, #fff));
+    border: 1px solid var(--vstrb-phone-border-color, var(--vstrb-current-border, #d1d5db));
+    border-radius: var(--vstrb-phone-border-radius, var(--vstrb-current-radius, 10px));
+    box-sizing: border-box;
+    color: var(--vstrb-phone-color, var(--vstrb-current-text, #1f2937));
+    min-width: 320px;
+    overflow: hidden;
+    width: 320px !important;
+    z-index: 100000;
+}
+
+.vstrb .vstrb-phone-prefix-wrapper .dropdown-input {
+    box-sizing: border-box;
+    color: inherit;
+    font: inherit;
+    padding: 10px 14px;
+    width: 100%;
+}
+
+.vstrb .vstrb-phone-prefix-wrapper .ts-dropdown-content {
+    max-height: min(50vh, 320px);
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.vstrb .vstrb-phone-prefix-wrapper .ts-dropdown .option {
+    box-sizing: border-box;
+    padding: 10px 14px;
+    overflow-wrap: anywhere;
+    white-space: normal;
 }
 
 @media (max-width: 640px) {
@@ -257,6 +879,10 @@
     gap: 8px;
 }
 
+.vstrb .vstrb-quote[hidden] {
+    display: none !important;
+}
+
 .vstrb-total-label {
     font-weight: 600;
 }
@@ -318,6 +944,11 @@
     color: #4b5563;
 }
 
+.vstrb-price-service-detail {
+    padding-left: 28px;
+    color: #6b7280;
+}
+
 .vstrb-price-service-calc {
     color: #6b7280;
     font-weight: 400;
@@ -354,6 +985,9 @@
 .vstrb textarea {
     width: 100%;
     min-height: 100px;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
 }
 
 .vstrb .vstrb-btn {
@@ -398,6 +1032,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 8px;
     margin-bottom: 24px;
 }
 
@@ -412,6 +1047,7 @@
     align-items: center;
     gap: 6px;
     white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .vstrb-nav-arrow {
@@ -430,19 +1066,57 @@
     font-size: 18px;
     font-weight: 700;
     color: var(--vstrb-current-text, #111827);
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .vstrb-cal-grid-container {
     display: grid;
-    grid-template-columns: repeat(var(--vstrb-grid, 1), minmax(280px, 1fr));
+    grid-template-columns: repeat(var(--vstrb-responsive-grid, var(--vstrb-grid, 1)), minmax(0, 1fr));
     gap: 32px;
     align-items: start;
-    overflow-x: auto;
+    min-width: 0;
+    min-height: 300px;
+}
+
+.vstrb-cal-loading {
+    grid-column: 1 / -1;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #6b7280;
+    font-size: 12px;
+    opacity: .7;
+}
+
+.vstrb-cal-loading-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #d1d5db;
+    border-top-color: var(--vstrb-current-active, #2563eb);
+    border-radius: 50%;
+    animation: vstrb-cal-spin .8s linear infinite;
+}
+
+@keyframes vstrb-cal-spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vstrb-cal-loading-spinner { animation: none; }
 }
 
 .vstrb-month-block {
     min-width: 0;
     max-width: none;
+    container-type: inline-size;
+    container-name: vstrb-month;
 }
 
 .vstrb-month-title {
@@ -455,7 +1129,7 @@
 
 .vstrb-cal-grid {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 8px;
     width: 100%;
 }
@@ -482,6 +1156,16 @@
     justify-content: space-between;
     transition: all 0.2s;
     user-select: none;
+    min-width: 0;
+    overflow: hidden;
+    position: relative;
+    container-type: inline-size;
+    container-name: vstrb-day;
+    align-self: start;
+}
+
+.vstrb-cal-day.free {
+    background: var(--vstrb-current-free, var(--vstrb-current-bg, #fff));
 }
 
 .vstrb-cal-day:hover:not(.past):not(.occ):not(.vstrb-closed):not(.vstrb-checkin):not(.vstrb-checkout):not(.vstrb-checkout-checkin) {
@@ -512,11 +1196,11 @@
 }
 
 .vstrb-cal-day.vstrb-checkout {
-    background: linear-gradient(135deg, var(--vstrb-current-border, #f3f4f6) 50%, var(--vstrb-current-bg, #ffffff) 50%);
+    background: linear-gradient(135deg, var(--vstrb-current-border, #f3f4f6) 50%, var(--vstrb-current-free, var(--vstrb-current-bg, #ffffff)) 50%);
 }
 
 .vstrb-cal-day.vstrb-checkin {
-    background: linear-gradient(135deg, var(--vstrb-current-bg, #ffffff) 50%, var(--vstrb-current-border, #f3f4f6) 50%);
+    background: linear-gradient(135deg, var(--vstrb-current-free, var(--vstrb-current-bg, #ffffff)) 50%, var(--vstrb-current-border, #f3f4f6) 50%);
 }
 
 .vstrb-cal-day.vstrb-checkout-checkin {
@@ -553,6 +1237,15 @@
     opacity: 0.8;
     line-height: 1.1;
     text-align: right;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* "Available" is implicit for a selectable date and needlessly competes with price space. */
+.vstrb-cal-day.free .tag {
+    display: none;
 }
 
 .vstrb-cal-day .price {
@@ -587,6 +1280,10 @@
 
 .vstrb-cal-day .price.has-surch {
     background: #dc2626;
+}
+
+.vstrb-price-currency {
+    margin-left: 4px;
 }
 
 .vstrb-cal-day.sel {
@@ -642,9 +1339,326 @@
     color: var(--vstrb-current-primary, #111);
 }
 
+.vstrb-cal-selected .vstrb-selected-range {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+.vstrb-cal-date-inputs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.vstrb-cal-date-inputs.vstrb-has-clear {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) 42px;
+}
+
+.vstrb-cal-date-inputs label {
+    display: grid;
+    min-width: 0;
+    gap: 5px;
+    color: var(--vstrb-current-text, #374151);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.vstrb-cal-date-inputs input {
+    -webkit-appearance: none;
+    appearance: none;
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    margin: 0;
+}
+
+/* iOS Safari gives date inputs an intrinsic width and centres the value in an inner element, which makes the two fields overlap and overflow. */
+.vstrb-cal-date-inputs input::-webkit-date-and-time-value {
+    text-align: left;
+    min-width: 0;
+}
+
+@media (max-width: 480px) {
+    .vstrb-cal-date-inputs {
+        gap: 8px;
+    }
+
+    .vstrb-cal-date-inputs input {
+        padding-left: 8px;
+        padding-right: 8px;
+        font-size: 16px;
+    }
+}
+
 /* Redundancy Management */
 .vstrb-single-month .vstrb-month-title {
     display: none;
+}
+
+/* The month grid adapts to the width available from its parent, not just viewport width. */
+@container vstrb-day (max-width: 110px) {
+
+    .vstrb-cal-day.sel .price,
+    .vstrb-cal-day.inrange .price {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        box-sizing: border-box;
+        width: 100%;
+        max-width: 100%;
+        margin-top: 10px;
+        padding: 5px 4px;
+        align-self: stretch;
+        line-height: 1.15;
+        text-align: center;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .vstrb-cal-day.sel .vstrb-price-value,
+    .vstrb-cal-day.inrange .vstrb-price-value {
+        display: block;
+        min-width: 0;
+        width: 100%;
+        font-size: 9px !important;
+        line-height: 1.15;
+        overflow-wrap: anywhere;
+        white-space: normal;
+    }
+
+    .vstrb-cal-day.sel .vstrb-price-currency,
+    .vstrb-cal-day.inrange .vstrb-price-currency {
+        margin-left: 0;
+        font-size: 8px !important;
+        line-height: 1.15;
+        white-space: nowrap;
+    }
+
+    .vstrb-cal-day.sel .vstrb-price-currency,
+    .vstrb-cal-day.inrange .vstrb-price-currency {
+        margin-top: 2px;
+        font-weight: 600;
+    }
+
+    .vstrb-cal-day.sel[data-price],
+    .vstrb-cal-day.inrange[data-price] {
+        min-height: 82px;
+        padding: 6px;
+    }
+}
+
+.vstrb-cal-day[data-price]:not(.vstrb-price-fits):not(.sel):not(.inrange) .price {
+    display: none;
+}
+
+/* A selected day whose full price fits stays compact as well. */
+.vstrb-cal-day.sel.vstrb-price-fits .price,
+.vstrb-cal-day.inrange.vstrb-price-fits .price {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    box-sizing: content-box;
+    width: auto;
+    max-width: none;
+    margin-top: 0;
+    padding: 2px 4px;
+    align-self: flex-end;
+    overflow: visible;
+    white-space: nowrap;
+}
+
+.vstrb-cal-day.sel.vstrb-price-fits .vstrb-price-value,
+.vstrb-cal-day.inrange.vstrb-price-fits .vstrb-price-value {
+    display: inline !important;
+    width: auto;
+    font-size: inherit !important;
+    overflow-wrap: normal;
+    white-space: nowrap;
+}
+
+.vstrb-cal-day.sel.vstrb-price-fits .vstrb-price-currency,
+.vstrb-cal-day.inrange.vstrb-price-fits .vstrb-price-currency {
+    margin: 0 0 0 4px;
+    font-size: inherit !important;
+    white-space: nowrap;
+}
+
+.vstrb-cal-day.sel.vstrb-price-fits,
+.vstrb-cal-day.inrange.vstrb-price-fits {
+    min-height: 52px;
+    padding: 8px;
+}
+
+/* Long prices are expanded only after the visitor explicitly selects the date. */
+.vstrb-cal-day.sel:not(.vstrb-price-fits) .price,
+.vstrb-cal-day.inrange:not(.vstrb-price-fits) .price {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 10px;
+    padding: 5px 4px;
+    align-self: stretch;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.vstrb-cal-day.sel:not(.vstrb-price-fits) .vstrb-price-value,
+.vstrb-cal-day.inrange:not(.vstrb-price-fits) .vstrb-price-value {
+    display: block !important;
+    min-width: 0;
+    width: 100%;
+    font-size: 9px !important;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.vstrb-cal-day.sel:not(.vstrb-price-fits) .vstrb-price-currency,
+.vstrb-cal-day.inrange:not(.vstrb-price-fits) .vstrb-price-currency {
+    margin: 2px 0 0;
+    font-size: 8px !important;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+.vstrb-cal-day.sel[data-price]:not(.vstrb-price-fits),
+.vstrb-cal-day.inrange[data-price]:not(.vstrb-price-fits) {
+    min-height: 82px;
+    padding: 6px;
+}
+
+@container vstrb-month (max-width: 380px) {
+    .vstrb-cal-grid {
+        gap: 4px;
+    }
+
+    .vstrb-cal-day {
+        min-height: 44px;
+        padding: 5px;
+    }
+
+    .vstrb-cal-day .tag {
+        display: none;
+    }
+
+    .vstrb-cal-wd {
+        font-size: 10px;
+        padding-bottom: 6px;
+    }
+}
+
+@container vstrb-month (max-width: 280px) {
+    .vstrb-cal-grid {
+        gap: 2px;
+    }
+
+    .vstrb-cal-day {
+        min-height: 36px;
+        padding: 3px;
+    }
+
+    .vstrb-cal-day .d {
+        font-size: 12px;
+    }
+}
+
+/* On desktop, reveal the compact details without shifting the calendar layout. */
+@media (hover: hover) and (pointer: fine) {
+    .vstrb-cal-day[data-price]:not(.vstrb-price-fits):hover:not(.past):not(.occ):not(.vstrb-closed):not(.vstrb-checkin):not(.vstrb-checkout):not(.vstrb-checkout-checkin) {
+        position: relative;
+        z-index: 20;
+        min-width: 132px;
+        overflow: visible;
+        transform: scale(1.08);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.16);
+    }
+
+    .vstrb-cal-day[data-price]:not(.vstrb-price-fits):hover .price {
+        display: block !important;
+    }
+
+    /* Wide desktop cells keep the complete amount on one unobtrusive line. */
+    .vstrb-cal-day.sel .price,
+    .vstrb-cal-day.inrange .price {
+        display: inline-flex;
+        flex-direction: row;
+        align-items: center;
+        box-sizing: content-box;
+        width: auto;
+        max-width: none;
+        min-height: 0;
+        margin-top: 0;
+        padding: 2px 4px;
+        align-self: flex-end;
+        overflow: visible;
+        white-space: nowrap;
+    }
+
+    .vstrb-cal-day.sel .vstrb-price-value,
+    .vstrb-cal-day.inrange .vstrb-price-value {
+        display: inline !important;
+        font-size: inherit !important;
+        overflow-wrap: normal;
+        white-space: nowrap;
+    }
+
+    .vstrb-cal-day.sel .vstrb-price-currency,
+    .vstrb-cal-day.inrange .vstrb-price-currency {
+        margin: 0 0 0 4px;
+        font-size: inherit !important;
+    }
+
+    .vstrb-cal-day.sel,
+    .vstrb-cal-day.inrange {
+        min-height: 52px;
+        padding: 8px;
+    }
+}
+
+/* Use the actual day-cell width, so wide cells keep long prices on one line. */
+@container vstrb-day (min-width: 110px) {
+    .vstrb-cal-day.sel .price,
+    .vstrb-cal-day.inrange .price {
+        display: inline-flex;
+        flex-direction: row;
+        align-items: center;
+        box-sizing: content-box;
+        width: auto;
+        max-width: none;
+        min-height: 0;
+        margin-top: 0;
+        padding: 2px 4px;
+        align-self: flex-end;
+        overflow: visible;
+        white-space: nowrap;
+    }
+
+    .vstrb-cal-day.sel .vstrb-price-value,
+    .vstrb-cal-day.inrange .vstrb-price-value {
+        display: inline !important;
+        font-size: clamp(9px, 8cqi, 14px) !important;
+        overflow-wrap: normal;
+        white-space: nowrap;
+    }
+
+    .vstrb-cal-day.sel .vstrb-price-currency,
+    .vstrb-cal-day.inrange .vstrb-price-currency {
+        margin: 0 0 0 4px;
+        font-size: clamp(8px, 7cqi, 12px) !important;
+        white-space: nowrap;
+    }
 }
 
 /* Mobile Optimizations */
@@ -662,14 +1676,6 @@
     .vstrb-cal-day {
         min-height: 48px;
         padding: 6px;
-    }
-
-    .vstrb-cal-day .tag {
-        display: none;
-    }
-
-    .vstrb-cal-day .price:not(.disc):not(.surch) {
-        display: none;
     }
 
     .vstrb-nav-label {
@@ -717,3 +1723,434 @@
 .vstrb-unit-amenity-group + .vstrb-unit-amenity-group {
   margin-top: 14px;
 }
+
+/* Availability search */
+.vstrb-search-results { display: grid; gap: 16px; margin-top: 20px; }
+.vstrb-search-card { display: flex; flex-wrap: wrap; border: 1px solid rgba(0,0,0,.12); border-radius: 8px; overflow: hidden; background: #fff; }
+.vstrb-search-card-media { position: relative; flex: 0 0 260px; width: 260px; max-width: 100%; min-height: 180px; }
+.vstrb-search-card-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vstrb-search-card-nav { position: absolute; top: 50%; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 32px; height: 32px; min-width: 32px; min-height: 32px; max-width: 32px; margin: 0; padding: 0 0 2px; border: 0; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; font: 22px/1 Arial, sans-serif; letter-spacing: 0; text-indent: 0; text-transform: none; text-shadow: none; box-shadow: none; cursor: pointer; }
+.vstrb-search-card-prev { left: 8px; }
+.vstrb-search-card-next { right: 8px; }
+.vstrb-search-card-body { flex: 1 1 260px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
+.vstrb-search-card-title { margin: 0; }
+.vstrb-search-card-excerpt, .vstrb-search-card-meta { margin: 0; opacity: .8; }
+.vstrb-search-card-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 4px 0; padding: 0; list-style: none; }
+.vstrb-search-card-fact { display: inline-flex; align-items: center; gap: 5px; margin: 0; font-size: .92em; line-height: 1.35; }
+.vstrb-search-card-fact svg { display: block; width: 18px; height: 18px; flex: 0 0 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.vstrb-search-card-footer { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.vstrb-search-card-price small { display: block; opacity: .7; }
+.vstrb-search-card-price strong { font-size: 1.4em; }
+.vstrb-search-card-description { opacity: .85; }
+.vstrb-search-card-description > :first-child { margin-top: 0; }
+.vstrb-search-card-description > :last-child { margin-bottom: 0; }
+.vstrb-search-card-amenities { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.vstrb-search-card-amenities li { margin: 0; padding: 2px 10px; border: 1px solid rgba(0,0,0,.15); border-radius: 999px; font-size: .85em; }
+.vstrb-search-card-amenities-more { opacity: .7; border-style: dashed !important; }
+.vstrb-search-card-link { align-self: flex-start; }
+/* Result card layouts */
+.vstrb-search-layout-side-right .vstrb-search-card { flex-direction: row-reverse; }
+.vstrb-search-layout-stacked .vstrb-search-card,
+.vstrb-search-layout-grid .vstrb-search-card { flex-direction: column; flex-wrap: nowrap; }
+.vstrb-search-layout-stacked .vstrb-search-card-media,
+.vstrb-search-layout-grid .vstrb-search-card-media { flex: 0 0 auto; width: 100%; height: 240px; min-height: 0; }
+.vstrb-search-layout-stacked .vstrb-search-card-body,
+.vstrb-search-layout-grid .vstrb-search-card-body { flex: 1 1 auto; }
+.vstrb-search-layout-grid .vstrb-search-results { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.vstrb-search-layout-compact .vstrb-search-results { gap: 10px; }
+.vstrb-search-layout-compact .vstrb-search-card-media { flex-basis: 120px; width: 120px; min-height: 100px; }
+.vstrb-search-layout-compact .vstrb-search-card-nav { display: none; }
+.vstrb-search-layout-compact .vstrb-search-card-body { padding: 10px 14px; }
+@media (max-width: 600px) {
+  .vstrb-search-layout-side .vstrb-search-card-media,
+  .vstrb-search-layout-side-right .vstrb-search-card-media { flex-basis: 100%; width: 100%; height: 200px; min-height: 0; }
+}
+/* Search templates (form look; result cards are driven by the template's preset layout) */
+/* One-row search form: dates, guests, rooms and the button sit side by side and wrap only on narrow screens */
+.vstrb-search-form .vstrb-search-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px 14px; margin: 0; }
+.vstrb-search-form .vstrb-search-row > .vstrb-field { margin: 0; min-width: 0; }
+.vstrb-search-form .vstrb-search-field-date { flex: 2 1 150px; }
+.vstrb-search-form .vstrb-search-field-small { flex: 1 1 90px; }
+.vstrb-search-form .vstrb-search-field-submit { flex: 0 0 auto; }
+.vstrb-search-form .vstrb-search-field-submit label { visibility: hidden; }
+.vstrb-search-form .vstrb-search-submit { flex: 1 1 auto; margin: 0; box-sizing: border-box; }
+/* Label mode: text above the fields, or icons inside the inputs (tooltip = field name) */
+.vstrb-search-icon { display: none; }
+.vstrb-search-labels-icons .vstrb-search-form .vstrb-search-row { align-items: stretch; }
+.vstrb-search-labels-icons .vstrb-search-form .vstrb-search-row > .vstrb-field { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 0; }
+.vstrb-search-labels-icons .vstrb-search-form .vstrb-field label:not(:empty) { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); z-index: 1; margin: 0; padding: 0; display: flex; align-items: center; pointer-events: none; }
+.vstrb-search-labels-icons .vstrb-search-icon { display: inline-flex; opacity: .6; }
+.vstrb-search-labels-icons .vstrb-search-icon svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.vstrb-search-labels-icons .vstrb-search-label-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.vstrb-search-labels-icons .vstrb-search-form .vstrb-field input,
+.vstrb-search-labels-icons .vstrb-search-form .vstrb-field select { padding-left: 40px !important; margin: 0; }
+.vstrb-search-labels-icons .vstrb-search-field-submit label { display: none !important; }
+.vstrb-search-labels-icons .vstrb-search-field-submit { display: flex; }
+.vstrb-search-labels-icons .vstrb-search-submit { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; margin: 0; padding-top: 0; padding-bottom: 0; padding-left: 16px; padding-right: 16px; }
+.vstrb-search-labels-icons .vstrb-search-submit .vstrb-search-icon { opacity: 1; }
+.vstrb-search-form .vstrb-search-msg { display: block; min-height: 0; }
+.vstrb-search-form .vstrb-search-msg:empty { display: none; }
+.vstrb-search-form .vstrb-search-msg:not(:empty) { margin-top: 8px; }
+.vstrb-search-template-compact .vstrb-search-results { margin-top: 12px; }
+.vstrb-search-template-compact .vstrb-search-card { border-radius: 4px; }
+.vstrb-search-template-compact .vstrb-search-card-title { font-size: 1em; }
+.vstrb-search-template-modern .vstrb-search-form { padding: 14px 18px; border-radius: 999px; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.12); }
+.vstrb-search-template-modern .vstrb-search-submit { border-radius: 999px; padding-left: 28px; padding-right: 28px; }
+.vstrb-search-template-modern .vstrb-search-card { border: 0; border-radius: 16px; box-shadow: 0 4px 18px rgba(0,0,0,.1); transition: transform .15s ease, box-shadow .15s ease; }
+.vstrb-search-template-modern .vstrb-search-card:hover { transform: translateY(-2px); box-shadow: 0 8px 26px rgba(0,0,0,.16); }
+.vstrb-search-template-minimal .vstrb-search-card { border: 0; border-bottom: 1px solid rgba(0,0,0,.12); border-radius: 0; background: transparent; }
+.vstrb-search-template-minimal .vstrb-search-results { gap: 0; }
+.vstrb-search-template-minimal .vstrb-search-card-body { padding-left: 16px; padding-right: 0; }
+.vstrb-search-template-full .vstrb-search-form,
+.vstrb-search-template-showcase .vstrb-search-form { padding: 18px; border: 1px solid rgba(0,0,0,.12); border-radius: 8px; background: rgba(0,0,0,.02); }
+.vstrb-search-template-showcase .vstrb-search-card { border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+.vstrb-search-template-showcase .vstrb-search-card-media { height: 320px; }
+.vstrb-search-template-showcase .vstrb-search-card-title { font-size: 1.5em; }
+@media (max-width: 600px) {
+  .vstrb-search-template-modern .vstrb-search-form { border-radius: 16px; }
+}
+.vstrb-search-back { margin-bottom: 16px; }
+.vstrb-booking-from-search .vstrb-section-calendar { display: none; }
+.vstrb-search-summary { margin: 0 0 16px; }
+/* Apartment detail shown after "Select" */
+.vstrb-search-detail { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+.vstrb-search-detail-title { margin: 0; }
+.vstrb-search-detail-image { display: block; width: 100%; max-height: 460px; object-fit: cover; border-radius: 8px; }
+.vstrb-search-detail-thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.vstrb-search-detail-thumb { width: 72px; height: 54px; padding: 0; border: 2px solid transparent; border-radius: 4px; overflow: hidden; background: none; cursor: pointer; opacity: .75; }
+.vstrb-search-detail-thumb.is-active { border-color: currentColor; opacity: 1; }
+.vstrb-search-detail-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.vstrb-search-detail h4 { margin: 0; }
+
+/* Property details (rooms, size, address) */
+.vstrb-unit-details dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px 18px;
+  margin: 0;
+}
+
+.vstrb-unit-details__item dt {
+  font-size: 0.85em;
+  opacity: 0.72;
+}
+
+.vstrb-unit-details__item dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+
+.vstrb-unit-details--display-icons dt,
+.vstrb-unit-details--display-icons .vstrb-unit-details__label {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.vstrb-unit-details__icon { display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; }
+.vstrb-unit-details__icon svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.vstrb-unit-details--display-icons .vstrb-unit-details__item dd { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+.vstrb-unit-details--display-icons .vstrb-unit-details__value { display: inline-block; }
+
+.vstrb-unit-details--compact dl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+.vstrb-unit-details--compact .vstrb-unit-details__item {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.vstrb-unit-details--compact .vstrb-unit-details__item dt,
+.vstrb-unit-details--compact .vstrb-unit-details__item dd {
+  margin: 0;
+  font-size: inherit;
+}
+
+.vstrb-unit-details--compact.vstrb-unit-details--display-icons .vstrb-unit-details__item { align-items: center; }
+
+.vstrb-unit-details--table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.vstrb-unit-details--table th,
+.vstrb-unit-details--table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(127, 127, 127, .25);
+  text-align: left;
+}
+
+.vstrb-unit-details--table th {
+  font-weight: 400;
+}
+
+.vstrb-unit-details--table td {
+  font-weight: 600;
+}
+
+.vstrb-unit-details--table.vstrb-unit-details--display-icons td { white-space: nowrap; }
+
+/* Apartment photo gallery ([vstrb_unit_gallery]) */
+.vstrb-unit-gallery {
+	display: grid;
+	grid-template-columns: repeat(var(--vstrb-gallery-columns, 3), minmax(0, 1fr));
+	gap: 10px;
+	margin: 0 0 1.5em;
+}
+.vstrb-unit-gallery__item {
+	margin: 0;
+	min-width: 0;
+	position: relative;
+}
+.vstrb-unit-gallery__item a {
+	display: block;
+}
+.vstrb-unit-gallery__item img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: var(--vstrb-gallery-ratio, 4 / 3);
+	object-fit: var(--vstrb-gallery-fit, cover);
+	border: 0;
+	border-radius: 4px;
+}
+.vstrb-unit-gallery__item[data-link="lightbox"] a { cursor: zoom-in; }
+.vstrb-unit-gallery__caption {
+	margin: 6px 0 0;
+	font-family: var(--vstrb-gallery-caption-font, inherit);
+	font-size: var(--vstrb-gallery-caption-size, 14px);
+	line-height: 1.4;
+	text-align: var(--vstrb-gallery-caption-align, center);
+	color: var(--vstrb-gallery-caption-color, inherit);
+	box-sizing: border-box;
+}
+.vstrb-unit-gallery--caption-overlay .vstrb-unit-gallery__caption {
+	position: absolute;
+	left: 8px;
+	right: 8px;
+	bottom: 8px;
+	z-index: 1;
+	margin: 0;
+	padding: 7px 10px;
+	border-radius: 3px;
+	color: var(--vstrb-gallery-caption-color, #fff);
+	background: var(--vstrb-gallery-caption-background, rgba(0, 0, 0, .58));
+	transform: translate(
+		calc(var(--vstrb-gallery-caption-offset-left, 0px) - var(--vstrb-gallery-caption-offset-right, 0px)),
+		calc(var(--vstrb-gallery-caption-offset-top, 0px) - var(--vstrb-gallery-caption-offset-bottom, 0px))
+	);
+}
+.vstrb-unit-gallery--caption-overlay.vstrb-unit-gallery--caption-top .vstrb-unit-gallery__caption {
+	top: 8px;
+	bottom: auto;
+}
+.vstrb-unit-gallery__track { display: contents; }
+.vstrb-unit-gallery__arrow { display: none; }
+.vstrb-unit-gallery__arrow[hidden] { display: none !important; }
+.vstrb-unit-gallery--desktop-carousel .vstrb-unit-gallery__arrow,
+.vstrb-unit-gallery--mobile-carousel .vstrb-unit-gallery__arrow { display: flex; }
+.vstrb-unit-gallery--desktop-carousel,
+.vstrb-unit-gallery--mobile-carousel { position: relative; width: 100%; max-width: 100%; box-sizing: border-box; }
+.vstrb-unit-gallery__arrow {
+	position: absolute;
+	top: 50%;
+	z-index: 2;
+	align-items: center;
+	justify-content: center;
+	width: 38px;
+	height: 38px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	color: #fff;
+	background: rgba(0, 0, 0, .58);
+	font-size: 30px;
+	line-height: 1;
+	transform: translateY(-50%);
+	cursor: pointer;
+}
+.vstrb-unit-gallery__arrow--previous { left: 8px; }
+.vstrb-unit-gallery__arrow--next { right: 8px; }
+@media (max-width: 782px) {
+	.vstrb-unit-gallery { grid-template-columns: repeat(min(var(--vstrb-gallery-columns, 3), 2), minmax(0, 1fr)); }
+	.vstrb-unit-gallery--desktop-carousel .vstrb-unit-gallery__arrow { display: none; }
+	.vstrb-unit-gallery--mobile-carousel { display: block; }
+	.vstrb-unit-gallery--mobile-carousel .vstrb-unit-gallery__track {
+		display: flex;
+		width: 100%;
+		max-width: 100%;
+		min-width: 0;
+		gap: 10px;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+	}
+	.vstrb-unit-gallery--mobile-carousel .vstrb-unit-gallery__track::-webkit-scrollbar { display: none; }
+	.vstrb-unit-gallery--mobile-carousel .vstrb-unit-gallery__item { scroll-snap-align: start; }
+	.vstrb-unit-gallery--mobile-carousel .vstrb-unit-gallery__item {
+		flex: 0 0 100%;
+		width: 100%;
+		max-width: 100%;
+		box-sizing: border-box;
+	}
+}
+@media (max-width: 480px) {
+	.vstrb-unit-gallery { grid-template-columns: minmax(0, 1fr); }
+}
+@media (min-width: 783px) {
+	.vstrb-unit-gallery--mobile-carousel .vstrb-unit-gallery__arrow { display: none; }
+	.vstrb-unit-gallery--desktop-carousel { display: block; }
+	.vstrb-unit-gallery--desktop-carousel .vstrb-unit-gallery__track {
+		display: flex;
+		width: 100%;
+		max-width: 100%;
+		min-width: 0;
+		gap: 10px;
+		overflow-x: auto;
+		overscroll-behavior-x: contain;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+	}
+	.vstrb-unit-gallery--desktop-carousel .vstrb-unit-gallery__track::-webkit-scrollbar { display: none; }
+	.vstrb-unit-gallery--desktop-carousel .vstrb-unit-gallery__item {
+		flex: 0 0 calc((100% - (var(--vstrb-gallery-columns, 3) - 1) * 10px) / var(--vstrb-gallery-columns, 3));
+		scroll-snap-align: start;
+	}
+}
+@media (max-width: 782px) {
+	.vstrb-unit-gallery--desktop-carousel {
+		display: grid;
+	}
+	.vstrb-unit-gallery--desktop-carousel .vstrb-unit-gallery__item { flex: initial; }
+}
+
+/* Gallery lightbox */
+.vstrb-lightbox {
+	position: fixed;
+	inset: 0;
+	z-index: 100000;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	background: rgba(0, 0, 0, .88);
+}
+.vstrb-lightbox[hidden] { display: none; }
+.vstrb-lightbox__img {
+	max-width: 100%;
+	max-height: calc(100vh - 120px);
+	object-fit: contain;
+}
+.vstrb-lightbox__caption {
+	margin: 12px 0 0;
+	color: #fff;
+	text-align: center;
+	font-size: .95em;
+}
+.vstrb-lightbox button {
+	position: absolute;
+	width: 44px;
+	height: 44px;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, .15);
+	color: #fff;
+	font-size: 26px;
+	line-height: 1;
+	cursor: pointer;
+}
+.vstrb-lightbox button:hover,
+.vstrb-lightbox button:focus-visible { background: rgba(255, 255, 255, .3); }
+.vstrb-lightbox__close { top: 16px; right: 16px; }
+.vstrb-lightbox__prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.vstrb-lightbox__next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+/* Search range date picker */
+.vstrb-search-dates { position: relative; }
+.vstrb-search-date-display { cursor: pointer; }
+.vstrb-search-date-display.is-active { border-color: var(--vstrb-current-primary, #0f766e); box-shadow: 0 0 0 2px color-mix(in srgb, var(--vstrb-current-primary, #0f766e) 25%, transparent); }
+.vstrb-datepicker { position: absolute; z-index: 50; top: 100%; left: 0; margin-top: 6px; padding: 14px 16px; background: #fff; color: #1f2937; border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: 0 12px 32px rgba(0, 0, 0, .16); max-width: calc(100vw - 24px); }
+.vstrb-datepicker[hidden] { display: none; }
+.vstrb-datepicker-head { display: flex; justify-content: space-between; position: absolute; left: 12px; right: 12px; top: 12px; pointer-events: none; }
+.vstrb-datepicker-nav { pointer-events: auto; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 32px; height: 32px; min-width: 32px; margin: 0; padding: 0 0 2px; box-shadow: none; text-transform: none; border: 0; border-radius: 50%; background: transparent; color: inherit; font-size: 22px; line-height: 1; cursor: pointer; }
+.vstrb-datepicker-nav:hover:not(:disabled) { background: #f3f4f6; }
+.vstrb-datepicker-nav:disabled { opacity: .3; cursor: default; }
+.vstrb-datepicker-months { display: flex; gap: 28px; }
+.vstrb-datepicker-title { text-align: center; font-weight: 600; text-transform: capitalize; line-height: 32px; margin-bottom: 6px; }
+.vstrb-datepicker-grid { display: grid; grid-template-columns: repeat(7, 38px); row-gap: 2px; }
+.vstrb-datepicker-dow { text-align: center; font-size: 12px; color: #6b7280; padding: 4px 0; text-transform: capitalize; }
+.vstrb-datepicker-day { height: 38px; padding: 0; border: 0; border-radius: 0; background: transparent; color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
+.vstrb-datepicker-day:hover:not(:disabled) { background: #f3f4f6; border-radius: 50%; }
+.vstrb-datepicker-day:disabled { color: #d1d5db; text-decoration: line-through; cursor: default; }
+.vstrb-datepicker-day.is-today { font-weight: 700; }
+.vstrb-datepicker-day.is-range { background: color-mix(in srgb, var(--vstrb-current-primary, #0f766e) 15%, #fff); }
+.vstrb-datepicker-day.is-start, .vstrb-datepicker-day.is-end { background: var(--vstrb-current-primary, #0f766e); color: #fff; border-radius: 50%; font-weight: 600; }
+@media (max-width: 640px) {
+  .vstrb-datepicker-months { flex-direction: column; gap: 12px; }
+  .vstrb-datepicker-months .vstrb-datepicker-month:nth-child(2) { display: none; }
+  .vstrb-datepicker { left: 0; right: 0; }
+  .vstrb-datepicker-grid { grid-template-columns: repeat(7, 1fr); }
+}
+
+.vstrb-search-form .vstrb-search-more-toggle { background: none; border: 0; padding: 6px 0 0; color: inherit; text-decoration: underline; cursor: pointer; font-size: .9em; }
+.vstrb-search-form .vstrb-search-more { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 10px; }
+.vstrb-search-form .vstrb-search-more[hidden] { display: none; }
+.vstrb-search-form .vstrb-search-more > .vstrb-field { margin: 0; min-width: 0; }
+.vstrb-search-form .vstrb-search-field-location { flex: 1 1 220px; }
+.vstrb-search-form .vstrb-search-field-amenities { flex: 1 1 100%; border: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.vstrb-search-form .vstrb-search-field-amenities legend { padding: 0; margin-bottom: 4px; }
+.vstrb-search-form .vstrb-search-amenity-option { display: inline-flex; align-items: center; gap: 6px; font-weight: normal; }
+.vstrb-calendar .vstrb-cal-day.vstrb-changeover:not(.occ):not(.vstrb-closed):not(.past) { outline: 2px solid currentColor; outline-offset: -2px; }
+.vstrb-calendar .vstrb-cal-day .vstrb-price-week { display: block; font-size: .72em; line-height: 1.1; white-space: nowrap; }
+
+/* Optional calendar controls. */
+.vstrb-calendar .vstrb-clear-dates {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 42px;
+    height: 42px;
+    margin: 12px 0 0 auto;
+    padding: 0;
+    border: 1px solid var(--vstrb-current-border, #d1d5db);
+    border-radius: var(--vstrb-current-radius, 10px);
+    background: transparent;
+    color: var(--vstrb-current-text, #1f2937);
+    font: inherit;
+    font-size: .875em;
+    font-weight: 600;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: border-color .2s, background-color .2s;
+}
+.vstrb-calendar .vstrb-clear-icon {
+    display: block;
+    width: 18px;
+    height: 18px;
+    flex: none;
+    background-color: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M10 3h4l1 4H9l1-4ZM6 7l1 13h10l1-13M10 11v5M14 11v5'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h16M10 3h4l1 4H9l1-4ZM6 7l1 13h10l1-13M10 11v5M14 11v5'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.vstrb-calendar .vstrb-cal-date-inputs .vstrb-clear-dates { align-self: end; margin: 0; }
+.vstrb-calendar .vstrb-clear-dates:hover:not(:disabled) {
+    border-color: var(--vstrb-current-primary, #111);
+    background: var(--vstrb-current-free, var(--vstrb-current-bg, #fff));
+}
+.vstrb-calendar .vstrb-clear-dates:focus-visible { outline: 2px solid var(--vstrb-current-primary, #111); outline-offset: 2px; }
+.vstrb-calendar .vstrb-clear-dates:disabled { opacity: .55; cursor: default; }
+.vstrb-calendar .vstrb-minimum-stay:not(:empty) { margin-top: 10px; }
+.vstrb-calendar .vstrb-minimum-stay-invalid { color: #a52222; }

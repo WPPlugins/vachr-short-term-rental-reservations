@@ -29,12 +29,18 @@ class VSTRB_Staff_Access {
 		return ['unit', 'dates', 'guests'];
 	}
 
+	public static function fields_from_shortcode($fields) {
+		$parts = is_string($fields) ? preg_split('/[\s,;]+/', $fields) : (array) $fields;
+		return self::normalize_fields($parts);
+	}
+
 	public static function allowed_events() {
 		return [
 			'new_booking',
 			'registration',
 			'arrival',
 			'departure',
+			'unpaid_payment',
 			'ical_cancelled',
 		];
 	}
@@ -178,6 +184,9 @@ class VSTRB_Staff_Access {
 	}
 
 	public static function get_rules() {
+		if (class_exists('VSTRB_Staff_Tasks') && is_array(get_option(VSTRB_Staff_Tasks::OPTION, null))) {
+			return VSTRB_Staff_Tasks::flattened_rules();
+		}
 		$rules = self::parse_rules_text((string) get_option('vstrb_staff_notification_rules', ''));
 		if (!empty($rules)) {
 			return $rules;
